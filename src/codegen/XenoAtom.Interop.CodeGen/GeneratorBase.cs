@@ -132,33 +132,6 @@ public abstract class GeneratorBase
             var codeWriter = new CodeWriter(new CodeWriterOptions(subfs));
             csCompilation.DumpTo(codeWriter);
         }
-
-        FixBitfieldSetterPrecedence(GeneratedFolder);
-    }
-
-    // Workaround for CppAst.CodeGen 0.28.2 bitfield setter operator-precedence bug:
-    // it emits `((((T)value) & (unchecked((T)0b...)) << N))` where `<<` binds tighter than `&`,
-    // discarding non-zero-offset bitfield writes. Remove once CppAst.CodeGen emits `((((T)value) & unchecked((T)0b...)) << N)`.
-    private static readonly Regex BitfieldSetterPrecedenceRegex = new(
-        @"\(\(\(\(([a-z]+)\)value\) & \((unchecked\(\([a-z]+\)0b[01_]+\))\) << (\d+)\)\)",
-        RegexOptions.Compiled);
-
-    private static void FixBitfieldSetterPrecedence(string generatedFolder)
-    {
-        if (!Directory.Exists(generatedFolder))
-        {
-            return;
-        }
-
-        foreach (var file in Directory.EnumerateFiles(generatedFolder, "*.generated*.cs", SearchOption.AllDirectories))
-        {
-            var content = File.ReadAllText(file);
-            var updated = BitfieldSetterPrecedenceRegex.Replace(content, "(((($1)value) & $2) << $3)");
-            if (!ReferenceEquals(content, updated) && updated != content)
-            {
-                File.WriteAllText(file, updated);
-            }
-        }
     }
 
     protected virtual string? GetUrlDocumentationForCppFunction(CppFunction cppFunction)

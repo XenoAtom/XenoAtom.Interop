@@ -14,6 +14,6 @@
     <PackageVersion Include="Silk.NET.Shaderc.Native" Version="2.23.0" />
     <PackageVersion Include="SourceGear.sqlite3" Version="3.50.4.5" />
     <PackageVersion Include="MSTest" Version="4.2.3" />
-    <PackageVersion Include="CppAst.CodeGen" Version="0.28.2" />
+    <PackageVersion Include="CppAst.CodeGen" Version="0.29.0" />
   </ItemGroup>
 </Project>
