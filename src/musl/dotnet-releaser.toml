@@ -7,3 +7,6 @@ publish = false # Disable changelog for now
 user = "XenoAtom"
 repo = "XenoAtom.Interop"
 version_prefix = "musl/"
+[nuget]
+user = "xoofx"
+trusted_publishing = true

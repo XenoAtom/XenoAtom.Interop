@@ -7,3 +7,6 @@ publish = false # Disable changelog for now
 [github]
 user = "XenoAtom"
 repo = "XenoAtom.Interop"
+[nuget]
+user = "xoofx"
+trusted_publishing = true
