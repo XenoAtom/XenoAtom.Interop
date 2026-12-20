@@ -124,6 +124,41 @@ static unsafe partial class zlib
         }
     }
     
+    public static uint compressBound(uint sourceLen)
+        => checked((uint)compressBound(new CULong(sourceLen)).Value);
+
+    public static uint adler32(uint adler, byte* buf, uint len)
+        => (uint)adler32(new CULong(adler), buf, len).Value;
+
+    public static uint adler32_z(uint adler, byte* buf, nuint len)
+        => (uint)adler32_z(new CULong(adler), buf, len).Value;
+
+    public static uint adler32_z(uint adler, byte* buf, CULong len)
+        => (uint)adler32_z(new CULong(adler), buf, len.Value).Value;
+
+    public static uint crc32(uint crc, byte* buf, uint len)
+        => (uint)crc32(new CULong(crc), buf, len).Value;
+
+    public static uint crc32_z(uint crc, byte* buf, nuint len)
+        => (uint)crc32_z(new CULong(crc), buf, len).Value;
+
+    public static uint crc32_z(uint crc, byte* buf, CULong len)
+        => (uint)crc32_z(new CULong(crc), buf, len.Value).Value;
+
+    // Note: z_off_t maps to CLong (32-bit long on Windows zlib 1.2.x / 1.4 default builds; 64-bit long on LP64 Linux).
+    // Windows zlib 1.3.2 briefly defaulted z_off_t to 64-bit long long before 1.4 reverted to long.
+    public static uint adler32_combine(uint arg0, uint arg1, int arg2)
+        => (uint)adler32_combine(new CULong(arg0), new CULong(arg1), new CLong(arg2)).Value;
+
+    public static uint crc32_combine(uint arg0, uint arg1, int arg2)
+        => (uint)crc32_combine(new CULong(arg0), new CULong(arg1), new CLong(arg2)).Value;
+
+    public static uint crc32_combine_gen(int arg0)
+        => (uint)crc32_combine_gen(new CLong(arg0)).Value;
+
+    public static uint crc32_combine_op(uint crc1, uint crc2, uint op)
+        => (uint)crc32_combine_op(new CULong(crc1), new CULong(crc2), new CULong(op)).Value;
+
     partial struct z_stream
     {
         /// <summary>

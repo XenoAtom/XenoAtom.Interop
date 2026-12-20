@@ -14,6 +14,7 @@ namespace XenoAtom.Interop;
 /// Custom marshaller used for marshalling a string as a UTF-8 string.
 /// </summary>
 [CustomMarshaller(typeof(string), MarshalMode.Default, typeof(Utf8CustomMarshaller))]
+[CustomMarshaller(typeof(string), MarshalMode.ManagedToUnmanagedIn, typeof(Utf8CustomMarshaller.ManagedToUnmanagedIn))]
 [CustomMarshaller(typeof(ReadOnlySpan<char>), MarshalMode.ManagedToUnmanagedIn, typeof(Utf8CustomMarshaller.ManagedToUnmanagedIn))]
 static unsafe class Utf8CustomMarshaller
 {
@@ -24,7 +25,7 @@ static unsafe class Utf8CustomMarshaller
     {
         if (managed == null)
             return (byte*)null;
-        int lengthPlus1 = UTF8EncodingRelaxed.Default.GetByteCount(managed) + 1;
+        int lengthPlus1 = checked(UTF8EncodingRelaxed.Default.GetByteCount(managed) + 1);
         byte* pointer = (byte*)NativeMemory.Alloc((nuint)lengthPlus1);
         var span = new Span<byte>(pointer, lengthPlus1);
         int length = UTF8EncodingRelaxed.Default.GetBytes((ReadOnlySpan<char>)managed, span);
@@ -80,12 +81,23 @@ static unsafe class Utf8CustomMarshaller
         /// <summary>Initializes the marshaller with a managed string and requested buffer.</summary>
         /// <param name="managed">The managed string with which to initialize the marshaller.</param>
         /// <param name="buffer">The request buffer whose size is at least <see cref="P:System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize" />.</param>
+        public void FromManaged(string? managed, Span<byte> buffer)
+            => FromManaged(managed.AsSpan(), buffer);
+
+        /// <summary>Initializes the marshaller with a managed string and requested buffer.</summary>
+        /// <param name="managed">The managed string with which to initialize the marshaller.</param>
+        /// <param name="buffer">The request buffer whose size is at least <see cref="P:System.Runtime.InteropServices.Marshalling.Utf8StringMarshaller.ManagedToUnmanagedIn.BufferSize" />.</param>
         public void FromManaged(ReadOnlySpan<char> managed, Span<byte> buffer)
         {
-            this._allocated = false;
-            if (managed == null)
+            if (this._allocated)
+            {
+                Free();
+            }
+
+            if (Unsafe.IsNullRef(ref MemoryMarshal.GetReference(managed)))
             {
                 this._unmanagedValue = (byte*)null;
+                Length = 0;
             }
             else
             {
@@ -112,9 +124,14 @@ static unsafe class Utf8CustomMarshaller
         /// <summary>Frees any allocated unmanaged memory.</summary>
         public void Free()
         {
-            if (!this._allocated)
-                return;
-            NativeMemory.Free((void*)this._unmanagedValue);
+            if (this._allocated)
+            {
+                NativeMemory.Free((void*)this._unmanagedValue);
+                this._allocated = false;
+            }
+
+            this._unmanagedValue = (byte*)null;
+            Length = 0;
         }
     }
 }

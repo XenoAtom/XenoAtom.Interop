@@ -16,6 +16,8 @@ namespace XenoAtom.Interop
     {
         public static unsafe partial class x86_64
         {
+            public const int SIGSTKSZ = 8192;
+            
             public unsafe partial struct _fpstate
             {
                 public unsafe partial struct _fpstate__struct_0

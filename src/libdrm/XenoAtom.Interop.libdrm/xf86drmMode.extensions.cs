@@ -26,7 +26,7 @@ unsafe partial class libdrm
     [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmModeGetConnectorTypeName")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
     [return: MarshalUsing(typeof(Utf8CustomMarshaller))]
-    public static partial string drmModeGetConnectorTypeName(uint connector_type);
+    public static partial string? drmModeGetConnectorTypeName(uint connector_type);
 
 
     partial struct drmModeModeInfo

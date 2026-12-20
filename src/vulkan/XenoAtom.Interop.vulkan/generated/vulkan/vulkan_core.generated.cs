@@ -59730,7 +59730,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -59742,7 +59742,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111111)) << 24));
+                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
                 }
             }
             
@@ -59756,7 +59756,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__4 = (__bitfield__4 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__4 = (__bitfield__4 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -59768,7 +59768,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__4 = (__bitfield__4 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111111)) << 24));
+                    __bitfield__4 = (__bitfield__4 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
                 }
             }
             
@@ -64175,7 +64175,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -64187,7 +64187,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111111)) << 24));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
                 }
             }
             
@@ -64201,7 +64201,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -64213,7 +64213,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111111)) << 24));
+                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
                 }
             }
             
@@ -64340,7 +64340,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -64352,7 +64352,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111111)) << 24));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
                 }
             }
             
@@ -64366,7 +64366,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -64378,7 +64378,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111111)) << 24));
+                    __bitfield__5 = (__bitfield__5 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
                 }
             }
             
@@ -72274,7 +72274,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__0 = (__bitfield__0 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__0 = (__bitfield__0 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -72286,7 +72286,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__0 = (__bitfield__0 & unchecked((uint)0b11100000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111)) << 24));
+                    __bitfield__0 = (__bitfield__0 & unchecked((uint)0b11100000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111)) << 24);
                 }
             }
             
@@ -72298,7 +72298,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__0 = (__bitfield__0 & unchecked((uint)0b00011111111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b111)) << 29));
+                    __bitfield__0 = (__bitfield__0 & unchecked((uint)0b00011111111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b111)) << 29);
                 }
             }
         }
@@ -72369,7 +72369,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111111111111000000000)) | ((((uint)value) & (unchecked((uint)0b111111111)) << 0));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111111111111000000000)) | ((((uint)value) & unchecked((uint)0b111111111)) << 0);
                 }
             }
             
@@ -72381,7 +72381,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111000000000111111111)) | ((((uint)value) & (unchecked((uint)0b111111111)) << 9));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111000000000111111111)) | ((((uint)value) & unchecked((uint)0b111111111)) << 9);
                 }
             }
             
@@ -72393,7 +72393,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000111111111111111111)) | ((((uint)value) & (unchecked((uint)0b111111)) << 18));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000111111111111111111)) | ((((uint)value) & unchecked((uint)0b111111)) << 18);
                 }
             }
             
@@ -72405,7 +72405,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11110000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b1111)) << 24));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11110000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b1111)) << 24);
                 }
             }
             
@@ -72417,7 +72417,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00001111111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b1111)) << 28));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00001111111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b1111)) << 28);
                 }
             }
             
@@ -72497,7 +72497,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111111111111000000000)) | ((((uint)value) & (unchecked((uint)0b111111111)) << 0));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111111111111000000000)) | ((((uint)value) & unchecked((uint)0b111111111)) << 0);
                 }
             }
             
@@ -72509,7 +72509,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111000000000111111111)) | ((((uint)value) & (unchecked((uint)0b111111111)) << 9));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111111111000000000111111111)) | ((((uint)value) & unchecked((uint)0b111111111)) << 9);
                 }
             }
             
@@ -72521,7 +72521,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000111111111111111111)) | ((((uint)value) & (unchecked((uint)0b111111)) << 18));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11111111000000111111111111111111)) | ((((uint)value) & unchecked((uint)0b111111)) << 18);
                 }
             }
             
@@ -72533,7 +72533,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11110000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b1111)) << 24));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b11110000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b1111)) << 24);
                 }
             }
             
@@ -72545,7 +72545,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00001111111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b1111)) << 28));
+                    __bitfield__2 = (__bitfield__2 & unchecked((uint)0b00001111111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b1111)) << 28);
                 }
             }
             
@@ -72628,7 +72628,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & (unchecked((uint)0b111111111111111111111111)) << 0));
+                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
                 }
             }
             
@@ -72640,7 +72640,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & (unchecked((uint)0b11111111)) << 24));
+                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
                 }
             }
             
@@ -82666,9 +82666,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkCmdSetBlendConstants : IEquatable<PFN_vkCmdSetBlendConstants>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetBlendConstants>
         {
-            public PFN_vkCmdSetBlendConstants(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, FixedArray4<float>, void> value) => this.Value = value;
+            public PFN_vkCmdSetBlendConstants(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, float*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, FixedArray4<float>, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, float*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkCmdSetBlendConstants other && Equals(other);
             
@@ -82682,9 +82682,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkCmdSetBlendConstants left, PFN_vkCmdSetBlendConstants right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, FixedArray4<float>, void> (PFN_vkCmdSetBlendConstants from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, float*, void> (PFN_vkCmdSetBlendConstants from) => from.Value;
             
-            public static implicit operator PFN_vkCmdSetBlendConstants (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, FixedArray4<float>, void> from) => new (from);
+            public static implicit operator PFN_vkCmdSetBlendConstants (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, float*, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkCmdSetBlendConstants`.
@@ -82699,7 +82699,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>API Version: 1.0</para>
             /// </remarks>
-            public void Invoke(vulkan.VkCommandBuffer commandBuffer, FixedArray4<float> blendConstants)
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, float* blendConstants)
             {
                 Value(commandBuffer, blendConstants);
             }
@@ -93506,7 +93506,15 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, Span<vulkan.VkPerformanceCounterKHR> pCounters, Span<vulkan.VkPerformanceCounterDescriptionKHR> pCounterDescriptions)
             {
-                uint __pCounterCount_local = checked((uint)pCounters.Length);
+                uint __pCounterCount_local = checked((uint)(!pCounters.IsEmpty ? pCounters.Length : (!pCounterDescriptions.IsEmpty ? pCounterDescriptions.Length : 0)));
+                if (!pCounters.IsEmpty && pCounters.Length != (int)__pCounterCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pCounters' ({pCounters.Length}) must match the expected count ({__pCounterCount_local}).", nameof(pCounters));
+                }
+                if (!pCounterDescriptions.IsEmpty && pCounterDescriptions.Length != (int)__pCounterCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pCounterDescriptions' ({pCounterDescriptions.Length}) must match the expected count ({__pCounterCount_local}).", nameof(pCounterDescriptions));
+                }
                 fixed (vulkan.VkPerformanceCounterKHR* __pCounters_local = pCounters)
                 fixed (vulkan.VkPerformanceCounterDescriptionKHR* __pCounterDescriptions_local = pCounterDescriptions)
                 return this.Invoke(physicalDevice, queueFamilyIndex, &__pCounterCount_local, __pCounters_local, __pCounterDescriptions_local);
@@ -95561,9 +95569,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkCmdSetFragmentShadingRateKHR : IEquatable<PFN_vkCmdSetFragmentShadingRateKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetFragmentShadingRateKHR>
         {
-            public PFN_vkCmdSetFragmentShadingRateKHR(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> value) => this.Value = value;
+            public PFN_vkCmdSetFragmentShadingRateKHR(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkCmdSetFragmentShadingRateKHR other && Equals(other);
             
@@ -95577,9 +95585,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkCmdSetFragmentShadingRateKHR left, PFN_vkCmdSetFragmentShadingRateKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> (PFN_vkCmdSetFragmentShadingRateKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> (PFN_vkCmdSetFragmentShadingRateKHR from) => from.Value;
             
-            public static implicit operator PFN_vkCmdSetFragmentShadingRateKHR (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> from) => new (from);
+            public static implicit operator PFN_vkCmdSetFragmentShadingRateKHR (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkExtent2D*, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkCmdSetFragmentShadingRateKHR`.
@@ -95595,7 +95603,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_fragment_shading_rate</para>
             /// </remarks>
-            public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkExtent2D* pFragmentSize, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR> combinerOps)
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkExtent2D* pFragmentSize, vulkan.VkFragmentShadingRateCombinerOpKHR* combinerOps)
             {
                 Value(commandBuffer, pFragmentSize, combinerOps);
             }
@@ -95613,7 +95621,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_fragment_shading_rate</para>
             /// </remarks>
-            public void Invoke(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkExtent2D pFragmentSize, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR> combinerOps)
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkExtent2D pFragmentSize, vulkan.VkFragmentShadingRateCombinerOpKHR* combinerOps)
             {
                 fixed (vulkan.VkExtent2D* __pFragmentSize_local = &pFragmentSize)
                 this.Invoke(commandBuffer, __pFragmentSize_local, combinerOps);
@@ -97265,6 +97273,10 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkEvent> pEvents, ReadOnlySpan<vulkan.VkDependencyInfo> pDependencyInfos)
             {
                 uint __eventCount_local = checked((uint)pEvents.Length);
+                if (pDependencyInfos.Length != (int)__eventCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pDependencyInfos' ({pDependencyInfos.Length}) must match the expected count ({__eventCount_local}).", nameof(pDependencyInfos));
+                }
                 fixed (vulkan.VkEvent* __pEvents_local = pEvents)
                 fixed (vulkan.VkDependencyInfo* __pDependencyInfos_local = pDependencyInfos)
                 this.Invoke(commandBuffer, __eventCount_local, __pEvents_local, __pDependencyInfos_local);
@@ -100637,6 +100649,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkCalibratedTimestampInfoKHR> pTimestampInfos, Span<nuint> pTimestamps, out nuint pMaxDeviation)
             {
                 uint __timestampCount_local = checked((uint)pTimestampInfos.Length);
+                if (pTimestamps.Length != (int)__timestampCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pTimestamps' ({pTimestamps.Length}) must match the expected count ({__timestampCount_local}).", nameof(pTimestamps));
+                }
                 fixed (vulkan.VkCalibratedTimestampInfoKHR* __pTimestampInfos_local = pTimestampInfos)
                 fixed (nuint* __pTimestamps_local = pTimestamps)
                 fixed (nuint* __pMaxDeviation_local = &pMaxDeviation)
@@ -102025,6 +102041,14 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, ReadOnlySpan<vulkan.VkBuffer> pBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets, ReadOnlySpan<vulkan.VkDeviceSize> pSizes)
             {
                 uint __bindingCount_local = checked((uint)pBuffers.Length);
+                if (pOffsets.Length != (int)__bindingCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pOffsets' ({pOffsets.Length}) must match the expected count ({__bindingCount_local}).", nameof(pOffsets));
+                }
+                if (!pSizes.IsEmpty && pSizes.Length != (int)__bindingCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pSizes' ({pSizes.Length}) must match the expected count ({__bindingCount_local}).", nameof(pSizes));
+                }
                 fixed (vulkan.VkBuffer* __pBuffers_local = pBuffers)
                 fixed (vulkan.VkDeviceSize* __pOffsets_local = pOffsets)
                 fixed (vulkan.VkDeviceSize* __pSizes_local = pSizes)
@@ -102093,6 +102117,10 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstCounterBuffer, ReadOnlySpan<vulkan.VkBuffer> pCounterBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pCounterBufferOffsets)
             {
                 uint __counterBufferCount_local = checked((uint)pCounterBuffers.Length);
+                if (!pCounterBufferOffsets.IsEmpty && pCounterBufferOffsets.Length != (int)__counterBufferCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pCounterBufferOffsets' ({pCounterBufferOffsets.Length}) must match the expected count ({__counterBufferCount_local}).", nameof(pCounterBufferOffsets));
+                }
                 fixed (vulkan.VkBuffer* __pCounterBuffers_local = pCounterBuffers)
                 fixed (vulkan.VkDeviceSize* __pCounterBufferOffsets_local = pCounterBufferOffsets)
                 this.Invoke(commandBuffer, firstCounterBuffer, __counterBufferCount_local, __pCounterBuffers_local, __pCounterBufferOffsets_local);
@@ -102160,6 +102188,10 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstCounterBuffer, ReadOnlySpan<vulkan.VkBuffer> pCounterBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pCounterBufferOffsets)
             {
                 uint __counterBufferCount_local = checked((uint)pCounterBuffers.Length);
+                if (!pCounterBufferOffsets.IsEmpty && pCounterBufferOffsets.Length != (int)__counterBufferCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pCounterBufferOffsets' ({pCounterBufferOffsets.Length}) must match the expected count ({__counterBufferCount_local}).", nameof(pCounterBufferOffsets));
+                }
                 fixed (vulkan.VkBuffer* __pCounterBuffers_local = pCounterBuffers)
                 fixed (vulkan.VkDeviceSize* __pCounterBufferOffsets_local = pCounterBufferOffsets)
                 this.Invoke(commandBuffer, firstCounterBuffer, __counterBufferCount_local, __pCounterBuffers_local, __pCounterBufferOffsets_local);
@@ -104033,6 +104065,10 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkSwapchainKHR> pSwapchains, ReadOnlySpan<vulkan.VkHdrMetadataEXT> pMetadata)
             {
                 uint __swapchainCount_local = checked((uint)pSwapchains.Length);
+                if (pMetadata.Length != (int)__swapchainCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pMetadata' ({pMetadata.Length}) must match the expected count ({__swapchainCount_local}).", nameof(pMetadata));
+                }
                 fixed (vulkan.VkSwapchainKHR* __pSwapchains_local = pSwapchains)
                 fixed (vulkan.VkHdrMetadataEXT* __pMetadata_local = pMetadata)
                 this.Invoke(device, __swapchainCount_local, __pSwapchains_local, __pMetadata_local);
@@ -105519,6 +105555,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkSamplerCreateInfo> pSamplers, ReadOnlySpan<vulkan.VkHostAddressRangeEXT> pDescriptors)
             {
                 uint __samplerCount_local = checked((uint)pSamplers.Length);
+                if (pDescriptors.Length != (int)__samplerCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pDescriptors' ({pDescriptors.Length}) must match the expected count ({__samplerCount_local}).", nameof(pDescriptors));
+                }
                 fixed (vulkan.VkSamplerCreateInfo* __pSamplers_local = pSamplers)
                 fixed (vulkan.VkHostAddressRangeEXT* __pDescriptors_local = pDescriptors)
                 return this.Invoke(device, __samplerCount_local, __pSamplers_local, __pDescriptors_local);
@@ -105596,6 +105636,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkResourceDescriptorInfoEXT> pResources, ReadOnlySpan<vulkan.VkHostAddressRangeEXT> pDescriptors)
             {
                 uint __resourceCount_local = checked((uint)pResources.Length);
+                if (pDescriptors.Length != (int)__resourceCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pDescriptors' ({pDescriptors.Length}) must match the expected count ({__resourceCount_local}).", nameof(pDescriptors));
+                }
                 fixed (vulkan.VkResourceDescriptorInfoEXT* __pResources_local = pResources)
                 fixed (vulkan.VkHostAddressRangeEXT* __pDescriptors_local = pDescriptors)
                 return this.Invoke(device, __resourceCount_local, __pResources_local, __pDescriptors_local);
@@ -105850,6 +105894,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkImage> pImages, Span<vulkan.VkHostAddressRangeEXT> pDatas)
             {
                 uint __imageCount_local = checked((uint)pImages.Length);
+                if (pDatas.Length != (int)__imageCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pDatas' ({pDatas.Length}) must match the expected count ({__imageCount_local}).", nameof(pDatas));
+                }
                 fixed (vulkan.VkImage* __pImages_local = pImages)
                 fixed (vulkan.VkHostAddressRangeEXT* __pDatas_local = pDatas)
                 return this.Invoke(device, __imageCount_local, __pImages_local, __pDatas_local);
@@ -106093,6 +106141,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkTensorARM> pTensors, Span<vulkan.VkHostAddressRangeEXT> pDatas)
             {
                 uint __tensorCount_local = checked((uint)pTensors.Length);
+                if (pDatas.Length != (int)__tensorCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pDatas' ({pDatas.Length}) must match the expected count ({__tensorCount_local}).", nameof(pDatas));
+                }
                 fixed (vulkan.VkTensorARM* __pTensors_local = pTensors)
                 fixed (vulkan.VkHostAddressRangeEXT* __pDatas_local = pDatas)
                 return this.Invoke(device, __tensorCount_local, __pTensors_local, __pDatas_local);
@@ -108026,6 +108078,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkCalibratedTimestampInfoKHR> pTimestampInfos, Span<nuint> pTimestamps, out nuint pMaxDeviation)
             {
                 uint __timestampCount_local = checked((uint)pTimestampInfos.Length);
+                if (pTimestamps.Length != (int)__timestampCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pTimestamps' ({pTimestamps.Length}) must match the expected count ({__timestampCount_local}).", nameof(pTimestamps));
+                }
                 fixed (vulkan.VkCalibratedTimestampInfoKHR* __pTimestampInfos_local = pTimestampInfos)
                 fixed (nuint* __pTimestamps_local = pTimestamps)
                 fixed (nuint* __pMaxDeviation_local = &pMaxDeviation)
@@ -110409,6 +110465,18 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, ReadOnlySpan<vulkan.VkBuffer> pBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets, ReadOnlySpan<vulkan.VkDeviceSize> pSizes, ReadOnlySpan<vulkan.VkDeviceSize> pStrides)
             {
                 uint __bindingCount_local = checked((uint)pBuffers.Length);
+                if (pOffsets.Length != (int)__bindingCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pOffsets' ({pOffsets.Length}) must match the expected count ({__bindingCount_local}).", nameof(pOffsets));
+                }
+                if (!pSizes.IsEmpty && pSizes.Length != (int)__bindingCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pSizes' ({pSizes.Length}) must match the expected count ({__bindingCount_local}).", nameof(pSizes));
+                }
+                if (!pStrides.IsEmpty && pStrides.Length != (int)__bindingCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pStrides' ({pStrides.Length}) must match the expected count ({__bindingCount_local}).", nameof(pStrides));
+                }
                 fixed (vulkan.VkBuffer* __pBuffers_local = pBuffers)
                 fixed (vulkan.VkDeviceSize* __pOffsets_local = pOffsets)
                 fixed (vulkan.VkDeviceSize* __pSizes_local = pSizes)
@@ -112900,6 +112968,10 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineBindPoint pipelineBindPoint, vulkan.VkPipelineLayout layout, uint firstSet, ReadOnlySpan<uint> pBufferIndices, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets)
             {
                 uint __setCount_local = checked((uint)pBufferIndices.Length);
+                if (pOffsets.Length != (int)__setCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pOffsets' ({pOffsets.Length}) must match the expected count ({__setCount_local}).", nameof(pOffsets));
+                }
                 fixed (uint* __pBufferIndices_local = pBufferIndices)
                 fixed (vulkan.VkDeviceSize* __pOffsets_local = pOffsets)
                 this.Invoke(commandBuffer, pipelineBindPoint, layout, firstSet, __setCount_local, __pBufferIndices_local, __pOffsets_local);
@@ -113320,9 +113392,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkCmdSetFragmentShadingRateEnumNV : IEquatable<PFN_vkCmdSetFragmentShadingRateEnumNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetFragmentShadingRateEnumNV>
         {
-            public PFN_vkCmdSetFragmentShadingRateEnumNV(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> value) => this.Value = value;
+            public PFN_vkCmdSetFragmentShadingRateEnumNV(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkCmdSetFragmentShadingRateEnumNV other && Equals(other);
             
@@ -113336,9 +113408,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkCmdSetFragmentShadingRateEnumNV left, PFN_vkCmdSetFragmentShadingRateEnumNV right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> (PFN_vkCmdSetFragmentShadingRateEnumNV from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> (PFN_vkCmdSetFragmentShadingRateEnumNV from) => from.Value;
             
-            public static implicit operator PFN_vkCmdSetFragmentShadingRateEnumNV (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR>, void> from) => new (from);
+            public static implicit operator PFN_vkCmdSetFragmentShadingRateEnumNV (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkFragmentShadingRateNV, vulkan.VkFragmentShadingRateCombinerOpKHR*, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkCmdSetFragmentShadingRateEnumNV`.
@@ -113354,7 +113426,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NV_fragment_shading_rate_enums</para>
             /// </remarks>
-            public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkFragmentShadingRateNV shadingRate, FixedArray2<vulkan.VkFragmentShadingRateCombinerOpKHR> combinerOps)
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkFragmentShadingRateNV shadingRate, vulkan.VkFragmentShadingRateCombinerOpKHR* combinerOps)
             {
                 Value(commandBuffer, shadingRate, combinerOps);
             }
@@ -119057,6 +119129,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkShaderCreateInfoEXT> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkShaderEXT> pShaders)
             {
                 uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
+                if (pShaders.Length != (int)__createInfoCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pShaders' ({pShaders.Length}) must match the expected count ({__createInfoCount_local}).", nameof(pShaders));
+                }
                 fixed (vulkan.VkShaderCreateInfoEXT* __pCreateInfos_local = pCreateInfos)
                 fixed (vulkan.VkShaderEXT* __pShaders_local = pShaders)
                 return this.Invoke(device, __createInfoCount_local, __pCreateInfos_local, pAllocator, __pShaders_local);
@@ -119195,7 +119271,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer that the shader object will be bound to.</param>
             /// <param name="stageCount">The length of the <paramref name="pStages"/> and <paramref name="pShaders"/> arrays.</param>
             /// <param name="pStages">A pointer to an array of <see cref="T:VkShaderStageFlagBits"/> values specifying one stage per array index that is affected by the corresponding value in the <paramref name="pShaders"/> array.</param>
-            /// <param name="pShaders">A pointer to an array of <see cref="T:VkShaderEXT"/> handles and/or dlink:VK_NULL_HANDLE values describing the shader binding operations to be performed on each stage in <paramref name="pStages"/>.</param>
+            /// <param name="pShaders">A pointer to an array of <see cref="T:VkShaderEXT"/> handles and/or dlink:VK_NULL_HANDLE values describing the shader binding operations to be performed on each stage in <paramref name="pStages"/>. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
             /// </remarks>
@@ -119214,13 +119290,17 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer that the shader object will be bound to.</param>
             /// <param name="stageCount">The length of the <paramref name="pStages"/> and <paramref name="pShaders"/> arrays.</param>
             /// <param name="pStages">A pointer to an array of <see cref="T:VkShaderStageFlagBits"/> values specifying one stage per array index that is affected by the corresponding value in the <paramref name="pShaders"/> array.</param>
-            /// <param name="pShaders">A pointer to an array of <see cref="T:VkShaderEXT"/> handles and/or dlink:VK_NULL_HANDLE values describing the shader binding operations to be performed on each stage in <paramref name="pStages"/>.</param>
+            /// <param name="pShaders">A pointer to an array of <see cref="T:VkShaderEXT"/> handles and/or dlink:VK_NULL_HANDLE values describing the shader binding operations to be performed on each stage in <paramref name="pStages"/>. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkShaderStageFlags> pStages, ReadOnlySpan<vulkan.VkShaderEXT> pShaders)
             {
                 uint __stageCount_local = checked((uint)pStages.Length);
+                if (!pShaders.IsEmpty && pShaders.Length != (int)__stageCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pShaders' ({pShaders.Length}) must match the expected count ({__stageCount_local}).", nameof(pShaders));
+                }
                 fixed (vulkan.VkShaderStageFlags* __pStages_local = pStages)
                 fixed (vulkan.VkShaderEXT* __pShaders_local = pShaders)
                 this.Invoke(commandBuffer, __stageCount_local, __pStages_local, __pShaders_local);
@@ -120115,6 +120195,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkDataGraphPipelineCreateInfoARM> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
             {
                 uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
+                if (pPipelines.Length != (int)__createInfoCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pPipelines' ({pPipelines.Length}) must match the expected count ({__createInfoCount_local}).", nameof(pPipelines));
+                }
                 fixed (vulkan.VkDataGraphPipelineCreateInfoARM* __pCreateInfos_local = pCreateInfos)
                 fixed (vulkan.VkPipeline* __pPipelines_local = pPipelines)
                 return this.Invoke(device, deferredOperation, pipelineCache, __createInfoCount_local, __pCreateInfos_local, pAllocator, __pPipelines_local);
@@ -122314,7 +122398,15 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, Span<vulkan.VkPerformanceCounterARM> pCounters, Span<vulkan.VkPerformanceCounterDescriptionARM> pCounterDescriptions)
             {
-                uint __pCounterCount_local = checked((uint)pCounters.Length);
+                uint __pCounterCount_local = checked((uint)(!pCounters.IsEmpty ? pCounters.Length : (!pCounterDescriptions.IsEmpty ? pCounterDescriptions.Length : 0)));
+                if (!pCounters.IsEmpty && pCounters.Length != (int)__pCounterCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pCounters' ({pCounters.Length}) must match the expected count ({__pCounterCount_local}).", nameof(pCounters));
+                }
+                if (!pCounterDescriptions.IsEmpty && pCounterDescriptions.Length != (int)__pCounterCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pCounterDescriptions' ({pCounterDescriptions.Length}) must match the expected count ({__pCounterCount_local}).", nameof(pCounterDescriptions));
+                }
                 fixed (vulkan.VkPerformanceCounterARM* __pCounters_local = pCounters)
                 fixed (vulkan.VkPerformanceCounterDescriptionARM* __pCounterDescriptions_local = pCounterDescriptions)
                 return this.Invoke(physicalDevice, queueFamilyIndex, &__pCounterCount_local, __pCounters_local, __pCounterDescriptions_local);
@@ -123483,6 +123575,14 @@ namespace XenoAtom.Interop
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkAccelerationStructureBuildGeometryInfoKHR> pInfos, ReadOnlySpan<vulkan.VkDeviceAddress> pIndirectDeviceAddresses, ReadOnlySpan<uint> pIndirectStrides, uint** ppMaxPrimitiveCounts)
             {
                 uint __infoCount_local = checked((uint)pInfos.Length);
+                if (pIndirectDeviceAddresses.Length != (int)__infoCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pIndirectDeviceAddresses' ({pIndirectDeviceAddresses.Length}) must match the expected count ({__infoCount_local}).", nameof(pIndirectDeviceAddresses));
+                }
+                if (pIndirectStrides.Length != (int)__infoCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pIndirectStrides' ({pIndirectStrides.Length}) must match the expected count ({__infoCount_local}).", nameof(pIndirectStrides));
+                }
                 fixed (vulkan.VkAccelerationStructureBuildGeometryInfoKHR* __pInfos_local = pInfos)
                 fixed (vulkan.VkDeviceAddress* __pIndirectDeviceAddresses_local = pIndirectDeviceAddresses)
                 fixed (uint* __pIndirectStrides_local = pIndirectStrides)
@@ -131112,7 +131212,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetBlendConstants")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_0)]
-        public static partial void vkCmdSetBlendConstants(vulkan.VkCommandBuffer commandBuffer, FixedArray4<float> blendConstants);
+        public static partial void vkCmdSetBlendConstants(vulkan.VkCommandBuffer commandBuffer, float* blendConstants);
         
         /// <summary>
         /// Set depth bounds range dynamically for a command buffer
@@ -131216,6 +131316,10 @@ namespace XenoAtom.Interop
         public static void vkCmdBindVertexBuffers(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, ReadOnlySpan<vulkan.VkBuffer> pBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets)
         {
             uint __bindingCount_local = checked((uint)pBuffers.Length);
+            if (pOffsets.Length != (int)__bindingCount_local)
+            {
+                throw new ArgumentException($"The length of 'pOffsets' ({pOffsets.Length}) must match the expected count ({__bindingCount_local}).", nameof(pOffsets));
+            }
             fixed (vulkan.VkBuffer* __pBuffers_local = pBuffers)
             fixed (vulkan.VkDeviceSize* __pOffsets_local = pOffsets)
             vkCmdBindVertexBuffers(commandBuffer, firstBinding, __bindingCount_local, __pBuffers_local, __pOffsets_local);
@@ -133393,6 +133497,10 @@ namespace XenoAtom.Interop
         public static void vkCmdWaitEvents2(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkEvent> pEvents, ReadOnlySpan<vulkan.VkDependencyInfo> pDependencyInfos)
         {
             uint __eventCount_local = checked((uint)pEvents.Length);
+            if (pDependencyInfos.Length != (int)__eventCount_local)
+            {
+                throw new ArgumentException($"The length of 'pDependencyInfos' ({pDependencyInfos.Length}) must match the expected count ({__eventCount_local}).", nameof(pDependencyInfos));
+            }
             fixed (vulkan.VkEvent* __pEvents_local = pEvents)
             fixed (vulkan.VkDependencyInfo* __pDependencyInfos_local = pDependencyInfos)
             vkCmdWaitEvents2(commandBuffer, __eventCount_local, __pEvents_local, __pDependencyInfos_local);
@@ -133630,6 +133738,18 @@ namespace XenoAtom.Interop
         public static void vkCmdBindVertexBuffers2(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, ReadOnlySpan<vulkan.VkBuffer> pBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets, ReadOnlySpan<vulkan.VkDeviceSize> pSizes, ReadOnlySpan<vulkan.VkDeviceSize> pStrides)
         {
             uint __bindingCount_local = checked((uint)pBuffers.Length);
+            if (pOffsets.Length != (int)__bindingCount_local)
+            {
+                throw new ArgumentException($"The length of 'pOffsets' ({pOffsets.Length}) must match the expected count ({__bindingCount_local}).", nameof(pOffsets));
+            }
+            if (!pSizes.IsEmpty && pSizes.Length != (int)__bindingCount_local)
+            {
+                throw new ArgumentException($"The length of 'pSizes' ({pSizes.Length}) must match the expected count ({__bindingCount_local}).", nameof(pSizes));
+            }
+            if (!pStrides.IsEmpty && pStrides.Length != (int)__bindingCount_local)
+            {
+                throw new ArgumentException($"The length of 'pStrides' ({pStrides.Length}) must match the expected count ({__bindingCount_local}).", nameof(pStrides));
+            }
             fixed (vulkan.VkBuffer* __pBuffers_local = pBuffers)
             fixed (vulkan.VkDeviceSize* __pOffsets_local = pOffsets)
             fixed (vulkan.VkDeviceSize* __pSizes_local = pSizes)

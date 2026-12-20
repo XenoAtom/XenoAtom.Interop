@@ -245,21 +245,21 @@ namespace XenoAtom.Interop
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "futimens")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int futimens(int fd, FixedArray2<musl.timespec> times);
+        public static partial int futimens(int fd, in FixedArray2<musl.timespec> times);
         
         /// <summary>
         /// Change file timestamps with nanosecond precision
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "utimensat")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int utimensat(int arg0, byte* arg1, FixedArray2<musl.timespec> arg2, int arg3);
+        public static partial int utimensat(int arg0, byte* arg1, in FixedArray2<musl.timespec> arg2, int arg3);
         
         /// <summary>
         /// Change file timestamps with nanosecond precision
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "utimensat")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int utimensat(int arg0, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> arg1, FixedArray2<musl.timespec> arg2, int arg3);
+        public static partial int utimensat(int arg0, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> arg1, in FixedArray2<musl.timespec> arg2, int arg3);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "lchmod")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

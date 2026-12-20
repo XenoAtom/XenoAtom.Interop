@@ -123,29 +123,168 @@ namespace XenoAtom.Interop.CodeGen.libkmod
                 }
             }
             
-            foreach(var csMethod in csCompilation.AllFunctions)
+            foreach (var csMethod in csCompilation.AllFunctions)
+            {
+                ProcessBoolArgumentsFunction(csMethod);
+                ProcessFunctionPointerBoolArguments(csMethod);
+                ProcessConstStringArguments(csMethod);
+            }
+
+            // Wrap struct** output parameters so out variables are always zero-initialized before
+            // entering native libkmod (which asserts *list == NULL or leaves *mod untouched on not-found,
+            // whereas LibraryImport emits Unsafe.SkipInit on out parameters).
+            // Note: ProcessConstStringArguments inserts cloned ReadOnlySpan<char> overloads into
+            // parent.Members (not csCompilation.AllFunctions), so collect all methods from the AST.
+            var allMethods = new List<CSharpMethod>();
+            CollectAllCSharpMethods(csCompilation, allMethods);
+            foreach (var csMethod in allMethods)
             {
                 ProcessOutputParameter(csMethod);
-                ProcessBoolArgumentsFunction(csMethod);
-                ProcessConstStringArguments(csMethod);
             }
 
             return csCompilation;
         }
 
-        private void ProcessOutputParameter(CSharpMethod csFunction)
+        private static void CollectAllCSharpMethods(ICSharpContainer container, List<CSharpMethod> methods)
+        {
+            foreach (var member in container.Members)
+            {
+                if (member is CSharpMethod method)
+                {
+                    methods.Add(method);
+                }
+                else if (member is ICSharpContainer childContainer)
+                {
+                    CollectAllCSharpMethods(childContainer, methods);
+                }
+            }
+        }
+
+        private static void ProcessFunctionPointerBoolArguments(CSharpMethod csFunction)
+        {
+            foreach (var csParameter in csFunction.Parameters)
+            {
+                if (csParameter.ParameterType is CSharpFunctionPointer fnPtr)
+                {
+                    if (fnPtr.ReturnType is CSharpPrimitiveType { Kind: CSharpPrimitiveKind.Bool })
+                    {
+                        fnPtr.ReturnType = CSharpPrimitiveType.Byte();
+                    }
+
+                    foreach (var fnParam in fnPtr.Parameters)
+                    {
+                        if (fnParam.ParameterType is CSharpPrimitiveType { Kind: CSharpPrimitiveKind.Bool })
+                        {
+                            fnParam.ParameterType = CSharpPrimitiveType.Byte();
+                        }
+                    }
+                }
+            }
+        }
+
+        private static void ProcessOutputParameter(CSharpMethod csFunction)
         {
             if (csFunction.Name == "kmod_new") return;
 
-            foreach (var csParameter in csFunction.Parameters)
+            List<int>? outputParamIndices = null;
+            for (int i = 0; i < csFunction.Parameters.Count; i++)
             {
-                if (csParameter.ParameterType is CSharpPointerType csPointerType)
+                if (csFunction.Parameters[i].ParameterType is CSharpPointerType { ElementType: CSharpStruct })
                 {
-                    if (csPointerType.ElementType is CSharpStruct)
-                    {
-                        csParameter.ParameterType = new CSharpRefType(CSharpRefKind.Out, csPointerType.ElementType);
-                    }
+                    outputParamIndices ??= new List<int>();
+                    outputParamIndices.Add(i);
                 }
+            }
+
+            if (outputParamIndices == null)
+            {
+                return;
+            }
+
+            var nativeMethod = csFunction.Clone();
+            nativeMethod.Visibility = CSharpVisibility.Private;
+            nativeMethod.Name = $"{csFunction.Name}_native";
+            nativeMethod.Comment = null;
+            nativeMethod.IsManaged = true;
+
+            foreach (int idx in outputParamIndices)
+            {
+                var ptrType = (CSharpPointerType)nativeMethod.Parameters[idx].ParameterType!;
+                nativeMethod.Parameters[idx].ParameterType = new CSharpRefType(CSharpRefKind.Ref, ptrType.ElementType!);
+            }
+
+            csFunction.Attributes.Clear();
+            csFunction.Modifiers &= ~CSharpModifiers.Partial;
+            for (int i = 0; i < csFunction.Parameters.Count; i++)
+            {
+                var param = csFunction.Parameters[i];
+                param.Attributes.Clear();
+                if (param.ParameterType is CSharpTypeWithAttributes typeWithAttrs)
+                {
+                    param.ParameterType = typeWithAttrs.ElementType;
+                }
+            }
+
+            foreach (int idx in outputParamIndices)
+            {
+                var ptrType = (CSharpPointerType)csFunction.Parameters[idx].ParameterType!;
+                csFunction.Parameters[idx].ParameterType = new CSharpRefType(CSharpRefKind.Out, ptrType.ElementType!);
+            }
+
+            if (csFunction.Name == "kmod_module_new_from_name_lookup" && csFunction.Comment != null)
+            {
+                PatchCommentText(
+                    csFunction.Comment,
+                    "module is not found, it still returns 0, but @mod is left untouched.",
+                    "module is not found, it still returns 0; the native function leaves @mod untouched, and this managed wrapper initializes @mod to default (Handle == 0).");
+            }
+
+            var nativeName = nativeMethod.Name;
+            csFunction.Body = (writer, _) =>
+            {
+                foreach (int idx in outputParamIndices)
+                {
+                    writer.WriteLine($"{csFunction.Parameters[idx].Name} = default;");
+                }
+
+                if (csFunction.ReturnType is not CSharpPrimitiveType { Kind: CSharpPrimitiveKind.Void })
+                {
+                    writer.Write("return ");
+                }
+
+                writer.Write($"{nativeName}(");
+                for (int i = 0; i < csFunction.Parameters.Count; i++)
+                {
+                    if (i > 0)
+                    {
+                        writer.Write(", ");
+                    }
+
+                    if (outputParamIndices.Contains(i))
+                    {
+                        writer.Write("ref ");
+                    }
+
+                    writer.Write(csFunction.Parameters[i].Name);
+                }
+                writer.WriteLine(");");
+            };
+
+            var parent = (ICSharpContainer)csFunction.Parent!;
+            var indexOf = parent.Members.IndexOf(csFunction);
+            parent.Members.Insert(indexOf + 1, nativeMethod);
+        }
+
+        private static void PatchCommentText(CSharpComment comment, string oldText, string newText)
+        {
+            if (comment is CSharpTextComment textComment && textComment.Text != null)
+            {
+                textComment.Text = textComment.Text.Replace(oldText, newText);
+            }
+
+            foreach (var child in comment.Children)
+            {
+                PatchCommentText(child, oldText, newText);
             }
         }
     }

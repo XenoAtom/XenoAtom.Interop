@@ -34,13 +34,6 @@ namespace XenoAtom.Interop
             public ulong u64;
         }
         
-        public partial struct epoll_event
-        {
-            public uint events;
-            
-            public musl.epoll_data_t data;
-        }
-        
         public readonly partial record struct epoll_data_t(musl.epoll_data Value)
         {
             public static implicit operator musl.epoll_data (epoll_data_t from) => from.Value;
@@ -58,6 +51,20 @@ namespace XenoAtom.Interop
             
             public byte __pad;
         }
+        
+        /// <summary>
+        /// Set the close-on-exec
+        /// ( FD_CLOEXEC )
+        /// flag on the new file descriptor.
+        /// See the description of the
+        /// O_CLOEXEC
+        /// flag in
+        /// open (2)
+        /// for reasons why this may be useful.
+        /// </summary>
+        public const int EPOLL_CLOEXEC = 524288;
+        
+        public const int EPOLL_NONBLOCK = 2048;
         
         /// <summary>
         /// The associated file is available for
@@ -148,6 +155,67 @@ namespace XenoAtom.Interop
         public const int EPOLLET = -2147483648;
         
         /// <summary>
+        /// Add an entry to the interest list of the epoll file descriptor,
+        /// epfd .
+        /// The entry includes the file descriptor,
+        /// fd ,
+        /// a reference to the corresponding open file description (see
+        /// epoll (7)
+        /// and
+        /// open (2)),
+        /// and the settings specified in
+        /// event .
+        /// </summary>
+        public const int EPOLL_CTL_ADD = 1;
+        
+        /// <summary>
+        /// Remove (deregister) the target file descriptor
+        /// fd
+        /// from the interest list.
+        /// The
+        /// event
+        /// argument is ignored and can be NULL (but see BUGS below).
+        /// 
+        /// The
+        /// event
+        /// argument describes the object linked to the file descriptor
+        /// fd .
+        /// The
+        /// struct epoll_event
+        /// is described in
+        /// epoll_event (3type).
+        /// 
+        /// The
+        /// data
+        /// member of the
+        /// epoll_event
+        /// structure specifies data that the kernel should save and then return (via
+        /// epoll_wait (2))
+        /// when this file descriptor becomes ready.
+        /// 
+        /// The
+        /// events
+        /// member of the
+        /// epoll_event
+        /// structure is a bit mask composed by ORing together zero or more event types,
+        /// returned by
+        /// epoll_wait (2),
+        /// and input flags, which affect its behavior, but aren't returned.
+        /// The available event types are:
+        /// </summary>
+        public const int EPOLL_CTL_DEL = 2;
+        
+        /// <summary>
+        /// Change the settings associated with
+        /// fd
+        /// in the interest list to the new settings specified in
+        /// event .
+        /// </summary>
+        public const int EPOLL_CTL_MOD = 3;
+        
+        public const int EPOLL_IOC_TYPE = 138;
+        
+        /// <summary>
         /// Set the
         /// epoll_params
         /// structure to configure the operation of epoll.
@@ -182,23 +250,5 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "epoll_create1")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int epoll_create1(int flags);
-        
-        /// <summary>
-        /// Control interface for an epoll file descriptor
-        /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "epoll_ctl")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int epoll_ctl(int epfd, int op, int fd, ref musl.epoll_event @event);
-        
-        /// <summary>
-        /// epoll_wait, epoll_pwait, epoll_pwait2 \-
-        /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "epoll_wait")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int epoll_wait(int epfd, ref musl.epoll_event events, int maxevents, int timeout);
-        
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "epoll_pwait")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int epoll_pwait(int epfd, ref musl.epoll_event events, int maxevents, int timeout, ref musl.sigset_t sigmask);
     }
 }

@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using CppAst;
 using CppAst.CodeGen.Common;
@@ -65,15 +66,9 @@ internal partial class ZlibGenerator(LibDescriptor descriptor) : GeneratorBase(d
 
                 e => e.Map<CppParameter>("(inflate|deflate)::flush").Type("z_flush_t"),
 
-                e => e.Map<CppFunction>("(deflate|deflateEnd|inflate|inflateEnd|deflateSetDictionary|deflateGetDictionary|deflateCopy|deflateReset|deflateParams|deflateTune|deflatePending|deflatePrime|deflateSetHeader|inflateSetDictionary|inflateGetDictionary|inflateSync|inflateCopy|inflateReset|inflateReset2|inflatePrime|inflateGetHeader|inflateBack|inflateBackEnd|compress|compress2|uncompress|uncompress2|deflateInit_|inflateInit_|deflateInit2_|inflateInit2_|inflateBackInit_)").Type("z_result_t"),
+                e => e.Map<CppFunction>("(deflate|deflateEnd|inflate|inflateEnd|deflateSetDictionary|deflateGetDictionary|deflateCopy|deflateReset|deflateParams|deflateTune|deflatePending|deflateUsed|deflatePrime|deflateSetHeader|inflateSetDictionary|inflateGetDictionary|inflateSync|inflateCopy|inflateReset|inflateReset2|inflatePrime|inflateGetHeader|inflateBack|inflateBackEnd|compress|compress_z|compress2|compress2_z|uncompress|uncompress_z|uncompress2|uncompress2_z|deflateInit_|inflateInit_|deflateInit2_|inflateInit2_|inflateBackInit_)").Type("z_result_t"),
 
-                e => e.Map<CppParameter>("(adler32|adler32_z)::adler").Type("unsigned int"),
-                e => e.Map<CppParameter>("(crc32|crc32_z)::crc").Type("unsigned int"),
-                e => e.Map<CppFunction>("(adler32|adler32_z|crc32|crc32_z|crc32_combine_op|zlibCompileFlags|compressBound|adler32_combine|crc32_combine|crc32_combine_gen)").Type("unsigned int"),
-                e => e.Map<CppParameter>("(compressBound|crc32_combine_op)::.*").Type("unsigned int"),
-                e => e.Map<CppParameter>("(adler32_combine|crc32_combine)::arg[01]").Type("unsigned int"),
-                e => e.Map<CppParameter>("(adler32_combine|crc32_combine)::arg2").Type("int"),
-                e => e.Map<CppParameter>("crc32_combine_gen::arg0").Type("int"),
+                e => e.Map<CppFunction>("zlibCompileFlags").Type("unsigned int"),
 
                 e => e.Map<CppClass>("z_stream_s").Name("z_stream"),
                 e => e.Map<CppClass>("gz_header_s").Name("gz_header"),
@@ -87,6 +82,9 @@ internal partial class ZlibGenerator(LibDescriptor descriptor) : GeneratorBase(d
                 e => e.Map<CppClass>("__va_list_tag").Discard(), // discard __va_list_tag
             },
         };
+
+        var typeDefConverter = csOptions.Plugins.OfType<DefaultTypedefConverter>().First();
+        typeDefConverter.StandardCTypes.Add("z_size_t", () => CSharpPrimitiveType.UIntPtr());
 
         foreach (var srcFolder in srcFolders)
         {
@@ -130,6 +128,13 @@ internal partial class ZlibGenerator(LibDescriptor descriptor) : GeneratorBase(d
                 {
                     param.ParameterType = new CSharpRefType(CSharpRefKind.Ref, csStruct);
                 }
+            }
+
+            if (function.Name is "adler32_combine" or "crc32_combine" or "crc32_combine_gen")
+            {
+                // z_off_t maps to C `long` (64-bit on LP64 Linux, 32-bit on LLP64 Windows zlib builds);
+                // use CLong so P/Invoke signatures match the platform C `long` ABI on both platforms.
+                function.Parameters[^1].ParameterType = new CSharpFreeType("global::System.Runtime.InteropServices.CLong");
             }
 
             ProcessStringArgs(function);

@@ -1,7 +1,6 @@
-using System.IO.Compression;
-using System.Reflection.Emit;
-using System.Text;
-using System.Text.RegularExpressions;
+// Copyright (c) Alexandre Mutel. All rights reserved.
+// Licensed under the BSD-Clause 2 license.
+// See license.txt file in the project root for full license information.
 
 namespace XenoAtom.Interop.Tests;
 
@@ -11,13 +10,27 @@ using static XenoAtom.Interop.musl;
 public class BasicTests
 {
     [TestMethod]
-    public unsafe void TestInvalidInit()
+    public void SmokeTestMkdirAndErrno()
     {
-        //var ret = mkdir("test_directory", S_IRWXU | S_IRWXG | S_IRWXO);
-        //if (ret == -1)
-        //{
-        //    var lerrno = errno;
-        //    // ...
-        //}
+        TestPlatform.RequireMusl();
+
+        var tempDir = TestPlatform.CreateTempDirectory("musl-smoke");
+        try
+        {
+            var subDir = Path.Combine(tempDir, "nested");
+            Assert.AreEqual(0, mkdir(subDir, S_IRWXU | S_IRWXG | S_IRWXO));
+
+            // Creating the same directory again must fail with EEXIST.
+            Assert.AreEqual(-1, mkdir(subDir, S_IRWXU));
+            var err = errno;
+            Assert.AreEqual(EEXIST, err);
+            Assert.IsFalse(string.IsNullOrEmpty(strerror(err)));
+
+            Assert.AreEqual(0, rmdir(subDir));
+        }
+        finally
+        {
+            TestPlatform.TryDeleteDirectory(tempDir);
+        }
     }
 }

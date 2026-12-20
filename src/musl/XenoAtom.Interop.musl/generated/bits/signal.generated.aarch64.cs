@@ -16,6 +16,8 @@ namespace XenoAtom.Interop
     {
         public static unsafe partial class aarch64
         {
+            public const int SIGSTKSZ = 12288;
+            
             public partial struct _aarch64_ctx
             {
                 public uint magic;
@@ -48,6 +50,8 @@ namespace XenoAtom.Interop
                 public uint fpsr;
                 
                 public uint fpcr;
+                
+                public ulong __pad;
             }
             
             public partial struct fpsimd_context
@@ -110,7 +114,9 @@ namespace XenoAtom.Interop
                 
                 public nuint pstate;
                 
-                public fixed double __reserved[256];
+                public ulong __pad;
+                
+                public fixed byte __reserved[4096];
             }
             
             public unsafe partial struct sve_context
@@ -131,6 +137,8 @@ namespace XenoAtom.Interop
                 public musl.stack_t uc_stack;
                 
                 public musl.sigset_t uc_sigmask;
+                
+                public ulong __pad;
                 
                 public musl.aarch64.mcontext_t uc_mcontext;
             }

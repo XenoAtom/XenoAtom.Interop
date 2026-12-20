@@ -1137,7 +1137,7 @@ namespace XenoAtom.Interop
             /// Roughly, the stat() `st_mode` value for the item.  This will
             /// be restricted to one of the `git_filemode_t` values.
             /// </summary>
-            public libgit2.git_filemode_t mode;
+            public ushort mode;
             
             /// <summary>
             /// Represents the known length of the `id` field, when

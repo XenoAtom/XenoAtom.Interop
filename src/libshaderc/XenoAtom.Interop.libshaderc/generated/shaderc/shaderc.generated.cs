@@ -1318,9 +1318,9 @@ namespace XenoAtom.Interop
         /// </summary>
         public readonly partial struct shaderc_include_resolve_fn : IEquatable<shaderc_include_resolve_fn>
         {
-            public shaderc_include_resolve_fn(delegate*unmanaged[Stdcall]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> value) => this.Value = value;
+            public shaderc_include_resolve_fn(delegate*unmanaged[Cdecl]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> Value { get; }
+            public delegate*unmanaged[Cdecl]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> Value { get; }
             
             public override bool Equals(object obj) => obj is shaderc_include_resolve_fn other && Equals(other);
             
@@ -1334,9 +1334,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(shaderc_include_resolve_fn left, shaderc_include_resolve_fn right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> (shaderc_include_resolve_fn from) => from.Value;
+            public static implicit operator delegate*unmanaged[Cdecl]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> (shaderc_include_resolve_fn from) => from.Value;
             
-            public static implicit operator shaderc_include_resolve_fn (delegate*unmanaged[Stdcall]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> from) => new (from);
+            public static implicit operator shaderc_include_resolve_fn (delegate*unmanaged[Cdecl]<void*, byte*, int, byte*, nuint, libshaderc.shaderc_include_result*> from) => new (from);
         }
         
         /// <summary>
@@ -1344,9 +1344,9 @@ namespace XenoAtom.Interop
         /// </summary>
         public readonly partial struct shaderc_include_result_release_fn : IEquatable<shaderc_include_result_release_fn>
         {
-            public shaderc_include_result_release_fn(delegate*unmanaged[Stdcall]<void*, libshaderc.shaderc_include_result*, void> value) => this.Value = value;
+            public shaderc_include_result_release_fn(delegate*unmanaged[Cdecl]<void*, libshaderc.shaderc_include_result*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<void*, libshaderc.shaderc_include_result*, void> Value { get; }
+            public delegate*unmanaged[Cdecl]<void*, libshaderc.shaderc_include_result*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is shaderc_include_result_release_fn other && Equals(other);
             
@@ -1360,9 +1360,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(shaderc_include_result_release_fn left, shaderc_include_result_release_fn right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<void*, libshaderc.shaderc_include_result*, void> (shaderc_include_result_release_fn from) => from.Value;
+            public static implicit operator delegate*unmanaged[Cdecl]<void*, libshaderc.shaderc_include_result*, void> (shaderc_include_result_release_fn from) => from.Value;
             
-            public static implicit operator shaderc_include_result_release_fn (delegate*unmanaged[Stdcall]<void*, libshaderc.shaderc_include_result*, void> from) => new (from);
+            public static implicit operator shaderc_include_result_release_fn (delegate*unmanaged[Cdecl]<void*, libshaderc.shaderc_include_result*, void> from) => new (from);
         }
         
         /// <summary>
@@ -1404,7 +1404,7 @@ namespace XenoAtom.Interop
         /// argument.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compiler_initialize")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compiler_t shaderc_compiler_initialize();
         
         /// <summary>
@@ -1413,7 +1413,7 @@ namespace XenoAtom.Interop
         /// involving this shaderc_compiler_t.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compiler_release")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compiler_release(libshaderc.shaderc_compiler_t arg0);
         
         /// <summary>
@@ -1424,7 +1424,7 @@ namespace XenoAtom.Interop
         /// basic thread-safety guarantee.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_initialize")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compile_options_t shaderc_compile_options_initialize();
         
         /// <summary>
@@ -1433,7 +1433,7 @@ namespace XenoAtom.Interop
         /// shaderc_compile_options_init.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_clone")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compile_options_t shaderc_compile_options_clone(libshaderc.shaderc_compile_options_t options);
         
         /// <summary>
@@ -1442,7 +1442,7 @@ namespace XenoAtom.Interop
         /// NULL to this function, and doing such will have no effect.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_release")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_release(libshaderc.shaderc_compile_options_t options);
         
         /// <summary>
@@ -1459,7 +1459,7 @@ namespace XenoAtom.Interop
         /// value_length should be 0u.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_add_macro_definition")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_add_macro_definition(libshaderc.shaderc_compile_options_t options, byte* name, nuint name_length, byte* value, nuint value_length);
         
         /// <summary>
@@ -1478,12 +1478,12 @@ namespace XenoAtom.Interop
         public static void shaderc_compile_options_add_macro_definition(libshaderc.shaderc_compile_options_t options, ReadOnlySpan<char> name, ReadOnlySpan<char> value)
         {
             byte* name__ = default;
-            global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn name__marshaller = new();
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn name__marshaller = new();
             byte* value__ = default;
-            global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn value__marshaller = new();
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn value__marshaller = new();
             try
             {
-                name__marshaller.FromManaged(name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                name__marshaller.FromManaged(name.IsEmpty ? "" : name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 name__ = name__marshaller.ToUnmanaged();
                 value__marshaller.FromManaged(value, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 value__ = value__marshaller.ToUnmanaged();
@@ -1500,14 +1500,14 @@ namespace XenoAtom.Interop
         /// Sets the source language.  The default is GLSL.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_source_language")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_source_language(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_source_language lang);
         
         /// <summary>
         /// Sets the compiler mode to generate debug information in the output.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_generate_debug_info")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_generate_debug_info(libshaderc.shaderc_compile_options_t options);
         
         /// <summary>
@@ -1515,7 +1515,7 @@ namespace XenoAtom.Interop
         /// takes effect if multiple calls of this function exist.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_optimization_level")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_optimization_level(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_optimization_level level);
         
         /// <summary>
@@ -1526,14 +1526,14 @@ namespace XenoAtom.Interop
         /// define profiles, e.g. versions below 150.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_forced_version_profile")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_forced_version_profile(libshaderc.shaderc_compile_options_t options, int version, libshaderc.shaderc_profile profile);
         
         /// <summary>
         /// Sets includer callback functions.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_include_callbacks")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_include_callbacks(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_include_resolve_fn resolver, libshaderc.shaderc_include_result_release_fn result_releaser, void* user_data);
         
         /// <summary>
@@ -1543,7 +1543,7 @@ namespace XenoAtom.Interop
         /// as error messages.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_suppress_warnings")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_suppress_warnings(libshaderc.shaderc_compile_options_t options);
         
         /// <summary>
@@ -1554,7 +1554,7 @@ namespace XenoAtom.Interop
         /// |target| is Vulkan, and it maps to OpenGL 4.5 if |target| is OpenGL.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_target_env")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_target_env(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_target_env target, uint version);
         
         /// <summary>
@@ -1565,7 +1565,7 @@ namespace XenoAtom.Interop
         /// 1.0 for Vulkan 1.0 and SPIR-V 1.3 for Vulkan 1.1.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_target_spirv")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_target_spirv(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_spirv_version version);
         
         /// <summary>
@@ -1575,14 +1575,14 @@ namespace XenoAtom.Interop
         /// be emitted as error messages.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_warnings_as_errors")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_warnings_as_errors(libshaderc.shaderc_compile_options_t options);
         
         /// <summary>
         /// Sets a resource limit.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_limit")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_limit(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_limit limit, int value);
         
         /// <summary>
@@ -1590,7 +1590,7 @@ namespace XenoAtom.Interop
         /// that aren't already explicitly bound in the shader source.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_auto_bind_uniforms")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_auto_bind_uniforms(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool auto_bind);
         
         /// <summary>
@@ -1598,7 +1598,7 @@ namespace XenoAtom.Interop
         /// and convert image variables to combined image-sampler variables.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_auto_combined_image_sampler")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_auto_combined_image_sampler(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool upgrade);
         
         /// <summary>
@@ -1606,7 +1606,7 @@ namespace XenoAtom.Interop
         /// Defaults to false.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_io_mapping")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_hlsl_io_mapping(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hlsl_iomap);
         
         /// <summary>
@@ -1615,7 +1615,7 @@ namespace XenoAtom.Interop
         /// affects GLSL compilation.  HLSL rules are always used when compiling HLSL.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_offsets")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_hlsl_offsets(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool hlsl_offsets);
         
         /// <summary>
@@ -1625,7 +1625,7 @@ namespace XenoAtom.Interop
         /// assigned to the resource is added to this specified base.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_binding_base")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_binding_base(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_uniform_kind kind, uint @base);
         
         /// <summary>
@@ -1634,7 +1634,7 @@ namespace XenoAtom.Interop
         /// fragment, tessellation evaluation, tesselation control, geometry, or compute.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_binding_base_for_stage")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_binding_base_for_stage(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_shader_kind shader_kind, libshaderc.shaderc_uniform_kind kind, uint @base);
         
         /// <summary>
@@ -1642,11 +1642,11 @@ namespace XenoAtom.Interop
         /// bindings are not used.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_preserve_bindings")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_preserve_bindings(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool preserve_bindings);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_max_id_bound")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_max_id_bound(libshaderc.shaderc_compile_options_t options, uint max_id_bound);
         
         /// <summary>
@@ -1654,7 +1654,7 @@ namespace XenoAtom.Interop
         /// uniform variables that don't have explicit locations in the shader source.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_auto_map_locations")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_auto_map_locations(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool auto_map);
         
         /// <summary>
@@ -1662,46 +1662,90 @@ namespace XenoAtom.Interop
         /// This method keeps a copy of the string data.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_shader_kind shader_kind, byte* reg, byte* set, byte* binding);
         
         /// <summary>
         /// Sets a descriptor set and binding for an HLSL register in the given stage.
         /// This method keeps a copy of the string data.
         /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        public static partial void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_shader_kind shader_kind, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> reg, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> set, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> binding);
+        public static void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(libshaderc.shaderc_compile_options_t options, libshaderc.shaderc_shader_kind shader_kind, ReadOnlySpan<char> reg, ReadOnlySpan<char> set, ReadOnlySpan<char> binding)
+        {
+            byte* reg__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn reg__marshaller = new();
+            byte* set__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn set__marshaller = new();
+            byte* binding__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn binding__marshaller = new();
+            try
+            {
+                reg__marshaller.FromManaged(reg.IsEmpty ? "" : reg, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                reg__ = reg__marshaller.ToUnmanaged();
+                set__marshaller.FromManaged(set.IsEmpty ? "" : set, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                set__ = set__marshaller.ToUnmanaged();
+                binding__marshaller.FromManaged(binding.IsEmpty ? "" : binding, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                binding__ = binding__marshaller.ToUnmanaged();
+                shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(options, shader_kind, reg__, set__, binding__);
+            }
+            finally
+            {
+                reg__marshaller.Free();
+                set__marshaller.Free();
+                binding__marshaller.Free();
+            }
+        }
         
         /// <summary>
         /// Like shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage,
         /// but affects all shader stages.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_register_set_and_binding")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_hlsl_register_set_and_binding(libshaderc.shaderc_compile_options_t options, byte* reg, byte* set, byte* binding);
         
         /// <summary>
         /// Like shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage,
         /// but affects all shader stages.
         /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_register_set_and_binding")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        public static partial void shaderc_compile_options_set_hlsl_register_set_and_binding(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> reg, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> set, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> binding);
+        public static void shaderc_compile_options_set_hlsl_register_set_and_binding(libshaderc.shaderc_compile_options_t options, ReadOnlySpan<char> reg, ReadOnlySpan<char> set, ReadOnlySpan<char> binding)
+        {
+            byte* reg__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn reg__marshaller = new();
+            byte* set__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn set__marshaller = new();
+            byte* binding__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn binding__marshaller = new();
+            try
+            {
+                reg__marshaller.FromManaged(reg.IsEmpty ? "" : reg, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                reg__ = reg__marshaller.ToUnmanaged();
+                set__marshaller.FromManaged(set.IsEmpty ? "" : set, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                set__ = set__marshaller.ToUnmanaged();
+                binding__marshaller.FromManaged(binding.IsEmpty ? "" : binding, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                binding__ = binding__marshaller.ToUnmanaged();
+                shaderc_compile_options_set_hlsl_register_set_and_binding(options, reg__, set__, binding__);
+            }
+            finally
+            {
+                reg__marshaller.Free();
+                set__marshaller.Free();
+                binding__marshaller.Free();
+            }
+        }
         
         /// <summary>
         /// Sets whether the compiler should enable extension
         /// SPV_GOOGLE_hlsl_functionality1.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_functionality1")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_hlsl_functionality1(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enable);
         
         /// <summary>
         /// Sets whether 16-bit types are supported in HLSL or not.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_hlsl_16bit_types")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_hlsl_16bit_types(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enable);
         
         /// <summary>
@@ -1711,14 +1755,14 @@ namespace XenoAtom.Interop
         /// This allows most OpenGL shaders to compile under Vulkan semantics.
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_vulkan_rules_relaxed")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_vulkan_rules_relaxed(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enable);
         
         /// <summary>
         /// Sets whether the compiler should invert position.Y output in vertex shader.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_invert_y")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_invert_y(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enable);
         
         /// <summary>
@@ -1728,7 +1772,7 @@ namespace XenoAtom.Interop
         /// as a composition of max and min.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_options_set_nan_clamp")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_compile_options_set_nan_clamp(libshaderc.shaderc_compile_options_t options, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool enable);
         
         /// <summary>
@@ -1753,7 +1797,7 @@ namespace XenoAtom.Interop
         /// null will be returned.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_into_spv")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, byte* input_file_name, byte* entry_point_name, libshaderc.shaderc_compile_options_t additional_options);
         
         /// <summary>
@@ -1777,9 +1821,26 @@ namespace XenoAtom.Interop
         /// synchronization. If there was failure in allocating the compiler object,
         /// null will be returned.
         /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_into_spv")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        public static partial libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> input_file_name, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options);
+        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, ReadOnlySpan<char> input_file_name, ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
+        {
+            byte* input_file_name__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn input_file_name__marshaller = new();
+            byte* entry_point_name__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn entry_point_name__marshaller = new();
+            try
+            {
+                input_file_name__marshaller.FromManaged(input_file_name.IsEmpty ? "" : input_file_name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                input_file_name__ = input_file_name__marshaller.ToUnmanaged();
+                entry_point_name__marshaller.FromManaged(entry_point_name.IsEmpty ? "" : entry_point_name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                entry_point_name__ = entry_point_name__marshaller.ToUnmanaged();
+                return shaderc_compile_into_spv(compiler, source_text, source_text_size, shader_kind, input_file_name__, entry_point_name__, additional_options);
+            }
+            finally
+            {
+                input_file_name__marshaller.Free();
+                entry_point_name__marshaller.Free();
+            }
+        }
         
         /// <summary>
         /// Takes a GLSL source string and the associated shader kind, input file
@@ -1802,13 +1863,13 @@ namespace XenoAtom.Interop
         /// synchronization. If there was failure in allocating the compiler object,
         /// null will be returned.
         /// </summary>
-        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv(libshaderc.shaderc_compiler_t compiler, ReadOnlySpan<char> source_text, libshaderc.shaderc_shader_kind shader_kind, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> input_file_name, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
+        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv(libshaderc.shaderc_compiler_t compiler, ReadOnlySpan<char> source_text, libshaderc.shaderc_shader_kind shader_kind, ReadOnlySpan<char> input_file_name, ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
         {
             byte* source_text__ = default;
-            global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_text__marshaller = new();
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_text__marshaller = new();
             try
             {
-                source_text__marshaller.FromManaged(source_text, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                source_text__marshaller.FromManaged(source_text.IsEmpty ? "" : source_text, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 source_text__ = source_text__marshaller.ToUnmanaged();
                 return shaderc_compile_into_spv(compiler, source_text__, (nuint)source_text__marshaller.Length, shader_kind, input_file_name, entry_point_name, additional_options);
             }
@@ -1824,7 +1885,7 @@ namespace XenoAtom.Interop
         /// by the SPIRV-Tools open source project.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_into_spv_assembly")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv_assembly(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, byte* input_file_name, byte* entry_point_name, libshaderc.shaderc_compile_options_t additional_options);
         
         /// <summary>
@@ -1832,22 +1893,39 @@ namespace XenoAtom.Interop
         /// instead of a SPIR-V binary module.  The SPIR-V assembly syntax is as defined
         /// by the SPIRV-Tools open source project.
         /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_into_spv_assembly")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        public static partial libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv_assembly(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> input_file_name, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options);
+        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv_assembly(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, ReadOnlySpan<char> input_file_name, ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
+        {
+            byte* input_file_name__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn input_file_name__marshaller = new();
+            byte* entry_point_name__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn entry_point_name__marshaller = new();
+            try
+            {
+                input_file_name__marshaller.FromManaged(input_file_name.IsEmpty ? "" : input_file_name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                input_file_name__ = input_file_name__marshaller.ToUnmanaged();
+                entry_point_name__marshaller.FromManaged(entry_point_name.IsEmpty ? "" : entry_point_name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                entry_point_name__ = entry_point_name__marshaller.ToUnmanaged();
+                return shaderc_compile_into_spv_assembly(compiler, source_text, source_text_size, shader_kind, input_file_name__, entry_point_name__, additional_options);
+            }
+            finally
+            {
+                input_file_name__marshaller.Free();
+                entry_point_name__marshaller.Free();
+            }
+        }
         
         /// <summary>
         /// Like shaderc_compile_into_spv, but the result contains SPIR-V assembly text
         /// instead of a SPIR-V binary module.  The SPIR-V assembly syntax is as defined
         /// by the SPIRV-Tools open source project.
         /// </summary>
-        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv_assembly(libshaderc.shaderc_compiler_t compiler, ReadOnlySpan<char> source_text, libshaderc.shaderc_shader_kind shader_kind, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> input_file_name, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
+        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_spv_assembly(libshaderc.shaderc_compiler_t compiler, ReadOnlySpan<char> source_text, libshaderc.shaderc_shader_kind shader_kind, ReadOnlySpan<char> input_file_name, ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
         {
             byte* source_text__ = default;
-            global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_text__marshaller = new();
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_text__marshaller = new();
             try
             {
-                source_text__marshaller.FromManaged(source_text, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                source_text__marshaller.FromManaged(source_text.IsEmpty ? "" : source_text, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 source_text__ = source_text__marshaller.ToUnmanaged();
                 return shaderc_compile_into_spv_assembly(compiler, source_text__, (nuint)source_text__marshaller.Length, shader_kind, input_file_name, entry_point_name, additional_options);
             }
@@ -1862,28 +1940,45 @@ namespace XenoAtom.Interop
         /// code instead of a SPIR-V binary module
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_into_preprocessed_text")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, byte* input_file_name, byte* entry_point_name, libshaderc.shaderc_compile_options_t additional_options);
         
         /// <summary>
         /// Like shaderc_compile_into_spv, but the result contains preprocessed source
         /// code instead of a SPIR-V binary module
         /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_compile_into_preprocessed_text")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        public static partial libshaderc.shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> input_file_name, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options);
+        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(libshaderc.shaderc_compiler_t compiler, byte* source_text, nuint source_text_size, libshaderc.shaderc_shader_kind shader_kind, ReadOnlySpan<char> input_file_name, ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
+        {
+            byte* input_file_name__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn input_file_name__marshaller = new();
+            byte* entry_point_name__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn entry_point_name__marshaller = new();
+            try
+            {
+                input_file_name__marshaller.FromManaged(input_file_name.IsEmpty ? "" : input_file_name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                input_file_name__ = input_file_name__marshaller.ToUnmanaged();
+                entry_point_name__marshaller.FromManaged(entry_point_name.IsEmpty ? "" : entry_point_name, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                entry_point_name__ = entry_point_name__marshaller.ToUnmanaged();
+                return shaderc_compile_into_preprocessed_text(compiler, source_text, source_text_size, shader_kind, input_file_name__, entry_point_name__, additional_options);
+            }
+            finally
+            {
+                input_file_name__marshaller.Free();
+                entry_point_name__marshaller.Free();
+            }
+        }
         
         /// <summary>
         /// Like shaderc_compile_into_spv, but the result contains preprocessed source
         /// code instead of a SPIR-V binary module
         /// </summary>
-        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(libshaderc.shaderc_compiler_t compiler, ReadOnlySpan<char> source_text, libshaderc.shaderc_shader_kind shader_kind, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> input_file_name, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
+        public static libshaderc.shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(libshaderc.shaderc_compiler_t compiler, ReadOnlySpan<char> source_text, libshaderc.shaderc_shader_kind shader_kind, ReadOnlySpan<char> input_file_name, ReadOnlySpan<char> entry_point_name, libshaderc.shaderc_compile_options_t additional_options)
         {
             byte* source_text__ = default;
-            global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_text__marshaller = new();
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_text__marshaller = new();
             try
             {
-                source_text__marshaller.FromManaged(source_text, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                source_text__marshaller.FromManaged(source_text.IsEmpty ? "" : source_text, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 source_text__ = source_text__marshaller.ToUnmanaged();
                 return shaderc_compile_into_preprocessed_text(compiler, source_text__, (nuint)source_text__marshaller.Length, shader_kind, input_file_name, entry_point_name, additional_options);
             }
@@ -1905,7 +2000,7 @@ namespace XenoAtom.Interop
         /// returned.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_assemble_into_spv")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compilation_result_t shaderc_assemble_into_spv(libshaderc.shaderc_compiler_t compiler, byte* source_assembly, nuint source_assembly_size, libshaderc.shaderc_compile_options_t additional_options);
         
         /// <summary>
@@ -1922,10 +2017,10 @@ namespace XenoAtom.Interop
         public static libshaderc.shaderc_compilation_result_t shaderc_assemble_into_spv(libshaderc.shaderc_compiler_t compiler, ReadOnlySpan<char> source_assembly, libshaderc.shaderc_compile_options_t additional_options)
         {
             byte* source_assembly__ = default;
-            global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_assembly__marshaller = new();
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn source_assembly__marshaller = new();
             try
             {
-                source_assembly__marshaller.FromManaged(source_assembly, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                source_assembly__marshaller.FromManaged(source_assembly.IsEmpty ? "" : source_assembly, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
                 source_assembly__ = source_assembly__marshaller.ToUnmanaged();
                 return shaderc_assemble_into_spv(compiler, source_assembly__, (nuint)source_assembly__marshaller.Length, additional_options);
             }
@@ -1940,7 +2035,7 @@ namespace XenoAtom.Interop
         /// result object for any further operations.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_release")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_result_release(libshaderc.shaderc_compilation_result_t result);
         
         /// <summary>
@@ -1948,21 +2043,21 @@ namespace XenoAtom.Interop
         /// object.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_get_length")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nuint shaderc_result_get_length(libshaderc.shaderc_compilation_result_t result);
         
         /// <summary>
         /// Returns the number of warnings generated during the compilation.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_get_num_warnings")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nuint shaderc_result_get_num_warnings(libshaderc.shaderc_compilation_result_t result);
         
         /// <summary>
         /// Returns the number of errors generated during the compilation.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_get_num_errors")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nuint shaderc_result_get_num_errors(libshaderc.shaderc_compilation_result_t result);
         
         /// <summary>
@@ -1971,7 +2066,7 @@ namespace XenoAtom.Interop
         /// errors.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_get_compilation_status")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial libshaderc.shaderc_compilation_status shaderc_result_get_compilation_status(libshaderc.shaderc_compilation_result_t arg0);
         
         /// <summary>
@@ -1982,7 +2077,7 @@ namespace XenoAtom.Interop
         /// the resulting array of characters.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_get_bytes")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial byte* shaderc_result_get_bytes(libshaderc.shaderc_compilation_result_t result);
         
         /// <summary>
@@ -1990,7 +2085,7 @@ namespace XenoAtom.Interop
         /// during the compilation.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_get_error_message")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial byte* shaderc_result_get_error_message_(libshaderc.shaderc_compilation_result_t result);
         
         /// <summary>
@@ -1998,7 +2093,7 @@ namespace XenoAtom.Interop
         /// during the compilation.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_result_get_error_message")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))]
         public static partial string shaderc_result_get_error_message(libshaderc.shaderc_compilation_result_t result);
         
@@ -2008,7 +2103,7 @@ namespace XenoAtom.Interop
         /// revision of the SPIR-V which will be produced
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_get_spv_version")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void shaderc_get_spv_version(out uint version, out uint revision);
         
         /// <summary>
@@ -2018,7 +2113,7 @@ namespace XenoAtom.Interop
         /// parsed version and profile are returned through arguments.
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_parse_version_profile")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool shaderc_parse_version_profile(byte* str, out int version, out libshaderc.shaderc_profile profile);
         
@@ -2028,9 +2123,20 @@ namespace XenoAtom.Interop
         /// the string can not be parsed. Returns true when the parsing succeeds. The
         /// parsed version and profile are returned through arguments.
         /// </summary>
-        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "shaderc_parse_version_profile")]
-        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public static partial bool shaderc_parse_version_profile([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> str, out int version, out libshaderc.shaderc_profile profile);
+        public static bool shaderc_parse_version_profile(ReadOnlySpan<char> str, out int version, out libshaderc.shaderc_profile profile)
+        {
+            byte* str__ = default;
+            scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn str__marshaller = new();
+            try
+            {
+                str__marshaller.FromManaged(str.IsEmpty ? "" : str, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+                str__ = str__marshaller.ToUnmanaged();
+                return shaderc_parse_version_profile(str__, out version, out profile);
+            }
+            finally
+            {
+                str__marshaller.Free();
+            }
+        }
     }
 }

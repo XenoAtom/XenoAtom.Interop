@@ -18,7 +18,7 @@ namespace XenoAtom.Interop
     
     public static unsafe partial class musl
     {
-        public unsafe partial struct inotify_event
+        public partial struct inotify_event
         {
             public int wd;
             
@@ -27,8 +27,6 @@ namespace XenoAtom.Interop
             public uint cookie;
             
             public uint len;
-            
-            public fixed byte name[1];
         }
         
         /// <summary>

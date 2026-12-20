@@ -262,6 +262,24 @@ namespace XenoAtom.Interop
             public static implicit operator sig_atomic_t (int from) => new (from);
         }
         
+        public const int SIG_BLOCK = 0;
+        
+        public const int SIG_UNBLOCK = 1;
+        
+        public const int SIG_SETMASK = 2;
+        
+        public const int SA_UNSUPPORTED = 1024;
+        
+        public const int SA_EXPOSE_TAGBITS = 2048;
+        
+        public const int SIGEV_SIGNAL = 0;
+        
+        public const int SIGEV_NONE = 1;
+        
+        public const int SIGEV_THREAD = 2;
+        
+        public const int SIGEV_THREAD_ID = 4;
+        
         public const int POLL_IN = 1;
         
         public const int POLL_OUT = 2;
@@ -277,6 +295,10 @@ namespace XenoAtom.Interop
         public const int SYS_SECCOMP = 1;
         
         public const int SYS_USER_DISPATCH = 2;
+        
+        public const int SA_NOMASK = 1073741824;
+        
+        public const int SA_ONESHOT = -2147483648;
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "__libc_current_sigrtmin")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -480,14 +502,14 @@ namespace XenoAtom.Interop
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sigset")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial delegate*unmanaged[Cdecl]<int, int, delegate*unmanaged[Cdecl]<int, void>, void> sigset(int arg0, int arg1, delegate*unmanaged[Cdecl]<int, void> arg2);
+        public static partial delegate*unmanaged[Cdecl]<int, void> sigset(int signum, delegate*unmanaged[Cdecl]<int, void> handler);
         
         /// <summary>
         /// Signal handling with BSD semantics
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "bsd_signal")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial delegate*unmanaged[Cdecl]<int, int, delegate*unmanaged[Cdecl]<int, void>, void> bsd_signal(int arg0, int arg1, delegate*unmanaged[Cdecl]<int, void> arg2);
+        public static partial delegate*unmanaged[Cdecl]<int, void> bsd_signal(int signum, delegate*unmanaged[Cdecl]<int, void> handler);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sigisemptyset")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -506,7 +528,7 @@ namespace XenoAtom.Interop
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "signal")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial delegate*unmanaged[Cdecl]<int, int, delegate*unmanaged[Cdecl]<int, void>, void> signal(int arg0, int arg1, delegate*unmanaged[Cdecl]<int, void> arg2);
+        public static partial delegate*unmanaged[Cdecl]<int, void> signal(int signum, delegate*unmanaged[Cdecl]<int, void> handler);
         
         /// <summary>
         /// Send a signal to the caller

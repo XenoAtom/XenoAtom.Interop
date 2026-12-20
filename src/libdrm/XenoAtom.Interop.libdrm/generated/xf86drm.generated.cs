@@ -1613,7 +1613,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetFormatModifierVendor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial byte* drmGetFormatModifierVendor(ulong modifier);
+        public static partial byte* drmGetFormatModifierVendor_(ulong modifier);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetFormatModifierName")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

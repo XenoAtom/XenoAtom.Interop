@@ -603,7 +603,7 @@ namespace XenoAtom.Interop
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "socketpair")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int socketpair(int domain, int type, int protocol, FixedArray2<int> sv);
+        public static partial int socketpair(int domain, int type, int protocol, ref FixedArray2<int> sv);
         
         /// <summary>
         /// Shut down part of a full-duplex connection

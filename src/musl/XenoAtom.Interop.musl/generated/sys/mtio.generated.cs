@@ -74,7 +74,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111111110)) | ((((uint)value) & (unchecked((uint)0b1)) << 0));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111111110)) | ((((uint)value) & unchecked((uint)0b1)) << 0);
                 }
             }
             
@@ -86,7 +86,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111111101)) | ((((uint)value) & (unchecked((uint)0b1)) << 1));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111111101)) | ((((uint)value) & unchecked((uint)0b1)) << 1);
                 }
             }
             
@@ -98,7 +98,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111111011)) | ((((uint)value) & (unchecked((uint)0b1)) << 2));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111111011)) | ((((uint)value) & unchecked((uint)0b1)) << 2);
                 }
             }
             
@@ -110,7 +110,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111110111)) | ((((uint)value) & (unchecked((uint)0b1)) << 3));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111110111)) | ((((uint)value) & unchecked((uint)0b1)) << 3);
                 }
             }
             
@@ -122,7 +122,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111101111)) | ((((uint)value) & (unchecked((uint)0b1)) << 4));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111101111)) | ((((uint)value) & unchecked((uint)0b1)) << 4);
                 }
             }
             
@@ -134,7 +134,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111011111)) | ((((uint)value) & (unchecked((uint)0b1)) << 5));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111111011111)) | ((((uint)value) & unchecked((uint)0b1)) << 5);
                 }
             }
             
@@ -146,7 +146,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111110111111)) | ((((uint)value) & (unchecked((uint)0b1)) << 6));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111110111111)) | ((((uint)value) & unchecked((uint)0b1)) << 6);
                 }
             }
             
@@ -158,7 +158,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111101111111)) | ((((uint)value) & (unchecked((uint)0b1)) << 7));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111101111111)) | ((((uint)value) & unchecked((uint)0b1)) << 7);
                 }
             }
             
@@ -170,7 +170,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111011111111)) | ((((uint)value) & (unchecked((uint)0b1)) << 8));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111111011111111)) | ((((uint)value) & unchecked((uint)0b1)) << 8);
                 }
             }
             
@@ -182,7 +182,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111110111111111)) | ((((uint)value) & (unchecked((uint)0b1)) << 9));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111110111111111)) | ((((uint)value) & unchecked((uint)0b1)) << 9);
                 }
             }
             
@@ -194,7 +194,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111101111111111)) | ((((uint)value) & (unchecked((uint)0b1)) << 10));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111111111101111111111)) | ((((uint)value) & unchecked((uint)0b1)) << 10);
                 }
             }
             
@@ -206,7 +206,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111110000011111111111)) | ((((uint)value) & (unchecked((uint)0b11111)) << 11));
+                    __bitfield__6 = (__bitfield__6 & unchecked((uint)0b11111111111111110000011111111111)) | ((((uint)value) & unchecked((uint)0b11111)) << 11);
                 }
             }
             

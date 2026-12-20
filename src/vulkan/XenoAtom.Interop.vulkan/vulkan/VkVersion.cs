@@ -39,34 +39,50 @@ partial class vulkan
     /// </remarks>
     public readonly struct VkVersion : IEquatable<VkVersion>
     {
-        private const int MajorMinorNbBits = 10;
-        private const int PatchNbBits = 12;
-        private const int MajorMinorMask = (1 << MajorMinorNbBits) - 1;
-        private const int PatchMask = (1 << PatchNbBits) - 1;
-        
+        private const int VariantShift = 29;
+        private const int VariantMask = 0x7;
+        private const int MajorShift = 22;
+        private const int MajorMask = 0x7F;
+        private const int MinorShift = 12;
+        private const int MinorMask = 0x3FF;
+        private const int PatchMask = 0xFFF;
+
         private readonly uint _version;
 
         /// <summary>
         /// Creates a new instance of <see cref="VkVersion"/>.
         /// </summary>
-        /// <param name="version">The raw version number combining major.minor.patch.</param>
+        /// <param name="version">The raw version number combining variant.major.minor.patch.</param>
         public VkVersion(uint version) => _version = version;
+
+        /// <summary>
+        /// Creates a new instance of <see cref="VkVersion"/> with variant 0.
+        /// </summary>
+        public VkVersion(int major, int minor, int patch)
+            : this(0, major, minor, patch)
+        {
+        }
 
         /// <summary>
         /// Creates a new instance of <see cref="VkVersion"/>.
         /// </summary>
-        public VkVersion(int major, int minor, int patch)
-            => _version = (uint)(((major & MajorMinorMask) << (MajorMinorNbBits + PatchNbBits)) | ((minor & MajorMinorMask) << PatchNbBits) | (patch & PatchMask));
+        public VkVersion(int variant, int major, int minor, int patch)
+            => _version = (uint)(((variant & VariantMask) << VariantShift) | ((major & MajorMask) << MajorShift) | ((minor & MinorMask) << MinorShift) | (patch & PatchMask));
+
+        /// <summary>
+        /// Gets the variant number (top 3 bits, 0 for standard Vulkan).
+        /// </summary>
+        public int Variant => (int)((_version >> VariantShift) & VariantMask);
 
         /// <summary>
         /// Gets the major version.
         /// </summary>
-        public int Major => (int)(_version >> (MajorMinorNbBits + PatchNbBits));
+        public int Major => (int)((_version >> MajorShift) & MajorMask);
 
         /// <summary>
         /// Gets the minor version.
         /// </summary>
-        public int Minor => (int)((_version >> PatchNbBits) & MajorMinorMask);
+        public int Minor => (int)((_version >> MinorShift) & MinorMask);
 
         /// <summary>
         /// Gets the patch version.
@@ -74,7 +90,7 @@ partial class vulkan
         public int Patch => (int)(_version & PatchMask);
 
         /// <inheritdoc />
-        public override string ToString() => $"{Major}.{Minor}.{Patch}";
+        public override string ToString() => Variant == 0 ? $"{Major}.{Minor}.{Patch}" : $"{Variant}.{Major}.{Minor}.{Patch}";
 
         /// <inheritdoc />
         public bool Equals(VkVersion other) => _version == other._version;

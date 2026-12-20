@@ -36,7 +36,7 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
                 DefaultDllImportNameAndArguments = "LibraryName",
                 TargetVendor = "linux",
                 TargetSystem = "gnu",
-                DefaultCallingConvention = CallingConvention.StdCall,
+                DefaultCallingConvention = CallingConvention.Cdecl,
                 Defines =
                 {
                 },
@@ -104,6 +104,7 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
         private void ProcessStringArgs(CSharpMethod csMethod)
         {
             bool hasSpanMarhsalling = false;
+            bool hasNullTerminatedStringParams = false;
             // If we have a potential marshalling for return/parameter string, we will duplicate the method with string marshalling
             CSharpMethod? newManagedMethod = null;
             for (var i = 0; i < csMethod.Parameters.Count; i++)
@@ -125,21 +126,21 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
                             }
                         }
 
+                        hasNullTerminatedStringParams = true;
                         newManagedMethod ??= csMethod.Clone();
-                        newManagedMethod.Parameters[i].ParameterType = new CSharpTypeWithAttributes(new CSharpFreeType("ReadOnlySpan<char>"))
-                        {
-                            Attributes = { new CSharpMarshalUsingAttribute("typeof(Utf8CustomMarshaller)") }
-                        };
+                        newManagedMethod.Parameters[i].ParameterType = new CSharpGenericTypeReference("ReadOnlySpan", [CSharpPrimitiveType.Char()]);
                     }
                 }
             }
 
+            bool hasReturnString = false;
             if (csMethod.Name != "shaderc_result_get_bytes")
             {
                 if (((CppType)csMethod.ReturnType!.CppElement!).TryGetElementTypeFromPointerToConst(out var returnElementType))
                 {
                     if (returnElementType is CppPrimitiveType { Kind: CppPrimitiveKind.Char })
                     {
+                        hasReturnString = true;
                         newManagedMethod ??= csMethod.Clone();
                         csMethod.Name = $"{csMethod.Name}_";
                         newManagedMethod.ReturnType = new CSharpTypeWithAttributes(CSharpPrimitiveType.String())
@@ -152,6 +153,96 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
 
             if (newManagedMethod != null)
             {
+                if (hasNullTerminatedStringParams && !hasReturnString)
+                {
+                    // Guard mandatory null-terminated C strings against ReadOnlySpan<char>.Empty (which Utf8CustomMarshaller maps to null).
+                    newManagedMethod.Attributes.Clear();
+                    foreach (var param in newManagedMethod.Parameters)
+                    {
+                        param.Attributes.Clear();
+                    }
+                    if (newManagedMethod.ReturnType is CSharpTypeWithAttributes returnTypeWithAttrs)
+                    {
+                        newManagedMethod.ReturnType = returnTypeWithAttrs.ElementType;
+                    }
+                    newManagedMethod.Modifiers &= ~CSharpModifiers.Partial;
+
+                    newManagedMethod.Body = (writer, element) =>
+                    {
+                        foreach (var param in newManagedMethod.Parameters)
+                        {
+                            if (param.ParameterType is not CSharpGenericTypeReference)
+                            {
+                                continue;
+                            }
+
+                            writer.WriteLine($"byte* {param.Name}__ = default;");
+                            writer.WriteLine($"scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn {param.Name}__marshaller = new();");
+                        }
+
+                        writer.WriteLine("try");
+                        writer.OpenBraceBlock();
+
+                        foreach (var param in newManagedMethod.Parameters)
+                        {
+                            if (param.ParameterType is not CSharpGenericTypeReference)
+                            {
+                                continue;
+                            }
+
+                            writer.WriteLine($"{param.Name}__marshaller.FromManaged({param.Name}.IsEmpty ? \"\" : {param.Name}, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);");
+                            writer.WriteLine($"{param.Name}__ = {param.Name}__marshaller.ToUnmanaged();");
+                        }
+
+                        if (newManagedMethod.ReturnType is not CSharpPrimitiveType primitiveType || primitiveType.Kind != CSharpPrimitiveKind.Void)
+                        {
+                            writer.Write("return ");
+                        }
+
+                        writer.Write(newManagedMethod.Name);
+                        writer.Write("(");
+                        for (var i = 0; i < newManagedMethod.Parameters.Count; i++)
+                        {
+                            var param = newManagedMethod.Parameters[i];
+                            if (i > 0)
+                            {
+                                writer.Write(", ");
+                            }
+
+                            if (param.ParameterType is CSharpRefType refType)
+                            {
+                                writer.Write(refType.Kind == CSharpRefKind.Ref ? "ref " : "out ");
+                            }
+
+                            if (param.ParameterType is CSharpGenericTypeReference)
+                            {
+                                writer.Write($"{param.Name}__");
+                            }
+                            else
+                            {
+                                writer.Write(param.Name);
+                            }
+                        }
+                        writer.WriteLine(");");
+
+                        writer.CloseBraceBlock();
+                        writer.WriteLine("finally");
+                        writer.OpenBraceBlock();
+
+                        foreach (var param in newManagedMethod.Parameters)
+                        {
+                            if (param.ParameterType is not CSharpGenericTypeReference)
+                            {
+                                continue;
+                            }
+
+                            writer.WriteLine($"{param.Name}__marshaller.Free();");
+                        }
+
+                        writer.CloseBraceBlock();
+                    };
+                }
+
                 var parent = ((ICSharpContainer)csMethod.Parent!);
                 var indexOf = parent.Members.IndexOf(csMethod);
                 parent.Members.Insert(indexOf + 1, newManagedMethod);
@@ -171,7 +262,7 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
 
                 newManagedMethodWithSpan.Modifiers &= ~CSharpModifiers.Partial;
 
-
+                var lengthBasedSpanParams = new HashSet<string>(StringComparer.Ordinal);
                 for (var i = newManagedMethodWithSpan.Parameters.Count - 1; i >= 1; i--)
                 {
                     var param = newManagedMethodWithSpan.Parameters[i];
@@ -187,6 +278,7 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
                     {
                         newManagedMethodWithSpan.Parameters.RemoveAt(i);
                         previousParameter.ParameterType = new CSharpGenericTypeReference("ReadOnlySpan", [CSharpPrimitiveType.Char()]);
+                        lengthBasedSpanParams.Add(previousParameter.Name);
                     }
                 }
 
@@ -194,13 +286,13 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
                 {
                     foreach (var param in newManagedMethodWithSpan.Parameters)
                     {
-                        if (param.ParameterType is not CSharpGenericTypeReference)
+                        if (!lengthBasedSpanParams.Contains(param.Name))
                         {
                             continue;
                         }
                         
                         writer.WriteLine($"byte* {param.Name}__ = default;");
-                        writer.WriteLine($"global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn {param.Name}__marshaller = new();");
+                        writer.WriteLine($"scoped global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn {param.Name}__marshaller = new();");
                     }
 
                     writer.WriteLine("try");
@@ -209,12 +301,14 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
 
                     foreach (var param in newManagedMethodWithSpan.Parameters)
                     {
-                        if (param.ParameterType is not CSharpGenericTypeReference)
+                        if (!lengthBasedSpanParams.Contains(param.Name))
                         {
                             continue;
                         }
 
-                        writer.WriteLine($"{param.Name}__marshaller.FromManaged({param.Name}, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);");
+                        var allowNull = newManagedMethodWithSpan.Name == "shaderc_compile_options_add_macro_definition" && param.Name == "value";
+                        var expr = allowNull ? param.Name : $"{param.Name}.IsEmpty ? \"\" : {param.Name}";
+                        writer.WriteLine($"{param.Name}__marshaller.FromManaged({expr}, stackalloc byte[global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);");
                         writer.WriteLine($"{param.Name}__ = {param.Name}__marshaller.ToUnmanaged();");
                     }
 
@@ -240,7 +334,7 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
                             writer.Write(refType.Kind == CSharpRefKind.Ref ? "ref " : "out ");
                         }
 
-                        if (param.ParameterType is CSharpGenericTypeReference)
+                        if (lengthBasedSpanParams.Contains(param.Name))
                         {
                             writer.Write($"{param.Name}__");
                             writer.Write(", ");
@@ -260,7 +354,7 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
 
                     foreach (var param in newManagedMethodWithSpan.Parameters)
                     {
-                        if (param.ParameterType is not CSharpGenericTypeReference)
+                        if (!lengthBasedSpanParams.Contains(param.Name))
                         {
                             continue;
                         }

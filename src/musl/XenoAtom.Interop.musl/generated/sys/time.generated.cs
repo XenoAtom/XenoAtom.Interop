@@ -106,49 +106,49 @@ namespace XenoAtom.Interop
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "utimes")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int utimes(byte* filename, FixedArray2<musl.timeval> times);
+        public static partial int utimes(byte* filename, in FixedArray2<musl.timeval> times);
         
         /// <summary>
         /// Change file last access and modification times
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "utimes")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int utimes([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> filename, FixedArray2<musl.timeval> times);
+        public static partial int utimes([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> filename, in FixedArray2<musl.timeval> times);
         
         /// <summary>
         /// Change file timestamps
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "futimes")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int futimes(int fd, FixedArray2<musl.timeval> tv);
+        public static partial int futimes(int fd, in FixedArray2<musl.timeval> tv);
         
         /// <summary>
         /// Change timestamps of a file relative to a \
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "futimesat")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int futimesat(int dirfd, byte* pathname, FixedArray2<musl.timeval> times);
+        public static partial int futimesat(int dirfd, byte* pathname, in FixedArray2<musl.timeval> times);
         
         /// <summary>
         /// Change timestamps of a file relative to a \
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "futimesat")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int futimesat(int dirfd, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> pathname, FixedArray2<musl.timeval> times);
+        public static partial int futimesat(int dirfd, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> pathname, in FixedArray2<musl.timeval> times);
         
         /// <summary>
         /// Change file timestamps
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "lutimes")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int lutimes(byte* filename, FixedArray2<musl.timeval> tv);
+        public static partial int lutimes(byte* filename, in FixedArray2<musl.timeval> tv);
         
         /// <summary>
         /// Change file timestamps
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "lutimes")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int lutimes([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> filename, FixedArray2<musl.timeval> tv);
+        public static partial int lutimes([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> filename, in FixedArray2<musl.timeval> tv);
         
         /// <summary>
         /// Get / set time

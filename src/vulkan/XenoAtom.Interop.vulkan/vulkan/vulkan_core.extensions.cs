@@ -193,4 +193,16 @@ unsafe partial class vulkan
             this.stencil = stencil;
         }
     }
+
+    /// <summary>
+    /// Set the values of blend constants using a fixed array of four floats.
+    /// </summary>
+    [VkVersion(VK_API_VERSION_1_0)]
+    public static void vkCmdSetBlendConstants(VkCommandBuffer commandBuffer, in FixedArray4<float> blendConstants)
+    {
+        fixed (FixedArray4<float>* pBlendConstants = &blendConstants)
+        {
+            vkCmdSetBlendConstants(commandBuffer, (float*)pBlendConstants);
+        }
+    }
 }

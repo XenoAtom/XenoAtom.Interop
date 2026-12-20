@@ -341,6 +341,10 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
 
         var cppFunction = (CppFunction)csFunction.CppElement!;
 
+        // In C, fixed-size array parameters (e.g. `const float blendConstants[4]`) decay to element pointers.
+        // Fix both the function signature and the corresponding PFN_* function pointer delegate parameters.
+        NormalizeFixedArrayParameters(csFunction, pfn, cppFunction);
+
         var extensionKind = GetFunctionExtensionKind(csFunction, cppFunction.Name);
 
         pfn.BaseTypes.Add(new CSharpGenericTypeReference(
@@ -454,6 +458,55 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
         }
 
         CreateNewFunctionOverloads(csFunction);
+    }
+
+    private static void NormalizeFixedArrayParameters(CSharpMethod csFunction, CSharpStruct pfn, CppFunction cppFunction)
+    {
+        for (int i = 0; i < csFunction.Parameters.Count && i < cppFunction.Parameters.Count; i++)
+        {
+            var cppParamType = cppFunction.Parameters[i].Type;
+            while (cppParamType is CppQualifiedType qualifiedType)
+            {
+                cppParamType = qualifiedType.ElementType;
+            }
+
+            if (cppParamType is not CppArrayType { Size: > 0 })
+            {
+                continue;
+            }
+
+            CSharpType? elementType = csFunction.Parameters[i].ParameterType switch
+            {
+                CSharpFixedArrayType fixedArrayType => fixedArrayType.ElementType,
+                CSharpArrayType arrayType => arrayType.ElementType,
+                CSharpGenericTypeReference { TypeArguments.Count: 1 } genericType => genericType.TypeArguments[0],
+                _ => null,
+            };
+
+            if (elementType is null)
+            {
+                continue;
+            }
+
+            var pointerType = new CSharpPointerType(elementType);
+            csFunction.Parameters[i].ParameterType = pointerType;
+
+            foreach (var member in pfn.Members)
+            {
+                CSharpFunctionPointer? fnPtr = member switch
+                {
+                    CSharpProperty prop when prop.ReturnType is CSharpFunctionPointer fp => fp,
+                    CSharpMethod method when method.ReturnType is CSharpFunctionPointer fp => fp,
+                    CSharpMethod method when method.Parameters.Count == 1 && method.Parameters[0].ParameterType is CSharpFunctionPointer fp => fp,
+                    _ => null,
+                };
+
+                if (fnPtr is not null && i < fnPtr.Parameters.Count)
+                {
+                    fnPtr.Parameters[i].ParameterType = pointerType;
+                }
+            }
+        }
     }
 
     private static bool IsFunctionPointerStruct(CppFunction cppFunction)
@@ -627,13 +680,63 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
                     }
                     else
                     {
-                        var firstArrayParameterIndex = paramToProcess.SupportedArrayParameters![0];
+                        var supportedArrays = paramToProcess.SupportedArrayParameters!;
+                        var firstArrayParameterIndex = supportedArrays[0];
                         var csArrayParameter = csFunction.Parameters[firstArrayParameterIndex];
+                        var firstIsOptional = command.Parameters[firstArrayParameterIndex].Optional == VulkanCommandOptional.True;
 
-                        paramToProcess.ElementType.DumpReferenceTo(writer);
-                        writer.Write($" {paramToProcess.LocalVariableName} = checked((");
-                        paramToProcess.ElementType.DumpReferenceTo(writer);
-                        writer.WriteLine($"){csArrayParameter.Name}.Length);");
+                        if (supportedArrays.Count > 1 && firstIsOptional)
+                        {
+                            // When multiple optional arrays share a single count, derive the count from the first non-empty span.
+                            var countExpr = "0";
+                            for (int a = supportedArrays.Count - 1; a >= 0; a--)
+                            {
+                                var arrName = csFunction.Parameters[supportedArrays[a]].Name;
+                                countExpr = a == supportedArrays.Count - 1
+                                    ? $"!{arrName}.IsEmpty ? {arrName}.Length : 0"
+                                    : $"!{arrName}.IsEmpty ? {arrName}.Length : ({countExpr})";
+                            }
+
+                            paramToProcess.ElementType.DumpReferenceTo(writer);
+                            writer.Write($" {paramToProcess.LocalVariableName} = checked((");
+                            paramToProcess.ElementType.DumpReferenceTo(writer);
+                            writer.WriteLine($")({countExpr}));");
+                        }
+                        else
+                        {
+                            paramToProcess.ElementType.DumpReferenceTo(writer);
+                            writer.Write($" {paramToProcess.LocalVariableName} = checked((");
+                            paramToProcess.ElementType.DumpReferenceTo(writer);
+                            writer.WriteLine($"){csArrayParameter.Name}.Length);");
+                        }
+
+                        // Validate every other array parameter sharing this count before entering native code.
+                        if (supportedArrays.Count > 1)
+                        {
+                            for (int a = 0; a < supportedArrays.Count; a++)
+                            {
+                                var arrIndex = supportedArrays[a];
+                                if (a == 0 && !firstIsOptional)
+                                {
+                                    continue;
+                                }
+
+                                var arrParam = csFunction.Parameters[arrIndex];
+                                var arrIsOptional = command.Parameters[arrIndex].Optional == VulkanCommandOptional.True;
+                                if (arrIsOptional)
+                                {
+                                    writer.WriteLine($"if (!{arrParam.Name}.IsEmpty && {arrParam.Name}.Length != (int){paramToProcess.LocalVariableName})");
+                                }
+                                else
+                                {
+                                    writer.WriteLine($"if ({arrParam.Name}.Length != (int){paramToProcess.LocalVariableName})");
+                                }
+
+                                writer.OpenBraceBlock();
+                                writer.WriteLine($"throw new ArgumentException($\"The length of '{arrParam.Name}' ({{{arrParam.Name}.Length}}) must match the expected count ({{{paramToProcess.LocalVariableName}}}).\", nameof({arrParam.Name}));");
+                                writer.CloseBraceBlock();
+                            }
+                        }
                     }
                 }
             }
@@ -1272,7 +1375,7 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
                 var optionalAttr = parameter.Attribute("optional");
                 var paramOptional = optionalAttr?.Value switch
                 {
-                    "true" => VulkanCommandOptional.True,
+                    "true" or "true,true" or "true,false" => VulkanCommandOptional.True,
                     "false,true" => VulkanCommandOptional.Both,
                     _ => VulkanCommandOptional.None,
                 };

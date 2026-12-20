@@ -133,7 +133,7 @@ typedef int git_result;
                 e => e.Map<CppParameter>("git_describe_commit::opts").ByRef(CSharpRefKind.In),
                 e => e.Map<CppParameter>("git_describe_workdir::opts").ByRef(CSharpRefKind.In),
                 e => e.Map<CppField>("git_diff_file::flags").Type("git_diff_flag_t"),
-                e => e.Map<CppField>("git_diff_file::mode").Type("git_filemode_t"),
+                // Do not map git_diff_file::mode to git_filemode_t (32-bit uint enum): in C git_diff_file.mode is uint16_t (2 bytes).
                 e => e.Map<CppField>("git_diff_delta::flags").Type("git_diff_flag_t"),
                 e => e.Map<CppField>("git_diff_options::flags").Type("git_diff_option_t"),
                 e => e.Map<CppField>("git_diff_find_options::flags").Type("git_diff_find_t"),

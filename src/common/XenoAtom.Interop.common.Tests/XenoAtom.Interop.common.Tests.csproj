@@ -3,6 +3,7 @@
   <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props"/>
 
   <ItemGroup>
+    <Compile Include="..\UTF8Marshaler.cs" Link="UTF8Marshaler.cs" />
     <ProjectReference Include="..\XenoAtom.Interop.common\XenoAtom.Interop.common.csproj" />
   </ItemGroup>
 

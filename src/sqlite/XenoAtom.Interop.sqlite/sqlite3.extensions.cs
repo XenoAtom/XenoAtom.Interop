@@ -5,6 +5,7 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Runtime.CompilerServices;
+using System.Runtime.ExceptionServices;
 using System.Runtime.InteropServices;
 
 namespace XenoAtom.Interop;
@@ -16,78 +17,14 @@ namespace XenoAtom.Interop;
 public static unsafe partial class sqlite
 {
     /// <summary>
-    /// * CAPI3REF: One-Step Query Execution Interface
-    /// * METHOD: sqlite3
-    /// *
-    /// * The sqlite3_exec() interface is a convenience wrapper around
-    /// * [sqlite3_prepare_v2()], [sqlite3_step()], and [sqlite3_finalize()],
-    /// * that allows an application to run multiple statements of SQL
-    /// * without having to use a lot of C code.
-    /// *
-    /// * ^The sqlite3_exec() interface runs zero or more UTF-8 encoded,
-    /// * semicolon-separate SQL statements passed into its 2nd argument,
-    /// * in the context of the [database connection] passed in as its 1st
-    /// * argument.  ^If the callback function of the 3rd argument to
-    /// * sqlite3_exec() is not NULL, then it is invoked for each result row
-    /// * coming out of the evaluated SQL statements.  ^The 4th argument to
-    /// * sqlite3_exec() is relayed through to the 1st argument of each
-    /// * callback invocation.  ^If the callback pointer to sqlite3_exec()
-    /// * is NULL, then no callback is ever invoked and result rows are
-    /// * ignored.
-    /// *
-    /// * ^If an error occurs while evaluating the SQL statements passed into
-    /// * sqlite3_exec(), then execution of the current statement stops and
-    /// * subsequent statements are skipped.  ^If the 5th parameter to sqlite3_exec()
-    /// * is not NULL then any error message is written into memory obtained
-    /// * from [sqlite3_malloc()] and passed back through the 5th parameter.
-    /// * To avoid memory leaks, the application should invoke [sqlite3_free()]
-    /// * on error message strings returned through the 5th parameter of
-    /// * sqlite3_exec() after the error message string is no longer needed.
-    /// * ^If the 5th parameter to sqlite3_exec() is not NULL and no errors
-    /// * occur, then sqlite3_exec() sets the pointer in its 5th parameter to
-    /// * NULL before returning.
-    /// *
-    /// * ^If an sqlite3_exec() callback returns non-zero, the sqlite3_exec()
-    /// * routine returns SQLITE_ABORT without invoking the callback again and
-    /// * without running any subsequent SQL statements.
-    /// *
-    /// * ^The 2nd argument to the sqlite3_exec() callback function is the
-    /// * number of columns in the result.  ^The 3rd argument to the sqlite3_exec()
-    /// * callback is an array of pointers to strings obtained as if from
-    /// * [sqlite3_column_text()], one for each column.  ^If an element of a
-    /// * result row is NULL then the corresponding string pointer for the
-    /// * sqlite3_exec() callback is a NULL pointer.  ^The 4th argument to the
-    /// * sqlite3_exec() callback is an array of pointers to strings where each
-    /// * entry represents the name of corresponding result column as obtained
-    /// * from [sqlite3_column_name()].
-    /// *
-    /// * ^If the 2nd parameter to sqlite3_exec() is a NULL pointer, a pointer
-    /// * to an empty string, or a pointer that contains only whitespace and/or
-    /// * SQL comments, then no SQL statements are evaluated and the database
-    /// * is not changed.
-    /// *
-    /// * Restrictions:
-    /// *
-    /// * &lt;ul&gt;* &lt;li&gt;The application must ensure that the 1st parameter to sqlite3_exec()
-    /// *      is a valid and open [database connection].
-    /// * &lt;li&gt;The application must not close the [database connection] specified by
-    /// *      the 1st parameter to sqlite3_exec() while sqlite3_exec() is running.
-    /// * &lt;li&gt;The application must not modify the SQL statement text passed into
-    /// *      the 2nd parameter of sqlite3_exec() while sqlite3_exec() is running.
-    /// * &lt;/ul&gt;
+    /// Special destructor behavior value indicating that the content pointer is constant and will never change.
     /// </summary>
-    public static int sqlite3_exec(sqlite.sqlite3 arg0, ReadOnlySpan<char> sql, sqlite3_exec_callback callback)
-    {
-        var handle = GCHandle.Alloc(callback);
-        try
-        {
-            return sqlite3_exec(arg0, sql, &sqlite3_exec_default_callback, (void*)GCHandle.ToIntPtr(handle), out _);
-        }
-        finally
-        {
-            handle.Free();
-        }
-    }
+    public static sqlite3_destructor_type SQLITE_STATIC => new((delegate*unmanaged[Cdecl]<void*, void>)0);
+
+    /// <summary>
+    /// Special destructor behavior value indicating that SQLite should make its own private copy of the data immediately.
+    /// </summary>
+    public static sqlite3_destructor_type SQLITE_TRANSIENT => new((delegate*unmanaged[Cdecl]<void*, void>)(nint)(-1));
 
     /// <summary>
     /// * CAPI3REF: One-Step Query Execution Interface
@@ -150,28 +87,121 @@ public static unsafe partial class sqlite
     /// *      the 2nd parameter of sqlite3_exec() while sqlite3_exec() is running.
     /// * &lt;/ul&gt;
     /// </summary>
-    public static int sqlite3_exec(sqlite.sqlite3 arg0, ReadOnlySpan<char> sql, sqlite3_exec_callback callback, out string? errMsg)
+    public static int sqlite3_exec(sqlite.sqlite3 arg0, ReadOnlySpan<char> sql, sqlite3_exec_callback? callback)
+        => sqlite3_exec_core(arg0, sql, callback, captureErrMsg: false, out _);
+
+    /// <summary>
+    /// * CAPI3REF: One-Step Query Execution Interface
+    /// * METHOD: sqlite3
+    /// *
+    /// * The sqlite3_exec() interface is a convenience wrapper around
+    /// * [sqlite3_prepare_v2()], [sqlite3_step()], and [sqlite3_finalize()],
+    /// * that allows an application to run multiple statements of SQL
+    /// * without having to use a lot of C code.
+    /// *
+    /// * ^The sqlite3_exec() interface runs zero or more UTF-8 encoded,
+    /// * semicolon-separate SQL statements passed into its 2nd argument,
+    /// * in the context of the [database connection] passed in as its 1st
+    /// * argument.  ^If the callback function of the 3rd argument to
+    /// * sqlite3_exec() is not NULL, then it is invoked for each result row
+    /// * coming out of the evaluated SQL statements.  ^The 4th argument to
+    /// * sqlite3_exec() is relayed through to the 1st argument of each
+    /// * callback invocation.  ^If the callback pointer to sqlite3_exec()
+    /// * is NULL, then no callback is ever invoked and result rows are
+    /// * ignored.
+    /// *
+    /// * ^If an error occurs while evaluating the SQL statements passed into
+    /// * sqlite3_exec(), then execution of the current statement stops and
+    /// * subsequent statements are skipped.  ^If the 5th parameter to sqlite3_exec()
+    /// * is not NULL then any error message is written into memory obtained
+    /// * from [sqlite3_malloc()] and passed back through the 5th parameter.
+    /// * To avoid memory leaks, the application should invoke [sqlite3_free()]
+    /// * on error message strings returned through the 5th parameter of
+    /// * sqlite3_exec() after the error message string is no longer needed.
+    /// * ^If the 5th parameter to sqlite3_exec() is not NULL and no errors
+    /// * occur, then sqlite3_exec() sets the pointer in its 5th parameter to
+    /// * NULL before returning.
+    /// *
+    /// * ^If an sqlite3_exec() callback returns non-zero, the sqlite3_exec()
+    /// * routine returns SQLITE_ABORT without invoking the callback again and
+    /// * without running any subsequent SQL statements.
+    /// *
+    /// * ^The 2nd argument to the sqlite3_exec() callback function is the
+    /// * number of columns in the result.  ^The 3rd argument to the sqlite3_exec()
+    /// * callback is an array of pointers to strings obtained as if from
+    /// * [sqlite3_column_text()], one for each column.  ^If an element of a
+    /// * result row is NULL then the corresponding string pointer for the
+    /// * sqlite3_exec() callback is a NULL pointer.  ^The 4th argument to the
+    /// * sqlite3_exec() callback is an array of pointers to strings where each
+    /// * entry represents the name of corresponding result column as obtained
+    /// * from [sqlite3_column_name()].
+    /// *
+    /// * ^If the 2nd parameter to sqlite3_exec() is a NULL pointer, a pointer
+    /// * to an empty string, or a pointer that contains only whitespace and/or
+    /// * SQL comments, then no SQL statements are evaluated and the database
+    /// * is not changed.
+    /// *
+    /// * Restrictions:
+    /// *
+    /// * &lt;ul&gt;* &lt;li&gt;The application must ensure that the 1st parameter to sqlite3_exec()
+    /// *      is a valid and open [database connection].
+    /// * &lt;li&gt;The application must not close the [database connection] specified by
+    /// *      the 1st parameter to sqlite3_exec() while sqlite3_exec() is running.
+    /// * &lt;li&gt;The application must not modify the SQL statement text passed into
+    /// *      the 2nd parameter of sqlite3_exec() while sqlite3_exec() is running.
+    /// * &lt;/ul&gt;
+    /// </summary>
+    public static int sqlite3_exec(sqlite.sqlite3 arg0, ReadOnlySpan<char> sql, sqlite3_exec_callback? callback, out string? errMsg)
+        => sqlite3_exec_core(arg0, sql, callback, captureErrMsg: true, out errMsg);
+
+    private static int sqlite3_exec_core(sqlite.sqlite3 arg0, ReadOnlySpan<char> sql, sqlite3_exec_callback? callback, bool captureErrMsg, out string? errMsg)
     {
-        var handle = GCHandle.Alloc(callback);
+        errMsg = null;
+
+        byte* nativeErrMsg = null;
+        sqlite3_exec_callback_state? state = null;
+        GCHandle handle = default;
+        int rc;
+
         try
         {
-            errMsg = null;
-
-            byte* nativeErrMsg;
-            var rc = sqlite3_exec(arg0, sql, &sqlite3_exec_default_callback, (void*)GCHandle.ToIntPtr(handle), out nativeErrMsg);
-
-            if (rc != SQLITE_OK && nativeErrMsg != null)
+            if (callback is null)
             {
-                errMsg = Marshal.PtrToStringUTF8((nint)nativeErrMsg);
-                sqlite3_free(nativeErrMsg);
+                rc = sqlite3_exec(arg0, sql, null, null, out nativeErrMsg);
+            }
+            else
+            {
+                state = new sqlite3_exec_callback_state(callback);
+                handle = GCHandle.Alloc(state);
+                rc = sqlite3_exec(arg0, sql, &sqlite3_exec_default_callback, (void*)GCHandle.ToIntPtr(handle), out nativeErrMsg);
             }
 
-            return rc;
+            if (captureErrMsg && nativeErrMsg != null)
+            {
+                errMsg = Marshal.PtrToStringUTF8((nint)nativeErrMsg);
+            }
         }
         finally
         {
-            handle.Free();
+            if (nativeErrMsg != null)
+            {
+                sqlite3_free(nativeErrMsg);
+            }
+
+            if (handle.IsAllocated)
+            {
+                handle.Free();
+            }
         }
+
+        state?.Exception?.Throw();
+        return rc;
+    }
+
+    private sealed class sqlite3_exec_callback_state(sqlite3_exec_callback callback)
+    {
+        public readonly sqlite3_exec_callback Callback = callback;
+        public ExceptionDispatchInfo? Exception;
     }
 
     /// <summary>
@@ -253,9 +283,17 @@ public static unsafe partial class sqlite
     [UnmanagedCallersOnly(CallConvs = new[] { typeof(CallConvCdecl) })]
     private static int sqlite3_exec_default_callback(void* arg0, int arg1, byte** arg2, byte** arg3)
     {
-        GCHandle handle = GCHandle.FromIntPtr((IntPtr)arg0);
-        var callback = (sqlite3_exec_callback)handle.Target!;
-        return callback(new sqlite3_exec_callback_columns(arg1, arg2, arg3));
+        var handle = GCHandle.FromIntPtr((IntPtr)arg0);
+        var state = (sqlite3_exec_callback_state)handle.Target!;
+        try
+        {
+            return state.Callback(new sqlite3_exec_callback_columns(arg1, arg2, arg3));
+        }
+        catch (Exception ex)
+        {
+            state.Exception = ExceptionDispatchInfo.Capture(ex);
+            return 1;
+        }
     }
 
     /// <summary>

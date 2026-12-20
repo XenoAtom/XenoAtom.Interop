@@ -1,5 +1,6 @@
-using System.Runtime.CompilerServices;
-using System.Runtime.InteropServices;
+// Copyright (c) Alexandre Mutel. All rights reserved.
+// Licensed under the BSD-Clause 2 license.
+// See license.txt file in the project root for full license information.
 
 namespace XenoAtom.Interop.Tests;
 
@@ -25,28 +26,51 @@ public class BasicTests
 
         var result = vkCreateInstance(createInfo, null, out var instance);
         Assert.AreEqual(VK_SUCCESS, result);
-        result.VkCheck(); // Should not throw
+        try
+        {
+            result.VkCheck(); // Should not throw
 
-        result = VkResult.VK_ERROR_DEVICE_LOST;
-        Assert.Throws<VulkanException>(() => result.VkCheck());
-
-        // Destroy the instance
-        vkDestroyInstance(instance, default);
+            result = VkResult.VK_ERROR_DEVICE_LOST;
+            Assert.Throws<VulkanException>(() => result.VkCheck());
+        }
+        finally
+        {
+            // Destroy the instance
+            vkDestroyInstance(instance, default);
+        }
     }
 
     [TestMethod]
     public unsafe void TestListExtensions()
     {
-        vkEnumerateInstanceExtensionProperties(default, out var count);
-        if (count > 0)
+        uint count = 0;
+        VkExtensionProperties[]? propArrays = null;
+        VkResult result;
+        do
         {
-            Span<VkExtensionProperties> propArrays = stackalloc VkExtensionProperties[(int)count];
-            vkEnumerateInstanceExtensionProperties(default, propArrays);
-
-            for (int i = 0; i < count; i++)
+            vkEnumerateInstanceExtensionProperties(null, &count, null).VkCheck("vkEnumerateInstanceExtensionProperties(count)");
+            if (count == 0)
             {
-                var prop = propArrays[i];
-                Console.WriteLine($"Extension: {Marshal.PtrToStringUTF8((nint)prop.extensionName)}");
+                return;
+            }
+
+            propArrays = new VkExtensionProperties[count];
+            fixed (VkExtensionProperties* pProps = propArrays)
+            {
+                result = vkEnumerateInstanceExtensionProperties(null, &count, pProps);
+            }
+        }
+        while (result == VK_INCOMPLETE);
+
+        Assert.AreEqual(VK_SUCCESS, result);
+
+        for (int i = 0; i < (int)count; i++)
+        {
+            fixed (byte* pName = propArrays[i].extensionName)
+            {
+                var name = VulkanTestHelper.ReadNullTerminatedUtf8(pName, 256);
+                Assert.IsFalse(string.IsNullOrWhiteSpace(name));
+                Console.WriteLine($"Extension: {name}");
             }
         }
     }
@@ -55,6 +79,7 @@ public class BasicTests
     public void TestVkVersion()
     {
         var version = new VkVersion(VK_API_VERSION_1_0);
+        Assert.AreEqual(0, version.Variant);
         Assert.AreEqual(1, version.Major);
         Assert.AreEqual(0, version.Minor);
         Assert.AreEqual(0, version.Patch);

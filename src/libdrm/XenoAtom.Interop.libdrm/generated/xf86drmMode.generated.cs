@@ -532,14 +532,14 @@ namespace XenoAtom.Interop
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmModeAddFB2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int drmModeAddFB2(int fd, uint width, uint height, uint pixel_format, FixedArray4<uint> bo_handles, FixedArray4<uint> pitches, FixedArray4<uint> offsets, uint* buf_id, uint flags);
+        public static partial int drmModeAddFB2(int fd, uint width, uint height, uint pixel_format, uint* bo_handles, uint* pitches, uint* offsets, uint* buf_id, uint flags);
         
         /// <summary>
         /// ...with format modifiers
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmModeAddFB2WithModifiers")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int drmModeAddFB2WithModifiers(int fd, uint width, uint height, uint pixel_format, FixedArray4<uint> bo_handles, FixedArray4<uint> pitches, FixedArray4<uint> offsets, FixedArray4<ulong> modifier, uint* buf_id, uint flags);
+        public static partial int drmModeAddFB2WithModifiers(int fd, uint width, uint height, uint pixel_format, uint* bo_handles, uint* pitches, uint* offsets, ulong* modifier, uint* buf_id, uint flags);
         
         /// <summary>
         /// Destroies the given framebuffer.

@@ -83,7 +83,10 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
                 e => e.MapMacroToConst("DRM_CAP_.*", "int"),
                 e => e.MapMacroToConst("DRM_CLIENT_CAP_.*", "int"),
 
-                e => e.MapMacroToConst("DRM_IOCTL_.*", "uintptr_t"),
+                // Linux ioctl numbers are 32-bit unsigned ints; mapping to `unsigned int` (C# `uint`)
+                // avoids `const nuint` sign-extension on 64-bit .NET for values with bit 31 set (_IOR/_IOWR)
+                // while still implicitly zero-extending to `nuint` when passed to drmIoctl.
+                e => e.MapMacroToConst("DRM_IOCTL_.*", "unsigned int"),
 
                 e => e.MapMacroToConst("DRM_FORMAT_(?!MOD_|RESERVED).*", "unsigned int"),
                 e => e.MapMacroToConst("(I915|DRM|AFBC|AFRC)_FORMAT_MOD_.*", "unsigned long long"),
@@ -122,7 +125,12 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
                 e => e.Map<CppField>("_drmModePropertyRes::flags").Type("drm_mode_prop"),
                 e => e.Map<CppField>("_drmModeEncoder::encoder_type").Type("drm_mode_encoder"),
                 e => e.Map<CppField>("_drmModeConnector::connector_type").Type("drm_mode_connector"),
-                
+
+                // C fixed-size array parameters decay to pointers in the C ABI.
+                e => e.Map<CppParameter>("drmModeAddFB2::(bo_handles|pitches|offsets)").Type("unsigned int*"),
+                e => e.Map<CppParameter>("drmModeAddFB2WithModifiers::(bo_handles|pitches|offsets)").Type("unsigned int*"),
+                e => e.Map<CppParameter>("drmModeAddFB2WithModifiers::modifier").Type("unsigned long long*"),
+
                 e => e.MapMacroToConst("AMD_FMT_MOD_.*", "int"),
                 e => e.Map<CppFunction>("drmModeFormatModifierBlobIterNext").Type("unsigned char"),
                 e => e.Map<CppTypedef>("drmSizePtr").Discard(),
@@ -187,8 +195,8 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
 
     private void ProcessFunctionStrings(CSharpMethod csFunction)
     {
-        // We will provide manual overloads
-        if (csFunction.Name.StartsWith("drm") && csFunction.Name.Contains("Name"))
+        // We will provide manual overloads that marshal UTF-8 and free heap-allocated strings where required
+        if (csFunction.Name.StartsWith("drm") && (csFunction.Name.Contains("Name") || csFunction.Name == "drmGetFormatModifierVendor"))
         {
             csFunction.Name = $"{csFunction.Name}_";
         }

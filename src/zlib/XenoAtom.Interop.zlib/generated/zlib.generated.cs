@@ -250,7 +250,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "deflateBound_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial global::System.Runtime.InteropServices.CULong deflateBound_z(ref zlib.z_stream strm, global::System.Runtime.InteropServices.CULong sourceLen);
+        public static partial nuint deflateBound_z(ref zlib.z_stream strm, nuint sourceLen);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "deflatePending")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -258,7 +258,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "deflateUsed")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int deflateUsed(ref zlib.z_stream strm, ref int bits);
+        public static partial zlib.z_result_t deflateUsed(ref zlib.z_stream strm, ref int bits);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "deflatePrime")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -322,7 +322,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "compress_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int compress_z(byte* dest, global::System.Runtime.InteropServices.CULong* destLen, byte* source, global::System.Runtime.InteropServices.CULong sourceLen);
+        public static partial zlib.z_result_t compress_z(byte* dest, ref nuint destLen, byte* source, nuint sourceLen);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "compress2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -330,15 +330,15 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "compress2_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int compress2_z(byte* dest, global::System.Runtime.InteropServices.CULong* destLen, byte* source, global::System.Runtime.InteropServices.CULong sourceLen, int level);
+        public static partial zlib.z_result_t compress2_z(byte* dest, ref nuint destLen, byte* source, nuint sourceLen, int level);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "compressBound")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint compressBound(uint sourceLen);
+        public static partial global::System.Runtime.InteropServices.CULong compressBound(global::System.Runtime.InteropServices.CULong sourceLen);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "compressBound_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial global::System.Runtime.InteropServices.CULong compressBound_z(global::System.Runtime.InteropServices.CULong sourceLen);
+        public static partial nuint compressBound_z(nuint sourceLen);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "uncompress")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -346,7 +346,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "uncompress_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int uncompress_z(byte* dest, global::System.Runtime.InteropServices.CULong* destLen, byte* source, global::System.Runtime.InteropServices.CULong sourceLen);
+        public static partial zlib.z_result_t uncompress_z(byte* dest, ref nuint destLen, byte* source, nuint sourceLen);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "uncompress2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -354,27 +354,27 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "uncompress2_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int uncompress2_z(byte* dest, global::System.Runtime.InteropServices.CULong* destLen, byte* source, global::System.Runtime.InteropServices.CULong* sourceLen);
+        public static partial zlib.z_result_t uncompress2_z(byte* dest, ref nuint destLen, byte* source, ref nuint sourceLen);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "adler32")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint adler32(uint adler, byte* buf, uint len);
+        public static partial global::System.Runtime.InteropServices.CULong adler32(global::System.Runtime.InteropServices.CULong adler, byte* buf, uint len);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "adler32_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint adler32_z(uint adler, byte* buf, global::System.Runtime.InteropServices.CULong len);
+        public static partial global::System.Runtime.InteropServices.CULong adler32_z(global::System.Runtime.InteropServices.CULong adler, byte* buf, nuint len);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "crc32")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint crc32(uint crc, byte* buf, uint len);
+        public static partial global::System.Runtime.InteropServices.CULong crc32(global::System.Runtime.InteropServices.CULong crc, byte* buf, uint len);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "crc32_z")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint crc32_z(uint crc, byte* buf, global::System.Runtime.InteropServices.CULong len);
+        public static partial global::System.Runtime.InteropServices.CULong crc32_z(global::System.Runtime.InteropServices.CULong crc, byte* buf, nuint len);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "crc32_combine_op")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint crc32_combine_op(uint crc1, uint crc2, uint op);
+        public static partial global::System.Runtime.InteropServices.CULong crc32_combine_op(global::System.Runtime.InteropServices.CULong crc1, global::System.Runtime.InteropServices.CULong crc2, global::System.Runtime.InteropServices.CULong op);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "deflateInit_")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -418,14 +418,14 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "adler32_combine")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint adler32_combine(uint arg0, uint arg1, int arg2);
+        public static partial global::System.Runtime.InteropServices.CULong adler32_combine(global::System.Runtime.InteropServices.CULong arg0, global::System.Runtime.InteropServices.CULong arg1, global::System.Runtime.InteropServices.CLong arg2);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "crc32_combine")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint crc32_combine(uint arg0, uint arg1, int arg2);
+        public static partial global::System.Runtime.InteropServices.CULong crc32_combine(global::System.Runtime.InteropServices.CULong arg0, global::System.Runtime.InteropServices.CULong arg1, global::System.Runtime.InteropServices.CLong arg2);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "crc32_combine_gen")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial uint crc32_combine_gen(int arg0);
+        public static partial global::System.Runtime.InteropServices.CULong crc32_combine_gen(global::System.Runtime.InteropServices.CLong arg0);
     }
 }

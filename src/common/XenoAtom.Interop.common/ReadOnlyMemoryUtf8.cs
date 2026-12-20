@@ -12,10 +12,30 @@ namespace XenoAtom.Interop;
 /// <summary>
 /// Represents a null terminated read-only span of UTF-8 encoded text.
 /// </summary>
-/// <param name="span">The span of UTF-8 bytes.</param>
 /// <remarks>This class should be used only with UTF-8 string literals.</remarks>
-public readonly unsafe struct ReadOnlyMemoryUtf8(byte* buffer, int length) : IEquatable<ReadOnlyMemoryUtf8>
+public readonly unsafe struct ReadOnlyMemoryUtf8 : IEquatable<ReadOnlyMemoryUtf8>
 {
+    /// <summary>
+    /// Initializes a new instance of <see cref="ReadOnlyMemoryUtf8"/> with a pointer and byte length.
+    /// </summary>
+    /// <param name="buffer">A pointer to UTF-8 encoded bytes, or <see langword="null"/> when <paramref name="length"/> is 0.</param>
+    /// <param name="length">The number of bytes in <paramref name="buffer"/>.</param>
+    public ReadOnlyMemoryUtf8(byte* buffer, int length)
+    {
+        if (length < 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(length));
+        }
+
+        if (buffer == null && length != 0)
+        {
+            throw new ArgumentNullException(nameof(buffer));
+        }
+
+        Buffer = buffer;
+        Length = length;
+    }
+
     /// <summary>
     /// Initializes a new instance of <see cref="ReadOnlyMemoryUtf8"/> with a null-terminated UTF-8 string.
     /// </summary>
@@ -29,12 +49,12 @@ public readonly unsafe struct ReadOnlyMemoryUtf8(byte* buffer, int length) : IEq
     /// <summary>
     /// Gets the pointer to the buffer.
     /// </summary>
-    public readonly byte* Buffer = buffer;
+    public readonly byte* Buffer;
 
     /// <summary>
     /// Gets the number of bytes in the current <see cref="ReadOnlySpanUtf8"/>.
     /// </summary>
-    public readonly int Length = length;
+    public readonly int Length;
 
     /// <summary>
     /// Gets the <see cref="ReadOnlySpanUtf8"/> as a span of bytes.

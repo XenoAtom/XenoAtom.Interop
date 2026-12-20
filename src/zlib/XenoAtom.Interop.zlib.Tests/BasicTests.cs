@@ -1,7 +1,9 @@
+// Copyright (c) Alexandre Mutel. All rights reserved.
+// Licensed under the BSD-Clause 2 license.
+// See license.txt file in the project root for full license information.
+
 using System.IO.Compression;
-using System.Reflection.Emit;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace XenoAtom.Interop.Tests;
 
@@ -26,9 +28,10 @@ public class BasicTests
     {
         var data = Encoding.UTF8.GetBytes("Hello, World!");
         var compressedMem = new MemoryStream();
-        var zStream = new GZipStream(compressedMem, CompressionLevel.Optimal, true);
-        zStream.Write(data, 0, data.Length);
-        zStream.Close();
+        using (var zStream = new GZipStream(compressedMem, CompressionLevel.Optimal, true))
+        {
+            zStream.Write(data, 0, data.Length);
+        }
         var compressedData = compressedMem.ToArray();
 
         var output = new byte[32];
@@ -41,39 +44,41 @@ public class BasicTests
             var ret = inflateInit2(ref strm, 16 + MAX_WBITS);
             Assert.AreEqual(Z_OK, ret);
 
-            strm.avail_in = (uint)compressedMem.Length;
-            strm.next_in = compressed_data;
+            try
+            {
+                strm.avail_in = (uint)compressedData.Length;
+                strm.next_in = compressed_data;
 
-            /* Set output buffer parameters */
-            strm.avail_out = (uint)output.Length ;
-            strm.next_out = decompressed_data;
+                /* Set output buffer parameters */
+                strm.avail_out = (uint)output.Length;
+                strm.next_out = decompressed_data;
 
-            /* Inflate the data */
-            ret = inflate(ref strm, Z_FINISH);
-            Assert.AreEqual(Z_STREAM_END, ret);
+                /* Inflate the data */
+                ret = inflate(ref strm, Z_FINISH);
+                Assert.AreEqual(Z_STREAM_END, ret);
 
-            decompressedSize = output.Length - (int)strm.avail_out;
-
-            inflateEnd(ref strm);
+                decompressedSize = output.Length - (int)strm.avail_out;
+            }
+            finally
+            {
+                Assert.AreEqual(Z_OK, inflateEnd(ref strm));
+            }
         }
 
         Assert.AreEqual(data.Length, decompressedSize);
         Assert.AreEqual("Hello, World!", Encoding.UTF8.GetString(output, 0, decompressedSize));
     }
 
-
     [TestMethod]
     public void TestCompressUncompress()
     {
         var data = Encoding.UTF8.GetBytes("Hello, World!");
         var compressedData = new byte[32];
-        uint compressedSize;
-        var ret = compress(compressedData, out compressedSize, data);
+        var ret = compress(compressedData, out var compressedSize, data);
         Assert.AreEqual(Z_OK, ret);
 
         var decompressedData = new byte[32];
-        uint decompressedSize;
-        ret = uncompress(decompressedData, out decompressedSize, compressedData);
+        ret = uncompress(decompressedData, out var decompressedSize, compressedData.AsSpan(0, (int)compressedSize));
         Assert.AreEqual(Z_OK, ret);
 
         Assert.AreEqual((uint)data.Length, decompressedSize);
@@ -85,14 +90,11 @@ public class BasicTests
     {
         var data = Encoding.UTF8.GetBytes("Hello, World!");
         var compressedData = new byte[32];
-        uint compressedSize;
-        var ret = compress2(compressedData, out compressedSize, data, Z_BEST_COMPRESSION);
+        var ret = compress2(compressedData, out var compressedSize, data, Z_BEST_COMPRESSION);
         Assert.AreEqual(Z_OK, ret);
 
         var decompressedData = new byte[32];
-        uint decompressedSize;
-        uint sourceBytesConsumed;
-        ret = uncompress2(decompressedData, out decompressedSize, compressedData, out sourceBytesConsumed);
+        ret = uncompress2(decompressedData, out var decompressedSize, compressedData, out var sourceBytesConsumed);
         Assert.AreEqual(Z_OK, ret);
 
         Assert.AreEqual(sourceBytesConsumed, compressedSize);

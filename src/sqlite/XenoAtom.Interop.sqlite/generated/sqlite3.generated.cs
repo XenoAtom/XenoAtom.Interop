@@ -5907,7 +5907,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_errmsg16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_errmsg16(sqlite.sqlite3 arg0);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_errstr")]
@@ -6928,7 +6928,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_name16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_column_name16(sqlite.sqlite3_stmt arg0, int N);
         
         /// <summary>
@@ -7030,7 +7030,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_database_name16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_column_database_name16(sqlite.sqlite3_stmt arg0, int arg1);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_table_name")]
@@ -7048,7 +7048,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_table_name16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_column_table_name16(sqlite.sqlite3_stmt arg0, int arg1);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_origin_name")]
@@ -7066,7 +7066,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_origin_name16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_column_origin_name16(sqlite.sqlite3_stmt arg0, int arg1);
         
         /// <summary>
@@ -7144,7 +7144,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_decltype16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_column_decltype16(sqlite.sqlite3_stmt arg0, int arg1);
         
         /// <summary>
@@ -7477,7 +7477,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_text16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_column_text16(sqlite.sqlite3_stmt arg0, int iCol);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_column_value")]
@@ -8031,7 +8031,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_value_text16")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16CustomMarshaller))]
         public static partial string sqlite3_value_text16(sqlite.sqlite3_value arg0);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_value_text16le")]
@@ -8040,7 +8040,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_value_text16le")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16LeCustomMarshaller))]
         public static partial string sqlite3_value_text16le(sqlite.sqlite3_value arg0);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_value_text16be")]
@@ -8049,7 +8049,7 @@ namespace XenoAtom.Interop
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_value_text16be")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.LPWStr)]
+        [return:global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf16BeCustomMarshaller))]
         public static partial string sqlite3_value_text16be(sqlite.sqlite3_value arg0);
         
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_value_bytes")]

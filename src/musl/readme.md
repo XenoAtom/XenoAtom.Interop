@@ -47,7 +47,7 @@ Other OS might require a different setup.
 The following API were automatically generated from the C/C++ code:
 
 - cachectl.h: `_flush_cache`, `cachectl`, [`cacheflush`](https://man7.org/linux/man-pages/man2/cacheflush.2.html)
-- epoll.h: [`epoll_create`](https://man7.org/linux/man-pages/man2/epoll_create.2.html), [`epoll_create1`](https://man7.org/linux/man-pages/man2/epoll_create.2.html), [`epoll_ctl`](https://man7.org/linux/man-pages/man2/epoll_ctl.2.html), `epoll_pwait`, [`epoll_wait`](https://man7.org/linux/man-pages/man2/epoll_wait.2.html)
+- epoll.h: [`epoll_create`](https://man7.org/linux/man-pages/man2/epoll_create.2.html), [`epoll_create1`](https://man7.org/linux/man-pages/man2/epoll_create.2.html), [`epoll_ctl`](https://man7.org/linux/man-pages/man2/epoll_ctl.2.html), [`epoll_ctl`](https://man7.org/linux/man-pages/man2/epoll_ctl.2.html), `epoll_pwait`, `epoll_pwait`, [`epoll_wait`](https://man7.org/linux/man-pages/man2/epoll_wait.2.html), [`epoll_wait`](https://man7.org/linux/man-pages/man2/epoll_wait.2.html)
 - errno.h: `__errno_location`
 - eventfd.h: [`eventfd`](https://man7.org/linux/man-pages/man2/eventfd.2.html), `eventfd_read`, `eventfd_write`
 - fanotify.h: [`fanotify_init`](https://man7.org/linux/man-pages/man2/fanotify_init.2.html), [`fanotify_mark`](https://man7.org/linux/man-pages/man2/fanotify_mark.2.html)

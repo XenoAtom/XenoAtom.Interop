@@ -29,6 +29,13 @@ static unsafe partial class musl
     /// <summary>
     /// Open and possibly create a file
     /// </summary>
+    [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "open")]
+    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+    public static partial int open([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> pathname, int flags, mode_t mode);
+
+    /// <summary>
+    /// Open and possibly create a file
+    /// </summary>
     [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "openat")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
     public static partial int openat(int dirfd, byte* pathname, int how, mode_t mode);

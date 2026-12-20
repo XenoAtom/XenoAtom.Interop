@@ -194,14 +194,16 @@ internal partial class SqliteGenerator(LibDescriptor descriptor) : GeneratorBase
             }
             else if (csMethod.Name.Contains("16") && returnElementType is CppPrimitiveType { Kind: CppPrimitiveKind.Void })
             {
+                var marshallerType = csMethod.Name.EndsWith("16be", StringComparison.Ordinal)
+                    ? "typeof(Utf16BeCustomMarshaller)"
+                    : csMethod.Name.EndsWith("16le", StringComparison.Ordinal)
+                        ? "typeof(Utf16LeCustomMarshaller)"
+                        : "typeof(Utf16CustomMarshaller)";
                 newManagedMethod ??= csMethod.Clone();
                 csMethod.Name = $"{csMethod.Name}_";
                 newManagedMethod.ReturnType = new CSharpTypeWithAttributes(CSharpPrimitiveType.String())
                 {
-                    Attributes = { new CSharpMarshalAsAttribute(UnmanagedType.LPWStr)
-                    {
-                        Scope = CSharpAttributeScope.Return
-                    }},
+                    Attributes = { new CSharpMarshalUsingAttribute(marshallerType) { Scope = CSharpAttributeScope.Return } },
                 };
             }
         }

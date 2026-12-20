@@ -38,8 +38,8 @@ public static unsafe partial class libkmod
                 }
 
                 {
-                    if (NativeLibrary.TryLoad(LibraryNameUnix, typeof(libkmod).Assembly, DefaultDllImportSearchPath, out ptr))
-
+                    if (NativeLibrary.TryLoad(LibraryNameUnix, typeof(libkmod).Assembly, DefaultDllImportSearchPath, out ptr) ||
+                        NativeLibrary.TryLoad(LibraryNameUnixAlternative, typeof(libkmod).Assembly, DefaultDllImportSearchPath, out ptr))
                     {
                         return ptr;
                     }
@@ -53,4 +53,5 @@ public static unsafe partial class libkmod
 
     private const string LibraryName = "libkmod";
     private const string LibraryNameUnix = "libkmod.so.2";
+    private const string LibraryNameUnixAlternative = "libkmod.so";
 }

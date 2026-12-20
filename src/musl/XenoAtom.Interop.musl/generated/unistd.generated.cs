@@ -119,19 +119,311 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int SEEK_HOLE = 4;
         
+        public const int _SC_ARG_MAX = 0;
+        
+        public const int _SC_CHILD_MAX = 1;
+        
+        public const int _SC_CLK_TCK = 2;
+        
+        public const int _SC_NGROUPS_MAX = 3;
+        
+        public const int _SC_OPEN_MAX = 4;
+        
+        public const int _SC_STREAM_MAX = 5;
+        
+        public const int _SC_TZNAME_MAX = 6;
+        
+        public const int _SC_JOB_CONTROL = 7;
+        
+        public const int _SC_SAVED_IDS = 8;
+        
+        public const int _SC_REALTIME_SIGNALS = 9;
+        
+        public const int _SC_PRIORITY_SCHEDULING = 10;
+        
+        public const int _SC_TIMERS = 11;
+        
+        public const int _SC_ASYNCHRONOUS_IO = 12;
+        
+        public const int _SC_PRIORITIZED_IO = 13;
+        
+        public const int _SC_SYNCHRONIZED_IO = 14;
+        
+        public const int _SC_FSYNC = 15;
+        
+        public const int _SC_MAPPED_FILES = 16;
+        
+        public const int _SC_MEMLOCK = 17;
+        
+        public const int _SC_MEMLOCK_RANGE = 18;
+        
+        public const int _SC_MEMORY_PROTECTION = 19;
+        
+        public const int _SC_MESSAGE_PASSING = 20;
+        
+        public const int _SC_SEMAPHORES = 21;
+        
+        public const int _SC_SHARED_MEMORY_OBJECTS = 22;
+        
+        public const int _SC_AIO_LISTIO_MAX = 23;
+        
+        public const int _SC_AIO_MAX = 24;
+        
+        public const int _SC_AIO_PRIO_DELTA_MAX = 25;
+        
+        public const int _SC_DELAYTIMER_MAX = 26;
+        
+        public const int _SC_MQ_OPEN_MAX = 27;
+        
+        public const int _SC_MQ_PRIO_MAX = 28;
+        
+        public const int _SC_VERSION = 29;
+        
+        public const int _SC_PAGE_SIZE = 30;
+        
+        /// <summary>
+        /// !!
+        /// </summary>
+        public const int _SC_PAGESIZE = 30;
+        
+        public const int _SC_RTSIG_MAX = 31;
+        
+        public const int _SC_SEM_NSEMS_MAX = 32;
+        
+        public const int _SC_SEM_VALUE_MAX = 33;
+        
+        public const int _SC_SIGQUEUE_MAX = 34;
+        
+        public const int _SC_TIMER_MAX = 35;
+        
+        public const int _SC_BC_BASE_MAX = 36;
+        
+        public const int _SC_BC_DIM_MAX = 37;
+        
+        public const int _SC_BC_SCALE_MAX = 38;
+        
+        public const int _SC_BC_STRING_MAX = 39;
+        
+        public const int _SC_COLL_WEIGHTS_MAX = 40;
+        
+        public const int _SC_EXPR_NEST_MAX = 42;
+        
+        public const int _SC_LINE_MAX = 43;
+        
+        public const int _SC_RE_DUP_MAX = 44;
+        
+        public const int _SC_2_VERSION = 46;
+        
+        public const int _SC_2_C_BIND = 47;
+        
+        public const int _SC_2_C_DEV = 48;
+        
+        public const int _SC_2_FORT_DEV = 49;
+        
+        public const int _SC_2_FORT_RUN = 50;
+        
+        public const int _SC_2_SW_DEV = 51;
+        
+        public const int _SC_2_LOCALEDEF = 52;
+        
+        /// <summary>
+        /// !!
+        /// </summary>
+        public const int _SC_UIO_MAXIOV = 60;
+        
+        public const int _SC_IOV_MAX = 60;
+        
+        public const int _SC_THREADS = 67;
+        
+        public const int _SC_THREAD_SAFE_FUNCTIONS = 68;
+        
+        public const int _SC_GETGR_R_SIZE_MAX = 69;
+        
+        public const int _SC_GETPW_R_SIZE_MAX = 70;
+        
+        public const int _SC_LOGIN_NAME_MAX = 71;
+        
+        public const int _SC_TTY_NAME_MAX = 72;
+        
+        public const int _SC_THREAD_DESTRUCTOR_ITERATIONS = 73;
+        
+        public const int _SC_THREAD_KEYS_MAX = 74;
+        
+        public const int _SC_THREAD_STACK_MIN = 75;
+        
+        public const int _SC_THREAD_THREADS_MAX = 76;
+        
+        public const int _SC_THREAD_ATTR_STACKADDR = 77;
+        
+        public const int _SC_THREAD_ATTR_STACKSIZE = 78;
+        
+        public const int _SC_THREAD_PRIORITY_SCHEDULING = 79;
+        
+        public const int _SC_THREAD_PRIO_INHERIT = 80;
+        
+        public const int _SC_THREAD_PRIO_PROTECT = 81;
+        
+        public const int _SC_THREAD_PROCESS_SHARED = 82;
+        
+        public const int _SC_NPROCESSORS_CONF = 83;
+        
+        public const int _SC_NPROCESSORS_ONLN = 84;
+        
+        public const int _SC_PHYS_PAGES = 85;
+        
+        public const int _SC_AVPHYS_PAGES = 86;
+        
+        public const int _SC_ATEXIT_MAX = 87;
+        
+        public const int _SC_PASS_MAX = 88;
+        
+        public const int _SC_XOPEN_VERSION = 89;
+        
+        public const int _SC_XOPEN_XCU_VERSION = 90;
+        
+        public const int _SC_XOPEN_UNIX = 91;
+        
+        public const int _SC_XOPEN_CRYPT = 92;
+        
+        public const int _SC_XOPEN_ENH_I18N = 93;
+        
+        public const int _SC_XOPEN_SHM = 94;
+        
+        public const int _SC_2_CHAR_TERM = 95;
+        
+        public const int _SC_2_UPE = 97;
+        
+        public const int _SC_XOPEN_XPG2 = 98;
+        
+        public const int _SC_XOPEN_XPG3 = 99;
+        
+        public const int _SC_XOPEN_XPG4 = 100;
+        
+        public const int _SC_NZERO = 109;
+        
+        public const int _SC_XBS5_ILP32_OFF32 = 125;
+        
+        public const int _SC_XBS5_ILP32_OFFBIG = 126;
+        
+        public const int _SC_XBS5_LP64_OFF64 = 127;
+        
+        public const int _SC_XBS5_LPBIG_OFFBIG = 128;
+        
+        public const int _SC_XOPEN_LEGACY = 129;
+        
+        public const int _SC_XOPEN_REALTIME = 130;
+        
+        public const int _SC_XOPEN_REALTIME_THREADS = 131;
+        
+        public const int _SC_ADVISORY_INFO = 132;
+        
+        public const int _SC_BARRIERS = 133;
+        
+        public const int _SC_CLOCK_SELECTION = 137;
+        
+        public const int _SC_CPUTIME = 138;
+        
+        public const int _SC_THREAD_CPUTIME = 139;
+        
+        public const int _SC_MONOTONIC_CLOCK = 149;
+        
+        public const int _SC_READER_WRITER_LOCKS = 153;
+        
+        public const int _SC_SPIN_LOCKS = 154;
+        
+        public const int _SC_REGEXP = 155;
+        
+        public const int _SC_SHELL = 157;
+        
+        public const int _SC_SPAWN = 159;
+        
+        public const int _SC_SPORADIC_SERVER = 160;
+        
+        public const int _SC_THREAD_SPORADIC_SERVER = 161;
+        
+        public const int _SC_TIMEOUTS = 164;
+        
+        public const int _SC_TYPED_MEMORY_OBJECTS = 165;
+        
+        public const int _SC_2_PBS = 168;
+        
+        public const int _SC_2_PBS_ACCOUNTING = 169;
+        
+        public const int _SC_2_PBS_LOCATE = 170;
+        
+        public const int _SC_2_PBS_MESSAGE = 171;
+        
+        public const int _SC_2_PBS_TRACK = 172;
+        
+        public const int _SC_SYMLOOP_MAX = 173;
+        
+        public const int _SC_STREAMS = 174;
+        
+        public const int _SC_2_PBS_CHECKPOINT = 175;
+        
+        public const int _SC_V6_ILP32_OFF32 = 176;
+        
+        public const int _SC_V6_ILP32_OFFBIG = 177;
+        
+        public const int _SC_V6_LP64_OFF64 = 178;
+        
+        public const int _SC_V6_LPBIG_OFFBIG = 179;
+        
+        public const int _SC_HOST_NAME_MAX = 180;
+        
+        public const int _SC_TRACE = 181;
+        
+        public const int _SC_TRACE_EVENT_FILTER = 182;
+        
+        public const int _SC_TRACE_INHERIT = 183;
+        
+        public const int _SC_TRACE_LOG = 184;
+        
+        public const int _SC_IPV6 = 235;
+        
+        public const int _SC_RAW_SOCKETS = 236;
+        
+        public const int _SC_V7_ILP32_OFF32 = 237;
+        
+        public const int _SC_V7_ILP32_OFFBIG = 238;
+        
+        public const int _SC_V7_LP64_OFF64 = 239;
+        
+        public const int _SC_V7_LPBIG_OFFBIG = 240;
+        
+        public const int _SC_SS_REPL_MAX = 241;
+        
+        public const int _SC_TRACE_EVENT_NAME_MAX = 242;
+        
+        public const int _SC_TRACE_NAME_MAX = 243;
+        
+        public const int _SC_TRACE_SYS_MAX = 244;
+        
+        public const int _SC_TRACE_USER_EVENT_MAX = 245;
+        
+        public const int _SC_XOPEN_STREAMS = 246;
+        
+        public const int _SC_THREAD_ROBUST_PRIO_INHERIT = 247;
+        
+        public const int _SC_THREAD_ROBUST_PRIO_PROTECT = 248;
+        
+        public const int _SC_MINSIGSTKSZ = 249;
+        
+        public const int _SC_SIGSTKSZ = 250;
+        
         /// <summary>
         /// Create pipe
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "pipe")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int pipe(FixedArray2<int> pipefd);
+        public static partial int pipe(ref FixedArray2<int> pipefd);
         
         /// <summary>
         /// Create pipe
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "pipe2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int pipe2(FixedArray2<int> arg0, int arg1);
+        public static partial int pipe2(ref FixedArray2<int> arg0, int arg1);
         
         /// <summary>
         /// Close a file descriptor

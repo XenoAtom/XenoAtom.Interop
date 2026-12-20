@@ -903,6 +903,10 @@ namespace XenoAtom.Interop
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkExecutionGraphPipelineCreateInfoAMDX> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
             {
                 uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
+                if (pPipelines.Length != (int)__createInfoCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pPipelines' ({pPipelines.Length}) must match the expected count ({__createInfoCount_local}).", nameof(pPipelines));
+                }
                 fixed (vulkan.VkExecutionGraphPipelineCreateInfoAMDX* __pCreateInfos_local = pCreateInfos)
                 fixed (vulkan.VkPipeline* __pPipelines_local = pPipelines)
                 return this.Invoke(device, pipelineCache, __createInfoCount_local, __pCreateInfos_local, pAllocator, __pPipelines_local);

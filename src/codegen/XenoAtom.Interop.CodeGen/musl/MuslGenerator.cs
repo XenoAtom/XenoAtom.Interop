@@ -181,6 +181,8 @@ internal partial class MuslGenerator : GeneratorBase
                     e => e.MapMacroToConst("E[A-Z]+", "int"),
                     // sysexits.h
                     e => e.MapMacroToConst("EX_.*", "int"),
+                    // sys/epoll.h
+                    e => e.MapMacroToConst("EPOLL_.*", "int"),
                     // sys/eventfd.h
                     e => e.MapMacroToConst("EFD_.*", "int"),
                     // sys/fanotify.h
@@ -188,6 +190,7 @@ internal partial class MuslGenerator : GeneratorBase
                     // fcntl.h
                     e => e.MapMacroToConst("O_.*", "int"),
                     e => e.MapMacroToConst("F_.*", "int"),
+                    e => e.MapMacroToConst("FD_CLOEXEC", "int"),
                     e => e.MapMacroToConst("AT_.*", "int"),
                     e => e.MapMacroToConst("POSIX_FADV_.*", "int"),
                     e => e.MapMacroToConst("SEEK_.*", "int"),
@@ -204,6 +207,17 @@ internal partial class MuslGenerator : GeneratorBase
                     e => e.MapMacroToConst("L_.*", "int"),
                     // sys/inotify.h
                     e => e.MapMacroToConst("IN_.*", "int"),
+                    // Remove C99 flexible array member `char name[]` so sizeof(inotify_event) == 16 matches native ABI.
+                    // Accessor is provided in sys/inotify.extensions.cs.
+                    e => e.Map<CppClass>("inotify_event").CppAction((converter, element) =>
+                    {
+                        var cppClass = (CppClass)element;
+                        var flexField = cppClass.Fields.FirstOrDefault(f => f.Name == "name");
+                        if (flexField != null)
+                        {
+                            cppClass.Fields.Remove(flexField);
+                        }
+                    }),
                     // sys/ipc.h
                     e => e.MapMacroToConst("IPC_PRIVATE", "int", overrideValue: "0"),
                     e => e.MapMacroToConst("IPC_(?!PRIVATE).*", "int"),
@@ -281,6 +295,25 @@ internal partial class MuslGenerator : GeneratorBase
                     // signal.h
                     e => e.Map<CppClass>("sigaction").Name("sigaction_t"),
                     e => e.Map<CppClass>("sigaltstack").Name("sigaltstack_t"),
+                    // CppAst misparses `void (*fn(int, void (*)(int)))(int)` by merging the return function pointer's parameter.
+                    e => e.Map<CppFunction>("(signal|bsd_signal|sigset)").CSharpAction((converter, element) =>
+                    {
+                        var csMethod = (CSharpMethod)element;
+                        var handlerType = new CSharpFunctionPointer(CSharpPrimitiveType.Void())
+                        {
+                            IsUnmanaged = true,
+                            UnmanagedCallingConvention = { "Cdecl" },
+                            Parameters = { new CSharpParameter { ParameterType = CSharpPrimitiveType.Int() } },
+                        };
+                        csMethod.ReturnType = handlerType;
+                        csMethod.Parameters.Clear();
+                        csMethod.Parameters.Add(new CSharpParameter("signum") { ParameterType = CSharpPrimitiveType.Int() });
+                        csMethod.Parameters.Add(new CSharpParameter("handler") { ParameterType = handlerType });
+                    }),
+                    e => e.MapMacroToConst("SIG_(BLOCK|UNBLOCK|SETMASK)", "int"),
+                    e => e.MapMacroToConst("SIGEV_.*", "int"),
+                    e => e.MapMacroToConst("SA_.*", "int"),
+                    e => e.MapMacroToConst("SIG(HUP|INT|QUIT|ILL|TRAP|ABRT|IOT|BUS|FPE|KILL|USR1|SEGV|USR2|PIPE|ALRM|TERM|STKFLT|CHLD|CONT|STOP|TSTP|TTIN|TTOU|URG|XCPU|XFSZ|VTALRM|PROF|WINCH|IO|POLL|PWR|SYS|UNUSED|STKSZ)", "int"),
                     // sys/signalfd.h
                     e => e.MapMacroToConst("SFD_.*", "int"),
                     // sys/socket.h
@@ -328,8 +361,12 @@ internal partial class MuslGenerator : GeneratorBase
                     e => e.Map<CppClass>("__va_list_tag").Discard(), // discard __va_list_tag
                     // termios.h
                     e => e.MapMacroToConst("NCCS", "int"),
-                    // sys/time.h
+                    // sys/time.h & time.h
                     e => e.MapMacroToConst("ITIMER_.*", "int"),
+                    e => e.MapMacroToConst("CLOCK_.*", "int"),
+                    e => e.MapMacroToConst("TIMER_ABSTIME", "int"),
+                    // unistd.h
+                    e => e.MapMacroToConst("_SC_.*", "int"),
                     // sys/timerfd.h
                     e => e.MapMacroToConst("TFD_.*", "int"),
                     // sys/timex.h
@@ -369,12 +406,63 @@ internal partial class MuslGenerator : GeneratorBase
                 },
             };
 
+            // Keep X86_64 target CPU so Clang treats `char` consistently (aarch64 defaults to unsigned char,
+            // which causes CppAst.CodeGen to fail mapping `char` fields/parameters). Arch-specific ABI
+            // differences (e.g. packed epoll_event on x86_64) are handled explicitly below.
             csOptions.TargetCpu = CppTargetCpu.X86_64;
+            if (arch == "x86_64")
+            {
+                // On x86_64 Linux/musl, struct epoll_event is __attribute__((__packed__)) (size 12, data at offset 4).
+                // On aarch64, it is naturally aligned (size 16, data at offset 8).
+                csOptions.MappingRules.Add(e => e.Map<CppClass>("epoll_event").CSharpAction((converter, element) =>
+                {
+                    var csStruct = (CSharpStruct)element;
+                    csStruct.Attributes.Add(new CSharpStructLayoutAttribute(System.Runtime.InteropServices.LayoutKind.Sequential) { Pack = 1 });
+                }));
+            }
             if (arch == "aarch64")
             {
                 csOptions.MappingRules.Add(e => e.Map<CppField>("fpregset_t::vregs").Type("__u128", arraySize: 32));
                 csOptions.MappingRules.Add(e => e.Map<CppField>("fpsimd_context::vregs").Type("__u128", arraySize: 32));
                 csOptions.MappingRules.Add(e => e.Map<CppField>("user_fpsimd_struct::vregs").Type("__u128", arraySize: 32));
+                // On aarch64, `long double __reserved[256]` is 16-byte aligned and 4096 bytes long (16 * 256).
+                // C# UInt128 / double only have 8-byte alignment, so add explicit 8-byte padding in sigcontext, ucontext, and fpregset_t.
+                csOptions.MappingRules.Add(e => e.Map<CppField>("sigcontext::__reserved").Type("unsigned char", arraySize: 4096));
+                csOptions.MappingRules.Add(e => e.Map<CppClass>("sigcontext").CSharpAction((converter, element) =>
+                {
+                    var csStruct = (CSharpStruct)element;
+                    var reserved = csStruct.Members.OfType<CSharpField>().FirstOrDefault(f => f.Name == "__reserved");
+                    if (reserved != null)
+                    {
+                        csStruct.Members.Insert(csStruct.Members.IndexOf(reserved), new CSharpField("__pad")
+                        {
+                            FieldType = CSharpPrimitiveType.ULong(),
+                            Visibility = CSharpVisibility.Public,
+                        });
+                    }
+                }));
+                csOptions.MappingRules.Add(e => e.Map<CppClass>("(__ucontext|ucontext)").CSharpAction((converter, element) =>
+                {
+                    var csStruct = (CSharpStruct)element;
+                    var mctx = csStruct.Members.OfType<CSharpField>().FirstOrDefault(f => f.Name == "uc_mcontext");
+                    if (mctx != null)
+                    {
+                        csStruct.Members.Insert(csStruct.Members.IndexOf(mctx), new CSharpField("__pad")
+                        {
+                            FieldType = CSharpPrimitiveType.ULong(),
+                            Visibility = CSharpVisibility.Public,
+                        });
+                    }
+                }));
+                csOptions.MappingRules.Add(e => e.Map<CppClass>("fpregset_t").CSharpAction((converter, element) =>
+                {
+                    var csStruct = (CSharpStruct)element;
+                    csStruct.Members.Add(new CSharpField("__pad")
+                    {
+                        FieldType = CSharpPrimitiveType.ULong(),
+                        Visibility = CSharpVisibility.Public,
+                    });
+                }));
             }
 
             var files = new List<string>()
@@ -547,6 +635,20 @@ internal partial class MuslGenerator : GeneratorBase
                 {
                     ((CSharpClass)function.Parent!).Members.Remove(function);
                     continue;
+                }
+
+                // In C ABI, function parameters declared with fixed-size array syntax (e.g., int pipefd[2], const struct timespec times[2])
+                // decay to pointers. Unsized arrays (Size == 0, e.g. argv[], list[]) are already mapped to CSharpPointerType by CppAst.CodeGen;
+                // only wrap fixed-size FixedArray#<T> value parameters in ref/in.
+                foreach (var param in function.Parameters)
+                {
+                    if (param.CppElement is CppParameter { Type: CppArrayType { Size: > 0 } arrayType } &&
+                        param.ParameterType is not null &&
+                        param.ParameterType is not CSharpRefType and not CSharpPointerType)
+                    {
+                        var isConst = arrayType.ElementType is CppQualifiedType { Qualifier: CppTypeQualifier.Const };
+                        param.ParameterType = new CSharpRefType(isConst ? CSharpRefKind.In : CSharpRefKind.Ref, param.ParameterType);
+                    }
                 }
 
                 ProcessConstStringArguments(function);
@@ -1109,7 +1211,7 @@ internal partial class MuslGenerator : GeneratorBase
 
                 if (allToElements.TryGetValue(fromName, out var toElement))
                 {
-                    if (!CSharpElementComparer.Compare(fromElement, toElement))
+                    if (!AreArchElementsEqual(fromElement, toElement))
                     {
                         AddArchElement(archElements, archToName, toElement);
                         equal = false;
@@ -1168,6 +1270,59 @@ internal partial class MuslGenerator : GeneratorBase
                     elementsInArch.Add(toElement);
                 }
             }
+        }
+    }
+
+    private static bool AreArchElementsEqual(CSharpElement fromElement, CSharpElement toElement)
+    {
+        if (!CSharpElementComparer.Compare(fromElement, toElement))
+        {
+            return false;
+        }
+
+        // CSharpElementComparer does not compare StructLayout.Pack attributes on structs or
+        // methods referencing structs whose packing differs across architectures (e.g. epoll_event).
+        if (fromElement is CSharpStruct fromStruct && toElement is CSharpStruct toStruct)
+        {
+            return GetStructPack(fromStruct) == GetStructPack(toStruct);
+        }
+
+        if (fromElement is CSharpMethod fromMethod && toElement is CSharpMethod toMethod)
+        {
+            if (fromMethod.Parameters.Count != toMethod.Parameters.Count)
+            {
+                return false;
+            }
+
+            for (int i = 0; i < fromMethod.Parameters.Count; i++)
+            {
+                var fromParamStruct = UnwrapStruct(fromMethod.Parameters[i].ParameterType);
+                var toParamStruct = UnwrapStruct(toMethod.Parameters[i].ParameterType);
+                if (fromParamStruct != null && toParamStruct != null && GetStructPack(fromParamStruct) != GetStructPack(toParamStruct))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+
+        static int? GetStructPack(CSharpStruct csStruct)
+        {
+            return csStruct.Attributes.OfType<CSharpStructLayoutAttribute>().FirstOrDefault()?.Pack;
+        }
+
+        static CSharpStruct? UnwrapStruct(CSharpType? type)
+        {
+            while (type != null)
+            {
+                if (type is CSharpStruct csStruct) return csStruct;
+                if (type is CSharpRefType refType) type = refType.ElementType;
+                else if (type is CSharpPointerType ptrType) type = ptrType.ElementType;
+                else if (type is CSharpTypeWithAttributes attrType) type = attrType.ElementType;
+                else break;
+            }
+            return null;
         }
     }
 

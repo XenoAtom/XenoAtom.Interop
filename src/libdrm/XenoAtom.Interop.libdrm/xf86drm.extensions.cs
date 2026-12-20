@@ -16,39 +16,47 @@ namespace XenoAtom.Interop;
 [SuppressMessage("ReSharper", "InconsistentNaming")]
 unsafe partial class libdrm
 {
-    [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetFormatModifierName")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    [return: MarshalUsing(typeof(Utf8CustomMarshaller))]
-    public static partial string drmGetFormatModifierName(ulong modifier);
+    private static string? ConvertToManagedAndFree(byte* ptr)
+    {
+        if (ptr == null)
+        {
+            return null;
+        }
 
-    [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetFormatName")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    [return: MarshalUsing(typeof(Utf8CustomMarshaller))]
-    public static partial string drmGetFormatName(uint format);
+        try
+        {
+            return Utf8CustomMarshaller.ConvertToManaged(ptr);
+        }
+        finally
+        {
+            drmFree(ptr);
+        }
+    }
 
-    [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetDeviceNameFromFd")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    [return: MarshalUsing(typeof(Utf8CustomMarshaller))]
-    public static partial string drmGetDeviceNameFromFd(int fd);
+    public static string? drmGetFormatModifierVendor(ulong modifier)
+        => ConvertToManagedAndFree(drmGetFormatModifierVendor_(modifier));
+
+    public static string? drmGetFormatModifierName(ulong modifier)
+        => ConvertToManagedAndFree(drmGetFormatModifierName_(modifier));
+
+    public static string? drmGetFormatName(uint format)
+        => ConvertToManagedAndFree(drmGetFormatName_(format));
+
+    public static string? drmGetDeviceNameFromFd(int fd)
+        => ConvertToManagedAndFree(drmGetDeviceNameFromFd_(fd));
 
     /// <summary>
     /// Improved version of drmGetDeviceNameFromFd which attributes for any type of
     /// device/node - card or renderD.
     /// </summary>
-    [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetDeviceNameFromFd2")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    [return: MarshalUsing(typeof(Utf8CustomMarshaller))]
-    public static partial string drmGetDeviceNameFromFd2(int fd);
+    public static string? drmGetDeviceNameFromFd2(int fd)
+        => ConvertToManagedAndFree(drmGetDeviceNameFromFd2_(fd));
 
-    [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetPrimaryDeviceNameFromFd")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    [return: MarshalUsing(typeof(Utf8CustomMarshaller))]
-    public static partial string drmGetPrimaryDeviceNameFromFd(int fd);
+    public static string? drmGetPrimaryDeviceNameFromFd(int fd)
+        => ConvertToManagedAndFree(drmGetPrimaryDeviceNameFromFd_(fd));
 
-    [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmGetRenderDeviceNameFromFd")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    [return: MarshalUsing(typeof(Utf8CustomMarshaller))]
-    public static partial string drmGetRenderDeviceNameFromFd(int fd);
+    public static string? drmGetRenderDeviceNameFromFd(int fd)
+        => ConvertToManagedAndFree(drmGetRenderDeviceNameFromFd_(fd));
 
     public partial struct drmServerInfo
     {
@@ -72,7 +80,9 @@ unsafe partial class libdrm
             {
                 fixed (drmVersion* pThis = &this)
                 {
-                    return Utf8CustomMarshaller.ConvertToManaged(pThis->name, name_len)!;
+                    return pThis->name == null || name_len <= 0
+                        ? string.Empty
+                        : Utf8CustomMarshaller.ConvertToManaged(pThis->name, name_len) ?? string.Empty;
                 }
             }
         }
@@ -83,7 +93,9 @@ unsafe partial class libdrm
             {
                 fixed (drmVersion* pThis = &this)
                 {
-                    return Utf8CustomMarshaller.ConvertToManaged(pThis->date, date_len)!;
+                    return pThis->date == null || date_len <= 0
+                        ? string.Empty
+                        : Utf8CustomMarshaller.ConvertToManaged(pThis->date, date_len) ?? string.Empty;
                 }
             }
         }
@@ -94,7 +106,9 @@ unsafe partial class libdrm
             {
                 fixed (drmVersion* pThis = &this)
                 {
-                    return Utf8CustomMarshaller.ConvertToManaged(pThis->desc, desc_len)!;
+                    return pThis->desc == null || desc_len <= 0
+                        ? string.Empty
+                        : Utf8CustomMarshaller.ConvertToManaged(pThis->desc, desc_len) ?? string.Empty;
                 }
             }
         }

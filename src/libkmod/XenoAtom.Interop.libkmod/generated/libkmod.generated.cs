@@ -792,9 +792,15 @@ namespace XenoAtom.Interop
         /// methods failed, which is basically due to memory allocation fail. If module
         /// is not found, it still returns 0, but @list is an empty list.Since: 1
         /// </remarks>
+        public static int kmod_module_new_from_lookup(libkmod.kmod_ctx ctx, byte* given_alias, out libkmod.kmod_list list)
+        {
+            list = default;
+            return kmod_module_new_from_lookup_native(ctx, given_alias, ref list);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_lookup")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_lookup(libkmod.kmod_ctx ctx, byte* given_alias, out libkmod.kmod_list list);
+        private static partial int kmod_module_new_from_lookup_native(libkmod.kmod_ctx ctx, byte* given_alias, ref libkmod.kmod_list list);
         
         /// <summary>
         /// kmod_module_new_from_lookup:
@@ -820,9 +826,15 @@ namespace XenoAtom.Interop
         /// methods failed, which is basically due to memory allocation fail. If module
         /// is not found, it still returns 0, but @list is an empty list.Since: 1
         /// </remarks>
+        public static int kmod_module_new_from_lookup(libkmod.kmod_ctx ctx, ReadOnlySpan<char> given_alias, out libkmod.kmod_list list)
+        {
+            list = default;
+            return kmod_module_new_from_lookup_native(ctx, given_alias, ref list);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_lookup")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_lookup(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> given_alias, out libkmod.kmod_list list);
+        private static partial int kmod_module_new_from_lookup_native(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> given_alias, ref libkmod.kmod_list list);
         
         /// <summary>
         /// kmod_module_new_from_name_lookup:
@@ -843,11 +855,17 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 otherwise. It fails if any of the lookup
         /// methods failed, which is basically due to memory allocation failure. If
-        /// module is not found, it still returns 0, but @mod is left untouched.Since: 30
+        /// module is not found, it still returns 0; the native function leaves @mod untouched, and this managed wrapper initializes @mod to default (Handle == 0).Since: 30
         /// </remarks>
+        public static int kmod_module_new_from_name_lookup(libkmod.kmod_ctx ctx, byte* modname, out libkmod.kmod_module mod)
+        {
+            mod = default;
+            return kmod_module_new_from_name_lookup_native(ctx, modname, ref mod);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_name_lookup")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_name_lookup(libkmod.kmod_ctx ctx, byte* modname, out libkmod.kmod_module mod);
+        private static partial int kmod_module_new_from_name_lookup_native(libkmod.kmod_ctx ctx, byte* modname, ref libkmod.kmod_module mod);
         
         /// <summary>
         /// kmod_module_new_from_name_lookup:
@@ -868,11 +886,17 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 otherwise. It fails if any of the lookup
         /// methods failed, which is basically due to memory allocation failure. If
-        /// module is not found, it still returns 0, but @mod is left untouched.Since: 30
+        /// module is not found, it still returns 0; the native function leaves @mod untouched, and this managed wrapper initializes @mod to default (Handle == 0).Since: 30
         /// </remarks>
+        public static int kmod_module_new_from_name_lookup(libkmod.kmod_ctx ctx, ReadOnlySpan<char> modname, out libkmod.kmod_module mod)
+        {
+            mod = default;
+            return kmod_module_new_from_name_lookup_native(ctx, modname, ref mod);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_name_lookup")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_name_lookup(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> modname, out libkmod.kmod_module mod);
+        private static partial int kmod_module_new_from_name_lookup_native(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> modname, ref libkmod.kmod_module mod);
         
         /// <summary>
         /// kmod_module_new_from_name:
@@ -890,9 +914,15 @@ namespace XenoAtom.Interop
         /// 0 otherwise. It fails if name is not a valid
         /// module name or if memory allocation failed.Since: 1
         /// </remarks>
+        public static int kmod_module_new_from_name(libkmod.kmod_ctx ctx, byte* name, out libkmod.kmod_module mod)
+        {
+            mod = default;
+            return kmod_module_new_from_name_native(ctx, name, ref mod);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_name")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_name(libkmod.kmod_ctx ctx, byte* name, out libkmod.kmod_module mod);
+        private static partial int kmod_module_new_from_name_native(libkmod.kmod_ctx ctx, byte* name, ref libkmod.kmod_module mod);
         
         /// <summary>
         /// kmod_module_new_from_name:
@@ -910,9 +940,15 @@ namespace XenoAtom.Interop
         /// 0 otherwise. It fails if name is not a valid
         /// module name or if memory allocation failed.Since: 1
         /// </remarks>
+        public static int kmod_module_new_from_name(libkmod.kmod_ctx ctx, ReadOnlySpan<char> name, out libkmod.kmod_module mod)
+        {
+            mod = default;
+            return kmod_module_new_from_name_native(ctx, name, ref mod);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_name")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_name(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> name, out libkmod.kmod_module mod);
+        private static partial int kmod_module_new_from_name_native(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> name, ref libkmod.kmod_module mod);
         
         /// <summary>
         /// kmod_module_new_from_path:
@@ -932,9 +968,15 @@ namespace XenoAtom.Interop
         /// 0 otherwise. It fails if file does not exist, if
         /// it's not a valid file for a kmod_module or if memory allocation failed.Since: 1
         /// </remarks>
+        public static int kmod_module_new_from_path(libkmod.kmod_ctx ctx, byte* path, out libkmod.kmod_module mod)
+        {
+            mod = default;
+            return kmod_module_new_from_path_native(ctx, path, ref mod);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_path")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_path(libkmod.kmod_ctx ctx, byte* path, out libkmod.kmod_module mod);
+        private static partial int kmod_module_new_from_path_native(libkmod.kmod_ctx ctx, byte* path, ref libkmod.kmod_module mod);
         
         /// <summary>
         /// kmod_module_new_from_path:
@@ -954,9 +996,15 @@ namespace XenoAtom.Interop
         /// 0 otherwise. It fails if file does not exist, if
         /// it's not a valid file for a kmod_module or if memory allocation failed.Since: 1
         /// </remarks>
+        public static int kmod_module_new_from_path(libkmod.kmod_ctx ctx, ReadOnlySpan<char> path, out libkmod.kmod_module mod)
+        {
+            mod = default;
+            return kmod_module_new_from_path_native(ctx, path, ref mod);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_path")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_path(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, out libkmod.kmod_module mod);
+        private static partial int kmod_module_new_from_path_native(libkmod.kmod_ctx ctx, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, ref libkmod.kmod_module mod);
         
         /// <summary>
         /// kmod_module_ref:
@@ -1057,7 +1105,7 @@ namespace XenoAtom.Interop
         /// </date>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_probe_insert_module")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_probe_insert_module(libkmod.kmod_module mod, libkmod.kmod_probe flags, byte* extra_options, delegate*unmanaged[Cdecl]<libkmod.kmod_module, byte*, void*, int> run_install, void* data, delegate*unmanaged[Cdecl]<libkmod.kmod_module, bool, byte*, void> print_action);
+        public static partial int kmod_module_probe_insert_module(libkmod.kmod_module mod, libkmod.kmod_probe flags, byte* extra_options, delegate*unmanaged[Cdecl]<libkmod.kmod_module, byte*, void*, int> run_install, void* data, delegate*unmanaged[Cdecl]<libkmod.kmod_module, byte, byte*, void> print_action);
         
         /// <summary>
         /// kmod_module_probe_insert_module:
@@ -1086,7 +1134,7 @@ namespace XenoAtom.Interop
         /// </date>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_probe_insert_module")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_probe_insert_module(libkmod.kmod_module mod, libkmod.kmod_probe flags, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> extra_options, delegate*unmanaged[Cdecl]<libkmod.kmod_module, byte*, void*, int> run_install, void* data, delegate*unmanaged[Cdecl]<libkmod.kmod_module, bool, byte*, void> print_action);
+        public static partial int kmod_module_probe_insert_module(libkmod.kmod_module mod, libkmod.kmod_probe flags, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> extra_options, delegate*unmanaged[Cdecl]<libkmod.kmod_module, byte*, void*, int> run_install, void* data, delegate*unmanaged[Cdecl]<libkmod.kmod_module, byte, byte*, void> print_action);
         
         /// <summary>
         /// kmod_module_remove_module:
@@ -1157,9 +1205,16 @@ namespace XenoAtom.Interop
         /// @post are newly created list of kmod_module and
         /// should be unreferenced with kmod_module_unref_list().
         /// </post>
+        public static int kmod_module_get_softdeps(libkmod.kmod_module mod, out libkmod.kmod_list pre, out libkmod.kmod_list post)
+        {
+            pre = default;
+            post = default;
+            return kmod_module_get_softdeps_native(mod, ref pre, ref post);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_get_softdeps")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_get_softdeps(libkmod.kmod_module mod, out libkmod.kmod_list pre, out libkmod.kmod_list post);
+        private static partial int kmod_module_get_softdeps_native(libkmod.kmod_module mod, ref libkmod.kmod_list pre, ref libkmod.kmod_list post);
         
         /// <summary>
         /// kmod_module_get_weakdeps:
@@ -1176,9 +1231,15 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 otherwise.Since: 33
         /// </remarks>
+        public static int kmod_module_get_weakdeps(libkmod.kmod_module mod, out libkmod.kmod_list weak)
+        {
+            weak = default;
+            return kmod_module_get_weakdeps_native(mod, ref weak);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_get_weakdeps")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_get_weakdeps(libkmod.kmod_module mod, out libkmod.kmod_list weak);
+        private static partial int kmod_module_get_weakdeps_native(libkmod.kmod_module mod, ref libkmod.kmod_list weak);
         
         /// <summary>
         /// kmod_module_apply_filter:
@@ -1194,9 +1255,15 @@ namespace XenoAtom.Interop
         /// 0 otherwise. @output is saved with the updated
         /// list.Since: 6
         /// </remarks>
+        public static int kmod_module_apply_filter(libkmod.kmod_ctx ctx, libkmod.kmod_filter filter_type, libkmod.kmod_list input, out libkmod.kmod_list output)
+        {
+            output = default;
+            return kmod_module_apply_filter_native(ctx, filter_type, input, ref output);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_apply_filter")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_apply_filter(libkmod.kmod_ctx ctx, libkmod.kmod_filter filter_type, libkmod.kmod_list input, out libkmod.kmod_list output);
+        private static partial int kmod_module_apply_filter_native(libkmod.kmod_ctx ctx, libkmod.kmod_filter filter_type, libkmod.kmod_list input, ref libkmod.kmod_list output);
         
         /// <summary>
         /// kmod_module_get_filtered_blacklist:
@@ -1212,9 +1279,15 @@ namespace XenoAtom.Interop
         /// list.Since: 1
         /// Deprecated: 6: Use #kmod_module_apply_filter instead.
         /// </remarks>
+        public static int kmod_module_get_filtered_blacklist(libkmod.kmod_ctx ctx, libkmod.kmod_list input, out libkmod.kmod_list output)
+        {
+            output = default;
+            return kmod_module_get_filtered_blacklist_native(ctx, input, ref output);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_get_filtered_blacklist")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_get_filtered_blacklist(libkmod.kmod_ctx ctx, libkmod.kmod_list input, out libkmod.kmod_list output);
+        private static partial int kmod_module_get_filtered_blacklist_native(libkmod.kmod_ctx ctx, libkmod.kmod_list input, ref libkmod.kmod_list output);
         
         /// <summary>
         /// kmod_module_get_install_commands:
@@ -1384,9 +1457,15 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 otherwise.Since: 3
         /// </remarks>
+        public static int kmod_module_get_dependency_symbols(libkmod.kmod_module mod, out libkmod.kmod_list list)
+        {
+            list = default;
+            return kmod_module_get_dependency_symbols_native(mod, ref list);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_get_dependency_symbols")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_get_dependency_symbols(libkmod.kmod_module mod, out libkmod.kmod_list list);
+        private static partial int kmod_module_get_dependency_symbols_native(libkmod.kmod_module mod, ref libkmod.kmod_list list);
         
         /// <summary>
         /// kmod_module_dependency_symbol_get_bind:
@@ -1522,9 +1601,15 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 otherwise.Since: 3
         /// </remarks>
+        public static int kmod_module_get_symbols(libkmod.kmod_module mod, out libkmod.kmod_list list)
+        {
+            list = default;
+            return kmod_module_get_symbols_native(mod, ref list);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_get_symbols")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_get_symbols(libkmod.kmod_module mod, out libkmod.kmod_list list);
+        private static partial int kmod_module_get_symbols_native(libkmod.kmod_module mod, ref libkmod.kmod_list list);
         
         /// <summary>
         /// kmod_module_symbol_get_crc:
@@ -1585,9 +1670,15 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 otherwise.Since: 2
         /// </remarks>
+        public static int kmod_module_get_versions(libkmod.kmod_module mod, out libkmod.kmod_list list)
+        {
+            list = default;
+            return kmod_module_get_versions_native(mod, ref list);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_get_versions")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_get_versions(libkmod.kmod_module mod, out libkmod.kmod_list list);
+        private static partial int kmod_module_get_versions_native(libkmod.kmod_module mod, ref libkmod.kmod_list list);
         
         /// <summary>
         /// kmod_module_version_get_crc:
@@ -1652,9 +1743,15 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 otherwise.Since: 2
         /// </remarks>
+        public static int kmod_module_get_info(libkmod.kmod_module mod, out libkmod.kmod_list list)
+        {
+            list = default;
+            return kmod_module_get_info_native(mod, ref list);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_get_info")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_get_info(libkmod.kmod_module mod, out libkmod.kmod_list list);
+        private static partial int kmod_module_get_info_native(libkmod.kmod_module mod, ref libkmod.kmod_list list);
         
         /// <summary>
         /// kmod_module_info_get_key:
@@ -1735,9 +1832,15 @@ namespace XenoAtom.Interop
         /// &lt;
         /// 0 on error.Since: 1
         /// </remarks>
+        public static int kmod_module_new_from_loaded(libkmod.kmod_ctx ctx, out libkmod.kmod_list list)
+        {
+            list = default;
+            return kmod_module_new_from_loaded_native(ctx, ref list);
+        }
+        
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "kmod_module_new_from_loaded")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial int kmod_module_new_from_loaded(libkmod.kmod_ctx ctx, out libkmod.kmod_list list);
+        private static partial int kmod_module_new_from_loaded_native(libkmod.kmod_ctx ctx, ref libkmod.kmod_list list);
         
         /// <summary>
         /// kmod_module_get_initstate:

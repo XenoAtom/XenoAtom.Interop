@@ -96,7 +96,7 @@ public static unsafe partial class libgit2
                 var errorLast = git_error_last();
                 if (errorLast != null)
                 {
-                    var errorMessage = git_error_last()->ToString();
+                    var errorMessage = errorLast->ToString();
                     throw new LibGit2Exception(ErrorCode, errorMessage)
                     {
                         ErrorClass = errorLast->klass

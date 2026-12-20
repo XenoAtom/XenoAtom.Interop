@@ -26,7 +26,7 @@ public static unsafe partial class libgbm
             if (libraryName == LibraryName)
             {
                 var ptr = IntPtr.Zero;
-                var resolver = LibdrmDllImporterResolver;
+                var resolver = LibgbmDllImporterResolver;
                 if (resolver != null)
                 {
                     ptr = resolver(libraryName, methodName, searchPath);
@@ -38,7 +38,8 @@ public static unsafe partial class libgbm
                 }
 
                 {
-                    if (NativeLibrary.TryLoad(LibraryNameUnix, typeof(libgbm).Assembly, DefaultDllImportSearchPath, out ptr))
+                    if (NativeLibrary.TryLoad(LibraryNameUnix, typeof(libgbm).Assembly, DefaultDllImportSearchPath, out ptr) ||
+                        NativeLibrary.TryLoad(LibraryNameUnixAlternative, typeof(libgbm).Assembly, DefaultDllImportSearchPath, out ptr))
                     {
                         return ptr;
                     }
@@ -48,9 +49,22 @@ public static unsafe partial class libgbm
         });
     }
 
-    public static System.Runtime.InteropServices.DllImportResolver? LibdrmDllImporterResolver { get; set; }
+    /// <summary>
+    /// Gets or sets a custom <see cref="DllImportResolver"/> for loading the native libgbm library.
+    /// </summary>
+    public static System.Runtime.InteropServices.DllImportResolver? LibgbmDllImporterResolver { get; set; }
 
+    /// <summary>
+    /// Backwards-compatible alias for <see cref="LibgbmDllImporterResolver"/>.
+    /// </summary>
+    [Obsolete("Use LibgbmDllImporterResolver instead.")]
+    public static System.Runtime.InteropServices.DllImportResolver? LibdrmDllImporterResolver
+    {
+        get => LibgbmDllImporterResolver;
+        set => LibgbmDllImporterResolver = value;
+    }
 
     private const string LibraryName = "libgbm";
     private const string LibraryNameUnix = "libgbm.so.1";
+    private const string LibraryNameUnixAlternative = "libgbm.so";
 }

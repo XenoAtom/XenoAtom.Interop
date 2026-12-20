@@ -40,7 +40,7 @@ namespace XenoAtom.Interop
                 }
                 set
                 {
-                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b11111111111111111111111111111110)) | ((((uint)value) & (unchecked((uint)0b1)) << 0));
+                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b11111111111111111111111111111110)) | ((((uint)value) & unchecked((uint)0b1)) << 0);
                 }
             }
             

@@ -148,6 +148,58 @@ namespace XenoAtom.Interop
         
         public const int F_UNLCK = 2;
         
+        /// <summary>
+        /// Set the close-on-exec flag on the new file descriptor,
+        /// which causes the region to be removed from the process on
+        /// execve (2).
+        /// See the description of the
+        /// O_CLOEXEC
+        /// flag in
+        /// open (2)
+        /// 
+        /// As its return value,
+        /// memfd_secret ()
+        /// returns a new file descriptor that refers to an anonymous file.
+        /// This file descriptor is opened for both reading and writing
+        /// ( O_RDWR )
+        /// and
+        /// O_LARGEFILE
+        /// is set for the file descriptor.
+        /// 
+        /// With respect to
+        /// fork (2)
+        /// and
+        /// execve (2),
+        /// the usual semantics apply for the file descriptor created by
+        /// memfd_secret ().
+        /// A copy of the file descriptor is inherited by the child produced by
+        /// fork (2)
+        /// and refers to the same file.
+        /// The file descriptor is preserved across
+        /// execve (2),
+        /// unless the close-on-exec flag has been set.
+        /// 
+        /// The memory region is locked into memory in the same way as with
+        /// mlock (2),
+        /// so that it will never be written into swap,
+        /// and hibernation is inhibited for as long as any
+        /// memfd_secret ()
+        /// descriptions exist.
+        /// However the implementation of
+        /// memfd_secret ()
+        /// will not try to populate the whole range during the
+        /// mmap (2)
+        /// call that attaches the region into the process's address space;
+        /// instead, the pages are only actually allocated
+        /// as they are faulted in.
+        /// The amount of memory allowed for memory mappings
+        /// of the file descriptor obeys the same rules as
+        /// mlock (2)
+        /// and cannot exceed
+        /// RLIMIT_MEMLOCK .
+        /// </summary>
+        public const int FD_CLOEXEC = 1;
+        
         public const int AT_FDCWD = -100;
         
         /// <summary>

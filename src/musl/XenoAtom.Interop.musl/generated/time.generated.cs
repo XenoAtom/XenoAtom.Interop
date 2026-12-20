@@ -53,6 +53,134 @@ namespace XenoAtom.Interop
         public const int TIME_UTC = 1;
         
         /// <summary>
+        /// A settable system-wide clock that measures real (i.e., wall-clock) time.
+        /// Setting this clock requires appropriate privileges.
+        /// This clock is affected by discontinuous jumps in the system time
+        /// (e.g., if the system administrator manually changes the clock),
+        /// and by frequency adjustments performed by NTP and similar applications via
+        /// adjtime (3),
+        /// adjtimex (2),
+        /// clock_adjtime (2),
+        /// and
+        /// ntp_adjtime (3).
+        /// This clock normally counts the number of seconds since
+        /// 1970-01-01 00:00:00 Coordinated Universal Time (UTC)
+        /// except that it ignores leap seconds;
+        /// near a leap second it is typically adjusted by NTP
+        /// to stay roughly in sync with UTC.
+        /// </summary>
+        public const int CLOCK_REALTIME = 0;
+        
+        /// <summary>
+        /// A nonsettable system-wide clock that
+        /// represents monotonic time since\[em]as described
+        /// by POSIX\[em]"some unspecified point in the past".
+        /// On Linux, that point corresponds to the number of seconds that the system
+        /// has been running since it was booted.
+        /// 
+        /// The
+        /// CLOCK_MONOTONIC
+        /// clock is not affected by discontinuous jumps in the system time
+        /// (e.g., if the system administrator manually changes the clock),
+        /// but is affected by frequency adjustments.
+        /// This clock does not count time that the system is suspended.
+        /// All
+        /// CLOCK_MONOTONIC
+        /// variants guarantee that the time returned by consecutive calls will not go
+        /// backwards, but successive calls may\[em]depending on the architecture\[em]return
+        /// identical (not-increased) time values.
+        /// </summary>
+        public const int CLOCK_MONOTONIC = 1;
+        
+        /// <summary>
+        /// A settable per-process clock that measures CPU time consumed
+        /// by all threads in the process.
+        /// There is some trickery between glibc and the kernel
+        /// to deal with the CLOCK_PROCESS_CPUTIME_ID case.
+        /// 
+        /// See
+        /// clock_getres (2)
+        /// for further details on these clocks.
+        /// In addition, the CPU clock IDs returned by
+        /// clock_getcpuclockid (3)
+        /// and
+        /// pthread_getcpuclockid (3)
+        /// can also be passed in
+        /// clockid .
+        /// Sleeping against CLOCK_REALTIME_ALARM and CLOCK_BOOTTIME_ALARM
+        /// is also possible (tested), with CAP_WAKE_ALARM, but I'm not
+        /// sure if this is useful or needs to be documented.
+        /// 
+        /// If
+        /// flags
+        /// is 0, then the value specified in
+        /// t
+        /// is interpreted as an interval relative to the current
+        /// value of the clock specified by
+        /// clockid .
+        /// 
+        /// If
+        /// flags
+        /// is
+        /// TIMER_ABSTIME ,
+        /// then
+        /// t
+        /// is interpreted as an absolute time as measured by the clock,
+        /// clockid .
+        /// If
+        /// t
+        /// is less than or equal to the current value of the clock,
+        /// then
+        /// clock_nanosleep ()
+        /// returns immediately without suspending the calling thread.
+        /// 
+        /// clock_nanosleep ()
+        /// suspends the execution of the calling thread
+        /// until either at least the time specified by
+        /// t
+        /// has elapsed,
+        /// or a signal is delivered that causes a signal handler to be called or
+        /// that terminates the process.
+        /// 
+        /// If the call is interrupted by a signal handler,
+        /// clock_nanosleep ()
+        /// fails with the error
+        /// EINTR .
+        /// In addition, if
+        /// remain
+        /// is not NULL, and
+        /// flags
+        /// was not
+        /// TIMER_ABSTIME ,
+        /// it returns the remaining unslept time in
+        /// remain .
+        /// This value can then be used to call
+        /// clock_nanosleep ()
+        /// again and complete a (relative) sleep.
+        /// </summary>
+        public const int CLOCK_PROCESS_CPUTIME_ID = 2;
+        
+        public const int CLOCK_THREAD_CPUTIME_ID = 3;
+        
+        public const int CLOCK_MONOTONIC_RAW = 4;
+        
+        public const int CLOCK_REALTIME_COARSE = 5;
+        
+        public const int CLOCK_MONOTONIC_COARSE = 6;
+        
+        public const int CLOCK_BOOTTIME = 7;
+        
+        public const int CLOCK_REALTIME_ALARM = 8;
+        
+        public const int CLOCK_BOOTTIME_ALARM = 9;
+        
+        public const int CLOCK_SGI_CYCLE = 10;
+        
+        public const int CLOCK_TAI = 11;
+        
+        public const int TIMER_ABSTIME = 1;
+        
+        /// <summary>
         /// Determine processor time
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "clock")]
