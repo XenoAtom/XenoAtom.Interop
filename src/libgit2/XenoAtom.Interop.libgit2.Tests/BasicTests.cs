@@ -8,10 +8,36 @@ using static XenoAtom.Interop.libgit2;
 public class BasicTests : TestBase
 {
     [TestMethod]
-    public void TestSimple()
+    public unsafe void TestSimple()
     {
-        // Discover the repository path
-        var result = git_repository_discover(out var bufOut, AppContext.BaseDirectory, 0, ReadOnlySpan<char>.Empty);
+        SetupTestFolder();
+
+        // Create a self-contained repository with a commit so discovery works regardless of build output path
+        var result = git_repository_init(out var initRepo, Environment.CurrentDirectory, 0);
+        Assert.IsTrue(result.Success);
+        File.WriteAllText("hello.txt", "hello");
+        result = git_repository_index(out var initIndex, initRepo);
+        Assert.IsTrue(result.Success);
+        result = git_index_add_bypath(initIndex, "hello.txt");
+        Assert.IsTrue(result.Success);
+        result = git_index_write_tree(out var initTreeOid, initIndex);
+        Assert.IsTrue(result.Success);
+        result = git_tree_lookup(out var initTree, initRepo, initTreeOid);
+        Assert.IsTrue(result.Success);
+        result = git_signature_now(out var initSig, "Tester", "tester@example.com");
+        Assert.IsTrue(result.Success);
+        result = git_commit_create(out _, initRepo, "HEAD", *initSig, *initSig, "UTF-8", "Initial commit", initTree, 0, null);
+        Assert.IsTrue(result.Success);
+        git_signature_free(initSig);
+        git_tree_free(initTree);
+        git_index_free(initIndex);
+        git_repository_free(initRepo);
+
+        var nestedDir = Path.Combine(Environment.CurrentDirectory, "sub", "dir");
+        Directory.CreateDirectory(nestedDir);
+
+        // Discover the repository path from a nested subdirectory
+        result = git_repository_discover(out var bufOut, nestedDir, 0, ReadOnlySpan<char>.Empty);
         Assert.IsTrue(result.Success);
         Assert.IsTrue(bufOut.size > 0);
         var repoPath = bufOut.AsString();
@@ -19,7 +45,7 @@ public class BasicTests : TestBase
 
         // Open this repository
         // Alternatively git_repository_open(out var repo, repoPath);
-        result = git_repository_open_ext(out var repo, AppContext.BaseDirectory, 0, default);
+        result = git_repository_open_ext(out var repo, nestedDir, 0, default);
         Assert.IsTrue(result.Success);
         var repoPath2 = git_repository_path(repo);
         Assert.AreEqual(repoPath, repoPath2);

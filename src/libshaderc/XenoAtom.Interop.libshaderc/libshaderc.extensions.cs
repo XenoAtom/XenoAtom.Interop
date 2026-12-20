@@ -38,8 +38,10 @@ public static unsafe partial class libshaderc
                 }
 
                 {
-                    if (NativeLibrary.TryLoad(LibraryName, typeof(libshaderc).Assembly, DefaultDllImportSearchPath, out ptr))
-
+                    if (NativeLibrary.TryLoad(LibraryName, typeof(libshaderc).Assembly, DefaultDllImportSearchPath, out ptr)
+                        || (OperatingSystem.IsLinux() && (
+                            NativeLibrary.TryLoad(LibraryNameUnix, typeof(libshaderc).Assembly, DefaultDllImportSearchPath, out ptr)
+                            || NativeLibrary.TryLoad(LibraryNameUnixAlternative, typeof(libshaderc).Assembly, DefaultDllImportSearchPath, out ptr))))
                     {
                         return ptr;
                     }
@@ -53,4 +55,6 @@ public static unsafe partial class libshaderc
 
 
     private const string LibraryName = "shaderc_shared";
+    private const string LibraryNameUnix = "libshaderc_shared.so.1";
+    private const string LibraryNameUnixAlternative = "libshaderc_shared.so";
 }

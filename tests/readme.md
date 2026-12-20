@@ -1,0 +1,40 @@
+# Alpine Linux 3.25 Multi-Architecture Real-World Test Suite
+
+This directory provides a Docker-based test harness that executes all `XenoAtom.Interop` test suites against the **real Alpine Linux 3.25 native shared libraries** on both **`x64` (`linux/amd64`)** and **`arm64` (`linux/arm64`)**.
+
+## What is included
+
+- [alpine/Dockerfile](alpine/Dockerfile): `alpine:3.25` image with `dotnet10-sdk` and the matching Alpine 3.25 native libraries (`musl`, `libdrm`, `mesa-gbm`, `mesa-dri-gallium`, `mesa-vulkan-swrast` (Lavapipe), `vulkan-loader`, `kmod`/`kmod-libs`, `libgit2`, `sqlite-libs`, `zlib`, `shaderc`, plus `gcc`/`binutils`/`git` for test fixtures).
+- [run-alpine-tests.ps1](run-alpine-tests.ps1): Cross-platform PowerShell runner (auto-detects/enables `vgem` on WSL2 for `/dev/dri` passthrough).
+- [run-alpine-tests.sh](run-alpine-tests.sh): POSIX/Bash runner used locally on Linux/macOS and in GitHub Actions ([ci_test_alpine.yml](../.github/workflows/ci_test_alpine.yml)).
+
+## Running locally
+
+### Windows / PowerShell
+```powershell
+# Run all libraries on both x64 and arm64
+.\tests\run-alpine-tests.ps1 -Arch all
+
+# Run a specific library on arm64 (reusing the cached Docker image)
+.\tests\run-alpine-tests.ps1 -Arch arm64 -Library musl -SkipImageBuild
+
+# Run with an MSTest filter
+.\tests\run-alpine-tests.ps1 -Arch x64 -Library libdrm -Filter "FullyQualifiedName~Mode" -SkipImageBuild
+```
+
+### Linux / macOS
+```bash
+# Run all libraries on x64 and arm64
+./tests/run-alpine-tests.sh --arch all
+
+# Run a specific library on x64
+./tests/run-alpine-tests.sh --arch x64 --library libkmod --no-build-image
+```
+
+## GitHub Actions
+
+[.github/workflows/ci_test_alpine.yml](../.github/workflows/ci_test_alpine.yml) runs the exact same Alpine 3.25 test harness natively on:
+- `ubuntu-24.04` (`x64`)
+- `ubuntu-24.04-arm` (`arm64`)
+
+It enables a virtual DRM kernel device (`vkms` or `vgem`) so `libdrm` and `libgbm` exercise real kernel DRM/KMS/GBM paths in CI as well as locally.

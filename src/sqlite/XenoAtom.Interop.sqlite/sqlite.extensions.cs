@@ -38,7 +38,11 @@ public static unsafe partial class sqlite
                 }
 
                 if (NativeLibrary.TryLoad(LibraryName, typeof(sqlite).Assembly, DefaultDllImportSearchPath, out ptr)
-                    || NativeLibrary.TryLoad(AlternativeLibraryName, typeof(sqlite).Assembly, DefaultDllImportSearchPath, out ptr))
+                    || NativeLibrary.TryLoad(AlternativeLibraryName, typeof(sqlite).Assembly, DefaultDllImportSearchPath, out ptr)
+                    || (OperatingSystem.IsLinux() && (
+                        NativeLibrary.TryLoad(LibraryNameUnix, typeof(sqlite).Assembly, DefaultDllImportSearchPath, out ptr)
+                        || NativeLibrary.TryLoad(LibraryNameUnixAlternative, typeof(sqlite).Assembly, DefaultDllImportSearchPath, out ptr)))
+                    || NativeLibrary.TryLoad(AlternativeLibraryName2, typeof(sqlite).Assembly, DefaultDllImportSearchPath, out ptr))
                 {
                     return ptr;
                 }
@@ -51,5 +55,8 @@ public static unsafe partial class sqlite
 
     private const string LibraryName = "sqlite";
     private const string AlternativeLibraryName = "e_sqlite3";
+    private const string AlternativeLibraryName2 = "sqlite3";
+    private const string LibraryNameUnix = "libsqlite3.so.0";
+    private const string LibraryNameUnixAlternative = "libsqlite3.so";
 
 }

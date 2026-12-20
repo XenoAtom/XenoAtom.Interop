@@ -38,7 +38,11 @@ public static unsafe partial class libgit2
                 }
 
                 if (NativeLibrary.TryLoad(AlternativeLibraryName, typeof(libgit2).Assembly, DefaultDllImportSearchPath, out ptr)
-                    || NativeLibrary.TryLoad(LibraryName, typeof(libgit2).Assembly, DefaultDllImportSearchPath, out ptr))
+                    || NativeLibrary.TryLoad(LibraryName, typeof(libgit2).Assembly, DefaultDllImportSearchPath, out ptr)
+                    || (OperatingSystem.IsLinux() && (
+                        NativeLibrary.TryLoad(LibraryNameUnix19, typeof(libgit2).Assembly, DefaultDllImportSearchPath, out ptr)
+                        || NativeLibrary.TryLoad(LibraryNameUnix18, typeof(libgit2).Assembly, DefaultDllImportSearchPath, out ptr)
+                        || NativeLibrary.TryLoad(LibraryNameUnix, typeof(libgit2).Assembly, DefaultDllImportSearchPath, out ptr))))
                 {
                     return ptr;
                 }
@@ -51,6 +55,9 @@ public static unsafe partial class libgit2
     public static System.Runtime.InteropServices.DllImportResolver? Libgit2DllImportResolver { get; set; }
 
     private const string LibraryName = "git2";
+    private const string LibraryNameUnix19 = "libgit2.so.1.9";
+    private const string LibraryNameUnix18 = "libgit2.so.1.8";
+    private const string LibraryNameUnix = "libgit2.so";
 
     /// <summary>
     /// Matching the version compatible from LibGit2Sharp.NativeBinaries - 2.0.323

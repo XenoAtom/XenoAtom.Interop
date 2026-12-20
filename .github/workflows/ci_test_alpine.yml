@@ -1,0 +1,55 @@
+name: ci_test_alpine
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/ci_test_alpine.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - '.github/workflows/ci_test_alpine.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Alpine 3.25 (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Enable virtual DRM device (vkms / vgem)
+        run: |
+          if [ ! -d /dev/dri ]; then
+            sudo apt-get update
+            sudo apt-get install -y "linux-modules-extra-$(uname -r)" || true
+            sudo modprobe vkms || sudo modprobe vgem || true
+          fi
+          ls -la /dev/dri || echo "No /dev/dri available on this runner"
+
+      - name: Run Alpine 3.25 tests (${{ matrix.arch }})
+        run: |
+          chmod +x tests/run-alpine-tests.sh
+          ./tests/run-alpine-tests.sh --arch "${{ matrix.arch }}" --results-dir "TestResults/alpine-${{ matrix.arch }}"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-alpine-${{ matrix.arch }}
+          path: TestResults/alpine-${{ matrix.arch }}
+          if-no-files-found: ignore

@@ -30,12 +30,14 @@
     <File Path="../.github/workflows/ci_publish_sqlite.yml" />
     <File Path="../.github/workflows/ci_publish_vulkan.yml" />
     <File Path="../.github/workflows/ci_publish_zlib.yml" />
+    <File Path="../.github/workflows/ci_test_alpine.yml" />
   </Folder>
   <Folder Name="/10-codegen/">
     <Project Path="codegen/XenoAtom.Interop.CodeGen/XenoAtom.Interop.CodeGen.csproj" />
   </Folder>
   <Folder Name="/20-libraries/">
     <File Path="LibraryShared.props" />
+    <File Path="TestPlatformHelper.cs" />
     <File Path="TestsShared.props" />
   </Folder>
   <Folder Name="/20-libraries/common/">

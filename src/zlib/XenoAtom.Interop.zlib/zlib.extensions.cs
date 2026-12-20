@@ -39,7 +39,10 @@ static unsafe partial class zlib
 
                 if (NativeLibrary.TryLoad(LibraryName, typeof(zlib).Assembly, DefaultDllImportSearchPath, out ptr)
                     || NativeLibrary.TryLoad(AlternativeLibraryName1, typeof(zlib).Assembly, DefaultDllImportSearchPath, out ptr)
-                    || NativeLibrary.TryLoad(AlternativeLibraryName2, typeof(zlib).Assembly, DefaultDllImportSearchPath, out ptr))
+                    || NativeLibrary.TryLoad(AlternativeLibraryName2, typeof(zlib).Assembly, DefaultDllImportSearchPath, out ptr)
+                    || (OperatingSystem.IsLinux() && (
+                        NativeLibrary.TryLoad(LibraryNameUnix, typeof(zlib).Assembly, DefaultDllImportSearchPath, out ptr)
+                        || NativeLibrary.TryLoad(LibraryNameUnixAlternative, typeof(zlib).Assembly, DefaultDllImportSearchPath, out ptr))))
                 {
                     return ptr;
                 }
@@ -53,6 +56,8 @@ static unsafe partial class zlib
     private const string LibraryName = "z";
     private const string AlternativeLibraryName1 = "zlib";
     private const string AlternativeLibraryName2 = "zlibwapi";
+    private const string LibraryNameUnix = "libz.so.1";
+    private const string LibraryNameUnixAlternative = "libz.so";
     
     public static z_result_t deflateInit(ref z_stream strm, int level)
         => deflateInit_(ref strm, level, ZLIB_VERSION, sizeof(global::XenoAtom.Interop.zlib.z_stream));

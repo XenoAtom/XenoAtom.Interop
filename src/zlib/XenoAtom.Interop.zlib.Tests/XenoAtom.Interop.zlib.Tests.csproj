@@ -2,7 +2,7 @@
 
   <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props" />
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(UseSystemNativeLibraries)' != 'true'">
     <PackageReference Include="elskom.zlib.redist.win" />
     <PackageReference Include="elskom.zlib.redist.linux" />
     <PackageReference Include="elskom.zlib.redist.osx" />

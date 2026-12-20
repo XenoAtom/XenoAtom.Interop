@@ -2,7 +2,7 @@
 
   <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props" />
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(UseSystemNativeLibraries)' != 'true'">
     <PackageReference Include="Silk.NET.Shaderc.Native" />
   </ItemGroup>
 

@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props" />
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(UseSystemNativeLibraries)' != 'true'">
     <PackageReference Include="LibGit2Sharp.NativeBinaries" />
   </ItemGroup>
 
