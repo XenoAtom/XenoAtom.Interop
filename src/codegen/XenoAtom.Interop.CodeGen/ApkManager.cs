@@ -30,7 +30,7 @@ public partial class ApkManager
 
     public ApkManager()
     {
-        Version = "v3.24";
+        Version = "v3.25";
         Repositories= ["main", "community"];
         Architectures = [DefaultArch];
         CacheRootName = "ApkCache";
@@ -465,12 +465,12 @@ public partial class ApkManager
 
     private string GetCacheDirectory(string arch, string repository)
     {
-        return Path.Combine(CacheRootName, Version, repository, arch);
+        return Path.Combine(AppContext.BaseDirectory, CacheRootName, Version, repository, arch);
     }
 
     private string GetPackagesIncludeFolderForArch(string arch)
     {
-        return Path.Combine(CacheRootName, Version, PackagesIncludeFolder, arch);
+        return Path.Combine(AppContext.BaseDirectory, CacheRootName, Version, PackagesIncludeFolder, arch);
     }
 
     private string GetPackageDirectory(string arch, string repository)

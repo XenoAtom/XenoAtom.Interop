@@ -14,7 +14,7 @@ namespace XenoAtom.Interop
 {
     public static unsafe partial class libgit2
     {
-        public const string LIBGIT2_VERSION = "1.9.4";
+        public const string LIBGIT2_VERSION = "1.9.7";
         
         public const string LIBGIT2_SOVERSION = "1.9";
     }

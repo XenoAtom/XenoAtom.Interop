@@ -216,6 +216,9 @@ namespace XenoAtom.Interop
             
             VK_ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT = unchecked((int)-1000158000),
             
+            /// <summary>
+            /// A present operation on a swapchain created with <see cref="T:VK_SWAPCHAIN_CREATE_PRESENT_TIMING_BIT_EXT"/> failed due to insufficient space in the swapchain's internal results queue to hold requested present timing data.
+            /// </summary>
             VK_ERROR_PRESENT_TIMING_QUEUE_FULL_EXT = unchecked((int)-1000208000),
             
             /// <summary>
@@ -494,6 +497,9 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkResult VK_ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT = VkResult.VK_ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT;
         
+        /// <summary>
+        /// A present operation on a swapchain created with <see cref="T:VK_SWAPCHAIN_CREATE_PRESENT_TIMING_BIT_EXT"/> failed due to insufficient space in the swapchain's internal results queue to hold requested present timing data.
+        /// </summary>
         public const vulkan.VkResult VK_ERROR_PRESENT_TIMING_QUEUE_FULL_EXT = VkResult.VK_ERROR_PRESENT_TIMING_QUEUE_FULL_EXT;
         
         /// <summary>
@@ -1457,6 +1463,20 @@ namespace XenoAtom.Interop
             
             VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID = unchecked((uint)1000129006),
             
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_FEATURES_AMD = unchecked((uint)1000133000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_AMD = unchecked((uint)1000133001),
+            
+            VK_STRUCTURE_TYPE_GPA_SAMPLE_BEGIN_INFO_AMD = unchecked((uint)1000133002),
+            
+            VK_STRUCTURE_TYPE_GPA_SESSION_CREATE_INFO_AMD = unchecked((uint)1000133003),
+            
+            VK_STRUCTURE_TYPE_GPA_DEVICE_CLOCK_MODE_INFO_AMD = unchecked((uint)1000133004),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD = unchecked((uint)1000133005),
+            
+            VK_STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD = unchecked((uint)1000133006),
+            
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX = unchecked((uint)1000134000),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX = unchecked((uint)1000134001),
@@ -1626,6 +1646,8 @@ namespace XenoAtom.Interop
             VK_STRUCTURE_TYPE_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT = unchecked((uint)1000170001),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM = unchecked((uint)1000172000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM = unchecked((uint)1000173000),
             
             VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT = unchecked((uint)1000178000),
             
@@ -1910,6 +1932,22 @@ namespace XenoAtom.Interop
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV = unchecked((uint)1000300000),
             
             VK_STRUCTURE_TYPE_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV = unchecked((uint)1000300001),
+            
+            VK_STRUCTURE_TYPE_PERF_HINT_INFO_QCOM = unchecked((uint)1000302000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM = unchecked((uint)1000302001),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM = unchecked((uint)1000302002),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM = unchecked((uint)1000303000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM = unchecked((uint)1000304000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM = unchecked((uint)1000304001),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT = unchecked((uint)1000305000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT = unchecked((uint)1000305001),
             
             VK_STRUCTURE_TYPE_CUDA_MODULE_CREATE_INFO_NV = unchecked((uint)1000307000),
             
@@ -2232,6 +2270,10 @@ namespace XenoAtom.Interop
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM = unchecked((uint)1000417001),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM = unchecked((uint)1000417002),
+            
+            VK_STRUCTURE_TYPE_DISPATCH_PARAMETERS_ARM = unchecked((uint)1000417003),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM = unchecked((uint)1000417004),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT = unchecked((uint)1000418000),
             
@@ -2573,6 +2615,8 @@ namespace XenoAtom.Interop
             
             VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM = unchecked((uint)1000507015),
             
+            VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM = unchecked((uint)1000508000),
+            
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM = unchecked((uint)1000510000),
             
             VK_STRUCTURE_TYPE_MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM = unchecked((uint)1000510001),
@@ -2757,6 +2801,10 @@ namespace XenoAtom.Interop
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT = unchecked((uint)1000564000),
             
+            VK_STRUCTURE_TYPE_TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM = unchecked((uint)1000565000),
+            
+            VK_STRUCTURE_TYPE_TENSOR_ROLLING_BACKING_CREATE_INFO_ARM = unchecked((uint)1000565001),
+            
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT = unchecked((uint)1000567000),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV = unchecked((uint)1000568000),
@@ -2879,6 +2927,12 @@ namespace XenoAtom.Interop
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM = unchecked((uint)1000596000),
             
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR = unchecked((uint)1000598000),
+            
+            VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR = unchecked((uint)1000598001),
+            
+            VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR = unchecked((uint)1000598002),
+            
             VK_STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT = unchecked((uint)1000602000),
             
             VK_STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT = unchecked((uint)1000602001),
@@ -2923,6 +2977,10 @@ namespace XenoAtom.Interop
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV = unchecked((uint)1000613001),
             
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT = unchecked((uint)1000616000),
+            
+            VK_STRUCTURE_TYPE_SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT = unchecked((uint)1000616001),
+            
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT = unchecked((uint)1000425000),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT = unchecked((uint)1000425001),
@@ -2932,6 +2990,14 @@ namespace XenoAtom.Interop
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT = unchecked((uint)1000620000),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR = unchecked((uint)1000361000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR = unchecked((uint)1000623000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR = unchecked((uint)1000623001),
+            
+            VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR = unchecked((uint)1000623002),
+            
+            VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR = unchecked((uint)1000623003),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_64_BIT_INDEXING_FEATURES_EXT = unchecked((uint)1000627000),
             
@@ -2955,6 +3021,24 @@ namespace XenoAtom.Interop
             
             VK_STRUCTURE_TYPE_RESOLVE_IMAGE_MODE_INFO_KHR = unchecked((uint)1000630004),
             
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM = unchecked((uint)1000631000),
+            
+            VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM = unchecked((uint)1000631001),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM = unchecked((uint)1000631003),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM = unchecked((uint)1000631004),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM = unchecked((uint)1000631005),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM = unchecked((uint)1000631002),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM = unchecked((uint)1000631006),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM = unchecked((uint)1000631007),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM = unchecked((uint)1000631008),
+            
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT = unchecked((uint)1000635000),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT = unchecked((uint)1000635001),
@@ -2967,11 +3051,55 @@ namespace XenoAtom.Interop
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV = unchecked((uint)1000645001),
             
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR = unchecked((uint)1000657000),
+            
+            VK_STRUCTURE_TYPE_QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR = unchecked((uint)1000657001),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT = unchecked((uint)1000659000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT = unchecked((uint)1000659001),
+            
+            VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_2_EXT = unchecked((uint)1000659002),
+            
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT = unchecked((uint)1000662000),
             
             VK_STRUCTURE_TYPE_UBM_SURFACE_CREATE_INFO_SEC = unchecked((uint)1000664000),
             
+            VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_4_KHR = unchecked((uint)1000668000),
+            
+            VK_STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR = unchecked((uint)1000668001),
+            
+            VK_STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR = unchecked((uint)1000668002),
+            
+            VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR = unchecked((uint)1000668003),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR = unchecked((uint)1000668004),
+            
+            VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR = unchecked((uint)1000668005),
+            
+            VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR = unchecked((uint)1000668006),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT = unchecked((uint)1000672000),
+            
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE = unchecked((uint)1000673000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC = unchecked((uint)1000674000),
+            
+            VK_STRUCTURE_TYPE_THROTTLE_HINT_SUBMIT_INFO_SEC = unchecked((uint)1000674001),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM = unchecked((uint)1000676000),
+            
+            VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM = unchecked((uint)1000676001),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM = unchecked((uint)1000676002),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT = unchecked((uint)1000678000),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT = unchecked((uint)1000687000),
+            
+            VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT = unchecked((uint)1000687001),
+            
+            VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV = unchecked((uint)1000689000),
             
             VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES = unchecked((uint)1000120000),
             
@@ -5105,6 +5233,20 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID = VkStructureType.VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_FEATURES_AMD = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_FEATURES_AMD;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_AMD = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_AMD;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_GPA_SAMPLE_BEGIN_INFO_AMD = VkStructureType.VK_STRUCTURE_TYPE_GPA_SAMPLE_BEGIN_INFO_AMD;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_GPA_SESSION_CREATE_INFO_AMD = VkStructureType.VK_STRUCTURE_TYPE_GPA_SESSION_CREATE_INFO_AMD;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_GPA_DEVICE_CLOCK_MODE_INFO_AMD = VkStructureType.VK_STRUCTURE_TYPE_GPA_DEVICE_CLOCK_MODE_INFO_AMD;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD = VkStructureType.VK_STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_FEATURES_AMDX;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX;
@@ -5274,6 +5416,8 @@ namespace XenoAtom.Interop
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT = VkStructureType.VK_STRUCTURE_TYPE_FILTER_CUBIC_IMAGE_VIEW_IMAGE_FORMAT_PROPERTIES_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_CONVERSION_FEATURES_QCOM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT = VkStructureType.VK_STRUCTURE_TYPE_IMPORT_MEMORY_HOST_POINTER_INFO_EXT;
         
@@ -5558,6 +5702,22 @@ namespace XenoAtom.Interop
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DIAGNOSTICS_CONFIG_FEATURES_NV;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV = VkStructureType.VK_STRUCTURE_TYPE_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PERF_HINT_INFO_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PERF_HINT_INFO_QCOM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_CUDA_MODULE_CREATE_INFO_NV = VkStructureType.VK_STRUCTURE_TYPE_CUDA_MODULE_CREATE_INFO_NV;
         
@@ -5880,6 +6040,10 @@ namespace XenoAtom.Interop
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_FEATURES_ARM;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_PROPERTIES_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DISPATCH_PARAMETERS_ARM = VkStructureType.VK_STRUCTURE_TYPE_DISPATCH_PARAMETERS_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_SLICED_VIEW_OF_3D_FEATURES_EXT;
         
@@ -6221,6 +6385,8 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_CONSTANT_TENSOR_SEMI_STRUCTURED_SPARSITY_INFO_ARM;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM = VkStructureType.VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PER_VIEW_RENDER_AREAS_FEATURES_QCOM;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM = VkStructureType.VK_STRUCTURE_TYPE_MULTIVIEW_PER_VIEW_RENDER_AREAS_RENDER_PASS_BEGIN_INFO_QCOM;
@@ -6405,6 +6571,10 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_REPLICATED_COMPOSITES_FEATURES_EXT;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM = VkStructureType.VK_STRUCTURE_TYPE_TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_TENSOR_ROLLING_BACKING_CREATE_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_TENSOR_ROLLING_BACKING_CREATE_INFO_ARM;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RAY_TRACING_VALIDATION_FEATURES_NV;
@@ -6527,6 +6697,12 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_OPACITY_MICROMAP_FEATURES_ARM;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR = VkStructureType.VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR = VkStructureType.VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT = VkStructureType.VK_STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT = VkStructureType.VK_STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT;
@@ -6571,6 +6747,10 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_METERING_FEATURES_NV;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT = VkStructureType.VK_STRUCTURE_TYPE_SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT;
@@ -6580,6 +6760,14 @@ namespace XenoAtom.Interop
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ZERO_INITIALIZE_DEVICE_MEMORY_FEATURES_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR = VkStructureType.VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR = VkStructureType.VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_64_BIT_INDEXING_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_64_BIT_INDEXING_FEATURES_EXT;
         
@@ -6603,6 +6791,24 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_RESOLVE_IMAGE_MODE_INFO_KHR = VkStructureType.VK_STRUCTURE_TYPE_RESOLVE_IMAGE_MODE_INFO_KHR;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM = VkStructureType.VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_FEATURES_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_LONG_VECTOR_PROPERTIES_EXT;
@@ -6615,11 +6821,55 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_OCCUPANCY_PRIORITY_FEATURES_NV;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR = VkStructureType.VK_STRUCTURE_TYPE_QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_2_EXT = VkStructureType.VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_2_EXT;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_PARTITIONED_FEATURES_EXT;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_UBM_SURFACE_CREATE_INFO_SEC = VkStructureType.VK_STRUCTURE_TYPE_UBM_SURFACE_CREATE_INFO_SEC;
         
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_4_KHR = VkStructureType.VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_4_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR = VkStructureType.VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT;
+        
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MIXED_FLOAT_DOT_PRODUCT_FEATURES_VALVE;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_THROTTLE_HINT_SUBMIT_INFO_SEC = VkStructureType.VK_STRUCTURE_TYPE_THROTTLE_HINT_SUBMIT_INFO_SEC;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM = VkStructureType.VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT = VkStructureType.VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT;
+        
+        public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV;
         
         public const vulkan.VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES = VkStructureType.VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTER_FEATURES;
         
@@ -7964,6 +8214,8 @@ namespace XenoAtom.Interop
             
             VK_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT = unchecked((uint)1000128000),
             
+            VK_OBJECT_TYPE_GPA_SESSION_AMD = unchecked((uint)1000133000),
+            
             VK_OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR = unchecked((uint)1000150000),
             
             VK_OBJECT_TYPE_VALIDATION_CACHE_EXT = unchecked((uint)1000160000),
@@ -8091,6 +8343,8 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkObjectType VK_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT = VkObjectType.VK_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT;
         
+        public const vulkan.VkObjectType VK_OBJECT_TYPE_GPA_SESSION_AMD = VkObjectType.VK_OBJECT_TYPE_GPA_SESSION_AMD;
+        
         public const vulkan.VkObjectType VK_OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR = VkObjectType.VK_OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR;
         
         public const vulkan.VkObjectType VK_OBJECT_TYPE_VALIDATION_CACHE_EXT = VkObjectType.VK_OBJECT_TYPE_VALIDATION_CACHE_EXT;
@@ -8161,6 +8415,8 @@ namespace XenoAtom.Interop
             
             VK_VENDOR_ID_MOBILEYE = unchecked((uint)65543),
             
+            VK_VENDOR_ID_APE = unchecked((uint)65544),
+            
             VK_VENDOR_ID_MAX_ENUM = unchecked((uint)2147483647),
         }
         
@@ -8179,6 +8435,8 @@ namespace XenoAtom.Interop
         public const vulkan.VkVendorId VK_VENDOR_ID_POCL = VkVendorId.VK_VENDOR_ID_POCL;
         
         public const vulkan.VkVendorId VK_VENDOR_ID_MOBILEYE = VkVendorId.VK_VENDOR_ID_MOBILEYE;
+        
+        public const vulkan.VkVendorId VK_VENDOR_ID_APE = VkVendorId.VK_VENDOR_ID_APE;
         
         public const vulkan.VkVendorId VK_VENDOR_ID_MAX_ENUM = VkVendorId.VK_VENDOR_ID_MAX_ENUM;
         
@@ -11699,6 +11957,11 @@ namespace XenoAtom.Interop
             VK_QUERY_TYPE_ACCELERATION_STRUCTURE_COMPACTED_SIZE_NV = unchecked((uint)1000165000),
             
             /// <summary>
+            /// Specifies an elapsed timer query.
+            /// </summary>
+            VK_QUERY_TYPE_TIME_ELAPSED_QCOM = unchecked((uint)1000173000),
+            
+            /// <summary>
             /// Specifies a Intel performance query.
             /// </summary>
             VK_QUERY_TYPE_PERFORMANCE_QUERY_INTEL = unchecked((uint)1000210000),
@@ -11725,8 +11988,14 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SIZE_KHR = unchecked((uint)1000386001),
             
+            /// <summary>
+            /// Specifies a micromap query to get the size required by a serialized micromap.
+            /// </summary>
             VK_QUERY_TYPE_MICROMAP_SERIALIZATION_SIZE_EXT = unchecked((uint)1000396000),
             
+            /// <summary>
+            /// Specifies a micromap query to get the size required by a compacted micromap.
+            /// </summary>
             VK_QUERY_TYPE_MICROMAP_COMPACTED_SIZE_EXT = unchecked((uint)1000396001),
             
             VK_QUERY_TYPE_MAX_ENUM = unchecked((uint)2147483647),
@@ -11775,6 +12044,11 @@ namespace XenoAtom.Interop
         public const vulkan.VkQueryType VK_QUERY_TYPE_ACCELERATION_STRUCTURE_COMPACTED_SIZE_NV = VkQueryType.VK_QUERY_TYPE_ACCELERATION_STRUCTURE_COMPACTED_SIZE_NV;
         
         /// <summary>
+        /// Specifies an elapsed timer query.
+        /// </summary>
+        public const vulkan.VkQueryType VK_QUERY_TYPE_TIME_ELAPSED_QCOM = VkQueryType.VK_QUERY_TYPE_TIME_ELAPSED_QCOM;
+        
+        /// <summary>
         /// Specifies a Intel performance query.
         /// </summary>
         public const vulkan.VkQueryType VK_QUERY_TYPE_PERFORMANCE_QUERY_INTEL = VkQueryType.VK_QUERY_TYPE_PERFORMANCE_QUERY_INTEL;
@@ -11801,8 +12075,14 @@ namespace XenoAtom.Interop
         /// </summary>
         public const vulkan.VkQueryType VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SIZE_KHR = VkQueryType.VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SIZE_KHR;
         
+        /// <summary>
+        /// Specifies a micromap query to get the size required by a serialized micromap.
+        /// </summary>
         public const vulkan.VkQueryType VK_QUERY_TYPE_MICROMAP_SERIALIZATION_SIZE_EXT = VkQueryType.VK_QUERY_TYPE_MICROMAP_SERIALIZATION_SIZE_EXT;
         
+        /// <summary>
+        /// Specifies a micromap query to get the size required by a compacted micromap.
+        /// </summary>
         public const vulkan.VkQueryType VK_QUERY_TYPE_MICROMAP_COMPACTED_SIZE_EXT = VkQueryType.VK_QUERY_TYPE_MICROMAP_COMPACTED_SIZE_EXT;
         
         public const vulkan.VkQueryType VK_QUERY_TYPE_MAX_ENUM = VkQueryType.VK_QUERY_TYPE_MAX_ENUM;
@@ -11885,7 +12165,7 @@ namespace XenoAtom.Interop
             VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL = unchecked((uint)7),
             
             /// <summary>
-            /// Specifies that an image's memory is in a defined layout and can: be populated by data, but that it has not yet been initialized by the driver. Image memory cannot: be transitioned into this layout. This layout can: be used as the <see cref="M:initialLayout"/> member of <see cref="T:VkImageCreateInfo"/>. This layout is intended to be used as the initial layout for an image whose contents are written by the host, and hence the data can: be written to memory immediately, without first executing a layout transition. Currently, <see cref="T:VK_IMAGE_LAYOUT_PREINITIALIZED"/> is only useful with linear images because there is not a standard layout defined for <see cref="T:VK_IMAGE_TILING_OPTIMAL"/> images.
+            /// Specifies that a linear image's memory is in a defined layout and can: be populated by data, but that it has not yet been initialized by the driver. Image memory cannot: be transitioned into this layout. This layout can: be used as the <see cref="M:initialLayout"/> member of <see cref="T:VkImageCreateInfo"/> when <see cref="M:tiling"/> is <see cref="T:VK_IMAGE_TILING_LINEAR"/>. This layout is intended to be used as the initial layout for an image whose contents are written by the host, and hence the data can: be written to memory immediately, without first executing a layout transition.
             /// </summary>
             VK_IMAGE_LAYOUT_PREINITIALIZED = unchecked((uint)8),
             
@@ -12062,7 +12342,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkImageLayout VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL = VkImageLayout.VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
         
         /// <summary>
-        /// Specifies that an image's memory is in a defined layout and can: be populated by data, but that it has not yet been initialized by the driver. Image memory cannot: be transitioned into this layout. This layout can: be used as the <see cref="M:initialLayout"/> member of <see cref="T:VkImageCreateInfo"/>. This layout is intended to be used as the initial layout for an image whose contents are written by the host, and hence the data can: be written to memory immediately, without first executing a layout transition. Currently, <see cref="T:VK_IMAGE_LAYOUT_PREINITIALIZED"/> is only useful with linear images because there is not a standard layout defined for <see cref="T:VK_IMAGE_TILING_OPTIMAL"/> images.
+        /// Specifies that a linear image's memory is in a defined layout and can: be populated by data, but that it has not yet been initialized by the driver. Image memory cannot: be transitioned into this layout. This layout can: be used as the <see cref="M:initialLayout"/> member of <see cref="T:VkImageCreateInfo"/> when <see cref="M:tiling"/> is <see cref="T:VK_IMAGE_TILING_LINEAR"/>. This layout is intended to be used as the initial layout for an image whose contents are written by the host, and hence the data can: be written to memory immediately, without first executing a layout transition.
         /// </summary>
         public const vulkan.VkImageLayout VK_IMAGE_LAYOUT_PREINITIALIZED = VkImageLayout.VK_IMAGE_LAYOUT_PREINITIALIZED;
         
@@ -12843,8 +13123,14 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK = unchecked((uint)1000138000),
             
+            /// <summary>
+            /// Specifies an acceleration structure descriptor.
+            /// </summary>
             VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR = unchecked((uint)1000150000),
             
+            /// <summary>
+            /// Specifies an acceleration structure descriptor.
+            /// </summary>
             VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV = unchecked((uint)1000165000),
             
             /// <summary>
@@ -12867,6 +13153,9 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_DESCRIPTOR_TYPE_MUTABLE_EXT = unchecked((uint)1000351000),
             
+            /// <summary>
+            /// Specifies a partitioned acceleration structure descriptor.
+            /// </summary>
             VK_DESCRIPTOR_TYPE_PARTITIONED_ACCELERATION_STRUCTURE_NV = unchecked((uint)1000570000),
             
             VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK_EXT = unchecked((uint)1000138000),
@@ -12936,8 +13225,14 @@ namespace XenoAtom.Interop
         /// </summary>
         public const vulkan.VkDescriptorType VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK = VkDescriptorType.VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK;
         
+        /// <summary>
+        /// Specifies an acceleration structure descriptor.
+        /// </summary>
         public const vulkan.VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR = VkDescriptorType.VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR;
         
+        /// <summary>
+        /// Specifies an acceleration structure descriptor.
+        /// </summary>
         public const vulkan.VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV = VkDescriptorType.VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV;
         
         /// <summary>
@@ -12960,6 +13255,9 @@ namespace XenoAtom.Interop
         /// </summary>
         public const vulkan.VkDescriptorType VK_DESCRIPTOR_TYPE_MUTABLE_EXT = VkDescriptorType.VK_DESCRIPTOR_TYPE_MUTABLE_EXT;
         
+        /// <summary>
+        /// Specifies a partitioned acceleration structure descriptor.
+        /// </summary>
         public const vulkan.VkDescriptorType VK_DESCRIPTOR_TYPE_PARTITIONED_ACCELERATION_STRUCTURE_NV = VkDescriptorType.VK_DESCRIPTOR_TYPE_PARTITIONED_ACCELERATION_STRUCTURE_NV;
         
         public const vulkan.VkDescriptorType VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK_EXT = VkDescriptorType.VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK_EXT;
@@ -15062,7 +15360,7 @@ namespace XenoAtom.Interop
             VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT = unchecked((uint)16),
             
             /// <summary>
-            /// Specifies that two images created with the same creation parameters and aliased to the same memory can: interpret the contents of the memory consistently with each other, subject to the rules described in the Memory Aliasing section. This flag further specifies that each plane of a _disjoint_ image can: share an in-memory non-linear representation with single-plane images, and that a single-plane image can: share an in-memory non-linear representation with a plane of a multi-planar disjoint image, according to the rules in &lt;&lt;formats-compatible-planes&gt;&gt;. If the <see cref="M:pNext"/> chain includes a // Jon: logic needs to incorporate VK_BASE_VERSION_1_1 structure whose <see cref="M:handleTypes"/> member is not `0`, it is as if <see cref="T:VK_IMAGE_CREATE_ALIAS_BIT"/> is set. * <see cref="T:VK_IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"/> specifies that an image with a depth or depth/stencil format can: be used with custom sample locations when used as a depth/stencil attachment.
+            /// Specifies that two images created with the same creation parameters and aliased to the same memory can: interpret the contents of the memory consistently with each other, subject to the rules described in the Memory Aliasing section. This flag further specifies that each plane of a _disjoint_ image can: share an in-memory non-linear representation with single-plane images, and that a single-plane image can: share an in-memory non-linear representation with a plane of a multi-planar disjoint image, according to the rules in &lt;&lt;formats-compatible-planes&gt;&gt;. If the <see cref="M:pNext"/> chain includes a structure whose <see cref="M:handleTypes"/> member is not `0`, it is as if <see cref="T:VK_IMAGE_CREATE_ALIAS_BIT"/> is set. * <see cref="T:VK_IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"/> specifies that an image with a depth or depth/stencil format can: be used with custom sample locations when used as a depth/stencil attachment.
             /// </summary>
             VK_IMAGE_CREATE_ALIAS_BIT = unchecked((uint)1024),
             
@@ -15127,6 +15425,11 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_IMAGE_CREATE_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT = unchecked((uint)32768),
             
+            /// <summary>
+            /// Specifies that a single layer image view created from this image can be accessed with both <c>Arrayed</c> equal to 0 and <c>Arrayed</c> equal to 1 in a shader. If accessed with <c>Arrayed</c> equal to 1 in a shader, and <see cref="T:VkImageViewCreateInfo.viewType"/> is <see cref="T:VK_IMAGE_VIEW_TYPE_1D"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/>, the image is treated as having an array size of `1`, and <see cref="M:subresourceRange"/>.baseArrayLayer is accessed. If accessed with <c>Arrayed</c> equal to 0 in a shader, and <see cref="T:VkImageViewCreateInfo.viewType"/> is <see cref="T:VK_IMAGE_VIEW_TYPE_1D_ARRAY"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D_ARRAY"/>, the descriptor is accessed as-if the view was created with <see cref="T:VK_IMAGE_VIEW_TYPE_1D"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/> respectively. Cube map view aliasing is not included by this flag bit. Also, image views created with a multi-planar format can: not alias like this.
+            /// </summary>
+            VK_IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR = unchecked((uint)4194304),
+            
             VK_IMAGE_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR = unchecked((uint)64),
             
             VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT_KHR = unchecked((uint)32),
@@ -15140,7 +15443,7 @@ namespace XenoAtom.Interop
             VK_IMAGE_CREATE_ALIAS_BIT_KHR = unchecked((uint)1024),
             
             /// <summary>
-            /// Specifies that the image can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail. * <see cref="T:VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled framebuffer attachment
+            /// Specifies that the image can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail. * <see cref="T:VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled render pass attachment
             /// </summary>
             VK_IMAGE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT = unchecked((uint)65536),
             
@@ -15175,7 +15478,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT = VkImageCreateFlags.VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT;
         
         /// <summary>
-        /// Specifies that two images created with the same creation parameters and aliased to the same memory can: interpret the contents of the memory consistently with each other, subject to the rules described in the Memory Aliasing section. This flag further specifies that each plane of a _disjoint_ image can: share an in-memory non-linear representation with single-plane images, and that a single-plane image can: share an in-memory non-linear representation with a plane of a multi-planar disjoint image, according to the rules in &lt;&lt;formats-compatible-planes&gt;&gt;. If the <see cref="M:pNext"/> chain includes a // Jon: logic needs to incorporate VK_BASE_VERSION_1_1 structure whose <see cref="M:handleTypes"/> member is not `0`, it is as if <see cref="T:VK_IMAGE_CREATE_ALIAS_BIT"/> is set. * <see cref="T:VK_IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"/> specifies that an image with a depth or depth/stencil format can: be used with custom sample locations when used as a depth/stencil attachment.
+        /// Specifies that two images created with the same creation parameters and aliased to the same memory can: interpret the contents of the memory consistently with each other, subject to the rules described in the Memory Aliasing section. This flag further specifies that each plane of a _disjoint_ image can: share an in-memory non-linear representation with single-plane images, and that a single-plane image can: share an in-memory non-linear representation with a plane of a multi-planar disjoint image, according to the rules in &lt;&lt;formats-compatible-planes&gt;&gt;. If the <see cref="M:pNext"/> chain includes a structure whose <see cref="M:handleTypes"/> member is not `0`, it is as if <see cref="T:VK_IMAGE_CREATE_ALIAS_BIT"/> is set. * <see cref="T:VK_IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"/> specifies that an image with a depth or depth/stencil format can: be used with custom sample locations when used as a depth/stencil attachment.
         /// </summary>
         public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_ALIAS_BIT = VkImageCreateFlags.VK_IMAGE_CREATE_ALIAS_BIT;
         
@@ -15240,6 +15543,11 @@ namespace XenoAtom.Interop
         /// </summary>
         public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT = VkImageCreateFlags.VK_IMAGE_CREATE_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT;
         
+        /// <summary>
+        /// Specifies that a single layer image view created from this image can be accessed with both <c>Arrayed</c> equal to 0 and <c>Arrayed</c> equal to 1 in a shader. If accessed with <c>Arrayed</c> equal to 1 in a shader, and <see cref="T:VkImageViewCreateInfo.viewType"/> is <see cref="T:VK_IMAGE_VIEW_TYPE_1D"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/>, the image is treated as having an array size of `1`, and <see cref="M:subresourceRange"/>.baseArrayLayer is accessed. If accessed with <c>Arrayed</c> equal to 0 in a shader, and <see cref="T:VkImageViewCreateInfo.viewType"/> is <see cref="T:VK_IMAGE_VIEW_TYPE_1D_ARRAY"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D_ARRAY"/>, the descriptor is accessed as-if the view was created with <see cref="T:VK_IMAGE_VIEW_TYPE_1D"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/> respectively. Cube map view aliasing is not included by this flag bit. Also, image views created with a multi-planar format can: not alias like this.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR = VkImageCreateFlags.VK_IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR;
+        
         public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR = VkImageCreateFlags.VK_IMAGE_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR;
         
         public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT_KHR = VkImageCreateFlags.VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT_KHR;
@@ -15253,7 +15561,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_ALIAS_BIT_KHR = VkImageCreateFlags.VK_IMAGE_CREATE_ALIAS_BIT_KHR;
         
         /// <summary>
-        /// Specifies that the image can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail. * <see cref="T:VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled framebuffer attachment
+        /// Specifies that the image can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail. * <see cref="T:VK_IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled render pass attachment
         /// </summary>
         public const vulkan.VkImageCreateFlags VK_IMAGE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT = VkImageCreateFlags.VK_IMAGE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT;
         
@@ -15442,8 +15750,14 @@ namespace XenoAtom.Interop
             
             VK_IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI = unchecked((uint)262144),
             
+            /// <summary>
+            /// Specifies that the image can: be used in weight image sampling operations.
+            /// </summary>
             VK_IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM = unchecked((uint)1048576),
             
+            /// <summary>
+            /// Specifies that the image can: be used in block matching operations.
+            /// </summary>
             VK_IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM = unchecked((uint)2097152),
             
             /// <summary>
@@ -15465,9 +15779,6 @@ namespace XenoAtom.Interop
             
             VK_IMAGE_USAGE_SHADING_RATE_IMAGE_BIT_NV = unchecked((uint)256),
             
-            /// <summary>
-            /// Specifies that the image can: be used with host copy commands and host layout transitions.
-            /// </summary>
             VK_IMAGE_USAGE_HOST_TRANSFER_BIT_EXT = unchecked((uint)4194304),
             
             VK_IMAGE_USAGE_FLAG_BITS_MAX_ENUM = unchecked((uint)2147483647),
@@ -15565,8 +15876,14 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkImageUsageFlags VK_IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI = VkImageUsageFlags.VK_IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI;
         
+        /// <summary>
+        /// Specifies that the image can: be used in weight image sampling operations.
+        /// </summary>
         public const vulkan.VkImageUsageFlags VK_IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM = VkImageUsageFlags.VK_IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM;
         
+        /// <summary>
+        /// Specifies that the image can: be used in block matching operations.
+        /// </summary>
         public const vulkan.VkImageUsageFlags VK_IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM = VkImageUsageFlags.VK_IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM;
         
         /// <summary>
@@ -15588,9 +15905,6 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkImageUsageFlags VK_IMAGE_USAGE_SHADING_RATE_IMAGE_BIT_NV = VkImageUsageFlags.VK_IMAGE_USAGE_SHADING_RATE_IMAGE_BIT_NV;
         
-        /// <summary>
-        /// Specifies that the image can: be used with host copy commands and host layout transitions.
-        /// </summary>
         public const vulkan.VkImageUsageFlags VK_IMAGE_USAGE_HOST_TRANSFER_BIT_EXT = VkImageUsageFlags.VK_IMAGE_USAGE_HOST_TRANSFER_BIT_EXT;
         
         public const vulkan.VkImageUsageFlags VK_IMAGE_USAGE_FLAG_BITS_MAX_ENUM = VkImageUsageFlags.VK_IMAGE_USAGE_FLAG_BITS_MAX_ENUM;
@@ -16719,7 +17033,7 @@ namespace XenoAtom.Interop
             VK_QUERY_PIPELINE_STATISTIC_CLIPPING_INVOCATIONS_BIT = unchecked((uint)32),
             
             /// <summary>
-            /// Specifies that queries managed by the pool will count the number of primitives output by the Primitive Clipping stage of the pipeline. The counter's value is incremented each time a primitive passes the primitive clipping stage. The actual number of primitives output by the primitive clipping stage for a particular input primitive is implementation-dependent but must: satisfy the following conditions: ** If at least one vertex of the input primitive lies inside the clipping volume, the counter is incremented by one or more. ** Otherwise, the counter is incremented by zero or more. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_FRAGMENT_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of fragment shader invocations. The counter's value is incremented each time the fragment shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_CONTROL_SHADER_PATCHES_BIT"/> specifies that queries managed by the pool will count the number of patches processed by the tessellation control shader. The counter's value is incremented once for each patch for which a tessellation control shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_EVALUATION_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of invocations of the tessellation evaluation shader. The counter's value is incremented each time the tessellation evaluation shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_COMPUTE_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of compute shader invocations. The counter's value is incremented every time the compute shader is invoked. Implementations may: skip the execution of certain compute shader invocations or execute additional compute shader invocations for implementation-dependent reasons as long as the results of rendering otherwise remain unchanged. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TASK_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of task shader invocations. The counter's value is incremented every time the task shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_MESH_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of mesh shader invocations. The counter's value is incremented every time the mesh shader is invoked.
+            /// Specifies that queries managed by the pool will count the number of primitives output by the Primitive Clipping stage of the pipeline. The counter's value is incremented each time a primitive passes the primitive clipping stage. The actual number of primitives output by the primitive clipping stage for a particular input primitive is implementation-dependent but must: satisfy the following conditions: ** If at least one vertex of the input primitive lies inside the clipping volume, and either the primitive is not rasterized according to the Basic Polygon Rasterization rules, or at least one sample point for a fragment lies within the rasterized triangle according to those rules, the counter is incremented by one or more. ** Otherwise, the counter is incremented by zero or more. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_FRAGMENT_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of fragment shader invocations. The counter's value is incremented each time the fragment shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_CONTROL_SHADER_PATCHES_BIT"/> specifies that queries managed by the pool will count the number of patches processed by the tessellation control shader. The counter's value is incremented once for each patch for which a tessellation control shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_EVALUATION_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of invocations of the tessellation evaluation shader. The counter's value is incremented each time the tessellation evaluation shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_COMPUTE_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of compute shader invocations. The counter's value is incremented every time the compute shader is invoked. Implementations may: skip the execution of certain compute shader invocations or execute additional compute shader invocations for implementation-dependent reasons as long as the results of rendering otherwise remain unchanged. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TASK_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of task shader invocations. The counter's value is incremented every time the task shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_MESH_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of mesh shader invocations. The counter's value is incremented every time the mesh shader is invoked.
             /// </summary>
             VK_QUERY_PIPELINE_STATISTIC_CLIPPING_PRIMITIVES_BIT = unchecked((uint)64),
             
@@ -16759,7 +17073,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkQueryPipelineStatisticFlags VK_QUERY_PIPELINE_STATISTIC_CLIPPING_INVOCATIONS_BIT = VkQueryPipelineStatisticFlags.VK_QUERY_PIPELINE_STATISTIC_CLIPPING_INVOCATIONS_BIT;
         
         /// <summary>
-        /// Specifies that queries managed by the pool will count the number of primitives output by the Primitive Clipping stage of the pipeline. The counter's value is incremented each time a primitive passes the primitive clipping stage. The actual number of primitives output by the primitive clipping stage for a particular input primitive is implementation-dependent but must: satisfy the following conditions: ** If at least one vertex of the input primitive lies inside the clipping volume, the counter is incremented by one or more. ** Otherwise, the counter is incremented by zero or more. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_FRAGMENT_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of fragment shader invocations. The counter's value is incremented each time the fragment shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_CONTROL_SHADER_PATCHES_BIT"/> specifies that queries managed by the pool will count the number of patches processed by the tessellation control shader. The counter's value is incremented once for each patch for which a tessellation control shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_EVALUATION_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of invocations of the tessellation evaluation shader. The counter's value is incremented each time the tessellation evaluation shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_COMPUTE_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of compute shader invocations. The counter's value is incremented every time the compute shader is invoked. Implementations may: skip the execution of certain compute shader invocations or execute additional compute shader invocations for implementation-dependent reasons as long as the results of rendering otherwise remain unchanged. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TASK_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of task shader invocations. The counter's value is incremented every time the task shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_MESH_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of mesh shader invocations. The counter's value is incremented every time the mesh shader is invoked.
+        /// Specifies that queries managed by the pool will count the number of primitives output by the Primitive Clipping stage of the pipeline. The counter's value is incremented each time a primitive passes the primitive clipping stage. The actual number of primitives output by the primitive clipping stage for a particular input primitive is implementation-dependent but must: satisfy the following conditions: ** If at least one vertex of the input primitive lies inside the clipping volume, and either the primitive is not rasterized according to the Basic Polygon Rasterization rules, or at least one sample point for a fragment lies within the rasterized triangle according to those rules, the counter is incremented by one or more. ** Otherwise, the counter is incremented by zero or more. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_FRAGMENT_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of fragment shader invocations. The counter's value is incremented each time the fragment shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_CONTROL_SHADER_PATCHES_BIT"/> specifies that queries managed by the pool will count the number of patches processed by the tessellation control shader. The counter's value is incremented once for each patch for which a tessellation control shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TESSELLATION_EVALUATION_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of invocations of the tessellation evaluation shader. The counter's value is incremented each time the tessellation evaluation shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_COMPUTE_SHADER_INVOCATIONS_BIT"/> specifies that queries managed by the pool will count the number of compute shader invocations. The counter's value is incremented every time the compute shader is invoked. Implementations may: skip the execution of certain compute shader invocations or execute additional compute shader invocations for implementation-dependent reasons as long as the results of rendering otherwise remain unchanged. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_TASK_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of task shader invocations. The counter's value is incremented every time the task shader is invoked. * <see cref="T:VK_QUERY_PIPELINE_STATISTIC_MESH_SHADER_INVOCATIONS_BIT_EXT"/> specifies that queries managed by the pool will count the number of mesh shader invocations. The counter's value is incremented every time the mesh shader is invoked.
         /// </summary>
         public const vulkan.VkQueryPipelineStatisticFlags VK_QUERY_PIPELINE_STATISTIC_CLIPPING_PRIMITIVES_BIT = VkQueryPipelineStatisticFlags.VK_QUERY_PIPELINE_STATISTIC_CLIPPING_PRIMITIVES_BIT;
         
@@ -17048,8 +17362,14 @@ namespace XenoAtom.Interop
             
             VK_BUFFER_USAGE_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT = unchecked((uint)67108864),
             
+            /// <summary>
+            /// Specifies that when building a <see cref="T:VkMicromapEXT"/>, the buffer can: be used as a read-only micromap build input, which includes the <see cref="M:data"/> and <see cref="M:triangleArray"/> parameters
+            /// </summary>
             VK_BUFFER_USAGE_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = unchecked((uint)8388608),
             
+            /// <summary>
+            /// Specifies that the buffer can: be used to create <see cref="T:VkMicromapEXT"/> objects.
+            /// </summary>
             VK_BUFFER_USAGE_MICROMAP_STORAGE_BIT_EXT = unchecked((uint)16777216),
             
             /// <summary>
@@ -17185,8 +17505,14 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkBufferUsageFlags VK_BUFFER_USAGE_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT = VkBufferUsageFlags.VK_BUFFER_USAGE_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT;
         
+        /// <summary>
+        /// Specifies that when building a <see cref="T:VkMicromapEXT"/>, the buffer can: be used as a read-only micromap build input, which includes the <see cref="M:data"/> and <see cref="M:triangleArray"/> parameters
+        /// </summary>
         public const vulkan.VkBufferUsageFlags VK_BUFFER_USAGE_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = VkBufferUsageFlags.VK_BUFFER_USAGE_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT;
         
+        /// <summary>
+        /// Specifies that the buffer can: be used to create <see cref="T:VkMicromapEXT"/> objects.
+        /// </summary>
         public const vulkan.VkBufferUsageFlags VK_BUFFER_USAGE_MICROMAP_STORAGE_BIT_EXT = VkBufferUsageFlags.VK_BUFFER_USAGE_MICROMAP_STORAGE_BIT_EXT;
         
         /// <summary>
@@ -17963,12 +18289,12 @@ namespace XenoAtom.Interop
             
             VK_PIPELINE_CREATE_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = unchecked((uint)67108864),
             
-            /// <summary>
-            /// Specifies that the ray tracing pipeline can: be used with acceleration structures which reference an opacity micromap array. * <see cref="T:VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference a displacement micromap array.
-            /// </summary>
-            VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT = unchecked((uint)16777216),
-            
             VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV = unchecked((uint)268435456),
+            
+            /// <summary>
+            /// Specifies that the ray tracing pipeline can: be used with acceleration structures which reference an opacity micromap array. This flag has no effect on using opacity micromaps with ray queries. * <see cref="T:VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference a displacement micromap array.
+            /// </summary>
+            VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR = unchecked((uint)16777216),
             
             /// <summary>
             /// VK_PIPELINE_CREATE_DISPATCH_BASE is a legacy alias
@@ -18009,6 +18335,11 @@ namespace XenoAtom.Interop
             /// VK_PIPELINE_RASTERIZATION_STATE_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR is a legacy alias
             /// </summary>
             VK_PIPELINE_CREATE_EARLY_RETURN_ON_FAILURE_BIT_EXT = unchecked((uint)512),
+            
+            /// <summary>
+            /// VK_PIPELINE_RASTERIZATION_STATE_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR is a legacy alias
+            /// </summary>
+            VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT = unchecked((uint)16777216),
             
             /// <summary>
             /// VK_PIPELINE_RASTERIZATION_STATE_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR is a legacy alias
@@ -18135,12 +18466,12 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkPipelineCreateFlags VK_PIPELINE_CREATE_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = VkPipelineCreateFlags.VK_PIPELINE_CREATE_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT;
         
-        /// <summary>
-        /// Specifies that the ray tracing pipeline can: be used with acceleration structures which reference an opacity micromap array. * <see cref="T:VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference a displacement micromap array.
-        /// </summary>
-        public const vulkan.VkPipelineCreateFlags VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT = VkPipelineCreateFlags.VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT;
-        
         public const vulkan.VkPipelineCreateFlags VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV = VkPipelineCreateFlags.VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that the ray tracing pipeline can: be used with acceleration structures which reference an opacity micromap array. This flag has no effect on using opacity micromaps with ray queries. * <see cref="T:VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference a displacement micromap array.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR = VkPipelineCreateFlags.VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR;
         
         /// <summary>
         /// VK_PIPELINE_CREATE_DISPATCH_BASE is a legacy alias
@@ -18185,6 +18516,11 @@ namespace XenoAtom.Interop
         /// <summary>
         /// VK_PIPELINE_RASTERIZATION_STATE_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR is a legacy alias
         /// </summary>
+        public const vulkan.VkPipelineCreateFlags VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT = VkPipelineCreateFlags.VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT;
+        
+        /// <summary>
+        /// VK_PIPELINE_RASTERIZATION_STATE_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR is a legacy alias
+        /// </summary>
         public const vulkan.VkPipelineCreateFlags VK_PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT_EXT = VkPipelineCreateFlags.VK_PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT_EXT;
         
         /// <summary>
@@ -18205,17 +18541,21 @@ namespace XenoAtom.Interop
         public enum VkPipelineLayoutCreateFlags : uint
         {
             /// <summary>
-            /// Specifies that implementations must: ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets.
+            /// Specifies that implementations must: ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets. * <see cref="T:VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR"/>, when used in combination with <see cref="T:VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT"/>, specifies that this pipeline layout will only be used to draw with shader objects created with <see cref="T:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT"/>.
             /// </summary>
             VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT = unchecked((uint)2),
+            
+            VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR = unchecked((uint)4),
             
             VK_PIPELINE_LAYOUT_CREATE_FLAG_BITS_MAX_ENUM = unchecked((uint)2147483647),
         }
         
         /// <summary>
-        /// Specifies that implementations must: ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets.
+        /// Specifies that implementations must: ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets. * <see cref="T:VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR"/>, when used in combination with <see cref="T:VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT"/>, specifies that this pipeline layout will only be used to draw with shader objects created with <see cref="T:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT"/>.
         /// </summary>
         public const vulkan.VkPipelineLayoutCreateFlags VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT = VkPipelineLayoutCreateFlags.VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT;
+        
+        public const vulkan.VkPipelineLayoutCreateFlags VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR = VkPipelineLayoutCreateFlags.VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR;
         
         public const vulkan.VkPipelineLayoutCreateFlags VK_PIPELINE_LAYOUT_CREATE_FLAG_BITS_MAX_ENUM = VkPipelineLayoutCreateFlags.VK_PIPELINE_LAYOUT_CREATE_FLAG_BITS_MAX_ENUM;
         
@@ -19905,6 +20245,12 @@ namespace XenoAtom.Interop
             
             VK_DRIVER_ID_MESA_KOSMICKRISP = unchecked((uint)28),
             
+            VK_DRIVER_ID_MESA_GFXSTREAM = unchecked((uint)29),
+            
+            VK_DRIVER_ID_APE_SOFT = unchecked((uint)30),
+            
+            VK_DRIVER_ID_RESERVED_31 = unchecked((uint)31),
+            
             VK_DRIVER_ID_AMD_PROPRIETARY_KHR = unchecked((uint)1),
             
             VK_DRIVER_ID_AMD_OPEN_SOURCE_KHR = unchecked((uint)2),
@@ -19987,6 +20333,12 @@ namespace XenoAtom.Interop
         public const vulkan.VkDriverId VK_DRIVER_ID_VULKAN_SC_EMULATION_ON_VULKAN = VkDriverId.VK_DRIVER_ID_VULKAN_SC_EMULATION_ON_VULKAN;
         
         public const vulkan.VkDriverId VK_DRIVER_ID_MESA_KOSMICKRISP = VkDriverId.VK_DRIVER_ID_MESA_KOSMICKRISP;
+        
+        public const vulkan.VkDriverId VK_DRIVER_ID_MESA_GFXSTREAM = VkDriverId.VK_DRIVER_ID_MESA_GFXSTREAM;
+        
+        public const vulkan.VkDriverId VK_DRIVER_ID_APE_SOFT = VkDriverId.VK_DRIVER_ID_APE_SOFT;
+        
+        public const vulkan.VkDriverId VK_DRIVER_ID_RESERVED_31 = VkDriverId.VK_DRIVER_ID_RESERVED_31;
         
         public const vulkan.VkDriverId VK_DRIVER_ID_AMD_PROPRIETARY_KHR = VkDriverId.VK_DRIVER_ID_AMD_PROPRIETARY_KHR;
         
@@ -20553,7 +20905,7 @@ namespace XenoAtom.Interop
         public enum VkRenderingFlags : uint
         {
             /// <summary>
-            /// Specifies that draw calls for the render pass instance will be recorded in secondary command buffers. If the <see cref="M:nestedCommandBuffer"/> feature is enabled, the draw calls can: come from both inline and <see cref="M:vkCmdExecuteCommands"/>.
+            /// Specifies that contents for the render pass instance will be recorded in secondary command buffers, and <see cref="M:vkCmdExecuteCommands"/> is the only valid command in the command buffer until <see cref="M:vkCmdEndRendering2KHR"/> or <see cref="M:vkCmdEndRendering"/>. If the <see cref="M:nestedCommandBuffer"/> feature is enabled, the contents can: come from both inline and <see cref="M:vkCmdExecuteCommands"/>.
             /// </summary>
             VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT = unchecked((uint)1),
             
@@ -20573,7 +20925,7 @@ namespace XenoAtom.Interop
             VK_RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT = unchecked((uint)8),
             
             /// <summary>
-            /// Specifies that draw calls for the render pass instance can: be recorded inline within the current command buffer. This can: be combined with the <see cref="T:VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT"/> bit to allow draw calls to be recorded both inline and in secondary command buffers.
+            /// Specifies that contents for the render pass instance can: be recorded inline within the current command buffer. This can: be combined with the <see cref="T:VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT"/> bit to allow contents to be recorded both inline and in secondary command buffers.
             /// </summary>
             VK_RENDERING_CONTENTS_INLINE_BIT_KHR = unchecked((uint)16),
             
@@ -20606,7 +20958,7 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// Specifies that draw calls for the render pass instance will be recorded in secondary command buffers. If the <see cref="M:nestedCommandBuffer"/> feature is enabled, the draw calls can: come from both inline and <see cref="M:vkCmdExecuteCommands"/>.
+        /// Specifies that contents for the render pass instance will be recorded in secondary command buffers, and <see cref="M:vkCmdExecuteCommands"/> is the only valid command in the command buffer until <see cref="M:vkCmdEndRendering2KHR"/> or <see cref="M:vkCmdEndRendering"/>. If the <see cref="M:nestedCommandBuffer"/> feature is enabled, the contents can: come from both inline and <see cref="M:vkCmdExecuteCommands"/>.
         /// </summary>
         public const vulkan.VkRenderingFlags VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT = VkRenderingFlags.VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT;
         
@@ -20626,7 +20978,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkRenderingFlags VK_RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT = VkRenderingFlags.VK_RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT;
         
         /// <summary>
-        /// Specifies that draw calls for the render pass instance can: be recorded inline within the current command buffer. This can: be combined with the <see cref="T:VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT"/> bit to allow draw calls to be recorded both inline and in secondary command buffers.
+        /// Specifies that contents for the render pass instance can: be recorded inline within the current command buffer. This can: be combined with the <see cref="T:VK_RENDERING_CONTENTS_SECONDARY_COMMAND_BUFFERS_BIT"/> bit to allow contents to be recorded both inline and in secondary command buffers.
         /// </summary>
         public const vulkan.VkRenderingFlags VK_RENDERING_CONTENTS_INLINE_BIT_KHR = VkRenderingFlags.VK_RENDERING_CONTENTS_INLINE_BIT_KHR;
         
@@ -21441,7 +21793,7 @@ namespace XenoAtom.Interop
             VK_SWAPCHAIN_CREATE_PRESENT_ID_2_BIT_KHR = unchecked((uint)64),
             
             /// <summary>
-            /// Specifies that applications can: use <see cref="M:vkWaitForPresent2KHR"/> to wait for the presentation engine to have begun presentation of the presentation request associated with <see cref="T:VkPresentWait2InfoKHR.presentId"/> on <see cref="M:swapchain"/>.
+            /// Specifies that applications can: use <see cref="M:vkWaitForPresent2KHR"/> to wait for the presentation engine to have begun presentation of the presentation request associated with <see cref="T:VkPresentWait2InfoKHR.presentId"/> on <see cref="M:swapchain"/>. * <see cref="T:VK_SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled render pass attachment
             /// </summary>
             VK_SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR = unchecked((uint)128),
             
@@ -21449,6 +21801,8 @@ namespace XenoAtom.Interop
             /// Specifies that the implementation may: defer allocation of memory associated with each swapchain image until its index is to be returned from <see cref="M:vkAcquireNextImageKHR"/> for the first time.
             /// </summary>
             VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR = unchecked((uint)8),
+            
+            VK_SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT = unchecked((uint)256),
             
             VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT = unchecked((uint)8),
             
@@ -21481,7 +21835,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkSwapchainCreateFlagsKHR VK_SWAPCHAIN_CREATE_PRESENT_ID_2_BIT_KHR = VkSwapchainCreateFlagsKHR.VK_SWAPCHAIN_CREATE_PRESENT_ID_2_BIT_KHR;
         
         /// <summary>
-        /// Specifies that applications can: use <see cref="M:vkWaitForPresent2KHR"/> to wait for the presentation engine to have begun presentation of the presentation request associated with <see cref="T:VkPresentWait2InfoKHR.presentId"/> on <see cref="M:swapchain"/>.
+        /// Specifies that applications can: use <see cref="M:vkWaitForPresent2KHR"/> to wait for the presentation engine to have begun presentation of the presentation request associated with <see cref="T:VkPresentWait2InfoKHR.presentId"/> on <see cref="M:swapchain"/>. * <see cref="T:VK_SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled render pass attachment
         /// </summary>
         public const vulkan.VkSwapchainCreateFlagsKHR VK_SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR = VkSwapchainCreateFlagsKHR.VK_SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR;
         
@@ -21489,6 +21843,8 @@ namespace XenoAtom.Interop
         /// Specifies that the implementation may: defer allocation of memory associated with each swapchain image until its index is to be returned from <see cref="M:vkAcquireNextImageKHR"/> for the first time.
         /// </summary>
         public const vulkan.VkSwapchainCreateFlagsKHR VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR = VkSwapchainCreateFlagsKHR.VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR;
+        
+        public const vulkan.VkSwapchainCreateFlagsKHR VK_SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT = VkSwapchainCreateFlagsKHR.VK_SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT;
         
         public const vulkan.VkSwapchainCreateFlagsKHR VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT = VkSwapchainCreateFlagsKHR.VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_EXT;
         
@@ -22030,7 +22386,7 @@ namespace XenoAtom.Interop
         public enum VkVideoEncodeH264CapabilityFlagsKHR : uint
         {
             /// <summary>
-            /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c> or <c>vcl_hrd_parameters_present_flag</c> members of <c>StdVideoH264SpsVuiFlags</c> are set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if <c>StdVideoH264PpsFlags</c> is set to `1` or <c>StdVideoH264PictureParameterSet</c> is set to <c>STD_VIDEO_H264_WEIGHTED_BIPRED_IDC_EXPLICIT</c> in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.3.2 of the ITU-T H.264 Specification, and the application is not required: to provide a weight table in the H.264 slice header parameters. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_ROW_UNALIGNED_SLICE_BIT_KHR"/> specifies that each slice in a frame with multiple slices may begin or finish at any offset in a macroblock row. If not supported, all slices in the frame must: begin at the start of a macroblock row (and hence each slice must: finish at the end of a macroblock row). When a picture is encoded with intra refresh, encoding non-rectangular slices also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slices, the implementation allows encoding each slice with a different <c>StdVideoEncodeH264SliceHeader</c> specified in the H.264 slice header parameters. If not supported, all slices of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice must: specify the <c>slice_type</c> <c>STD_VIDEO_H264_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slices regardless of whether <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH264QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_SLICE_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_GENERATE_PREFIX_NALU_BIT_KHR"/> specifies support for generating prefix NAL units by setting <see cref="T:VkVideoEncodeH264PictureInfoKHR.generatePrefixNalu"/> to <see cref="T:VK_TRUE"/>. * [[encode-h264-mb-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_MB_QP_DIFF_WRAPAROUND_BIT_KHR"/> indicates support for wraparound during the calculation of the QP values of subsequently encoded macroblocks, as defined in equation 7-37 of the ITU-T H.264 Specification. If not supported, equation 7-37 of the ITU-T H.264 Specification is effectively reduced to the following: + [eq]#QP~Y~ = QP~Y,PREV~ {plus} <c>mb_qp_delta</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent macroblocks is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> indicates support for encoding B pictures with intra refresh enabled.
+            /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c> or <c>vcl_hrd_parameters_present_flag</c> members of <c>StdVideoH264SpsVuiFlags</c> are set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if <c>StdVideoH264PpsFlags</c> is set to `1` or <c>StdVideoH264PictureParameterSet</c> is set to <c>STD_VIDEO_H264_WEIGHTED_BIPRED_IDC_EXPLICIT</c> in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.3.2 of the ITU-T H.264 Specification, and the application is not required: to provide a weight table in the H.264 slice header parameters. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_ROW_UNALIGNED_SLICE_BIT_KHR"/> specifies that each slice in a frame with multiple slices may begin or finish at any offset in a macroblock row. If not supported, all slices in the frame must: begin at the start of a macroblock row (and hence each slice must: finish at the end of a macroblock row). When a picture is encoded with intra refresh, encoding non-rectangular slices also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slices, the implementation allows encoding each slice with a different <c>StdVideoEncodeH264SliceHeader</c> specified in the H.264 slice header parameters. If not supported, all slices of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice must: specify the <c>slice_type</c> <c>STD_VIDEO_H264_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slices regardless of whether <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH264QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_SLICE_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_GENERATE_PREFIX_NALU_BIT_KHR"/> specifies support for generating prefix NAL units by setting <see cref="T:VkVideoEncodeH264PictureInfoKHR.generatePrefixNalu"/> to <see cref="T:VK_TRUE"/>. * [[encode-h264-mb-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_MB_QP_DIFF_WRAPAROUND_BIT_KHR"/> specifies support for wraparound during the calculation of the QP values of subsequently encoded macroblocks, as defined in equation 7-37 of the ITU-T H.264 Specification. If not supported, equation 7-37 of the ITU-T H.264 Specification is effectively reduced to the following: + [eq]#QP~Y~ = QP~Y,PREV~ {plus} <c>mb_qp_delta</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent macroblocks is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> specifies support for encoding B pictures with intra refresh enabled.
             /// </summary>
             VK_VIDEO_ENCODE_H264_CAPABILITY_HRD_COMPLIANCE_BIT_KHR = unchecked((uint)1),
             
@@ -22058,7 +22414,7 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c> or <c>vcl_hrd_parameters_present_flag</c> members of <c>StdVideoH264SpsVuiFlags</c> are set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if <c>StdVideoH264PpsFlags</c> is set to `1` or <c>StdVideoH264PictureParameterSet</c> is set to <c>STD_VIDEO_H264_WEIGHTED_BIPRED_IDC_EXPLICIT</c> in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.3.2 of the ITU-T H.264 Specification, and the application is not required: to provide a weight table in the H.264 slice header parameters. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_ROW_UNALIGNED_SLICE_BIT_KHR"/> specifies that each slice in a frame with multiple slices may begin or finish at any offset in a macroblock row. If not supported, all slices in the frame must: begin at the start of a macroblock row (and hence each slice must: finish at the end of a macroblock row). When a picture is encoded with intra refresh, encoding non-rectangular slices also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slices, the implementation allows encoding each slice with a different <c>StdVideoEncodeH264SliceHeader</c> specified in the H.264 slice header parameters. If not supported, all slices of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice must: specify the <c>slice_type</c> <c>STD_VIDEO_H264_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slices regardless of whether <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH264QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_SLICE_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_GENERATE_PREFIX_NALU_BIT_KHR"/> specifies support for generating prefix NAL units by setting <see cref="T:VkVideoEncodeH264PictureInfoKHR.generatePrefixNalu"/> to <see cref="T:VK_TRUE"/>. * [[encode-h264-mb-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_MB_QP_DIFF_WRAPAROUND_BIT_KHR"/> indicates support for wraparound during the calculation of the QP values of subsequently encoded macroblocks, as defined in equation 7-37 of the ITU-T H.264 Specification. If not supported, equation 7-37 of the ITU-T H.264 Specification is effectively reduced to the following: + [eq]#QP~Y~ = QP~Y,PREV~ {plus} <c>mb_qp_delta</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent macroblocks is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> indicates support for encoding B pictures with intra refresh enabled.
+        /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c> or <c>vcl_hrd_parameters_present_flag</c> members of <c>StdVideoH264SpsVuiFlags</c> are set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if <c>StdVideoH264PpsFlags</c> is set to `1` or <c>StdVideoH264PictureParameterSet</c> is set to <c>STD_VIDEO_H264_WEIGHTED_BIPRED_IDC_EXPLICIT</c> in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.3.2 of the ITU-T H.264 Specification, and the application is not required: to provide a weight table in the H.264 slice header parameters. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_ROW_UNALIGNED_SLICE_BIT_KHR"/> specifies that each slice in a frame with multiple slices may begin or finish at any offset in a macroblock row. If not supported, all slices in the frame must: begin at the start of a macroblock row (and hence each slice must: finish at the end of a macroblock row). When a picture is encoded with intra refresh, encoding non-rectangular slices also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slices, the implementation allows encoding each slice with a different <c>StdVideoEncodeH264SliceHeader</c> specified in the H.264 slice header parameters. If not supported, all slices of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice must: specify the <c>slice_type</c> <c>STD_VIDEO_H264_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slices regardless of whether <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_DIFFERENT_SLICE_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH264ReferenceListsInfo</c> in the H.264 picture information. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH264QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_PER_SLICE_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice. * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_GENERATE_PREFIX_NALU_BIT_KHR"/> specifies support for generating prefix NAL units by setting <see cref="T:VkVideoEncodeH264PictureInfoKHR.generatePrefixNalu"/> to <see cref="T:VK_TRUE"/>. * [[encode-h264-mb-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_MB_QP_DIFF_WRAPAROUND_BIT_KHR"/> specifies support for wraparound during the calculation of the QP values of subsequently encoded macroblocks, as defined in equation 7-37 of the ITU-T H.264 Specification. If not supported, equation 7-37 of the ITU-T H.264 Specification is effectively reduced to the following: + [eq]#QP~Y~ = QP~Y,PREV~ {plus} <c>mb_qp_delta</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent macroblocks is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H264_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> specifies support for encoding B pictures with intra refresh enabled.
         /// </summary>
         public const vulkan.VkVideoEncodeH264CapabilityFlagsKHR VK_VIDEO_ENCODE_H264_CAPABILITY_HRD_COMPLIANCE_BIT_KHR = VkVideoEncodeH264CapabilityFlagsKHR.VK_VIDEO_ENCODE_H264_CAPABILITY_HRD_COMPLIANCE_BIT_KHR;
         
@@ -22243,7 +22599,7 @@ namespace XenoAtom.Interop
         public enum VkVideoEncodeH265CapabilityFlagsKHR : uint
         {
             /// <summary>
-            /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c>, <c>vcl_hrd_parameters_present_flag</c>, or <c>sub_pic_hrd_params_present_flag</c> members of <c>StdVideoH265HrdFlags</c> are set to `1` in the HRD parameters of the active VPS or active SPS, or if <c>StdVideoH265SpsVuiFlags</c> is set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if the <c>weighted_pred_flag</c> or the <c>weighted_bipred_flag</c> member of <c>StdVideoH265PpsFlags</c> is set to `1` in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.7.3 of the ITU-T H.265 Specification, and the application is not required: to provide a weight table in the H.265 slice segment header parameters. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_ROW_UNALIGNED_SLICE_SEGMENT_BIT_KHR"/> specifies that each slice segment in a frame with a single or multiple tiles per slice may begin or finish at any offset in a CTB row. If not supported, all slice segments in such a frame must: begin at the start of a CTB row (and hence each slice segment must: finish at the end of a CTB row). Also indicates that each slice segment in a frame with multiple slices per tile may begin or finish at any offset within the enclosing tile's CTB row. If not supported, slice segments in such a frame must: begin at the start of the enclosing tile's CTB row (and hence each slice segment must: finish at the end of the enclosing tile's CTB row). When a picture is encoded with intra refresh, encoding non-rectangular slice segments also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slice segments, the implementation allows encoding each slice segment with a different <c>StdVideoEncodeH265SliceSegmentHeader</c> specified in the H.265 slice segment header parameters. If not supported, all slice segments of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice segment must: specify the <c>slice_type</c> <c>STD_VIDEO_H265_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slice segments regardless of whether <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH265QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_SLICE_SEGMENT_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_TILES_PER_SLICE_SEGMENT_BIT_KHR"/> specifies whether encoding multiple tiles per slice segment, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single tile for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_SLICE_SEGMENTS_PER_TILE_BIT_KHR"/> specifies whether encoding multiple slice segments per tile, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single slice segment for each tile. * [[encode-h265-cu-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_CU_QP_DIFF_WRAPAROUND_BIT_KHR"/> indicates support for wraparound during the calculation of the QP values of subsequently encoded coding units, as defined in section 7.4.9.14 of the ITU-T H.265 Specification. If not supported, equation 8-283 of the ITU-T H.265 Specification is effectively reduced to the following: + [eq]#Qp~Y~ = qP~Y_PRED~ {plus} <c>CuQpDeltaVal</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent coding units is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> indicates support for encoding B pictures with intra refresh enabled.
+            /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c>, <c>vcl_hrd_parameters_present_flag</c>, or <c>sub_pic_hrd_params_present_flag</c> members of <c>StdVideoH265HrdFlags</c> are set to `1` in the HRD parameters of the active VPS or active SPS, or if <c>StdVideoH265SpsVuiFlags</c> is set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if the <c>weighted_pred_flag</c> or the <c>weighted_bipred_flag</c> member of <c>StdVideoH265PpsFlags</c> is set to `1` in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.7.3 of the ITU-T H.265 Specification, and the application is not required: to provide a weight table in the H.265 slice segment header parameters. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_ROW_UNALIGNED_SLICE_SEGMENT_BIT_KHR"/> specifies that each slice segment in a frame with a single or multiple tiles per slice may begin or finish at any offset in a CTB row. If not supported, all slice segments in such a frame must: begin at the start of a CTB row (and hence each slice segment must: finish at the end of a CTB row). Also indicates that each slice segment in a frame with multiple slices per tile may begin or finish at any offset within the enclosing tile's CTB row. If not supported, slice segments in such a frame must: begin at the start of the enclosing tile's CTB row (and hence each slice segment must: finish at the end of the enclosing tile's CTB row). When a picture is encoded with intra refresh, encoding non-rectangular slice segments also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slice segments, the implementation allows encoding each slice segment with a different <c>StdVideoEncodeH265SliceSegmentHeader</c> specified in the H.265 slice segment header parameters. If not supported, all slice segments of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice segment must: specify the <c>slice_type</c> <c>STD_VIDEO_H265_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slice segments regardless of whether <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH265QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_SLICE_SEGMENT_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_TILES_PER_SLICE_SEGMENT_BIT_KHR"/> specifies whether encoding multiple tiles per slice segment, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single tile for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_SLICE_SEGMENTS_PER_TILE_BIT_KHR"/> specifies whether encoding multiple slice segments per tile, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single slice segment for each tile. * [[encode-h265-cu-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_CU_QP_DIFF_WRAPAROUND_BIT_KHR"/> indicates support for wraparound during the calculation of the QP values of subsequently encoded coding units, as defined in section 7.4.9.14 of the ITU-T H.265 Specification. If not supported, equation 8-283 of the ITU-T H.265 Specification is effectively reduced to the following: + [eq]#Qp~Y~ = qP~Y_PRED~ {plus} <c>CuQpDeltaVal</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent coding units is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> specifies support for encoding B pictures with intra refresh enabled.
             /// </summary>
             VK_VIDEO_ENCODE_H265_CAPABILITY_HRD_COMPLIANCE_BIT_KHR = unchecked((uint)1),
             
@@ -22273,7 +22629,7 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c>, <c>vcl_hrd_parameters_present_flag</c>, or <c>sub_pic_hrd_params_present_flag</c> members of <c>StdVideoH265HrdFlags</c> are set to `1` in the HRD parameters of the active VPS or active SPS, or if <c>StdVideoH265SpsVuiFlags</c> is set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if the <c>weighted_pred_flag</c> or the <c>weighted_bipred_flag</c> member of <c>StdVideoH265PpsFlags</c> is set to `1` in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.7.3 of the ITU-T H.265 Specification, and the application is not required: to provide a weight table in the H.265 slice segment header parameters. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_ROW_UNALIGNED_SLICE_SEGMENT_BIT_KHR"/> specifies that each slice segment in a frame with a single or multiple tiles per slice may begin or finish at any offset in a CTB row. If not supported, all slice segments in such a frame must: begin at the start of a CTB row (and hence each slice segment must: finish at the end of a CTB row). Also indicates that each slice segment in a frame with multiple slices per tile may begin or finish at any offset within the enclosing tile's CTB row. If not supported, slice segments in such a frame must: begin at the start of the enclosing tile's CTB row (and hence each slice segment must: finish at the end of the enclosing tile's CTB row). When a picture is encoded with intra refresh, encoding non-rectangular slice segments also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slice segments, the implementation allows encoding each slice segment with a different <c>StdVideoEncodeH265SliceSegmentHeader</c> specified in the H.265 slice segment header parameters. If not supported, all slice segments of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice segment must: specify the <c>slice_type</c> <c>STD_VIDEO_H265_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slice segments regardless of whether <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH265QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_SLICE_SEGMENT_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_TILES_PER_SLICE_SEGMENT_BIT_KHR"/> specifies whether encoding multiple tiles per slice segment, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single tile for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_SLICE_SEGMENTS_PER_TILE_BIT_KHR"/> specifies whether encoding multiple slice segments per tile, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single slice segment for each tile. * [[encode-h265-cu-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_CU_QP_DIFF_WRAPAROUND_BIT_KHR"/> indicates support for wraparound during the calculation of the QP values of subsequently encoded coding units, as defined in section 7.4.9.14 of the ITU-T H.265 Specification. If not supported, equation 8-283 of the ITU-T H.265 Specification is effectively reduced to the following: + [eq]#Qp~Y~ = qP~Y_PRED~ {plus} <c>CuQpDeltaVal</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent coding units is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> indicates support for encoding B pictures with intra refresh enabled.
+        /// Specifies whether the implementation may: be able to generate HRD compliant bitstreams if any of the <c>nal_hrd_parameters_present_flag</c>, <c>vcl_hrd_parameters_present_flag</c>, or <c>sub_pic_hrd_params_present_flag</c> members of <c>StdVideoH265HrdFlags</c> are set to `1` in the HRD parameters of the active VPS or active SPS, or if <c>StdVideoH265SpsVuiFlags</c> is set to `1` in the active SPS. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PREDICTION_WEIGHT_TABLE_GENERATED_BIT_KHR"/> specifies that if the <c>weighted_pred_flag</c> or the <c>weighted_bipred_flag</c> member of <c>StdVideoH265PpsFlags</c> is set to `1` in the active PPS when encoding a P picture or B picture, respectively, then the implementation is able to internally decide syntax for <c>pred_weight_table</c>, as defined in section 7.4.7.3 of the ITU-T H.265 Specification, and the application is not required: to provide a weight table in the H.265 slice segment header parameters. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_ROW_UNALIGNED_SLICE_SEGMENT_BIT_KHR"/> specifies that each slice segment in a frame with a single or multiple tiles per slice may begin or finish at any offset in a CTB row. If not supported, all slice segments in such a frame must: begin at the start of a CTB row (and hence each slice segment must: finish at the end of a CTB row). Also indicates that each slice segment in a frame with multiple slices per tile may begin or finish at any offset within the enclosing tile's CTB row. If not supported, slice segments in such a frame must: begin at the start of the enclosing tile's CTB row (and hence each slice segment must: finish at the end of the enclosing tile's CTB row). When a picture is encoded with intra refresh, encoding non-rectangular slice segments also requires: support for the <see cref="T:VkVideoEncodeIntraRefreshCapabilitiesKHR.nonRectangularIntraRefreshRegions"/> capability. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> specifies that when a frame is encoded with multiple slice segments, the implementation allows encoding each slice segment with a different <c>StdVideoEncodeH265SliceSegmentHeader</c> specified in the H.265 slice segment header parameters. If not supported, all slice segments of the frame must: be encoded with the same <c>slice_type</c> which corresponds to the picture type of the frame. There is one exception to this rule: if the picture is encoded with the intra refresh mode <see cref="T:VK_VIDEO_ENCODE_INTRA_REFRESH_MODE_PER_PICTURE_PARTITION_BIT_KHR"/>, then the currently refreshed slice segment must: specify the <c>slice_type</c> <c>STD_VIDEO_H265_SLICE_TYPE_I</c> and can: differ from the <c>slice_type</c> of the other slice segments regardless of whether <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_DIFFERENT_SLICE_SEGMENT_TYPE_BIT_KHR"/> is supported. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L0_LIST_BIT_KHR"/> specifies support for using a B frame as L0 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_FRAME_IN_L1_LIST_BIT_KHR"/> specifies support for using a B frame as L1 reference, as specified in <c>StdVideoEncodeH265ReferenceListsInfo</c> in the H.265 picture information. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_PICTURE_TYPE_MIN_MAX_QP_BIT_KHR"/> specifies support for specifying different QP values in the members of <see cref="T:VkVideoEncodeH265QpKHR"/>. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_PER_SLICE_SEGMENT_CONSTANT_QP_BIT_KHR"/> specifies support for specifying different constant QP values for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_TILES_PER_SLICE_SEGMENT_BIT_KHR"/> specifies whether encoding multiple tiles per slice segment, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single tile for each slice segment. * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_MULTIPLE_SLICE_SEGMENTS_PER_TILE_BIT_KHR"/> specifies whether encoding multiple slice segments per tile, as defined in section 6.3.1 of the ITU-T H.265 Specification, is supported. If this capability flag is not present, then the implementation is only able to encode a single slice segment for each tile. * [[encode-h265-cu-qp-delta-wraparound]] <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_CU_QP_DIFF_WRAPAROUND_BIT_KHR"/> indicates support for wraparound during the calculation of the QP values of subsequently encoded coding units, as defined in section 7.4.9.14 of the ITU-T H.265 Specification. If not supported, equation 8-283 of the ITU-T H.265 Specification is effectively reduced to the following: + [eq]#Qp~Y~ = qP~Y_PRED~ {plus} <c>CuQpDeltaVal</c># + [NOTE] ==== The effect of this is that the maximum QP difference across subsequent coding units is limited to the [eq]#[-(26 {plus} QpBdOffset~Y~ / 2), 25 {plus} QpBdOffset~Y~ / 2]# range. ==== * <see cref="T:VK_VIDEO_ENCODE_H265_CAPABILITY_B_PICTURE_INTRA_REFRESH_BIT_KHR"/> specifies support for encoding B pictures with intra refresh enabled.
         /// </summary>
         public const vulkan.VkVideoEncodeH265CapabilityFlagsKHR VK_VIDEO_ENCODE_H265_CAPABILITY_HRD_COMPLIANCE_BIT_KHR = VkVideoEncodeH265CapabilityFlagsKHR.VK_VIDEO_ENCODE_H265_CAPABILITY_HRD_COMPLIANCE_BIT_KHR;
         
@@ -23210,6 +23566,41 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_HAS_OVERRIDES_BIT_KHR = unchecked((uint)4),
             
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the average quantization used across the encoded coding blocks.
+            /// </summary>
+            VK_VIDEO_ENCODE_FEEDBACK_AVERAGE_QUANTIZATION_BIT_KHR = unchecked((uint)8),
+            
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the minimum quantization used across the encoded coding blocks.
+            /// </summary>
+            VK_VIDEO_ENCODE_FEEDBACK_MIN_QUANTIZATION_BIT_KHR = unchecked((uint)16),
+            
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the maximum quantization used across the encoded coding blocks.
+            /// </summary>
+            VK_VIDEO_ENCODE_FEEDBACK_MAX_QUANTIZATION_BIT_KHR = unchecked((uint)32),
+            
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the number of pixels encoded as intra blocks, including or excluding any skipped blocks, as described below.
+            /// </summary>
+            VK_VIDEO_ENCODE_FEEDBACK_INTRA_PIXELS_BIT_KHR = unchecked((uint)64),
+            
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the number of pixels encoded as inter blocks, including or excluding any skipped blocks, as described below.
+            /// </summary>
+            VK_VIDEO_ENCODE_FEEDBACK_INTER_PIXELS_BIT_KHR = unchecked((uint)128),
+            
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the number of pixels encoded as skipped blocks.
+            /// </summary>
+            VK_VIDEO_ENCODE_FEEDBACK_SKIPPED_PIXELS_BIT_KHR = unchecked((uint)256),
+            
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the number of encoded picture partitions.
+            /// </summary>
+            VK_VIDEO_ENCODE_FEEDBACK_PICTURE_PARTITION_COUNT_BIT_KHR = unchecked((uint)512),
+            
             VK_VIDEO_ENCODE_FEEDBACK_FLAG_BITS_MAX_ENUM_KHR = unchecked((uint)2147483647),
         }
         
@@ -23227,6 +23618,41 @@ namespace XenoAtom.Interop
         /// Specifies that queries managed by the pool will capture a boolean value indicating that the data written to the bitstream buffer specified in <see cref="T:VkVideoEncodeInfoKHR.dstBuffer"/> contains overridden parameters.
         /// </summary>
         public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_HAS_OVERRIDES_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_BITSTREAM_HAS_OVERRIDES_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the average quantization used across the encoded coding blocks.
+        /// </summary>
+        public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_AVERAGE_QUANTIZATION_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_AVERAGE_QUANTIZATION_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the minimum quantization used across the encoded coding blocks.
+        /// </summary>
+        public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_MIN_QUANTIZATION_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_MIN_QUANTIZATION_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the maximum quantization used across the encoded coding blocks.
+        /// </summary>
+        public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_MAX_QUANTIZATION_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_MAX_QUANTIZATION_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the number of pixels encoded as intra blocks, including or excluding any skipped blocks, as described below.
+        /// </summary>
+        public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_INTRA_PIXELS_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_INTRA_PIXELS_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the number of pixels encoded as inter blocks, including or excluding any skipped blocks, as described below.
+        /// </summary>
+        public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_INTER_PIXELS_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_INTER_PIXELS_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the number of pixels encoded as skipped blocks.
+        /// </summary>
+        public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_SKIPPED_PIXELS_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_SKIPPED_PIXELS_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the number of encoded picture partitions.
+        /// </summary>
+        public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_PICTURE_PARTITION_COUNT_BIT_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_PICTURE_PARTITION_COUNT_BIT_KHR;
         
         public const vulkan.VkVideoEncodeFeedbackFlagsKHR VK_VIDEO_ENCODE_FEEDBACK_FLAG_BITS_MAX_ENUM_KHR = VkVideoEncodeFeedbackFlagsKHR.VK_VIDEO_ENCODE_FEEDBACK_FLAG_BITS_MAX_ENUM_KHR;
         
@@ -23346,9 +23772,14 @@ namespace XenoAtom.Interop
             VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR = unchecked((uint)1),
             
             /// <summary>
-            /// An acceleration structure whose type is determined at build time used for special circumstances. In these cases, the acceleration structure type is not known at creation time, but must: be specified at build time as either top or bottom.
+            /// An acceleration structure whose type is determined at build time used for special circumstances. In these cases, the acceleration structure type is not known at creation time, but must: be specified at build time as top, or bottom.
             /// </summary>
             VK_ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR = unchecked((uint)2),
+            
+            /// <summary>
+            /// A micromap containing opacity information, which can: be referenced by geometry in bottom-level acceleration structures.
+            /// </summary>
+            VK_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR = unchecked((uint)1000623000),
             
             VK_ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL_NV = unchecked((uint)0),
             
@@ -23368,9 +23799,14 @@ namespace XenoAtom.Interop
         public const vulkan.VkAccelerationStructureTypeKHR VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR = VkAccelerationStructureTypeKHR.VK_ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR;
         
         /// <summary>
-        /// An acceleration structure whose type is determined at build time used for special circumstances. In these cases, the acceleration structure type is not known at creation time, but must: be specified at build time as either top or bottom.
+        /// An acceleration structure whose type is determined at build time used for special circumstances. In these cases, the acceleration structure type is not known at creation time, but must: be specified at build time as top, or bottom.
         /// </summary>
         public const vulkan.VkAccelerationStructureTypeKHR VK_ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR = VkAccelerationStructureTypeKHR.VK_ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR;
+        
+        /// <summary>
+        /// A micromap containing opacity information, which can: be referenced by geometry in bottom-level acceleration structures.
+        /// </summary>
+        public const vulkan.VkAccelerationStructureTypeKHR VK_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR = VkAccelerationStructureTypeKHR.VK_ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR;
         
         public const vulkan.VkAccelerationStructureTypeKHR VK_ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL_NV = VkAccelerationStructureTypeKHR.VK_ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL_NV;
         
@@ -23678,6 +24114,31 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT = unchecked((uint)1000491003),
             
+            /// <summary>
+            /// Corresponds to SPIR-V <c>OpTypeFloat</c> 6 Float6E2M3EXT.
+            /// </summary>
+            VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT = unchecked((uint)1000672000),
+            
+            /// <summary>
+            /// Corresponds to SPIR-V <c>OpTypeFloat</c> 6 Float6E3M2EXT.
+            /// </summary>
+            VK_COMPONENT_TYPE_FLOAT6_E3M2_EXT = unchecked((uint)1000672001),
+            
+            /// <summary>
+            /// Corresponds to SPIR-V <c>OpTypeFloat</c> 4 Float4E2M1EXT.
+            /// </summary>
+            VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT = unchecked((uint)1000672002),
+            
+            /// <summary>
+            /// Corresponds to SPIR-V <c>OpTypeFloat</c> 8 Float8UnsignedE8M0EXT.
+            /// </summary>
+            VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT = unchecked((uint)1000672003),
+            
+            /// <summary>
+            /// Corresponds to SPIR-V <c>OpTypeFloat</c> 8 MXInt8EXT.
+            /// </summary>
+            VK_COMPONENT_TYPE_MXINT8_EXT = unchecked((uint)1000672004),
+            
             VK_COMPONENT_TYPE_FLOAT16_NV = unchecked((uint)0),
             
             VK_COMPONENT_TYPE_FLOAT32_NV = unchecked((uint)1),
@@ -23792,6 +24253,31 @@ namespace XenoAtom.Interop
         /// Corresponds to SPIR-V <c>OpTypeFloat</c> 8 Float8E5M2EXT.
         /// </summary>
         public const vulkan.VkComponentTypeKHR VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT = VkComponentTypeKHR.VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT;
+        
+        /// <summary>
+        /// Corresponds to SPIR-V <c>OpTypeFloat</c> 6 Float6E2M3EXT.
+        /// </summary>
+        public const vulkan.VkComponentTypeKHR VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT = VkComponentTypeKHR.VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT;
+        
+        /// <summary>
+        /// Corresponds to SPIR-V <c>OpTypeFloat</c> 6 Float6E3M2EXT.
+        /// </summary>
+        public const vulkan.VkComponentTypeKHR VK_COMPONENT_TYPE_FLOAT6_E3M2_EXT = VkComponentTypeKHR.VK_COMPONENT_TYPE_FLOAT6_E3M2_EXT;
+        
+        /// <summary>
+        /// Corresponds to SPIR-V <c>OpTypeFloat</c> 4 Float4E2M1EXT.
+        /// </summary>
+        public const vulkan.VkComponentTypeKHR VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT = VkComponentTypeKHR.VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT;
+        
+        /// <summary>
+        /// Corresponds to SPIR-V <c>OpTypeFloat</c> 8 Float8UnsignedE8M0EXT.
+        /// </summary>
+        public const vulkan.VkComponentTypeKHR VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT = VkComponentTypeKHR.VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT;
+        
+        /// <summary>
+        /// Corresponds to SPIR-V <c>OpTypeFloat</c> 8 MXInt8EXT.
+        /// </summary>
+        public const vulkan.VkComponentTypeKHR VK_COMPONENT_TYPE_MXINT8_EXT = VkComponentTypeKHR.VK_COMPONENT_TYPE_MXINT8_EXT;
         
         public const vulkan.VkComponentTypeKHR VK_COMPONENT_TYPE_FLOAT16_NV = VkComponentTypeKHR.VK_COMPONENT_TYPE_FLOAT16_NV;
         
@@ -24547,6 +25033,145 @@ namespace XenoAtom.Interop
         public const vulkan.VkDefaultVertexAttributeValueKHR VK_DEFAULT_VERTEX_ATTRIBUTE_VALUE_ZERO_ZERO_ZERO_ONE_KHR = VkDefaultVertexAttributeValueKHR.VK_DEFAULT_VERTEX_ATTRIBUTE_VALUE_ZERO_ZERO_ZERO_ONE_KHR;
         
         public const vulkan.VkDefaultVertexAttributeValueKHR VK_DEFAULT_VERTEX_ATTRIBUTE_VALUE_MAX_ENUM_KHR = VkDefaultVertexAttributeValueKHR.VK_DEFAULT_VERTEX_ATTRIBUTE_VALUE_MAX_ENUM_KHR;
+        
+        /// <summary>
+        /// Bits specifying queried per picture partition video encode feedback values
+        /// </summary>
+        [Flags]
+        public enum VkVideoEncodePerPartitionFeedbackFlagsKHR : uint
+        {
+            /// <summary>
+            /// Specifies that queries managed by the pool will capture the result status of each encoded picture partition. These result status values are reported as <see cref="T:VkQueryResultStatusKHR"/> values, similar to result status queries but indicate the result status of the encoding of individual picture partitions instead of that of the whole video encode operation. * <see cref="T:VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR"/> specifies that queries managed by the pool will capture the byte offset of the bitstream data of the corresponding picture partition written to the bitstream buffer specified in <see cref="T:VkVideoEncodeInfoKHR.dstBuffer"/> relative to the offset specified in <see cref="T:VkVideoEncodeInfoKHR.dstBufferOffset"/>. * <see cref="T:VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR"/> specifies that queries managed by the pool will capture the number of bytes written by the video encode operation for the corresponding picture partition to the bitstream buffer specified in <see cref="T:VkVideoEncodeInfoKHR.dstBuffer"/>.
+            /// </summary>
+            VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_STATUS_BIT_KHR = unchecked((uint)1),
+            
+            VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR = unchecked((uint)2),
+            
+            VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR = unchecked((uint)4),
+            
+            VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_FLAG_BITS_MAX_ENUM_KHR = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that queries managed by the pool will capture the result status of each encoded picture partition. These result status values are reported as <see cref="T:VkQueryResultStatusKHR"/> values, similar to result status queries but indicate the result status of the encoding of individual picture partitions instead of that of the whole video encode operation. * <see cref="T:VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR"/> specifies that queries managed by the pool will capture the byte offset of the bitstream data of the corresponding picture partition written to the bitstream buffer specified in <see cref="T:VkVideoEncodeInfoKHR.dstBuffer"/> relative to the offset specified in <see cref="T:VkVideoEncodeInfoKHR.dstBufferOffset"/>. * <see cref="T:VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR"/> specifies that queries managed by the pool will capture the number of bytes written by the video encode operation for the corresponding picture partition to the bitstream buffer specified in <see cref="T:VkVideoEncodeInfoKHR.dstBuffer"/>.
+        /// </summary>
+        public const vulkan.VkVideoEncodePerPartitionFeedbackFlagsKHR VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_STATUS_BIT_KHR = VkVideoEncodePerPartitionFeedbackFlagsKHR.VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_STATUS_BIT_KHR;
+        
+        public const vulkan.VkVideoEncodePerPartitionFeedbackFlagsKHR VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR = VkVideoEncodePerPartitionFeedbackFlagsKHR.VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR;
+        
+        public const vulkan.VkVideoEncodePerPartitionFeedbackFlagsKHR VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR = VkVideoEncodePerPartitionFeedbackFlagsKHR.VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR;
+        
+        public const vulkan.VkVideoEncodePerPartitionFeedbackFlagsKHR VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_FLAG_BITS_MAX_ENUM_KHR = VkVideoEncodePerPartitionFeedbackFlagsKHR.VK_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_FLAG_BITS_MAX_ENUM_KHR;
+        
+        /// <summary>
+        /// Format enum for opacity micromaps
+        /// </summary>
+        public enum VkOpacityMicromapFormatKHR : uint
+        {
+            /// <summary>
+            /// Specifies that the given micromap format has one bit per subtriangle encoding either fully opaque or fully transparent.
+            /// </summary>
+            VK_OPACITY_MICROMAP_FORMAT_2_STATE_KHR = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that the given micromap format has two bits per subtriangle encoding four modes which can be interpreted as described in Ray Opacity Micromap.
+            /// </summary>
+            VK_OPACITY_MICROMAP_FORMAT_4_STATE_KHR = unchecked((uint)2),
+            
+            VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT = unchecked((uint)1),
+            
+            VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT = unchecked((uint)2),
+            
+            VK_OPACITY_MICROMAP_FORMAT_MAX_ENUM_KHR = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that the given micromap format has one bit per subtriangle encoding either fully opaque or fully transparent.
+        /// </summary>
+        public const vulkan.VkOpacityMicromapFormatKHR VK_OPACITY_MICROMAP_FORMAT_2_STATE_KHR = VkOpacityMicromapFormatKHR.VK_OPACITY_MICROMAP_FORMAT_2_STATE_KHR;
+        
+        /// <summary>
+        /// Specifies that the given micromap format has two bits per subtriangle encoding four modes which can be interpreted as described in Ray Opacity Micromap.
+        /// </summary>
+        public const vulkan.VkOpacityMicromapFormatKHR VK_OPACITY_MICROMAP_FORMAT_4_STATE_KHR = VkOpacityMicromapFormatKHR.VK_OPACITY_MICROMAP_FORMAT_4_STATE_KHR;
+        
+        public const vulkan.VkOpacityMicromapFormatKHR VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT = VkOpacityMicromapFormatKHR.VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT;
+        
+        public const vulkan.VkOpacityMicromapFormatKHR VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT = VkOpacityMicromapFormatKHR.VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT;
+        
+        public const vulkan.VkOpacityMicromapFormatKHR VK_OPACITY_MICROMAP_FORMAT_MAX_ENUM_KHR = VkOpacityMicromapFormatKHR.VK_OPACITY_MICROMAP_FORMAT_MAX_ENUM_KHR;
+        
+        /// <summary>
+        /// Enum for special indices in the opacity micromap
+        /// </summary>
+        public enum VkOpacityMicromapSpecialIndexKHR : int
+        {
+            /// <summary>
+            /// Specifies that the entire triangle is fully transparent.
+            /// </summary>
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_KHR = unchecked((int)-1),
+            
+            /// <summary>
+            /// Specifies that the entire triangle is fully opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_KHR"/> specifies that the entire triangle is unknown-transparent. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_KHR"/> specifies that the entire triangle is unknown-opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV"/> specifies that Opacity Micromap will be disabled for this triangle and opacity value will be picked from <see cref="T:VkClusterAccelerationStructureBuildTriangleClusterInfoNV.baseGeometryIndexAndGeometryFlags"/> instead. Note that this special index is only valid for Cluster Geometry.
+            /// </summary>
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_KHR = unchecked((int)-2),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_KHR = unchecked((int)-3),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_KHR = unchecked((int)-4),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV = unchecked((int)-5),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_EXT = unchecked((int)-1),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_EXT = unchecked((int)-2),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT = unchecked((int)-3),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = unchecked((int)-4),
+            
+            VK_OPACITY_MICROMAP_SPECIAL_INDEX_MAX_ENUM_KHR = unchecked((int)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that the entire triangle is fully transparent.
+        /// </summary>
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_KHR = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_KHR;
+        
+        /// <summary>
+        /// Specifies that the entire triangle is fully opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_KHR"/> specifies that the entire triangle is unknown-transparent. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_KHR"/> specifies that the entire triangle is unknown-opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV"/> specifies that Opacity Micromap will be disabled for this triangle and opacity value will be picked from <see cref="T:VkClusterAccelerationStructureBuildTriangleClusterInfoNV.baseGeometryIndexAndGeometryFlags"/> instead. Note that this special index is only valid for Cluster Geometry.
+        /// </summary>
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_KHR = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_KHR;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_KHR = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_KHR;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_KHR = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_KHR;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_EXT = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_EXT;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_EXT = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_EXT;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT;
+        
+        public const vulkan.VkOpacityMicromapSpecialIndexKHR VK_OPACITY_MICROMAP_SPECIAL_INDEX_MAX_ENUM_KHR = VkOpacityMicromapSpecialIndexKHR.VK_OPACITY_MICROMAP_SPECIAL_INDEX_MAX_ENUM_KHR;
+        
+        /// <summary>
+        /// Enum for block types in a serialized acceleration structure
+        /// </summary>
+        public enum VkAccelerationStructureSerializedBlockTypeKHR : uint
+        {
+            VK_ACCELERATION_STRUCTURE_SERIALIZED_BLOCK_TYPE_OPACITY_MICROMAP_KHR = unchecked((uint)0),
+            
+            VK_ACCELERATION_STRUCTURE_SERIALIZED_BLOCK_TYPE_MAX_ENUM_KHR = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkAccelerationStructureSerializedBlockTypeKHR VK_ACCELERATION_STRUCTURE_SERIALIZED_BLOCK_TYPE_OPACITY_MICROMAP_KHR = VkAccelerationStructureSerializedBlockTypeKHR.VK_ACCELERATION_STRUCTURE_SERIALIZED_BLOCK_TYPE_OPACITY_MICROMAP_KHR;
+        
+        public const vulkan.VkAccelerationStructureSerializedBlockTypeKHR VK_ACCELERATION_STRUCTURE_SERIALIZED_BLOCK_TYPE_MAX_ENUM_KHR = VkAccelerationStructureSerializedBlockTypeKHR.VK_ACCELERATION_STRUCTURE_SERIALIZED_BLOCK_TYPE_MAX_ENUM_KHR;
         
         /// <summary>
         /// Bitmask specifying additional properties of a rendering attachment
@@ -25401,6 +26026,443 @@ namespace XenoAtom.Interop
         public const vulkan.VkDebugUtilsMessageTypeFlagsEXT VK_DEBUG_UTILS_MESSAGE_TYPE_FLAG_BITS_MAX_ENUM_EXT = VkDebugUtilsMessageTypeFlagsEXT.VK_DEBUG_UTILS_MESSAGE_TYPE_FLAG_BITS_MAX_ENUM_EXT;
         
         /// <summary>
+        /// Enum providing performance counter types
+        /// </summary>
+        public enum VkGpaPerfBlockAMD : uint
+        {
+            VK_GPA_PERF_BLOCK_CPF_AMD = unchecked((uint)0),
+            
+            VK_GPA_PERF_BLOCK_IA_AMD = unchecked((uint)1),
+            
+            VK_GPA_PERF_BLOCK_VGT_AMD = unchecked((uint)2),
+            
+            VK_GPA_PERF_BLOCK_PA_AMD = unchecked((uint)3),
+            
+            VK_GPA_PERF_BLOCK_SC_AMD = unchecked((uint)4),
+            
+            VK_GPA_PERF_BLOCK_SPI_AMD = unchecked((uint)5),
+            
+            VK_GPA_PERF_BLOCK_SQ_AMD = unchecked((uint)6),
+            
+            VK_GPA_PERF_BLOCK_SX_AMD = unchecked((uint)7),
+            
+            VK_GPA_PERF_BLOCK_TA_AMD = unchecked((uint)8),
+            
+            VK_GPA_PERF_BLOCK_TD_AMD = unchecked((uint)9),
+            
+            VK_GPA_PERF_BLOCK_TCP_AMD = unchecked((uint)10),
+            
+            VK_GPA_PERF_BLOCK_TCC_AMD = unchecked((uint)11),
+            
+            VK_GPA_PERF_BLOCK_TCA_AMD = unchecked((uint)12),
+            
+            VK_GPA_PERF_BLOCK_DB_AMD = unchecked((uint)13),
+            
+            VK_GPA_PERF_BLOCK_CB_AMD = unchecked((uint)14),
+            
+            VK_GPA_PERF_BLOCK_GDS_AMD = unchecked((uint)15),
+            
+            VK_GPA_PERF_BLOCK_SRBM_AMD = unchecked((uint)16),
+            
+            VK_GPA_PERF_BLOCK_GRBM_AMD = unchecked((uint)17),
+            
+            VK_GPA_PERF_BLOCK_GRBM_SE_AMD = unchecked((uint)18),
+            
+            VK_GPA_PERF_BLOCK_RLC_AMD = unchecked((uint)19),
+            
+            VK_GPA_PERF_BLOCK_DMA_AMD = unchecked((uint)20),
+            
+            VK_GPA_PERF_BLOCK_MC_AMD = unchecked((uint)21),
+            
+            VK_GPA_PERF_BLOCK_CPG_AMD = unchecked((uint)22),
+            
+            VK_GPA_PERF_BLOCK_CPC_AMD = unchecked((uint)23),
+            
+            VK_GPA_PERF_BLOCK_WD_AMD = unchecked((uint)24),
+            
+            VK_GPA_PERF_BLOCK_TCS_AMD = unchecked((uint)25),
+            
+            VK_GPA_PERF_BLOCK_ATC_AMD = unchecked((uint)26),
+            
+            VK_GPA_PERF_BLOCK_ATC_L2_AMD = unchecked((uint)27),
+            
+            VK_GPA_PERF_BLOCK_MC_VM_L2_AMD = unchecked((uint)28),
+            
+            VK_GPA_PERF_BLOCK_EA_AMD = unchecked((uint)29),
+            
+            VK_GPA_PERF_BLOCK_RPB_AMD = unchecked((uint)30),
+            
+            VK_GPA_PERF_BLOCK_RMI_AMD = unchecked((uint)31),
+            
+            VK_GPA_PERF_BLOCK_UMCCH_AMD = unchecked((uint)32),
+            
+            VK_GPA_PERF_BLOCK_GE_AMD = unchecked((uint)33),
+            
+            VK_GPA_PERF_BLOCK_GL1A_AMD = unchecked((uint)34),
+            
+            VK_GPA_PERF_BLOCK_GL1C_AMD = unchecked((uint)35),
+            
+            VK_GPA_PERF_BLOCK_GL1CG_AMD = unchecked((uint)36),
+            
+            VK_GPA_PERF_BLOCK_GL2A_AMD = unchecked((uint)37),
+            
+            VK_GPA_PERF_BLOCK_GL2C_AMD = unchecked((uint)38),
+            
+            VK_GPA_PERF_BLOCK_CHA_AMD = unchecked((uint)39),
+            
+            VK_GPA_PERF_BLOCK_CHC_AMD = unchecked((uint)40),
+            
+            VK_GPA_PERF_BLOCK_CHCG_AMD = unchecked((uint)41),
+            
+            VK_GPA_PERF_BLOCK_GUS_AMD = unchecked((uint)42),
+            
+            VK_GPA_PERF_BLOCK_GCR_AMD = unchecked((uint)43),
+            
+            VK_GPA_PERF_BLOCK_PH_AMD = unchecked((uint)44),
+            
+            VK_GPA_PERF_BLOCK_UTCL1_AMD = unchecked((uint)45),
+            
+            VK_GPA_PERF_BLOCK_GE_DIST_AMD = unchecked((uint)46),
+            
+            VK_GPA_PERF_BLOCK_GE_SE_AMD = unchecked((uint)47),
+            
+            VK_GPA_PERF_BLOCK_DF_MALL_AMD = unchecked((uint)48),
+            
+            VK_GPA_PERF_BLOCK_SQ_WGP_AMD = unchecked((uint)49),
+            
+            VK_GPA_PERF_BLOCK_PC_AMD = unchecked((uint)50),
+            
+            VK_GPA_PERF_BLOCK_GL1XA_AMD = unchecked((uint)51),
+            
+            VK_GPA_PERF_BLOCK_GL1XC_AMD = unchecked((uint)52),
+            
+            VK_GPA_PERF_BLOCK_WGS_AMD = unchecked((uint)53),
+            
+            VK_GPA_PERF_BLOCK_EACPWD_AMD = unchecked((uint)54),
+            
+            VK_GPA_PERF_BLOCK_EASE_AMD = unchecked((uint)55),
+            
+            VK_GPA_PERF_BLOCK_RLCUSER_AMD = unchecked((uint)56),
+            
+            VK_GPA_PERF_BLOCK_GE1_AMD = unchecked((uint)33),
+            
+            VK_GPA_PERF_BLOCK_RLCLOCAL_AMD = unchecked((uint)56),
+            
+            VK_GPA_PERF_BLOCK_MAX_ENUM_AMD = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_CPF_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_CPF_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_IA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_IA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_VGT_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_VGT_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_PA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_PA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_SC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_SC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_SPI_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_SPI_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_SQ_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_SQ_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_SX_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_SX_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_TA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_TA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_TD_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_TD_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_TCP_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_TCP_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_TCC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_TCC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_TCA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_TCA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_DB_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_DB_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_CB_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_CB_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GDS_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GDS_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_SRBM_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_SRBM_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GRBM_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GRBM_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GRBM_SE_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GRBM_SE_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_RLC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_RLC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_DMA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_DMA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_MC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_MC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_CPG_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_CPG_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_CPC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_CPC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_WD_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_WD_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_TCS_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_TCS_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_ATC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_ATC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_ATC_L2_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_ATC_L2_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_MC_VM_L2_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_MC_VM_L2_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_EA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_EA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_RPB_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_RPB_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_RMI_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_RMI_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_UMCCH_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_UMCCH_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GE_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GE_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GL1A_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GL1A_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GL1C_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GL1C_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GL1CG_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GL1CG_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GL2A_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GL2A_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GL2C_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GL2C_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_CHA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_CHA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_CHC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_CHC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_CHCG_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_CHCG_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GUS_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GUS_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GCR_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GCR_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_PH_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_PH_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_UTCL1_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_UTCL1_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GE_DIST_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GE_DIST_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GE_SE_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GE_SE_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_DF_MALL_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_DF_MALL_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_SQ_WGP_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_SQ_WGP_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_PC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_PC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GL1XA_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GL1XA_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GL1XC_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GL1XC_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_WGS_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_WGS_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_EACPWD_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_EACPWD_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_EASE_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_EASE_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_RLCUSER_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_RLCUSER_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_GE1_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_GE1_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_RLCLOCAL_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_RLCLOCAL_AMD;
+        
+        public const vulkan.VkGpaPerfBlockAMD VK_GPA_PERF_BLOCK_MAX_ENUM_AMD = VkGpaPerfBlockAMD.VK_GPA_PERF_BLOCK_MAX_ENUM_AMD;
+        
+        /// <summary>
+        /// Enum providing the sample type
+        /// </summary>
+        public enum VkGpaSampleTypeAMD : uint
+        {
+            /// <summary>
+            /// Specifies that one 64-bit result will be returned per global performance counter, representing the cumulative delta for that counter over the sample period. Cumulative samples must: begin and end in the same command buffer.
+            /// </summary>
+            VK_GPA_SAMPLE_TYPE_CUMULATIVE_AMD = unchecked((uint)0),
+            
+            /// <summary>
+            /// Specifies that a buffer will be filled with SQTT results data in RGP file format, and/or streaming performance monitor data. Trace samples may: span multiple command buffers.
+            /// </summary>
+            VK_GPA_SAMPLE_TYPE_TRACE_AMD = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that two 64-bit results will be recorded to gather timestamp data.
+            /// </summary>
+            VK_GPA_SAMPLE_TYPE_TIMING_AMD = unchecked((uint)2),
+            
+            VK_GPA_SAMPLE_TYPE_MAX_ENUM_AMD = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that one 64-bit result will be returned per global performance counter, representing the cumulative delta for that counter over the sample period. Cumulative samples must: begin and end in the same command buffer.
+        /// </summary>
+        public const vulkan.VkGpaSampleTypeAMD VK_GPA_SAMPLE_TYPE_CUMULATIVE_AMD = VkGpaSampleTypeAMD.VK_GPA_SAMPLE_TYPE_CUMULATIVE_AMD;
+        
+        /// <summary>
+        /// Specifies that a buffer will be filled with SQTT results data in RGP file format, and/or streaming performance monitor data. Trace samples may: span multiple command buffers.
+        /// </summary>
+        public const vulkan.VkGpaSampleTypeAMD VK_GPA_SAMPLE_TYPE_TRACE_AMD = VkGpaSampleTypeAMD.VK_GPA_SAMPLE_TYPE_TRACE_AMD;
+        
+        /// <summary>
+        /// Specifies that two 64-bit results will be recorded to gather timestamp data.
+        /// </summary>
+        public const vulkan.VkGpaSampleTypeAMD VK_GPA_SAMPLE_TYPE_TIMING_AMD = VkGpaSampleTypeAMD.VK_GPA_SAMPLE_TYPE_TIMING_AMD;
+        
+        public const vulkan.VkGpaSampleTypeAMD VK_GPA_SAMPLE_TYPE_MAX_ENUM_AMD = VkGpaSampleTypeAMD.VK_GPA_SAMPLE_TYPE_MAX_ENUM_AMD;
+        
+        /// <summary>
+        /// Enum providing the clock mode or query
+        /// </summary>
+        public enum VkGpaDeviceClockModeAMD : uint
+        {
+            /// <summary>
+            /// Specifies that device clocks and other power settings are restored to their default values.
+            /// </summary>
+            VK_GPA_DEVICE_CLOCK_MODE_DEFAULT_AMD = unchecked((uint)0),
+            
+            /// <summary>
+            /// Specifies that the current clock values should be queried, with no new values set.
+            /// </summary>
+            VK_GPA_DEVICE_CLOCK_MODE_QUERY_AMD = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that clocks are set to a constant amount which is known to be power and thermal sustainable. The engine/memory clock ratio will be kept the same as much as possible.
+            /// </summary>
+            VK_GPA_DEVICE_CLOCK_MODE_PROFILING_AMD = unchecked((uint)2),
+            
+            /// <summary>
+            /// Specifies that the memory clock is set to the lowest available level and the engine clock is set to a thermal and power sustainable level.
+            /// </summary>
+            VK_GPA_DEVICE_CLOCK_MODE_MIN_MEMORY_AMD = unchecked((uint)3),
+            
+            /// <summary>
+            /// Specifies that the engine clock is set to the lowest available level and the memory clock is set to a thermal and power sustainable level.
+            /// </summary>
+            VK_GPA_DEVICE_CLOCK_MODE_MIN_ENGINE_AMD = unchecked((uint)4),
+            
+            /// <summary>
+            /// Specifies that the clocks set to maximum when possible and fans set to maximum. Under power and thermal constraints device will clock down.
+            /// </summary>
+            VK_GPA_DEVICE_CLOCK_MODE_PEAK_AMD = unchecked((uint)5),
+            
+            VK_GPA_DEVICE_CLOCK_MODE_MAX_ENUM_AMD = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that device clocks and other power settings are restored to their default values.
+        /// </summary>
+        public const vulkan.VkGpaDeviceClockModeAMD VK_GPA_DEVICE_CLOCK_MODE_DEFAULT_AMD = VkGpaDeviceClockModeAMD.VK_GPA_DEVICE_CLOCK_MODE_DEFAULT_AMD;
+        
+        /// <summary>
+        /// Specifies that the current clock values should be queried, with no new values set.
+        /// </summary>
+        public const vulkan.VkGpaDeviceClockModeAMD VK_GPA_DEVICE_CLOCK_MODE_QUERY_AMD = VkGpaDeviceClockModeAMD.VK_GPA_DEVICE_CLOCK_MODE_QUERY_AMD;
+        
+        /// <summary>
+        /// Specifies that clocks are set to a constant amount which is known to be power and thermal sustainable. The engine/memory clock ratio will be kept the same as much as possible.
+        /// </summary>
+        public const vulkan.VkGpaDeviceClockModeAMD VK_GPA_DEVICE_CLOCK_MODE_PROFILING_AMD = VkGpaDeviceClockModeAMD.VK_GPA_DEVICE_CLOCK_MODE_PROFILING_AMD;
+        
+        /// <summary>
+        /// Specifies that the memory clock is set to the lowest available level and the engine clock is set to a thermal and power sustainable level.
+        /// </summary>
+        public const vulkan.VkGpaDeviceClockModeAMD VK_GPA_DEVICE_CLOCK_MODE_MIN_MEMORY_AMD = VkGpaDeviceClockModeAMD.VK_GPA_DEVICE_CLOCK_MODE_MIN_MEMORY_AMD;
+        
+        /// <summary>
+        /// Specifies that the engine clock is set to the lowest available level and the memory clock is set to a thermal and power sustainable level.
+        /// </summary>
+        public const vulkan.VkGpaDeviceClockModeAMD VK_GPA_DEVICE_CLOCK_MODE_MIN_ENGINE_AMD = VkGpaDeviceClockModeAMD.VK_GPA_DEVICE_CLOCK_MODE_MIN_ENGINE_AMD;
+        
+        /// <summary>
+        /// Specifies that the clocks set to maximum when possible and fans set to maximum. Under power and thermal constraints device will clock down.
+        /// </summary>
+        public const vulkan.VkGpaDeviceClockModeAMD VK_GPA_DEVICE_CLOCK_MODE_PEAK_AMD = VkGpaDeviceClockModeAMD.VK_GPA_DEVICE_CLOCK_MODE_PEAK_AMD;
+        
+        public const vulkan.VkGpaDeviceClockModeAMD VK_GPA_DEVICE_CLOCK_MODE_MAX_ENUM_AMD = VkGpaDeviceClockModeAMD.VK_GPA_DEVICE_CLOCK_MODE_MAX_ENUM_AMD;
+        
+        /// <summary>
+        /// Bitmask specifying GPU shader stage to sample
+        /// </summary>
+        [Flags]
+        public enum VkGpaSqShaderStageFlagsAMD : uint
+        {
+            /// <summary>
+            /// Specifies the pixel shader stage.
+            /// </summary>
+            VK_GPA_SQ_SHADER_STAGE_PS_BIT_AMD = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies the vertex shader stage.
+            /// </summary>
+            VK_GPA_SQ_SHADER_STAGE_VS_BIT_AMD = unchecked((uint)2),
+            
+            /// <summary>
+            /// Specifies the geometry shader stage.
+            /// </summary>
+            VK_GPA_SQ_SHADER_STAGE_GS_BIT_AMD = unchecked((uint)4),
+            
+            /// <summary>
+            /// Specifies the export shader stage.
+            /// </summary>
+            VK_GPA_SQ_SHADER_STAGE_ES_BIT_AMD = unchecked((uint)8),
+            
+            /// <summary>
+            /// Specifies the hull shader stage.
+            /// </summary>
+            VK_GPA_SQ_SHADER_STAGE_HS_BIT_AMD = unchecked((uint)16),
+            
+            /// <summary>
+            /// Specifies the local shader stage.
+            /// </summary>
+            VK_GPA_SQ_SHADER_STAGE_LS_BIT_AMD = unchecked((uint)32),
+            
+            /// <summary>
+            /// Specifies the compute shader stage.
+            /// </summary>
+            VK_GPA_SQ_SHADER_STAGE_CS_BIT_AMD = unchecked((uint)64),
+            
+            VK_GPA_SQ_SHADER_STAGE_FLAG_BITS_MAX_ENUM_AMD = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies the pixel shader stage.
+        /// </summary>
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_PS_BIT_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_PS_BIT_AMD;
+        
+        /// <summary>
+        /// Specifies the vertex shader stage.
+        /// </summary>
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_VS_BIT_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_VS_BIT_AMD;
+        
+        /// <summary>
+        /// Specifies the geometry shader stage.
+        /// </summary>
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_GS_BIT_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_GS_BIT_AMD;
+        
+        /// <summary>
+        /// Specifies the export shader stage.
+        /// </summary>
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_ES_BIT_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_ES_BIT_AMD;
+        
+        /// <summary>
+        /// Specifies the hull shader stage.
+        /// </summary>
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_HS_BIT_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_HS_BIT_AMD;
+        
+        /// <summary>
+        /// Specifies the local shader stage.
+        /// </summary>
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_LS_BIT_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_LS_BIT_AMD;
+        
+        /// <summary>
+        /// Specifies the compute shader stage.
+        /// </summary>
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_CS_BIT_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_CS_BIT_AMD;
+        
+        public const vulkan.VkGpaSqShaderStageFlagsAMD VK_GPA_SQ_SHADER_STAGE_FLAG_BITS_MAX_ENUM_AMD = VkGpaSqShaderStageFlagsAMD.VK_GPA_SQ_SHADER_STAGE_FLAG_BITS_MAX_ENUM_AMD;
+        
+        /// <summary>
         /// Specifies the mapping source for a shader binding
         /// </summary>
         public enum VkDescriptorMappingSourceEXT : uint
@@ -25907,7 +26969,7 @@ namespace XenoAtom.Interop
             VK_GEOMETRY_TYPE_SPHERES_NV = unchecked((uint)1000429004),
             
             /// <summary>
-            /// Specifies a geometry type consisting of linear swept spheres.
+            /// Specifies a geometry type consisting of linear swept spheres. * VK_GEOMETRY_TYPE_MICROMAP_KHR specifies a geometry type consisting of a micromap array.
             /// </summary>
             VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV = unchecked((uint)1000429005),
             
@@ -25915,6 +26977,8 @@ namespace XenoAtom.Interop
             /// Specifies a geometry type consisting of triangles from compressed data.
             /// </summary>
             VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX = unchecked((uint)1000478000),
+            
+            VK_GEOMETRY_TYPE_MICROMAP_KHR = unchecked((uint)1000623000),
             
             VK_GEOMETRY_TYPE_TRIANGLES_NV = unchecked((uint)0),
             
@@ -25944,7 +27008,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkGeometryTypeKHR VK_GEOMETRY_TYPE_SPHERES_NV = VkGeometryTypeKHR.VK_GEOMETRY_TYPE_SPHERES_NV;
         
         /// <summary>
-        /// Specifies a geometry type consisting of linear swept spheres.
+        /// Specifies a geometry type consisting of linear swept spheres. * VK_GEOMETRY_TYPE_MICROMAP_KHR specifies a geometry type consisting of a micromap array.
         /// </summary>
         public const vulkan.VkGeometryTypeKHR VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV = VkGeometryTypeKHR.VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV;
         
@@ -25952,6 +27016,8 @@ namespace XenoAtom.Interop
         /// Specifies a geometry type consisting of triangles from compressed data.
         /// </summary>
         public const vulkan.VkGeometryTypeKHR VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX = VkGeometryTypeKHR.VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX;
+        
+        public const vulkan.VkGeometryTypeKHR VK_GEOMETRY_TYPE_MICROMAP_KHR = VkGeometryTypeKHR.VK_GEOMETRY_TYPE_MICROMAP_KHR;
         
         public const vulkan.VkGeometryTypeKHR VK_GEOMETRY_TYPE_TRIANGLES_NV = VkGeometryTypeKHR.VK_GEOMETRY_TYPE_TRIANGLES_NV;
         
@@ -25965,7 +27031,7 @@ namespace XenoAtom.Interop
         public enum VkCopyAccelerationStructureModeKHR : uint
         {
             /// <summary>
-            /// Creates a direct copy of the acceleration structure specified in <see cref="M:src"/> into the one specified by <see cref="M:dst"/>. The <see cref="M:dst"/> acceleration structure must: have been created with the same parameters as <see cref="M:src"/>. If <see cref="M:src"/> contains references to other acceleration structures, <see cref="M:dst"/> will reference the same acceleration structures.
+            /// Creates a direct copy of the acceleration structure specified in <see cref="M:src"/> into the one specified by <see cref="M:dst"/>. The <see cref="M:dst"/> acceleration structure must: have been created with the same parameters as <see cref="M:src"/> with the exception of <see cref="M:size"/>, which must: at least as large as the queried <see cref="T:VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SIZE_KHR"/> size . If <see cref="M:src"/> contains references to other acceleration structures, <see cref="M:dst"/> will reference the same acceleration structures.
             /// </summary>
             VK_COPY_ACCELERATION_STRUCTURE_MODE_CLONE_KHR = unchecked((uint)0),
             
@@ -25980,7 +27046,7 @@ namespace XenoAtom.Interop
             VK_COPY_ACCELERATION_STRUCTURE_MODE_SERIALIZE_KHR = unchecked((uint)2),
             
             /// <summary>
-            /// Deserializes the semi-opaque serialization format in the buffer to the acceleration structure.
+            /// Deserializes the semi-opaque serialization format in the buffer to the acceleration structure. After deserialization, the destination acceleration structure is treated as having the same acceleration structure type as the originally serialized acceleration structure.
             /// </summary>
             VK_COPY_ACCELERATION_STRUCTURE_MODE_DESERIALIZE_KHR = unchecked((uint)3),
             
@@ -25992,7 +27058,7 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// Creates a direct copy of the acceleration structure specified in <see cref="M:src"/> into the one specified by <see cref="M:dst"/>. The <see cref="M:dst"/> acceleration structure must: have been created with the same parameters as <see cref="M:src"/>. If <see cref="M:src"/> contains references to other acceleration structures, <see cref="M:dst"/> will reference the same acceleration structures.
+        /// Creates a direct copy of the acceleration structure specified in <see cref="M:src"/> into the one specified by <see cref="M:dst"/>. The <see cref="M:dst"/> acceleration structure must: have been created with the same parameters as <see cref="M:src"/> with the exception of <see cref="M:size"/>, which must: at least as large as the queried <see cref="T:VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SIZE_KHR"/> size . If <see cref="M:src"/> contains references to other acceleration structures, <see cref="M:dst"/> will reference the same acceleration structures.
         /// </summary>
         public const vulkan.VkCopyAccelerationStructureModeKHR VK_COPY_ACCELERATION_STRUCTURE_MODE_CLONE_KHR = VkCopyAccelerationStructureModeKHR.VK_COPY_ACCELERATION_STRUCTURE_MODE_CLONE_KHR;
         
@@ -26007,7 +27073,7 @@ namespace XenoAtom.Interop
         public const vulkan.VkCopyAccelerationStructureModeKHR VK_COPY_ACCELERATION_STRUCTURE_MODE_SERIALIZE_KHR = VkCopyAccelerationStructureModeKHR.VK_COPY_ACCELERATION_STRUCTURE_MODE_SERIALIZE_KHR;
         
         /// <summary>
-        /// Deserializes the semi-opaque serialization format in the buffer to the acceleration structure.
+        /// Deserializes the semi-opaque serialization format in the buffer to the acceleration structure. After deserialization, the destination acceleration structure is treated as having the same acceleration structure type as the originally serialized acceleration structure.
         /// </summary>
         public const vulkan.VkCopyAccelerationStructureModeKHR VK_COPY_ACCELERATION_STRUCTURE_MODE_DESERIALIZE_KHR = VkCopyAccelerationStructureModeKHR.VK_COPY_ACCELERATION_STRUCTURE_MODE_DESERIALIZE_KHR;
         
@@ -26104,9 +27170,15 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR = unchecked((uint)8),
             
-            VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_EXT = unchecked((uint)16),
+            /// <summary>
+            /// Forces the micromap format to 2 state mode as described in traversal.
+            /// </summary>
+            VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_KHR = unchecked((uint)16),
             
-            VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT = unchecked((uint)32),
+            /// <summary>
+            /// Disables any opacity micromaps referenced by acceleration structures referenced by this instance as described in traversal.
+            /// </summary>
+            VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_KHR = unchecked((uint)32),
             
             VK_GEOMETRY_INSTANCE_TRIANGLE_FRONT_COUNTERCLOCKWISE_BIT_KHR = unchecked((uint)2),
             
@@ -26118,10 +27190,17 @@ namespace XenoAtom.Interop
             
             VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_NV = unchecked((uint)8),
             
+            VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_EXT = unchecked((uint)16),
+            
             /// <summary>
             /// VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_EXT is a legacy alias
             /// </summary>
             VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_EXT = unchecked((uint)16),
+            
+            /// <summary>
+            /// VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_EXT is a legacy alias
+            /// </summary>
+            VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT = unchecked((uint)32),
             
             /// <summary>
             /// VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_EXT is a legacy alias
@@ -26154,9 +27233,15 @@ namespace XenoAtom.Interop
         /// </summary>
         public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_KHR;
         
-        public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_EXT = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_EXT;
+        /// <summary>
+        /// Forces the micromap format to 2 state mode as described in traversal.
+        /// </summary>
+        public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_KHR = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_KHR;
         
-        public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT;
+        /// <summary>
+        /// Disables any opacity micromaps referenced by acceleration structures referenced by this instance as described in traversal.
+        /// </summary>
+        public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_KHR = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_KHR;
         
         public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_TRIANGLE_FRONT_COUNTERCLOCKWISE_BIT_KHR = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_TRIANGLE_FRONT_COUNTERCLOCKWISE_BIT_KHR;
         
@@ -26168,10 +27253,17 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_NV = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_FORCE_NO_OPAQUE_BIT_NV;
         
+        public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_EXT = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_BIT_EXT;
+        
         /// <summary>
         /// VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_EXT is a legacy alias
         /// </summary>
         public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_EXT = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_EXT;
+        
+        /// <summary>
+        /// VK_GEOMETRY_INSTANCE_FORCE_OPACITY_MICROMAP_2_STATE_EXT is a legacy alias
+        /// </summary>
+        public const vulkan.VkGeometryInstanceFlagsKHR VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT = VkGeometryInstanceFlagsKHR.VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT;
         
         /// <summary>
         /// VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_EXT is a legacy alias
@@ -26204,15 +27296,11 @@ namespace XenoAtom.Interop
             VK_BUILD_ACCELERATION_STRUCTURE_PREFER_FAST_BUILD_BIT_KHR = unchecked((uint)8),
             
             /// <summary>
-            /// Specifies that this acceleration structure should: minimize the size of the scratch memory and the final result acceleration structure, potentially at the expense of build time or trace performance. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT"/> specifies that the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT"/> specifies that the data of the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT"/> specifies that the specified acceleration structure may: be referenced in an instance with <see cref="T:VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT"/> set. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_CLUSTER_OPACITY_MICROMAPS_BIT_NV"/> specifies that opacity micromaps may: be associated with the given cluster acceleration structure. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR"/> specifies that the specified acceleration structure can: be used when fetching the vertex and radius positions of a hit LSS or sphere primitive, or vertex positions of a hit triangle. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV"/> specifies that the displacement micromaps associated with the specified acceleration structure may: change with an acceleration structure update.
+            /// Specifies that this acceleration structure should: minimize the size of the scratch memory and the final result acceleration structure, potentially at the expense of build time or trace performance. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR"/> specifies that the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT"/> specifies that the data of the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_KHR"/> specifies that the specified acceleration structure may: be referenced in an instance with <see cref="T:VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_KHR"/> set. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_CLUSTER_OPACITY_MICROMAPS_BIT_NV"/> specifies that opacity micromaps may: be associated with the given cluster acceleration structure. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR"/> specifies that the specified acceleration structure can: be used when fetching the vertex and radius positions of a hit LSS or sphere primitive, or vertex positions of a hit triangle.
             /// </summary>
             VK_BUILD_ACCELERATION_STRUCTURE_LOW_MEMORY_BIT_KHR = unchecked((uint)16),
             
             VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV = unchecked((uint)32),
-            
-            VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT = unchecked((uint)64),
-            
-            VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT = unchecked((uint)128),
             
             VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT = unchecked((uint)256),
             
@@ -26221,6 +27309,15 @@ namespace XenoAtom.Interop
             VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR = unchecked((uint)2048),
             
             VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_CLUSTER_OPACITY_MICROMAPS_BIT_NV = unchecked((uint)4096),
+            
+            VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR = unchecked((uint)64),
+            
+            VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_KHR = unchecked((uint)128),
+            
+            /// <summary>
+            /// Specifies that micromaps can: be compressed with a lossy encoding as described in Ray Opacity Micromap, which may: support additional subdivision levels. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV"/> specifies that the displacement micromaps associated with the specified acceleration structure may: change with an acceleration structure update.
+            /// </summary>
+            VK_BUILD_ACCELERATION_STRUCTURE_MICROMAP_LOSSY_BIT_KHR = unchecked((uint)1024),
             
             VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_UPDATE_BIT_NV = unchecked((uint)1),
             
@@ -26232,10 +27329,17 @@ namespace XenoAtom.Interop
             
             VK_BUILD_ACCELERATION_STRUCTURE_LOW_MEMORY_BIT_NV = unchecked((uint)16),
             
+            VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT = unchecked((uint)64),
+            
             /// <summary>
             /// VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_EXT is a legacy alias
             /// </summary>
             VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_EXT = unchecked((uint)64),
+            
+            /// <summary>
+            /// VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_EXT is a legacy alias
+            /// </summary>
+            VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT = unchecked((uint)128),
             
             /// <summary>
             /// VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_EXT is a legacy alias
@@ -26278,15 +27382,11 @@ namespace XenoAtom.Interop
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_PREFER_FAST_BUILD_BIT_KHR = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_PREFER_FAST_BUILD_BIT_KHR;
         
         /// <summary>
-        /// Specifies that this acceleration structure should: minimize the size of the scratch memory and the final result acceleration structure, potentially at the expense of build time or trace performance. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT"/> specifies that the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT"/> specifies that the data of the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT"/> specifies that the specified acceleration structure may: be referenced in an instance with <see cref="T:VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_EXT"/> set. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_CLUSTER_OPACITY_MICROMAPS_BIT_NV"/> specifies that opacity micromaps may: be associated with the given cluster acceleration structure. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR"/> specifies that the specified acceleration structure can: be used when fetching the vertex and radius positions of a hit LSS or sphere primitive, or vertex positions of a hit triangle. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV"/> specifies that the displacement micromaps associated with the specified acceleration structure may: change with an acceleration structure update.
+        /// Specifies that this acceleration structure should: minimize the size of the scratch memory and the final result acceleration structure, potentially at the expense of build time or trace performance. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR"/> specifies that the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT"/> specifies that the data of the opacity micromaps associated with the specified acceleration structure may: change with an acceleration structure update. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_KHR"/> specifies that the specified acceleration structure may: be referenced in an instance with <see cref="T:VK_GEOMETRY_INSTANCE_DISABLE_OPACITY_MICROMAPS_BIT_KHR"/> set. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_CLUSTER_OPACITY_MICROMAPS_BIT_NV"/> specifies that opacity micromaps may: be associated with the given cluster acceleration structure. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR"/> specifies that the specified acceleration structure can: be used when fetching the vertex and radius positions of a hit LSS or sphere primitive, or vertex positions of a hit triangle.
         /// </summary>
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_LOW_MEMORY_BIT_KHR = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_LOW_MEMORY_BIT_KHR;
         
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV;
-        
-        public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT;
-        
-        public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT;
         
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT;
         
@@ -26295,6 +27395,15 @@ namespace XenoAtom.Interop
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR;
         
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_CLUSTER_OPACITY_MICROMAPS_BIT_NV = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_CLUSTER_OPACITY_MICROMAPS_BIT_NV;
+        
+        public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR;
+        
+        public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_KHR = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that micromaps can: be compressed with a lossy encoding as described in Ray Opacity Micromap, which may: support additional subdivision levels. * <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV"/> specifies that the displacement micromaps associated with the specified acceleration structure may: change with an acceleration structure update.
+        /// </summary>
+        public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_MICROMAP_LOSSY_BIT_KHR = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_MICROMAP_LOSSY_BIT_KHR;
         
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_UPDATE_BIT_NV = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_UPDATE_BIT_NV;
         
@@ -26306,10 +27415,17 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_LOW_MEMORY_BIT_NV = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_LOW_MEMORY_BIT_NV;
         
+        public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_EXT;
+        
         /// <summary>
         /// VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_EXT is a legacy alias
         /// </summary>
         public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_EXT = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_EXT;
+        
+        /// <summary>
+        /// VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_EXT is a legacy alias
+        /// </summary>
+        public const vulkan.VkBuildAccelerationStructureFlagsKHR VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT = VkBuildAccelerationStructureFlagsKHR.VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_EXT;
         
         /// <summary>
         /// VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_EXT is a legacy alias
@@ -27055,6 +28171,56 @@ namespace XenoAtom.Interop
         public const vulkan.VkDeviceDiagnosticsConfigFlagsNV VK_DEVICE_DIAGNOSTICS_CONFIG_ENABLE_SHADER_ERROR_REPORTING_BIT_NV = VkDeviceDiagnosticsConfigFlagsNV.VK_DEVICE_DIAGNOSTICS_CONFIG_ENABLE_SHADER_ERROR_REPORTING_BIT_NV;
         
         public const vulkan.VkDeviceDiagnosticsConfigFlagsNV VK_DEVICE_DIAGNOSTICS_CONFIG_FLAG_BITS_MAX_ENUM_NV = VkDeviceDiagnosticsConfigFlagsNV.VK_DEVICE_DIAGNOSTICS_CONFIG_FLAG_BITS_MAX_ENUM_NV;
+        
+        /// <summary>
+        /// Specifies the performance hint type
+        /// </summary>
+        public enum VkPerfHintTypeQCOM : uint
+        {
+            /// <summary>
+            /// Resets the performance hint state back to default for the queue.
+            /// </summary>
+            VK_PERF_HINT_TYPE_DEFAULT_QCOM = unchecked((uint)0),
+            
+            /// <summary>
+            /// Specifies the queue should: prioritize power and sets the frequency constraints `f~min~` and `f~max~` to `F~min~`.
+            /// </summary>
+            VK_PERF_HINT_TYPE_FREQUENCY_MIN_QCOM = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies the queue should: prioritize performance and sets the frequency constraints `f~min~` and `f~max~` to `F~max~`.
+            /// </summary>
+            VK_PERF_HINT_TYPE_FREQUENCY_MAX_QCOM = unchecked((uint)2),
+            
+            /// <summary>
+            /// Specifies the queue should: be balanced between performance and power and sets the frequency constraint `f~min~` by applying a scale factor to `F~max~`. No constraint is applied to `f~max~`.
+            /// </summary>
+            VK_PERF_HINT_TYPE_FREQUENCY_SCALED_QCOM = unchecked((uint)3),
+            
+            VK_PERF_HINT_TYPE_MAX_ENUM_QCOM = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Resets the performance hint state back to default for the queue.
+        /// </summary>
+        public const vulkan.VkPerfHintTypeQCOM VK_PERF_HINT_TYPE_DEFAULT_QCOM = VkPerfHintTypeQCOM.VK_PERF_HINT_TYPE_DEFAULT_QCOM;
+        
+        /// <summary>
+        /// Specifies the queue should: prioritize power and sets the frequency constraints `f~min~` and `f~max~` to `F~min~`.
+        /// </summary>
+        public const vulkan.VkPerfHintTypeQCOM VK_PERF_HINT_TYPE_FREQUENCY_MIN_QCOM = VkPerfHintTypeQCOM.VK_PERF_HINT_TYPE_FREQUENCY_MIN_QCOM;
+        
+        /// <summary>
+        /// Specifies the queue should: prioritize performance and sets the frequency constraints `f~min~` and `f~max~` to `F~max~`.
+        /// </summary>
+        public const vulkan.VkPerfHintTypeQCOM VK_PERF_HINT_TYPE_FREQUENCY_MAX_QCOM = VkPerfHintTypeQCOM.VK_PERF_HINT_TYPE_FREQUENCY_MAX_QCOM;
+        
+        /// <summary>
+        /// Specifies the queue should: be balanced between performance and power and sets the frequency constraint `f~min~` by applying a scale factor to `F~max~`. No constraint is applied to `f~max~`.
+        /// </summary>
+        public const vulkan.VkPerfHintTypeQCOM VK_PERF_HINT_TYPE_FREQUENCY_SCALED_QCOM = VkPerfHintTypeQCOM.VK_PERF_HINT_TYPE_FREQUENCY_SCALED_QCOM;
+        
+        public const vulkan.VkPerfHintTypeQCOM VK_PERF_HINT_TYPE_MAX_ENUM_QCOM = VkPerfHintTypeQCOM.VK_PERF_HINT_TYPE_MAX_ENUM_QCOM;
         
         /// <summary>
         /// Bitmask specifying flags for tile shading
@@ -27814,78 +28980,6 @@ namespace XenoAtom.Interop
         public const vulkan.VkCopyMicromapModeEXT VK_COPY_MICROMAP_MODE_MAX_ENUM_EXT = VkCopyMicromapModeEXT.VK_COPY_MICROMAP_MODE_MAX_ENUM_EXT;
         
         /// <summary>
-        /// Format enum for opacity micromaps
-        /// </summary>
-        public enum VkOpacityMicromapFormatEXT : uint
-        {
-            /// <summary>
-            /// Specifies that the given micromap format has one bit per subtriangle encoding either fully opaque or fully transparent.
-            /// </summary>
-            VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT = unchecked((uint)1),
-            
-            /// <summary>
-            /// Specifies that the given micromap format has two bits per subtriangle encoding four modes which can be interpreted as described in ray traversal.
-            /// </summary>
-            VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT = unchecked((uint)2),
-            
-            VK_OPACITY_MICROMAP_FORMAT_MAX_ENUM_EXT = unchecked((uint)2147483647),
-        }
-        
-        /// <summary>
-        /// Specifies that the given micromap format has one bit per subtriangle encoding either fully opaque or fully transparent.
-        /// </summary>
-        public const vulkan.VkOpacityMicromapFormatEXT VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT = VkOpacityMicromapFormatEXT.VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT;
-        
-        /// <summary>
-        /// Specifies that the given micromap format has two bits per subtriangle encoding four modes which can be interpreted as described in ray traversal.
-        /// </summary>
-        public const vulkan.VkOpacityMicromapFormatEXT VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT = VkOpacityMicromapFormatEXT.VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT;
-        
-        public const vulkan.VkOpacityMicromapFormatEXT VK_OPACITY_MICROMAP_FORMAT_MAX_ENUM_EXT = VkOpacityMicromapFormatEXT.VK_OPACITY_MICROMAP_FORMAT_MAX_ENUM_EXT;
-        
-        /// <summary>
-        /// Enum for special indices in the opacity micromap
-        /// </summary>
-        public enum VkOpacityMicromapSpecialIndexEXT : int
-        {
-            /// <summary>
-            /// Specifies that the entire triangle is fully transparent.
-            /// </summary>
-            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_EXT = unchecked((int)-1),
-            
-            /// <summary>
-            /// Specifies that the entire triangle is fully opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT"/> specifies that the entire triangle is unknown-transparent. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT"/> specifies that the entire triangle is unknown-opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV"/> specifies that Opacity Micromap will be disabled for this triangle and opacity value will be picked from <see cref="T:VkClusterAccelerationStructureBuildTriangleClusterInfoNV.baseGeometryIndexAndGeometryFlags"/> instead. Note that this special index is only valid for Cluster Geometry.
-            /// </summary>
-            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_EXT = unchecked((int)-2),
-            
-            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT = unchecked((int)-3),
-            
-            VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = unchecked((int)-4),
-            
-            VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV = unchecked((int)-5),
-            
-            VK_OPACITY_MICROMAP_SPECIAL_INDEX_MAX_ENUM_EXT = unchecked((int)2147483647),
-        }
-        
-        /// <summary>
-        /// Specifies that the entire triangle is fully transparent.
-        /// </summary>
-        public const vulkan.VkOpacityMicromapSpecialIndexEXT VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_EXT = VkOpacityMicromapSpecialIndexEXT.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_TRANSPARENT_EXT;
-        
-        /// <summary>
-        /// Specifies that the entire triangle is fully opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT"/> specifies that the entire triangle is unknown-transparent. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT"/> specifies that the entire triangle is unknown-opaque. * <see cref="T:VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV"/> specifies that Opacity Micromap will be disabled for this triangle and opacity value will be picked from <see cref="T:VkClusterAccelerationStructureBuildTriangleClusterInfoNV.baseGeometryIndexAndGeometryFlags"/> instead. Note that this special index is only valid for Cluster Geometry.
-        /// </summary>
-        public const vulkan.VkOpacityMicromapSpecialIndexEXT VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_EXT = VkOpacityMicromapSpecialIndexEXT.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_OPAQUE_EXT;
-        
-        public const vulkan.VkOpacityMicromapSpecialIndexEXT VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT = VkOpacityMicromapSpecialIndexEXT.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_TRANSPARENT_EXT;
-        
-        public const vulkan.VkOpacityMicromapSpecialIndexEXT VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = VkOpacityMicromapSpecialIndexEXT.VK_OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT;
-        
-        public const vulkan.VkOpacityMicromapSpecialIndexEXT VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV = VkOpacityMicromapSpecialIndexEXT.VK_OPACITY_MICROMAP_SPECIAL_INDEX_CLUSTER_GEOMETRY_DISABLE_OPACITY_MICROMAP_NV;
-        
-        public const vulkan.VkOpacityMicromapSpecialIndexEXT VK_OPACITY_MICROMAP_SPECIAL_INDEX_MAX_ENUM_EXT = VkOpacityMicromapSpecialIndexEXT.VK_OPACITY_MICROMAP_SPECIAL_INDEX_MAX_ENUM_EXT;
-        
-        /// <summary>
         /// Acceleration structure compatibility
         /// </summary>
         public enum VkAccelerationStructureCompatibilityKHR : uint
@@ -27971,6 +29065,9 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_BUILD_MICROMAP_PREFER_FAST_BUILD_BIT_EXT = unchecked((uint)2),
             
+            /// <summary>
+            /// Specifies that the micromap can: act as the source for a copy micromap command with <see cref="M:mode"/> of <see cref="T:VK_COPY_MICROMAP_MODE_COMPACT_EXT"/> to produce a compacted micromap.
+            /// </summary>
             VK_BUILD_MICROMAP_ALLOW_COMPACTION_BIT_EXT = unchecked((uint)4),
             
             VK_BUILD_MICROMAP_FLAG_BITS_MAX_ENUM_EXT = unchecked((uint)2147483647),
@@ -27986,6 +29083,9 @@ namespace XenoAtom.Interop
         /// </summary>
         public const vulkan.VkBuildMicromapFlagsEXT VK_BUILD_MICROMAP_PREFER_FAST_BUILD_BIT_EXT = VkBuildMicromapFlagsEXT.VK_BUILD_MICROMAP_PREFER_FAST_BUILD_BIT_EXT;
         
+        /// <summary>
+        /// Specifies that the micromap can: act as the source for a copy micromap command with <see cref="M:mode"/> of <see cref="T:VK_COPY_MICROMAP_MODE_COMPACT_EXT"/> to produce a compacted micromap.
+        /// </summary>
         public const vulkan.VkBuildMicromapFlagsEXT VK_BUILD_MICROMAP_ALLOW_COMPACTION_BIT_EXT = VkBuildMicromapFlagsEXT.VK_BUILD_MICROMAP_ALLOW_COMPACTION_BIT_EXT;
         
         public const vulkan.VkBuildMicromapFlagsEXT VK_BUILD_MICROMAP_FLAG_BITS_MAX_ENUM_EXT = VkBuildMicromapFlagsEXT.VK_BUILD_MICROMAP_FLAG_BITS_MAX_ENUM_EXT;
@@ -28236,6 +29336,31 @@ namespace XenoAtom.Interop
             /// </summary>
             VK_TENSOR_TILING_LINEAR_ARM = unchecked((uint)1),
             
+            /// <summary>
+            /// Specifies that the data is laid out in 64-byte blocks of [eq]#16 x N# elements where [eq]#N# depends on the size of the elements in the tensor.
+            /// </summary>
+            VK_TENSOR_TILING_BRICK_16_WIDE_ARM = unchecked((uint)1000565000),
+            
+            /// <summary>
+            /// Specifies that the data is laid out in 64-byte blocks of [eq]#8 x N# elements where [eq]#N# depends on the size of the elements in the tensor.
+            /// </summary>
+            VK_TENSOR_TILING_BRICK_8_WIDE_ARM = unchecked((uint)1000565001),
+            
+            /// <summary>
+            /// Specifies that the data is laid out in 64-byte blocks of [eq]#4 x N# elements where [eq]#N# depends on the size of the elements in the tensor.
+            /// </summary>
+            VK_TENSOR_TILING_BRICK_4_WIDE_ARM = unchecked((uint)1000565002),
+            
+            /// <summary>
+            /// Specifies that the data is laid out using blocks of size [eq]#16 x 16 x C# where [eq]#C# is the size of the tensor along the innermost dimension.
+            /// </summary>
+            VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM = unchecked((uint)1000565003),
+            
+            /// <summary>
+            /// Specifies that the data is laid out using 64kiB groups of blocks of size [eq]#16 x 16 x C#, where [eq]#C# is the size of the tensor along the innermost dimension.
+            /// </summary>
+            VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM = unchecked((uint)1000565004),
+            
             VK_TENSOR_TILING_MAX_ENUM_ARM = unchecked((uint)2147483647),
         }
         
@@ -28248,6 +29373,31 @@ namespace XenoAtom.Interop
         /// Specifies linear tiling (elements are laid out linearly and the offset between each element is determined by the strides of the tensor).
         /// </summary>
         public const vulkan.VkTensorTilingARM VK_TENSOR_TILING_LINEAR_ARM = VkTensorTilingARM.VK_TENSOR_TILING_LINEAR_ARM;
+        
+        /// <summary>
+        /// Specifies that the data is laid out in 64-byte blocks of [eq]#16 x N# elements where [eq]#N# depends on the size of the elements in the tensor.
+        /// </summary>
+        public const vulkan.VkTensorTilingARM VK_TENSOR_TILING_BRICK_16_WIDE_ARM = VkTensorTilingARM.VK_TENSOR_TILING_BRICK_16_WIDE_ARM;
+        
+        /// <summary>
+        /// Specifies that the data is laid out in 64-byte blocks of [eq]#8 x N# elements where [eq]#N# depends on the size of the elements in the tensor.
+        /// </summary>
+        public const vulkan.VkTensorTilingARM VK_TENSOR_TILING_BRICK_8_WIDE_ARM = VkTensorTilingARM.VK_TENSOR_TILING_BRICK_8_WIDE_ARM;
+        
+        /// <summary>
+        /// Specifies that the data is laid out in 64-byte blocks of [eq]#4 x N# elements where [eq]#N# depends on the size of the elements in the tensor.
+        /// </summary>
+        public const vulkan.VkTensorTilingARM VK_TENSOR_TILING_BRICK_4_WIDE_ARM = VkTensorTilingARM.VK_TENSOR_TILING_BRICK_4_WIDE_ARM;
+        
+        /// <summary>
+        /// Specifies that the data is laid out using blocks of size [eq]#16 x 16 x C# where [eq]#C# is the size of the tensor along the innermost dimension.
+        /// </summary>
+        public const vulkan.VkTensorTilingARM VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM = VkTensorTilingARM.VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM;
+        
+        /// <summary>
+        /// Specifies that the data is laid out using 64kiB groups of blocks of size [eq]#16 x 16 x C#, where [eq]#C# is the size of the tensor along the innermost dimension.
+        /// </summary>
+        public const vulkan.VkTensorTilingARM VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM = VkTensorTilingARM.VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM;
         
         public const vulkan.VkTensorTilingARM VK_TENSOR_TILING_MAX_ENUM_ARM = VkTensorTilingARM.VK_TENSOR_TILING_MAX_ENUM_ARM;
         
@@ -28761,14 +29911,21 @@ namespace XenoAtom.Interop
             VK_SHADER_CREATE_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT = unchecked((uint)64),
             
             /// <summary>
-            /// Specifies that the shader can: be used in combination with &lt;&lt;device-generated-commands&gt;&gt;.
+            /// Specifies that the shader can: be used in combination with &lt;&lt;device-generated-commands&gt;&gt;. * <see cref="T:VK_SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT"/> specifies that shader objects cannot: be used with acceleration structures which are built with geometry that have an index buffer including both special indices and indices pointing to an associated micromap array. Geometry which has an index buffer using only special indices without an associated micromap array can: be used with this flag.
             /// </summary>
             VK_SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT = unchecked((uint)128),
+            
+            VK_SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT = unchecked((uint)4096),
             
             /// <summary>
             /// Specifies that the shader enables 64-bit indexing.
             /// </summary>
             VK_SHADER_CREATE_64_BIT_INDEXING_BIT_EXT = unchecked((uint)32768),
+            
+            /// <summary>
+            /// Specifies that implementations must: ensure that the properties and/or absence of a particular descriptor set do not influence any other descriptor sets for the shader. This allows shader objects to be created with a subset of the total descriptor sets.
+            /// </summary>
+            VK_SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR = unchecked((uint)262144),
             
             VK_SHADER_CREATE_FLAG_BITS_MAX_ENUM_EXT = unchecked((uint)2147483647),
         }
@@ -28813,14 +29970,21 @@ namespace XenoAtom.Interop
         public const vulkan.VkShaderCreateFlagsEXT VK_SHADER_CREATE_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT = VkShaderCreateFlagsEXT.VK_SHADER_CREATE_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT;
         
         /// <summary>
-        /// Specifies that the shader can: be used in combination with &lt;&lt;device-generated-commands&gt;&gt;.
+        /// Specifies that the shader can: be used in combination with &lt;&lt;device-generated-commands&gt;&gt;. * <see cref="T:VK_SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT"/> specifies that shader objects cannot: be used with acceleration structures which are built with geometry that have an index buffer including both special indices and indices pointing to an associated micromap array. Geometry which has an index buffer using only special indices without an associated micromap array can: be used with this flag.
         /// </summary>
         public const vulkan.VkShaderCreateFlagsEXT VK_SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT = VkShaderCreateFlagsEXT.VK_SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT;
+        
+        public const vulkan.VkShaderCreateFlagsEXT VK_SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT = VkShaderCreateFlagsEXT.VK_SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT;
         
         /// <summary>
         /// Specifies that the shader enables 64-bit indexing.
         /// </summary>
         public const vulkan.VkShaderCreateFlagsEXT VK_SHADER_CREATE_64_BIT_INDEXING_BIT_EXT = VkShaderCreateFlagsEXT.VK_SHADER_CREATE_64_BIT_INDEXING_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that implementations must: ensure that the properties and/or absence of a particular descriptor set do not influence any other descriptor sets for the shader. This allows shader objects to be created with a subset of the total descriptor sets.
+        /// </summary>
+        public const vulkan.VkShaderCreateFlagsEXT VK_SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR = VkShaderCreateFlagsEXT.VK_SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR;
         
         public const vulkan.VkShaderCreateFlagsEXT VK_SHADER_CREATE_FLAG_BITS_MAX_ENUM_EXT = VkShaderCreateFlagsEXT.VK_SHADER_CREATE_FLAG_BITS_MAX_ENUM_EXT;
         
@@ -29133,10 +30297,18 @@ namespace XenoAtom.Interop
         {
             VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TRANSIENT_ARM = unchecked((uint)0),
             
+            VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_OPTICAL_FLOW_CACHE_ARM = unchecked((uint)1000631001),
+            
+            VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_NEURAL_ACCELERATOR_STATISTICS_ARM = unchecked((uint)1000676000),
+            
             VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_MAX_ENUM_ARM = unchecked((uint)2147483647),
         }
         
         public const vulkan.VkDataGraphPipelineSessionBindPointARM VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TRANSIENT_ARM = VkDataGraphPipelineSessionBindPointARM.VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TRANSIENT_ARM;
+        
+        public const vulkan.VkDataGraphPipelineSessionBindPointARM VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_OPTICAL_FLOW_CACHE_ARM = VkDataGraphPipelineSessionBindPointARM.VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_OPTICAL_FLOW_CACHE_ARM;
+        
+        public const vulkan.VkDataGraphPipelineSessionBindPointARM VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_NEURAL_ACCELERATOR_STATISTICS_ARM = VkDataGraphPipelineSessionBindPointARM.VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_NEURAL_ACCELERATOR_STATISTICS_ARM;
         
         public const vulkan.VkDataGraphPipelineSessionBindPointARM VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_MAX_ENUM_ARM = VkDataGraphPipelineSessionBindPointARM.VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_MAX_ENUM_ARM;
         
@@ -29165,9 +30337,13 @@ namespace XenoAtom.Interop
             VK_DATA_GRAPH_PIPELINE_PROPERTY_CREATION_LOG_ARM = unchecked((uint)0),
             
             /// <summary>
-            /// Corresponds to an opaque identifier for the data graph pipeline. It can: be used to create a graph pipeline from a pipeline cache without the need to provide any creation data beyond the identifier, using a <see cref="T:VkDataGraphPipelineIdentifierCreateInfoARM"/> structure.
+            /// Corresponds to an opaque identifier for the data graph pipeline. It can: be used to create a graph pipeline from a pipeline cache without the need to provide any creation data beyond the identifier, using a <see cref="T:VkDataGraphPipelineIdentifierCreateInfoARM"/> structure. * <see cref="T:VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM"/> corresponds to opaque debug information that can: be queried for any data graph pipeline. * <see cref="T:VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_STATISTICS_INFO_ARM"/> corresponds to opaque information about neural statistics that can: be queried for any data graph pipeline that was created with a <see cref="T:VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM"/> structure whose <see cref="M:allowNeuralStatistics"/> was <see cref="T:VK_TRUE"/> included in the <see cref="M:pNext"/> chain of <see cref="T:VkDataGraphPipelineCreateInfoARM"/>.
             /// </summary>
             VK_DATA_GRAPH_PIPELINE_PROPERTY_IDENTIFIER_ARM = unchecked((uint)1),
+            
+            VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM = unchecked((uint)1000676000),
+            
+            VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_STATISTICS_INFO_ARM = unchecked((uint)1000676001),
             
             VK_DATA_GRAPH_PIPELINE_PROPERTY_MAX_ENUM_ARM = unchecked((uint)2147483647),
         }
@@ -29178,9 +30354,13 @@ namespace XenoAtom.Interop
         public const vulkan.VkDataGraphPipelinePropertyARM VK_DATA_GRAPH_PIPELINE_PROPERTY_CREATION_LOG_ARM = VkDataGraphPipelinePropertyARM.VK_DATA_GRAPH_PIPELINE_PROPERTY_CREATION_LOG_ARM;
         
         /// <summary>
-        /// Corresponds to an opaque identifier for the data graph pipeline. It can: be used to create a graph pipeline from a pipeline cache without the need to provide any creation data beyond the identifier, using a <see cref="T:VkDataGraphPipelineIdentifierCreateInfoARM"/> structure.
+        /// Corresponds to an opaque identifier for the data graph pipeline. It can: be used to create a graph pipeline from a pipeline cache without the need to provide any creation data beyond the identifier, using a <see cref="T:VkDataGraphPipelineIdentifierCreateInfoARM"/> structure. * <see cref="T:VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM"/> corresponds to opaque debug information that can: be queried for any data graph pipeline. * <see cref="T:VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_STATISTICS_INFO_ARM"/> corresponds to opaque information about neural statistics that can: be queried for any data graph pipeline that was created with a <see cref="T:VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM"/> structure whose <see cref="M:allowNeuralStatistics"/> was <see cref="T:VK_TRUE"/> included in the <see cref="M:pNext"/> chain of <see cref="T:VkDataGraphPipelineCreateInfoARM"/>.
         /// </summary>
         public const vulkan.VkDataGraphPipelinePropertyARM VK_DATA_GRAPH_PIPELINE_PROPERTY_IDENTIFIER_ARM = VkDataGraphPipelinePropertyARM.VK_DATA_GRAPH_PIPELINE_PROPERTY_IDENTIFIER_ARM;
+        
+        public const vulkan.VkDataGraphPipelinePropertyARM VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM = VkDataGraphPipelinePropertyARM.VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_DEBUG_DATABASE_ARM;
+        
+        public const vulkan.VkDataGraphPipelinePropertyARM VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_STATISTICS_INFO_ARM = VkDataGraphPipelinePropertyARM.VK_DATA_GRAPH_PIPELINE_PROPERTY_NEURAL_ACCELERATOR_STATISTICS_INFO_ARM;
         
         public const vulkan.VkDataGraphPipelinePropertyARM VK_DATA_GRAPH_PIPELINE_PROPERTY_MAX_ENUM_ARM = VkDataGraphPipelinePropertyARM.VK_DATA_GRAPH_PIPELINE_PROPERTY_MAX_ENUM_ARM;
         
@@ -29217,6 +30397,8 @@ namespace XenoAtom.Interop
             
             VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_BUILTIN_MODEL_QCOM = unchecked((uint)1000629001),
             
+            VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_OPTICAL_FLOW_ARM = unchecked((uint)1000631000),
+            
             VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_MAX_ENUM_ARM = unchecked((uint)2147483647),
         }
         
@@ -29226,7 +30408,90 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkPhysicalDeviceDataGraphOperationTypeARM VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_BUILTIN_MODEL_QCOM = VkPhysicalDeviceDataGraphOperationTypeARM.VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_BUILTIN_MODEL_QCOM;
         
+        public const vulkan.VkPhysicalDeviceDataGraphOperationTypeARM VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_OPTICAL_FLOW_ARM = VkPhysicalDeviceDataGraphOperationTypeARM.VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_OPTICAL_FLOW_ARM;
+        
         public const vulkan.VkPhysicalDeviceDataGraphOperationTypeARM VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_MAX_ENUM_ARM = VkPhysicalDeviceDataGraphOperationTypeARM.VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Enumeration describing a data graph TOSA level
+        /// </summary>
+        public enum VkDataGraphTOSALevelARM : uint
+        {
+            /// <summary>
+            /// Corresponds to the none TOSA level, as described in the TOSA specification.
+            /// </summary>
+            VK_DATA_GRAPH_TOSA_LEVEL_NONE_ARM = unchecked((uint)0),
+            
+            /// <summary>
+            /// Corresponds to the 8K TOSA level, as described in the TOSA specification.
+            /// </summary>
+            VK_DATA_GRAPH_TOSA_LEVEL_8K_ARM = unchecked((uint)1),
+            
+            VK_DATA_GRAPH_TOSALEVEL_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Corresponds to the none TOSA level, as described in the TOSA specification.
+        /// </summary>
+        public const vulkan.VkDataGraphTOSALevelARM VK_DATA_GRAPH_TOSA_LEVEL_NONE_ARM = VkDataGraphTOSALevelARM.VK_DATA_GRAPH_TOSA_LEVEL_NONE_ARM;
+        
+        /// <summary>
+        /// Corresponds to the 8K TOSA level, as described in the TOSA specification.
+        /// </summary>
+        public const vulkan.VkDataGraphTOSALevelARM VK_DATA_GRAPH_TOSA_LEVEL_8K_ARM = VkDataGraphTOSALevelARM.VK_DATA_GRAPH_TOSA_LEVEL_8K_ARM;
+        
+        public const vulkan.VkDataGraphTOSALevelARM VK_DATA_GRAPH_TOSALEVEL_MAX_ENUM_ARM = VkDataGraphTOSALevelARM.VK_DATA_GRAPH_TOSALEVEL_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Bits specifying quality properties for a TOSA profile or extension
+        /// </summary>
+        [Flags]
+        public enum VkDataGraphTOSAQualityFlagsARM : uint
+        {
+            /// <summary>
+            /// Specifies that the implementation of the TOSA profile or extension is accelerated.
+            /// </summary>
+            VK_DATA_GRAPH_TOSA_QUALITY_ACCELERATED_ARM = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that the implementation of the TOSA profile or extension is conformant.
+            /// </summary>
+            VK_DATA_GRAPH_TOSA_QUALITY_CONFORMANT_ARM = unchecked((uint)2),
+            
+            /// <summary>
+            /// Specifies that the TOSA profile or extension is experimental.
+            /// </summary>
+            VK_DATA_GRAPH_TOSA_QUALITY_EXPERIMENTAL_ARM = unchecked((uint)4),
+            
+            /// <summary>
+            /// Specifies that the TOSA profile or extension is deprecated.
+            /// </summary>
+            VK_DATA_GRAPH_TOSA_QUALITY_DEPRECATED_ARM = unchecked((uint)8),
+            
+            VK_DATA_GRAPH_TOSAQUALITY_FLAG_BITS_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that the implementation of the TOSA profile or extension is accelerated.
+        /// </summary>
+        public const vulkan.VkDataGraphTOSAQualityFlagsARM VK_DATA_GRAPH_TOSA_QUALITY_ACCELERATED_ARM = VkDataGraphTOSAQualityFlagsARM.VK_DATA_GRAPH_TOSA_QUALITY_ACCELERATED_ARM;
+        
+        /// <summary>
+        /// Specifies that the implementation of the TOSA profile or extension is conformant.
+        /// </summary>
+        public const vulkan.VkDataGraphTOSAQualityFlagsARM VK_DATA_GRAPH_TOSA_QUALITY_CONFORMANT_ARM = VkDataGraphTOSAQualityFlagsARM.VK_DATA_GRAPH_TOSA_QUALITY_CONFORMANT_ARM;
+        
+        /// <summary>
+        /// Specifies that the TOSA profile or extension is experimental.
+        /// </summary>
+        public const vulkan.VkDataGraphTOSAQualityFlagsARM VK_DATA_GRAPH_TOSA_QUALITY_EXPERIMENTAL_ARM = VkDataGraphTOSAQualityFlagsARM.VK_DATA_GRAPH_TOSA_QUALITY_EXPERIMENTAL_ARM;
+        
+        /// <summary>
+        /// Specifies that the TOSA profile or extension is deprecated.
+        /// </summary>
+        public const vulkan.VkDataGraphTOSAQualityFlagsARM VK_DATA_GRAPH_TOSA_QUALITY_DEPRECATED_ARM = VkDataGraphTOSAQualityFlagsARM.VK_DATA_GRAPH_TOSA_QUALITY_DEPRECATED_ARM;
+        
+        public const vulkan.VkDataGraphTOSAQualityFlagsARM VK_DATA_GRAPH_TOSAQUALITY_FLAG_BITS_MAX_ENUM_ARM = VkDataGraphTOSAQualityFlagsARM.VK_DATA_GRAPH_TOSAQUALITY_FLAG_BITS_MAX_ENUM_ARM;
         
         /// <summary>
         /// Block match window compare modes
@@ -29814,6 +31079,396 @@ namespace XenoAtom.Interop
         public const vulkan.VkDataGraphModelCacheTypeQCOM VK_DATA_GRAPH_MODEL_CACHE_TYPE_GENERIC_BINARY_QCOM = VkDataGraphModelCacheTypeQCOM.VK_DATA_GRAPH_MODEL_CACHE_TYPE_GENERIC_BINARY_QCOM;
         
         public const vulkan.VkDataGraphModelCacheTypeQCOM VK_DATA_GRAPH_MODEL_CACHE_TYPE_MAX_ENUM_QCOM = VkDataGraphModelCacheTypeQCOM.VK_DATA_GRAPH_MODEL_CACHE_TYPE_MAX_ENUM_QCOM;
+        
+        /// <summary>
+        /// Optical flow performance level types
+        /// </summary>
+        public enum VkDataGraphOpticalFlowPerformanceLevelARM : uint
+        {
+            VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_UNKNOWN_ARM = unchecked((uint)0),
+            
+            /// <summary>
+            /// A level with slower performance but higher quality.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_SLOW_ARM = unchecked((uint)1),
+            
+            /// <summary>
+            /// A level with medium performance and medium quality.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_MEDIUM_ARM = unchecked((uint)2),
+            
+            /// <summary>
+            /// A preset with higher performance but lower quality.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_FAST_ARM = unchecked((uint)3),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkDataGraphOpticalFlowPerformanceLevelARM VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_UNKNOWN_ARM = VkDataGraphOpticalFlowPerformanceLevelARM.VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_UNKNOWN_ARM;
+        
+        /// <summary>
+        /// A level with slower performance but higher quality.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowPerformanceLevelARM VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_SLOW_ARM = VkDataGraphOpticalFlowPerformanceLevelARM.VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_SLOW_ARM;
+        
+        /// <summary>
+        /// A level with medium performance and medium quality.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowPerformanceLevelARM VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_MEDIUM_ARM = VkDataGraphOpticalFlowPerformanceLevelARM.VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_MEDIUM_ARM;
+        
+        /// <summary>
+        /// A preset with higher performance but lower quality.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowPerformanceLevelARM VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_FAST_ARM = VkDataGraphOpticalFlowPerformanceLevelARM.VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_FAST_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowPerformanceLevelARM VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_MAX_ENUM_ARM = VkDataGraphOpticalFlowPerformanceLevelARM.VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Enumeration describing the type of a data graph pipeline node
+        /// </summary>
+        public enum VkDataGraphPipelineNodeTypeARM : uint
+        {
+            /// <summary>
+            /// Corresponds to an optical flow node.
+            /// </summary>
+            VK_DATA_GRAPH_PIPELINE_NODE_TYPE_OPTICAL_FLOW_ARM = unchecked((uint)1000631000),
+            
+            VK_DATA_GRAPH_PIPELINE_NODE_TYPE_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Corresponds to an optical flow node.
+        /// </summary>
+        public const vulkan.VkDataGraphPipelineNodeTypeARM VK_DATA_GRAPH_PIPELINE_NODE_TYPE_OPTICAL_FLOW_ARM = VkDataGraphPipelineNodeTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_TYPE_OPTICAL_FLOW_ARM;
+        
+        public const vulkan.VkDataGraphPipelineNodeTypeARM VK_DATA_GRAPH_PIPELINE_NODE_TYPE_MAX_ENUM_ARM = VkDataGraphPipelineNodeTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_TYPE_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Connection points for a fixed-function data graph node
+        /// </summary>
+        public enum VkDataGraphPipelineNodeConnectionTypeARM : uint
+        {
+            VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_INPUT_ARM = unchecked((uint)1000631000),
+            
+            VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_REFERENCE_ARM = unchecked((uint)1000631001),
+            
+            VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_HINT_ARM = unchecked((uint)1000631002),
+            
+            VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_FLOW_VECTOR_ARM = unchecked((uint)1000631003),
+            
+            VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_COST_ARM = unchecked((uint)1000631004),
+            
+            VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkDataGraphPipelineNodeConnectionTypeARM VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_INPUT_ARM = VkDataGraphPipelineNodeConnectionTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_INPUT_ARM;
+        
+        public const vulkan.VkDataGraphPipelineNodeConnectionTypeARM VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_REFERENCE_ARM = VkDataGraphPipelineNodeConnectionTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_REFERENCE_ARM;
+        
+        public const vulkan.VkDataGraphPipelineNodeConnectionTypeARM VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_HINT_ARM = VkDataGraphPipelineNodeConnectionTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_HINT_ARM;
+        
+        public const vulkan.VkDataGraphPipelineNodeConnectionTypeARM VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_FLOW_VECTOR_ARM = VkDataGraphPipelineNodeConnectionTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_FLOW_VECTOR_ARM;
+        
+        public const vulkan.VkDataGraphPipelineNodeConnectionTypeARM VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_COST_ARM = VkDataGraphPipelineNodeConnectionTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_COST_ARM;
+        
+        public const vulkan.VkDataGraphPipelineNodeConnectionTypeARM VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_MAX_ENUM_ARM = VkDataGraphPipelineNodeConnectionTypeARM.VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Bits specifying grid sizes for optical flow operations
+        /// </summary>
+        [Flags]
+        public enum VkDataGraphOpticalFlowGridSizeFlagsARM : uint
+        {
+            VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_UNKNOWN_ARM = unchecked((uint)0),
+            
+            /// <summary>
+            /// Specifies that grid is 1x1 pixel.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_1X1_BIT_ARM = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that grid is 2x2 pixel.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_2X2_BIT_ARM = unchecked((uint)2),
+            
+            /// <summary>
+            /// Specifies that grid is 4x4 pixel.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_4X4_BIT_ARM = unchecked((uint)4),
+            
+            /// <summary>
+            /// Specifies that grid is 8x8 pixel.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_8X8_BIT_ARM = unchecked((uint)8),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_FLAG_BITS_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_UNKNOWN_ARM = VkDataGraphOpticalFlowGridSizeFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_UNKNOWN_ARM;
+        
+        /// <summary>
+        /// Specifies that grid is 1x1 pixel.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_1X1_BIT_ARM = VkDataGraphOpticalFlowGridSizeFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_1X1_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that grid is 2x2 pixel.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_2X2_BIT_ARM = VkDataGraphOpticalFlowGridSizeFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_2X2_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that grid is 4x4 pixel.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_4X4_BIT_ARM = VkDataGraphOpticalFlowGridSizeFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_4X4_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that grid is 8x8 pixel.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_8X8_BIT_ARM = VkDataGraphOpticalFlowGridSizeFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_8X8_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_FLAG_BITS_MAX_ENUM_ARM = VkDataGraphOpticalFlowGridSizeFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_GRID_SIZE_FLAG_BITS_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Bits specifying flags for newly created optical flow data graph node
+        /// </summary>
+        [Flags]
+        public enum VkDataGraphOpticalFlowCreateFlagsARM : uint
+        {
+            /// <summary>
+            /// Specifies that a <see cref="T:VkImageView"/> with external flow vector map will be used as hints in performing the motion search and must: be connected to <see cref="T:VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_HINT_ARM"/>.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_ENABLE_HINT_BIT_ARM = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that the cost for the forward flow is generated in a <see cref="T:VkImageView"/> which must: be connected to <see cref="T:VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_COST_ARM"/>. The cost is the confidence level of the flow vector for each grid in the image. The cost implies how (in)accurate the flow vector is. Higher cost value implies the flow vector to be less accurate and vice-versa.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_ENABLE_COST_BIT_ARM = unchecked((uint)2),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_RESERVED_30_BIT_ARM = unchecked((uint)1073741824),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_FLAG_BITS_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that a <see cref="T:VkImageView"/> with external flow vector map will be used as hints in performing the motion search and must: be connected to <see cref="T:VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_HINT_ARM"/>.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowCreateFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_ENABLE_HINT_BIT_ARM = VkDataGraphOpticalFlowCreateFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_ENABLE_HINT_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the cost for the forward flow is generated in a <see cref="T:VkImageView"/> which must: be connected to <see cref="T:VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_COST_ARM"/>. The cost is the confidence level of the flow vector for each grid in the image. The cost implies how (in)accurate the flow vector is. Higher cost value implies the flow vector to be less accurate and vice-versa.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowCreateFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_ENABLE_COST_BIT_ARM = VkDataGraphOpticalFlowCreateFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_ENABLE_COST_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowCreateFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_RESERVED_30_BIT_ARM = VkDataGraphOpticalFlowCreateFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_RESERVED_30_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowCreateFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_FLAG_BITS_MAX_ENUM_ARM = VkDataGraphOpticalFlowCreateFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_CREATE_FLAG_BITS_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Bits specifying image usage for optical flow operations
+        /// </summary>
+        [Flags]
+        public enum VkDataGraphOpticalFlowImageUsageFlagsARM : uint
+        {
+            VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_UNKNOWN_ARM = unchecked((uint)0),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as input or reference image for an optical flow operation.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_INPUT_BIT_ARM = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as output flow vector map for an optical flow operation.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_OUTPUT_BIT_ARM = unchecked((uint)2),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as hint flow vector map for an optical flow operation.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_HINT_BIT_ARM = unchecked((uint)4),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as output cost map for an optical flow operation.
+            /// </summary>
+            VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_COST_BIT_ARM = unchecked((uint)8),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_FLAG_BITS_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkDataGraphOpticalFlowImageUsageFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_UNKNOWN_ARM = VkDataGraphOpticalFlowImageUsageFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_UNKNOWN_ARM;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as input or reference image for an optical flow operation.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowImageUsageFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_INPUT_BIT_ARM = VkDataGraphOpticalFlowImageUsageFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_INPUT_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as output flow vector map for an optical flow operation.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowImageUsageFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_OUTPUT_BIT_ARM = VkDataGraphOpticalFlowImageUsageFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_OUTPUT_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as hint flow vector map for an optical flow operation.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowImageUsageFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_HINT_BIT_ARM = VkDataGraphOpticalFlowImageUsageFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_HINT_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as output cost map for an optical flow operation.
+        /// </summary>
+        public const vulkan.VkDataGraphOpticalFlowImageUsageFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_COST_BIT_ARM = VkDataGraphOpticalFlowImageUsageFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_COST_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowImageUsageFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_FLAG_BITS_MAX_ENUM_ARM = VkDataGraphOpticalFlowImageUsageFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_IMAGE_USAGE_FLAG_BITS_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Bits specifying flags for a optical flow vector calculation
+        /// </summary>
+        [Flags]
+        public enum VkDataGraphOpticalFlowExecuteFlagsARM : uint
+        {
+            VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_DISABLE_TEMPORAL_HINTS_BIT_ARM = unchecked((uint)1),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_UNCHANGED_BIT_ARM = unchecked((uint)2),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_UNCHANGED_BIT_ARM = unchecked((uint)4),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_IS_PREVIOUS_REFERENCE_BIT_ARM = unchecked((uint)8),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_IS_PREVIOUS_INPUT_BIT_ARM = unchecked((uint)16),
+            
+            VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_FLAG_BITS_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkDataGraphOpticalFlowExecuteFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_DISABLE_TEMPORAL_HINTS_BIT_ARM = VkDataGraphOpticalFlowExecuteFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_DISABLE_TEMPORAL_HINTS_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowExecuteFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_UNCHANGED_BIT_ARM = VkDataGraphOpticalFlowExecuteFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_UNCHANGED_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowExecuteFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_UNCHANGED_BIT_ARM = VkDataGraphOpticalFlowExecuteFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_UNCHANGED_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowExecuteFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_IS_PREVIOUS_REFERENCE_BIT_ARM = VkDataGraphOpticalFlowExecuteFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_IS_PREVIOUS_REFERENCE_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowExecuteFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_IS_PREVIOUS_INPUT_BIT_ARM = VkDataGraphOpticalFlowExecuteFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_IS_PREVIOUS_INPUT_BIT_ARM;
+        
+        public const vulkan.VkDataGraphOpticalFlowExecuteFlagsARM VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_FLAG_BITS_MAX_ENUM_ARM = VkDataGraphOpticalFlowExecuteFlagsARM.VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_FLAG_BITS_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Bitmask specifying which class of cooperative matrix properties to query
+        /// </summary>
+        [Flags]
+        public enum VkCooperativeMatrixFlagsEXT : uint
+        {
+            /// <summary>
+            /// Specifies that the query returns properties for which the shader must: use the <c>SaturatingAccumulation</c> operand on <c>OpCooperativeMatrixMulAddKHR</c>. If this bit is not set, the query returns properties for which the shader must: not use the <c>SaturatingAccumulation</c> operand on <c>OpCooperativeMatrixMulAddKHR</c>.
+            /// </summary>
+            VK_COOPERATIVE_MATRIX_SATURATING_ACCUMULATION_BIT_EXT = unchecked((uint)1),
+            
+            VK_COOPERATIVE_MATRIX_FLAG_BITS_MAX_ENUM_EXT = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that the query returns properties for which the shader must: use the <c>SaturatingAccumulation</c> operand on <c>OpCooperativeMatrixMulAddKHR</c>. If this bit is not set, the query returns properties for which the shader must: not use the <c>SaturatingAccumulation</c> operand on <c>OpCooperativeMatrixMulAddKHR</c>.
+        /// </summary>
+        public const vulkan.VkCooperativeMatrixFlagsEXT VK_COOPERATIVE_MATRIX_SATURATING_ACCUMULATION_BIT_EXT = VkCooperativeMatrixFlagsEXT.VK_COOPERATIVE_MATRIX_SATURATING_ACCUMULATION_BIT_EXT;
+        
+        public const vulkan.VkCooperativeMatrixFlagsEXT VK_COOPERATIVE_MATRIX_FLAG_BITS_MAX_ENUM_EXT = VkCooperativeMatrixFlagsEXT.VK_COOPERATIVE_MATRIX_FLAG_BITS_MAX_ENUM_EXT;
+        
+        public enum VkThrottleHintTypeSEC : uint
+        {
+            VK_THROTTLE_HINT_TYPE_DEFAULT_SEC = unchecked((uint)0),
+            
+            VK_THROTTLE_HINT_TYPE_LOW_SEC = unchecked((uint)1),
+            
+            VK_THROTTLE_HINT_TYPE_HIGH_SEC = unchecked((uint)2),
+            
+            VK_THROTTLE_HINT_TYPE_MAX_ENUM_SEC = unchecked((uint)2147483647),
+        }
+        
+        public const vulkan.VkThrottleHintTypeSEC VK_THROTTLE_HINT_TYPE_DEFAULT_SEC = VkThrottleHintTypeSEC.VK_THROTTLE_HINT_TYPE_DEFAULT_SEC;
+        
+        public const vulkan.VkThrottleHintTypeSEC VK_THROTTLE_HINT_TYPE_LOW_SEC = VkThrottleHintTypeSEC.VK_THROTTLE_HINT_TYPE_LOW_SEC;
+        
+        public const vulkan.VkThrottleHintTypeSEC VK_THROTTLE_HINT_TYPE_HIGH_SEC = VkThrottleHintTypeSEC.VK_THROTTLE_HINT_TYPE_HIGH_SEC;
+        
+        public const vulkan.VkThrottleHintTypeSEC VK_THROTTLE_HINT_TYPE_MAX_ENUM_SEC = VkThrottleHintTypeSEC.VK_THROTTLE_HINT_TYPE_MAX_ENUM_SEC;
+        
+        /// <summary>
+        /// Enum specifying the mode of operation for neural accelerator statistics
+        /// </summary>
+        public enum VkNeuralAcceleratorStatisticsModeARM : uint
+        {
+            /// <summary>
+            /// Specifies that neural accelerator statistics are disabled.
+            /// </summary>
+            VK_NEURAL_ACCELERATOR_STATISTICS_MODE_DISABLED_ARM = unchecked((uint)0),
+            
+            /// <summary>
+            /// Specifies the `statistics0` mode of operation.
+            /// </summary>
+            VK_NEURAL_ACCELERATOR_STATISTICS_MODE_STATISTICS0_ARM = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies the `statistics1` mode of operation.
+            /// </summary>
+            VK_NEURAL_ACCELERATOR_STATISTICS_MODE_STATISTICS1_ARM = unchecked((uint)2),
+            
+            VK_NEURAL_ACCELERATOR_STATISTICS_MODE_MAX_ENUM_ARM = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that neural accelerator statistics are disabled.
+        /// </summary>
+        public const vulkan.VkNeuralAcceleratorStatisticsModeARM VK_NEURAL_ACCELERATOR_STATISTICS_MODE_DISABLED_ARM = VkNeuralAcceleratorStatisticsModeARM.VK_NEURAL_ACCELERATOR_STATISTICS_MODE_DISABLED_ARM;
+        
+        /// <summary>
+        /// Specifies the `statistics0` mode of operation.
+        /// </summary>
+        public const vulkan.VkNeuralAcceleratorStatisticsModeARM VK_NEURAL_ACCELERATOR_STATISTICS_MODE_STATISTICS0_ARM = VkNeuralAcceleratorStatisticsModeARM.VK_NEURAL_ACCELERATOR_STATISTICS_MODE_STATISTICS0_ARM;
+        
+        /// <summary>
+        /// Specifies the `statistics1` mode of operation.
+        /// </summary>
+        public const vulkan.VkNeuralAcceleratorStatisticsModeARM VK_NEURAL_ACCELERATOR_STATISTICS_MODE_STATISTICS1_ARM = VkNeuralAcceleratorStatisticsModeARM.VK_NEURAL_ACCELERATOR_STATISTICS_MODE_STATISTICS1_ARM;
+        
+        public const vulkan.VkNeuralAcceleratorStatisticsModeARM VK_NEURAL_ACCELERATOR_STATISTICS_MODE_MAX_ENUM_ARM = VkNeuralAcceleratorStatisticsModeARM.VK_NEURAL_ACCELERATOR_STATISTICS_MODE_MAX_ENUM_ARM;
+        
+        /// <summary>
+        /// Specifies image tiling arrangement
+        /// </summary>
+        public enum VkImageTilingControlEXT : uint
+        {
+            /// <summary>
+            /// Specifies that the image tiling arrangement balances memory size requirements and memory access performance. It is the same selection as with the <see cref="T:VkImageTilingControlCreateInfoEXT"/> structure omitted from the <see cref="M:pNext"/> chain of <see cref="T:VkImageCreateInfo"/>.
+            /// </summary>
+            VK_IMAGE_TILING_CONTROL_DEFAULT_EXT = unchecked((uint)0),
+            
+            /// <summary>
+            /// Specifies that the image tiling arrangement minimizes memory size requirements with reduced consideration for memory access performance.
+            /// </summary>
+            VK_IMAGE_TILING_CONTROL_MIN_SIZE_EXT = unchecked((uint)1),
+            
+            /// <summary>
+            /// Specifies that the image tiling arrangement maximizes memory access performance with reduced consideration for increases in memory size requirements.
+            /// </summary>
+            VK_IMAGE_TILING_CONTROL_MAX_PERFORMANCE_EXT = unchecked((uint)2),
+            
+            VK_IMAGE_TILING_CONTROL_MAX_ENUM_EXT = unchecked((uint)2147483647),
+        }
+        
+        /// <summary>
+        /// Specifies that the image tiling arrangement balances memory size requirements and memory access performance. It is the same selection as with the <see cref="T:VkImageTilingControlCreateInfoEXT"/> structure omitted from the <see cref="M:pNext"/> chain of <see cref="T:VkImageCreateInfo"/>.
+        /// </summary>
+        public const vulkan.VkImageTilingControlEXT VK_IMAGE_TILING_CONTROL_DEFAULT_EXT = VkImageTilingControlEXT.VK_IMAGE_TILING_CONTROL_DEFAULT_EXT;
+        
+        /// <summary>
+        /// Specifies that the image tiling arrangement minimizes memory size requirements with reduced consideration for memory access performance.
+        /// </summary>
+        public const vulkan.VkImageTilingControlEXT VK_IMAGE_TILING_CONTROL_MIN_SIZE_EXT = VkImageTilingControlEXT.VK_IMAGE_TILING_CONTROL_MIN_SIZE_EXT;
+        
+        /// <summary>
+        /// Specifies that the image tiling arrangement maximizes memory access performance with reduced consideration for increases in memory size requirements.
+        /// </summary>
+        public const vulkan.VkImageTilingControlEXT VK_IMAGE_TILING_CONTROL_MAX_PERFORMANCE_EXT = VkImageTilingControlEXT.VK_IMAGE_TILING_CONTROL_MAX_PERFORMANCE_EXT;
+        
+        public const vulkan.VkImageTilingControlEXT VK_IMAGE_TILING_CONTROL_MAX_ENUM_EXT = VkImageTilingControlEXT.VK_IMAGE_TILING_CONTROL_MAX_ENUM_EXT;
         
         /// <summary>
         /// Enum specifying the type of build operation to perform
@@ -31964,7 +33619,7 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             /// <summary>
-            /// A bitmask of <see cref="T:VkImageCreateFlagBits"/> describing additional parameters of the image.
+            /// 0 or only includes <see cref="T:VK_IMAGE_CREATE_ALIAS_BIT"/>
             /// </summary>
             public vulkan.VkImageCreateFlags flags;
             
@@ -31989,7 +33644,7 @@ namespace XenoAtom.Interop
             public uint mipLevels;
             
             /// <summary>
-            /// 1, unless the <see cref="M:ycbcrImageArrays"/> feature is enabled, or otherwise indicated by <see cref="T:VkImageFormatProperties.maxArrayLayers"/>, as returned by <see cref="M:vkGetPhysicalDeviceImageFormatProperties"/>
+            /// 1
             /// </summary>
             public uint arrayLayers;
             
@@ -31999,12 +33654,12 @@ namespace XenoAtom.Interop
             public vulkan.VkSampleCountFlags samples;
             
             /// <summary>
-            /// A <see cref="T:VkImageTiling"/> value specifying the tiling arrangement of the texel blocks in memory.
+            /// <see cref="T:VK_IMAGE_TILING_OPTIMAL"/>
             /// </summary>
             public vulkan.VkImageTiling tiling;
             
             /// <summary>
-            /// Only includes <see cref="T:VK_IMAGE_USAGE_TRANSFER_SRC_BIT"/> and/or <see cref="T:VK_IMAGE_USAGE_TRANSFER_DST_BIT"/>
+            /// Includes <see cref="T:VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM"/> and any valid combination of the following <see cref="T:VK_IMAGE_USAGE_SAMPLED_BIT"/>, <see cref="T:VK_IMAGE_USAGE_STORAGE_BIT"/>, <see cref="T:VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT"/>, <see cref="T:VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT"/>, <see cref="T:VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT"/>
             /// </summary>
             public vulkan.VkImageUsageFlags usage;
             
@@ -34216,7 +35871,7 @@ namespace XenoAtom.Interop
             public vulkan.VkPrimitiveTopology topology;
             
             /// <summary>
-            /// Controls whether a special vertex index value is treated as restarting the assembly of primitives. This enable only applies to indexed draws (<see cref="M:vkCmdDrawIndexed"/>, <see cref="M:vkCmdDrawMultiIndexedEXT"/>, and <see cref="M:vkCmdDrawIndexedIndirect"/>), and the special index value is either 0xFFFFFFFF when the <see cref="M:indexType"/> parameter of <see cref="M:vkCmdBindIndexBuffer"/> is equal to <see cref="T:VK_INDEX_TYPE_UINT32"/>; 0xFF when <see cref="M:indexType"/> is equal to <see cref="T:VK_INDEX_TYPE_UINT8"/>; or 0xFFFF when <see cref="M:indexType"/> is equal to <see cref="T:VK_INDEX_TYPE_UINT16"/>. ifndef::VK_EXT_primitive_topology_list_restart[] Primitive restart is not allowed for "`list`" topologies. Primitive restart is not allowed for "`list`" topologies, unless one of the features <see cref="M:primitiveTopologyPatchListRestart"/> (for <see cref="T:VK_PRIMITIVE_TOPOLOGY_PATCH_LIST"/>) or <see cref="M:primitiveTopologyListRestart"/> (for all other list topologies) is enabled.
+            /// Controls whether a special vertex index value is treated as restarting the assembly of primitives. This enable only applies to indexed draws (<see cref="M:vkCmdDrawIndexed"/>, <see cref="M:vkCmdDrawMultiIndexedEXT"/>, and <see cref="M:vkCmdDrawIndexedIndirect"/>), and the special index value is either 0xFFFFFFFF when the <see cref="M:indexType"/> parameter of <see cref="M:vkCmdBindIndexBuffer"/> is equal to <see cref="T:VK_INDEX_TYPE_UINT32"/>; 0xFF when <see cref="M:indexType"/> is equal to <see cref="T:VK_INDEX_TYPE_UINT8"/>; or 0xFFFF when <see cref="M:indexType"/> is equal to <see cref="T:VK_INDEX_TYPE_UINT16"/>. ifndef::VK_EXT_primitive_topology_list_restart[] Primitive restart is not allowed for "`list`" topologies. Primitive restart is not allowed for "`list`" topologies, unless one of the features <see cref="M:primitiveTopologyPatchListRestart"/> (for <see cref="T:VK_PRIMITIVE_TOPOLOGY_PATCH_LIST"/>) or <see cref="M:primitiveTopologyListRestart"/> (for all other list topologies) is enabled. If the <see cref="M:primitiveRestartIndex"/> feature is enabled, <see cref="M:vkCmdSetPrimitiveRestartIndexEXT"/> can: be used to set a custom index for primitive restart.
             /// </summary>
             public vulkan.VkBool32 primitiveRestartEnable;
         }
@@ -35948,7 +37603,7 @@ namespace XenoAtom.Interop
             public vulkan.VkSampleCountFlags samples;
             
             /// <summary>
-            /// A bitmask describing the intended usage of the image.
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits"/> describing the intended usage of the image.
             /// </summary>
             public vulkan.VkImageUsageFlags usage;
             
@@ -40496,10 +42151,13 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[pipelines-required-subgroup-size]] <see cref="M:requiredSubgroupSize"/> is an unsigned integer value specifying the required subgroup size for the newly created pipeline shader stage.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// An unsigned integer value specifying the required subgroup size for the newly created pipeline shader stage.
+            /// </summary>
             public uint requiredSubgroupSize;
         }
         
@@ -43014,7 +44672,7 @@ namespace XenoAtom.Interop
         /// Structure describing capabilities of a surface
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_surface</para>
+        /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
         /// </remarks>
         public partial struct VkSurfaceCapabilitiesKHR
         {
@@ -43073,7 +44731,7 @@ namespace XenoAtom.Interop
         /// Structure describing a supported swapchain format-color space pair
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_surface</para>
+        /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
         /// </remarks>
         public partial struct VkSurfaceFormatKHR
         {
@@ -46869,7 +48527,7 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// Structure describing bfloat16 features that can be supported by the implementation
+        /// Structure describing bfloat16 features that can be supported by an implementation
         /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_bfloat16</para>
@@ -48685,6 +50343,9 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_CONDITIONAL_RENDERING_BEGIN_INFO_2_EXT;
             
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
             public void* pNext;
             
             /// <summary>
@@ -48891,7 +50552,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_FEATURES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-workgroupMemoryExplicitLayout]] <see cref="M:workgroupMemoryExplicitLayout"/> indicates whether the implementation supports the SPIR-V <c>WorkgroupMemoryExplicitLayoutKHR</c> capability. * [[features-workgroupMemoryExplicitLayoutScalarBlockLayout]] <see cref="M:workgroupMemoryExplicitLayoutScalarBlockLayout"/> indicates whether the implementation supports scalar alignment for laying out Workgroup Blocks. * [[features-workgroupMemoryExplicitLayout8BitAccess]] <see cref="M:workgroupMemoryExplicitLayout8BitAccess"/> indicates whether objects in the <c>Workgroup</c> storage class with the <c>Block</c> decoration can: have 8-bit integer members. If this feature is not enabled, 8-bit integer members must: not be used in such ifndef::VK_EXT_untyped_pointers[] objects. objects unless <see cref="M:shaderUntypedPointersWorkgroup"/> is enabled and they are accessed in 32-bit multiples or 16-bit multiples if <see cref="M:workgroupMemoryExplicitLayout16BitAccess"/> is enabled. This also indicates whether shader modules can: declare the <c>WorkgroupMemoryExplicitLayout8BitAccessKHR</c> capability. * [[features-workgroupMemoryExplicitLayout16BitAccess]] <see cref="M:workgroupMemoryExplicitLayout16BitAccess"/> indicates whether objects in the <c>Workgroup</c> storage class with the <c>Block</c> decoration can: have 16-bit integer and 16-bit floating-point members. If this feature is not enabled, 16-bit integer or 16-bit floating-point members must: not be used in such ifndef::VK_EXT_untyped_pointers[] objects. objects unless <see cref="M:workgroupMemoryExplicitLayout8BitAccess"/> is enabled or they are accessed in 32-bit multiples and <see cref="M:shaderUntypedPointersWorkgroup"/> is enabled. This also indicates whether shader modules can: declare the <c>WorkgroupMemoryExplicitLayout16BitAccessKHR</c> capability.
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-workgroupMemoryExplicitLayout]] <see cref="M:workgroupMemoryExplicitLayout"/> indicates whether the implementation supports the SPIR-V <c>WorkgroupMemoryExplicitLayoutKHR</c> capability. * [[features-workgroupMemoryExplicitLayoutScalarBlockLayout]] <see cref="M:workgroupMemoryExplicitLayoutScalarBlockLayout"/> indicates whether the implementation supports scalar alignment for laying out Workgroup Blocks. * [[features-workgroupMemoryExplicitLayout8BitAccess]] <see cref="M:workgroupMemoryExplicitLayout8BitAccess"/> indicates whether objects in the <c>Workgroup</c> storage class with the <c>Block</c> decoration can: have 8-bit integer members. If this feature is not enabled, 8-bit integer members must: not be used in such ifndef::VK_EXT_untyped_pointers[] objects. objects unless the <see cref="M:shaderUntypedPointersWorkgroup"/> feature is enabled and they are accessed in 32-bit multiples or 16-bit multiples if the <see cref="M:workgroupMemoryExplicitLayout16BitAccess"/> feature is enabled. This also indicates whether shader modules can: declare the <c>WorkgroupMemoryExplicitLayout8BitAccessKHR</c> capability. * [[features-workgroupMemoryExplicitLayout16BitAccess]] <see cref="M:workgroupMemoryExplicitLayout16BitAccess"/> indicates whether objects in the <c>Workgroup</c> storage class with the <c>Block</c> decoration can: have 16-bit integer and 16-bit floating-point members. If this feature is not enabled, 16-bit integer or 16-bit floating-point members must: not be used in such ifndef::VK_EXT_untyped_pointers[] objects. objects unless the <see cref="M:workgroupMemoryExplicitLayout8BitAccess"/> feature is enabled or they are accessed in 32-bit multiples and the <see cref="M:shaderUntypedPointersWorkgroup"/> feature is enabled. This also indicates whether shader modules can: declare the <c>WorkgroupMemoryExplicitLayout16BitAccessKHR</c> capability.
             /// </summary>
             public void* pNext;
             
@@ -51737,7 +53398,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[limits-robustFragmentShadingRateAttachmentAccess]] <see cref="M:robustFragmentShadingRateAttachmentAccess"/> indicates whether the scaled size of a fragment shading rate attachment can: be less than the size of the render area. If <see cref="M:robustFragmentShadingRateAttachmentAccess"/> is <see cref="T:VK_FALSE"/>, the size of the attachment multiplied by the texel size must: be greater than or equal to the size of the render area. If it is <see cref="T:VK_TRUE"/> and the fragment shading rate attachment was created with <see cref="T:VkImageSubresourceRange.baseMipLevel"/> equal to 0, the scaled size can: be smaller than the render area, with missing shading rates defined by out of bounds behavior. * [[limits-separateDepthStencilAttachmentAccess]] <see cref="M:separateDepthStencilAttachmentAccess"/> indicates support for writing to one aspect of a depth/stencil attachment without performing read-modify-write operations on the other aspect. If this property is <see cref="T:VK_TRUE"/>, writes to one aspect must: not result in read-modify-write operations on the other aspect. If <see cref="T:VK_FALSE"/>, writes to one aspect may: result in writes to the other aspect as defined by render pass load operations, render pass store operations and render pass resolve operations. * [[limits-maxDescriptorSetTotalUniformBuffersDynamic]] <see cref="M:maxDescriptorSetTotalUniformBuffersDynamic"/> is the maximum total count of dynamic uniform buffers that can: be included in a pipeline layout. Descriptors with a type of <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/> count against this limit. Only descriptors in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit. See &lt;&lt;descriptors-uniformbufferdynamic&gt;&gt;. * [[limits-maxDescriptorSetTotalStorageBuffersDynamic]] <see cref="M:maxDescriptorSetTotalStorageBuffersDynamic"/> is the maximum total count of dynamic storage buffers that can: be included in a pipeline layout. Descriptors with a type of <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/> count against this limit. Only descriptors in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit. See &lt;&lt;descriptors-storagebufferdynamic&gt;&gt;. * [[limits-maxDescriptorSetTotalBuffersDynamic]] <see cref="M:maxDescriptorSetTotalBuffersDynamic"/> is the maximum total count of dynamic uniform buffers and storage buffers that can: be included in a pipeline layout. Descriptors with a type of <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/> or <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/> count against this limit. Only descriptors in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit. * [[limits-maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic]] <see cref="M:maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic"/> is similar to <see cref="M:maxDescriptorSetTotalUniformBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. * [[limits-maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic]] <see cref="M:maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic"/> is similar to <see cref="M:maxDescriptorSetTotalStorageBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. * [[limits-maxDescriptorSetUpdateAfterBindTotalBuffersDynamic]] <see cref="M:maxDescriptorSetUpdateAfterBindTotalBuffersDynamic"/> is similar to <see cref="M:maxDescriptorSetTotalBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. While an application can: allocate dynamic storage buffer descriptors from a pool created with the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/>, bindings for these descriptors must: not be present in any descriptor set layout that includes bindings created with <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/>.
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-robustFragmentShadingRateAttachmentAccess]] <see cref="M:robustFragmentShadingRateAttachmentAccess"/> indicates whether the scaled size of a fragment shading rate attachment can: be less than the size of the render area. If <see cref="M:robustFragmentShadingRateAttachmentAccess"/> is <see cref="T:VK_FALSE"/>, the size of the attachment multiplied by the texel size must: be greater than or equal to the size of the render area. If it is <see cref="T:VK_TRUE"/> and the fragment shading rate attachment was created with <see cref="T:VkImageSubresourceRange.baseMipLevel"/> equal to 0, the scaled size can: be smaller than the render area, with missing shading rates defined by out of bounds behavior. * [[limits-separateDepthStencilAttachmentAccess]] <see cref="M:separateDepthStencilAttachmentAccess"/> indicates support for writing to one aspect of a depth/stencil attachment without performing read-modify-write operations on the other aspect. If this property is <see cref="T:VK_TRUE"/>, writes to one aspect must: not result in read-modify-write operations on the other aspect. If <see cref="T:VK_FALSE"/>, writes to one aspect may: result in writes to the other aspect as defined by render pass load operations, render pass store operations and render pass resolve operations. * [[limits-maxDescriptorSetTotalUniformBuffersDynamic]] <see cref="M:maxDescriptorSetTotalUniformBuffersDynamic"/> is the maximum total count of dynamic uniform buffers that can: be included in a pipeline layout. Descriptors with a type of <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/> count against this limit. Only descriptors in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit. See &lt;&lt;descriptors-uniformbufferdynamic&gt;&gt;. * [[limits-maxDescriptorSetTotalStorageBuffersDynamic]] <see cref="M:maxDescriptorSetTotalStorageBuffersDynamic"/> is the maximum total count of dynamic storage buffers that can: be included in a pipeline layout. Descriptors with a type of <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/> count against this limit. Only descriptors in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit. See &lt;&lt;descriptors-storagebufferdynamic&gt;&gt;. * [[limits-maxDescriptorSetTotalBuffersDynamic]] <see cref="M:maxDescriptorSetTotalBuffersDynamic"/> is the maximum total count of dynamic uniform buffers and storage buffers that can: be included in a pipeline layout. Descriptors with a type of <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/> or <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/> count against this limit. Only descriptors in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit. * [[limits-maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic]] <see cref="M:maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic"/> is similar to <see cref="M:maxDescriptorSetTotalUniformBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. While an application can: allocate dynamic uniform buffer descriptors from a pool created with <see cref="T:VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"/>, and can: include dynamic uniform buffer descriptors in descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/>, bindings for these descriptors must: not be present in any descriptor set layout that includes bindings created with <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/>. Therefore this limit has no practical effect and may: be zero. * [[limits-maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic]] <see cref="M:maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic"/> is similar to <see cref="M:maxDescriptorSetTotalStorageBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. While an application can: allocate dynamic storage buffer descriptors from a pool created with <see cref="T:VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"/>, and can: include dynamic storage buffer descriptors in descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/>, bindings for these descriptors must: not be present in any descriptor set layout that includes bindings created with <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/>. Therefore this limit has no practical effect and may: be zero. * [[limits-maxDescriptorSetUpdateAfterBindTotalBuffersDynamic]] <see cref="M:maxDescriptorSetUpdateAfterBindTotalBuffersDynamic"/> is similar to <see cref="M:maxDescriptorSetTotalBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. While an application can: allocate dynamic uniform/storage buffer descriptors from a pool created with the descriptors from a pool created with <see cref="T:VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"/>, and can: include dynamic uniform/storage buffer descriptors in descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/>, bindings for these descriptors must: not be present in any descriptor set layout that includes bindings created with <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/>. Therefore this limit has no practical effect and may: be zero.
             /// </summary>
             public void* pNext;
             
@@ -52126,7 +53787,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_8_FEATURES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-maintenance8]] <see cref="M:maintenance8"/> indicates that the implementation supports the following: ** Allow copies between depth/stencil and "`matching`" color attachments ** Allow `dstCache` in `vkMergePipelineCaches` to be implicitly synchronized. ** Require src/dst sync scopes to work when doing queue family ownership transfers ** Support `Offset` (as an alternative to `ConstOffset`) image operand in texture sampling and fetch operations ** Use the SPIR-V definition of OpSRem and OpSMod, making these operations produce well-defined results for negative operands ** Loosen layer restrictions when blitting from 3D images to other image types ** Add space for an additional 64 access flags for use with VkMemoryBarrier2, VkBufferMemoryBarrier2, and VkImageMemoryBarrier2
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-maintenance8]] <see cref="M:maintenance8"/> indicates that the implementation supports the following: ** Allow copies between depth/stencil and "`matching`" color attachments ** Allow <see cref="M:dstCache"/> in <see cref="M:vkMergePipelineCaches"/> to be implicitly synchronized. ** Require src/dst sync scopes to work when doing queue family ownership transfers ** Support <c>Offset</c> (as an alternative to <c>ConstOffset</c>) image operand in texture sampling and fetch operations ** Use the SPIR-V definition of <c>OpSRem</c> and <c>OpSMod</c>, making these operations produce well-defined results for negative operands ** Loosen layer restrictions when blitting from 3D images to other image types ** Add space for an additional 64 access flags for use with <see cref="T:VkMemoryBarrier2"/>, <see cref="T:VkBufferMemoryBarrier2"/>, and <see cref="T:VkImageMemoryBarrier2"/>
             /// </summary>
             public void* pNext;
             
@@ -52335,6 +53996,85 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
+        /// Structure describing additional video encode feedback features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_feedback2</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-videoEncodeFeedback2]] <see cref="M:videoEncodeFeedback2"/> specifies that the implementation supports per picture partition feedback and the following additional video encode feedback flags, as reported in <see cref="T:VkVideoEncodeFeedback2CapabilitiesKHR"/> and/or <see cref="T:VkVideoEncodeCapabilitiesKHR.supportedEncodeFeedbackFlags"/>, respectively: ** <see cref="T:VK_VIDEO_ENCODE_FEEDBACK_AVERAGE_QUANTIZATION_BIT_KHR"/>. ** <see cref="T:VK_VIDEO_ENCODE_FEEDBACK_MIN_QUANTIZATION_BIT_KHR"/>. ** <see cref="T:VK_VIDEO_ENCODE_FEEDBACK_MAX_QUANTIZATION_BIT_KHR"/>. ** <see cref="T:VK_VIDEO_ENCODE_FEEDBACK_INTRA_PIXELS_BIT_KHR"/>. ** <see cref="T:VK_VIDEO_ENCODE_FEEDBACK_INTER_PIXELS_BIT_KHR"/>. ** <see cref="T:VK_VIDEO_ENCODE_FEEDBACK_SKIPPED_PIXELS_BIT_KHR"/>. ** <see cref="T:VK_VIDEO_ENCODE_FEEDBACK_PICTURE_PARTITION_COUNT_BIT_KHR"/>. + [NOTE] ==== Support for <see cref="M:videoEncodeFeedback2"/> does not indicate that all video encode profiles support per picture partition feedback and the new video encode feedback flags. Support for individual video encode profiles is subject to video-profile-specific capabilities. ====
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 videoEncodeFeedback2;
+        }
+        
+        /// <summary>
+        /// Structure describing additional video encode feedback capabilities for a video profile
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_feedback2</para>
+        /// </remarks>
+        public partial struct VkVideoEncodeFeedback2CapabilitiesKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies the maximum number of picture partitions for which the implementation supports capturing per picture partition video encode feedback values.
+            /// </summary>
+            public uint maxPerPartitionFeedbackEntries;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkVideoEncodePerPartitionFeedbackFlagBitsKHR"/> values specifying the set of per picture partition video encode feedback values supported by video encode feedback queries.
+            /// </summary>
+            public vulkan.VkVideoEncodePerPartitionFeedbackFlagsKHR supportedPerPartitionEncodeFeedbackFlags;
+        }
+        
+        /// <summary>
+        /// Structure specifying enabled per picture partition video encode feedback values
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_feedback2</para>
+        /// </remarks>
+        public partial struct VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies the maximum number of picture partitions for which per picture partition video encode feedback values can: be captured by queries of the new pool.
+            /// </summary>
+            public uint maxPerPartitionFeedbackEntries;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkVideoEncodePerPartitionFeedbackFlagBitsKHR"/> values specifying the set of enabled per picture partition video encode feedback values captured by queries of the new pool.
+            /// </summary>
+            public vulkan.VkVideoEncodePerPartitionFeedbackFlagsKHR perPartitionEncodeFeedbackFlags;
+        }
+        
+        /// <summary>
         /// Structure describing feature to control zero to one depth clamping
         /// </summary>
         /// <remarks>
@@ -52425,6 +54165,221 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
+        /// Structure specifying the usage information used to build a micromap
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
+        public partial struct VkMicromapUsageKHR
+        {
+            /// <summary>
+            /// The number of triangles in the usage format defined by the <see cref="M:subdivisionLevel"/> and <see cref="M:format"/> below in the micromap
+            /// </summary>
+            public uint count;
+            
+            /// <summary>
+            /// The subdivision level of this usage format
+            /// </summary>
+            public uint subdivisionLevel;
+            
+            /// <summary>
+            /// The format of this usage format
+            /// </summary>
+            public vulkan.VkOpacityMicromapFormatKHR format;
+        }
+        
+        /// <summary>
+        /// Structure specifying the data used to build a micromap
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
+        public partial struct VkAccelerationStructureGeometryMicromapDataKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_GEOMETRY_MICROMAP_DATA_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies the number of usage counts structures that will be used to determine the size of this micromap.
+            /// </summary>
+            public uint usageCountsCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkMicromapUsageKHR"/> structures.
+            /// </summary>
+            public vulkan.VkMicromapUsageKHR* pUsageCounts;
+            
+            /// <summary>
+            /// A pointer to an array of pointers to <see cref="T:VkMicromapUsageKHR"/> structures.
+            /// </summary>
+            public vulkan.VkMicromapUsageKHR** ppUsageCounts;
+            
+            /// <summary>
+            /// The device address to memory which contains the data for the micromap.
+            /// </summary>
+            public vulkan.VkDeviceAddress data;
+            
+            /// <summary>
+            /// The device address to memory containing the <see cref="T:VkMicromapTriangleKHR"/> data
+            /// </summary>
+            public vulkan.VkDeviceAddress triangleArray;
+            
+            /// <summary>
+            /// The stride in bytes between each element of <see cref="M:triangleArray"/>
+            /// </summary>
+            public vulkan.VkDeviceSize triangleArrayStride;
+        }
+        
+        /// <summary>
+        /// Structure describing the ray tracing opacity micromap features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceOpacityMicromapFeaturesKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-micromap]] <see cref="M:micromap"/> indicates whether the implementation supports the micromap array feature.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 micromap;
+        }
+        
+        /// <summary>
+        /// Structure describing the opacity micromap properties of a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceOpacityMicromapPropertiesKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-maxOpacity2StateSubdivisionLevel]] <see cref="M:maxOpacity2StateSubdivisionLevel"/> is the maximum allowed <see cref="M:subdivisionLevel"/> when <see cref="M:format"/> is <see cref="T:VK_OPACITY_MICROMAP_FORMAT_2_STATE_KHR"/>. * [[limits-maxOpacity4StateSubdivisionLevel]] <see cref="M:maxOpacity4StateSubdivisionLevel"/> is the maximum allowed <see cref="M:subdivisionLevel"/> when <see cref="M:format"/> is <see cref="T:VK_OPACITY_MICROMAP_FORMAT_4_STATE_KHR"/> and the micromap is not built with <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_MICROMAP_LOSSY_BIT_KHR"/>. * [[limits-maxOpacityLossy4StateSubdivisionLevel]] <see cref="M:maxOpacityLossy4StateSubdivisionLevel"/> is the maximum allowed <see cref="M:subdivisionLevel"/> when <see cref="M:format"/> is <see cref="T:VK_OPACITY_MICROMAP_FORMAT_4_STATE_KHR"/> and the micromap is built with <see cref="T:VK_BUILD_ACCELERATION_STRUCTURE_MICROMAP_LOSSY_BIT_KHR"/>. * [[limits-maxMicromapTriangles]] <see cref="M:maxMicromapTriangles"/> limits the number of triangles allowed to be specified when building a micromap
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxOpacity2StateSubdivisionLevel;
+            
+            public uint maxOpacity4StateSubdivisionLevel;
+            
+            public uint maxOpacityLossy4StateSubdivisionLevel;
+            
+            public nuint maxMicromapTriangles;
+        }
+        
+        /// <summary>
+        /// Structure specifying the micromap format and data for a triangle
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
+        public partial struct VkMicromapTriangleKHR
+        {
+            /// <summary>
+            /// The offset in bytes of the start of the data for this triangle. This is a byte aligned value.
+            /// </summary>
+            public uint dataOffset;
+            
+            /// <summary>
+            /// The subdivision level of this triangle
+            /// </summary>
+            public ushort subdivisionLevel;
+            
+            /// <summary>
+            /// The format of this triangle
+            /// </summary>
+            public ushort format;
+        }
+        
+        /// <summary>
+        /// Structure specifying an opacity micromap in a bottom-level acceleration structure
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
+        public partial struct VkAccelerationStructureTrianglesOpacityMicromapKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_TRIANGLES_OPACITY_MICROMAP_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The type of triangle indices used when indexing this micromap
+            /// </summary>
+            public vulkan.VkIndexType indexType;
+            
+            /// <summary>
+            /// The address containing the triangle indices
+            /// </summary>
+            public vulkan.VkDeviceAddress indexBuffer;
+            
+            /// <summary>
+            /// The byte stride between triangle indices
+            /// </summary>
+            public vulkan.VkDeviceSize indexStride;
+            
+            /// <summary>
+            /// The base value added to the non-negative triangle indices
+            /// </summary>
+            public uint baseTriangle;
+            
+            /// <summary>
+            /// The handle to the micromap object to include in this geometry
+            /// </summary>
+            public vulkan.VkAccelerationStructureKHR micromap;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
+        public readonly partial struct VkAccelerationStructureKHR : IEquatable<VkAccelerationStructureKHR>
+        {
+            public VkAccelerationStructureKHR(vulkan.VkAccelerationStructureKHR_T value) => this.Value = value;
+            
+            public vulkan.VkAccelerationStructureKHR_T Value { get; }
+            
+            public override bool Equals(object obj) => obj is VkAccelerationStructureKHR other && Equals(other);
+            
+            public bool Equals(VkAccelerationStructureKHR other) => Value.Equals(other.Value);
+            
+            public override int GetHashCode() => Value.GetHashCode();
+            
+            public override string ToString() => Value.ToString();
+            
+            public static bool operator ==(VkAccelerationStructureKHR left, VkAccelerationStructureKHR right) => left.Equals(right);
+            
+            public static bool operator !=(VkAccelerationStructureKHR left, VkAccelerationStructureKHR right) => !left.Equals(right);
+            
+            public static implicit operator vulkan.VkAccelerationStructureKHR_T (VkAccelerationStructureKHR from) => from.Value;
+            
+            public static implicit operator VkAccelerationStructureKHR (vulkan.VkAccelerationStructureKHR_T from) => new (from);
+        }
+        
+        /// <summary>
         /// Structure describing whether the implementation supports maintenance10 functionality
         /// </summary>
         /// <remarks>
@@ -52438,7 +54393,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_10_FEATURES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-maintenance10]] <see cref="M:maintenance10"/> indicates that the implementation supports the following: ** New image format feature bits that indicate support for copying depth or stencil aspects using non-graphics queue families ** If <see cref="M:vkCmdSetSampleMaskEXT"/> is called with <see cref="M:pSampleMask"/> set to `NULL`, it is treated as if the mask has all bits set to `1`. ** Add <see cref="M:vkCmdEndRendering2KHR"/> as an extensible version of <see cref="M:vkCmdEndRendering"/> ** Add input attachment information to dynamic rendering ** Require that vertex inputs follow sRGB encoding when those formats are used, instead of being underspecified. ** Add a query to determine if sRGB images are resolved in nonlinear or linear space by default ** Add an optional feature to allow applications to override the default sRGB resolve behavior ** Add resolve mode and depth-stencil resolve support to `vkCmdResolveImage2` to bring it in-line with render pass attachment resolves
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-maintenance10]] <see cref="M:maintenance10"/> indicates that the implementation supports the following: ** New image format feature bits that indicate support for copying depth or stencil aspects using non-graphics queue families ** If <see cref="M:vkCmdSetSampleMaskEXT"/> is called with <see cref="M:pSampleMask"/> set to `NULL`, it is treated as if the mask has all bits set to `1`. ** Add <see cref="M:vkCmdEndRendering2KHR"/> as an extensible version of <see cref="M:vkCmdEndRendering"/> ** Add input attachment information to dynamic rendering ** Require that vertex inputs follow sRGB encoding when those formats are used, instead of being underspecified. ** Add a query to determine if sRGB images are resolved in nonlinear or linear space by default ** Add an optional feature to allow applications to override the default sRGB resolve behavior ** Add resolve mode and depth-stencil resolve support to <see cref="M:vkCmdResolveImage2"/> to bring it in-line with render pass attachment resolves
             /// </summary>
             public void* pNext;
             
@@ -52545,6 +54500,256 @@ namespace XenoAtom.Interop
             /// A <see cref="T:VkResolveModeFlagBits"/> value defining how <see cref="M:srcImage"/> will be resolved into <see cref="M:dstImage"/> when resolving stencil values.
             /// </summary>
             public vulkan.VkResolveModeFlags stencilResolveMode;
+        }
+        
+        /// <summary>
+        /// Structure describing whether the implementation supports maintenance11 functionality
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_maintenance11</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceMaintenance11FeaturesKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_11_FEATURES_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-maintenance11]] <see cref="M:maintenance11"/> indicates that the implementation supports the following: ** <see cref="T:VK_IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR"/> ** The depth clipping state of the pipeline is well defined when the pipeline is created without <see cref="T:VK_DYNAMIC_STATE_DEPTH_CLIP_ENABLE_EXT"/> being set and the <see cref="T:VkPipelineRasterizationDepthClipStateCreateInfoEXT"/> structure is not present ** <see cref="T:VK_SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR"/> ** Allow <see cref="M:queueFamilyIndexCount"/> of 1 in <see cref="T:VkBufferCreateInfo"/>, <see cref="T:VkImageCreateInfo"/>, when <see cref="M:sharingMode"/> is <see cref="T:VK_SHARING_MODE_CONCURRENT"/> ** Require <see cref="M:minImageTransferGranularity"/> to be [eq]#(1,1,1)# even on transfer-only queues and add <see cref="M:optimalImageTransferGranularity"/> queue family property to communicate the performance bump for copies not aligned to the optimal granularity ** When copying between a buffer and an image on a transfer-only queue, do not require <see cref="M:bufferOffset"/> to be a multiple of 4
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 maintenance11;
+        }
+        
+        /// <summary>
+        /// Structure specifying the optimal image transfer granularity for a queue family
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_maintenance11</para>
+        /// </remarks>
+        public partial struct VkQueueFamilyOptimalImageTransferGranularityPropertiesKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_OPTIMAL_IMAGE_TRANSFER_GRANULARITY_PROPERTIES_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The optimal granularity for image copy operations in this queue family.
+            /// </summary>
+            public vulkan.VkExtent3D optimalImageTransferGranularity;
+        }
+        
+        /// <summary>
+        /// Structure specifying additional image format properties
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public partial struct VkFormatProperties4KHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_4_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits4KHR"/> specifying features supported by images created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_IMAGE_TILING_LINEAR"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags4KHR linearTilingFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits4KHR"/> specifying features supported by images created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_IMAGE_TILING_OPTIMAL"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags4KHR optimalTilingFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits4KHR"/> specifying features supported by buffers.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags4KHR bufferFeatures;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public readonly partial record struct VkFormatFeatureFlags4KHR(vulkan.VkFlags64 Value)
+        {
+            public static implicit operator vulkan.VkFlags64 (VkFormatFeatureFlags4KHR from) => from.Value;
+            
+            public static implicit operator VkFormatFeatureFlags4KHR (vulkan.VkFlags64 from) => new (from);
+        }
+        
+        /// <summary>
+        /// Extended image usage flags
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public partial struct VkImageUsageFlags2CreateInfoKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits2KHR"/> specifying allowed usages of the image.
+            /// </summary>
+            public vulkan.VkImageUsageFlags2KHR usage;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public readonly partial record struct VkImageUsageFlags2KHR(vulkan.VkFlags64 Value)
+        {
+            public static implicit operator vulkan.VkFlags64 (VkImageUsageFlags2KHR from) => from.Value;
+            
+            public static implicit operator VkImageUsageFlags2KHR (vulkan.VkFlags64 from) => new (from);
+        }
+        
+        /// <summary>
+        /// Extended image usage flags
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public partial struct VkImageCreateFlags2CreateInfoKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageCreateFlagBits2KHR"/> specifying creation flags of the image.
+            /// </summary>
+            public vulkan.VkImageCreateFlags2KHR flags;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public readonly partial record struct VkImageCreateFlags2KHR(vulkan.VkFlags64 Value)
+        {
+            public static implicit operator vulkan.VkFlags64 (VkImageCreateFlags2KHR from) => from.Value;
+            
+            public static implicit operator VkImageCreateFlags2KHR (vulkan.VkFlags64 from) => new (from);
+        }
+        
+        /// <summary>
+        /// Specify the intended usage of an image view
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public partial struct VkImageViewUsage2CreateInfoKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits2KHR"/> specifying allowed usages of the image view.
+            /// </summary>
+            public vulkan.VkImageUsageFlags2KHR usage;
+        }
+        
+        /// <summary>
+        /// Structure describing whether the implementation supports extended flags functionality
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceExtendedFlagsFeaturesKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-extendedFlags]] <see cref="M:extendedFlags"/> indicates that the implementation supports the following: * <see cref="T:VkFormatProperties4KHR"/>, extending <see cref="T:VkFormatProperties2"/>, and corresponding <see cref="T:VkFormatFeatureFlagBits4KHR"/> and tlink:VkFormatFeatureFlags4KHR types providing up to 64 new format feature flags. * <see cref="T:VkImageCreateFlags2CreateInfoKHR"/>, extending structures passed to image create and query functions, and corresponding <see cref="T:VkImageCreateFlagBits2KHR"/> and tlink:VkImageCreateFlags2KHR types providing up to 32 new image create flags. * <see cref="T:VkImageUsageFlags2CreateInfoKHR"/>, extending structures passed to image create and query functions, and corresponding <see cref="T:VkImageUsageFlagBits2KHR"/> and tlink:VkImageUsageFlags2KHR types providing up to 32 new image usage flags. * The <see cref="T:VkPipelineCreateFlags2CreateInfoKHR"/>, tlink:VkPipelineCreateFlags2KHR, <see cref="T:VkPipelineCreateFlagBits2KHR"/>, <see cref="T:VkBufferUsageFlags2CreateInfoKHR"/>, tlink:VkBufferUsageFlags2KHR, and <see cref="T:VkBufferUsageFlagBits2KHR"/> types originally introduced by apiext:VK_KHR_maintenance5.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 extendedFlags;
+        }
+        
+        /// <summary>
+        /// Specify separate 64-bit usage flags for the stencil aspect of a depth-stencil image
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public partial struct VkImageStencilUsage2CreateInfoKHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits2KHR"/> describing the intended usage of the stencil aspect of the image.
+            /// </summary>
+            public vulkan.VkImageUsageFlags2KHR stencilUsage;
+        }
+        
+        /// <summary>
+        /// Structure describing capabilities of a surface for shared presentation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public partial struct VkSharedPresentSurfaceCapabilities2KHR()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits2KHR"/> representing the ways the application can: use the shared presentable image from a swapchain created with <see cref="T:VkPresentModeKHR"/> set to <see cref="T:VK_PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR"/> or <see cref="T:VK_PRESENT_MODE_SHARED_CONTINUOUS_REFRESH_KHR"/> for the surface on the specified device. <see cref="T:VK_IMAGE_USAGE_2_COLOR_ATTACHMENT_BIT_KHR"/> must: be included in the set but implementations may: support additional usages.
+            /// </summary>
+            public vulkan.VkImageUsageFlags2KHR sharedPresentSupportedUsageFlags;
         }
         
         public readonly partial record struct VkDebugReportCallbackEXT_T(nint Handle)
@@ -53558,7 +55763,7 @@ namespace XenoAtom.Interop
             public vulkan.VkImageUsageFlags supportedUsageFlags;
             
             /// <summary>
-            /// A bitmask of <see cref="T:VkSurfaceCounterFlagBitsEXT"/> indicating the supported surface counter types.
+            /// A bitmask of <see cref="T:VkSurfaceCounterFlagBitsEXT"/> indicating the supported surface counter types. It must: not include <see cref="T:VK_SURFACE_COUNTER_VBLANK_BIT_EXT"/> unless the surface queried is a display surface
             /// </summary>
             public vulkan.VkSurfaceCounterFlagsEXT supportedSurfaceCounters;
         }
@@ -54459,6 +56664,406 @@ namespace XenoAtom.Interop
             public void* pTag;
         }
         
+        public readonly partial record struct VkGpaSessionAMD_T(nint Handle)
+        {
+            public override string ToString() => "0x" + (nint.Size == 8 ? Handle.ToString("X16") : Handle.ToString("X8"));
+        }
+        
+        /// <summary>
+        /// Structure describing GPU performance API block properties for a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkGpaPerfBlockPropertiesAMD
+        {
+            /// <summary>
+            /// A <see cref="T:VkGpaPerfBlockAMD"/> specifying the performance block type.
+            /// </summary>
+            public vulkan.VkGpaPerfBlockAMD blockType;
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            public vulkan.VkGpaPerfBlockPropertiesFlagsAMD flags;
+            
+            /// <summary>
+            /// The number of instances of this block that are available in the device.
+            /// </summary>
+            public uint instanceCount;
+            
+            /// <summary>
+            /// The maximum event ID for this block.
+            /// </summary>
+            public uint maxEventID;
+            
+            /// <summary>
+            /// The number of counters available only for global counters.
+            /// </summary>
+            public uint maxGlobalOnlyCounters;
+            
+            /// <summary>
+            /// The total counters available including state shared between global and streaming performance monitor counters.
+            /// </summary>
+            public uint maxGlobalSharedCounters;
+            
+            /// <summary>
+            /// The maximum number of counters available for streaming only.
+            /// </summary>
+            public uint maxStreamingCounters;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public readonly partial record struct VkGpaPerfBlockPropertiesFlagsAMD(vulkan.VkFlags Value)
+        {
+            public static implicit operator vulkan.VkFlags (VkGpaPerfBlockPropertiesFlagsAMD from) => from.Value;
+            
+            public static implicit operator VkGpaPerfBlockPropertiesFlagsAMD (vulkan.VkFlags from) => new (from);
+        }
+        
+        /// <summary>
+        /// Structure describing support for GPU performance API
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceGpaFeaturesAMD()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_FEATURES_AMD;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-perfCounters]] <see cref="M:perfCounters"/> specifies whether performance counters are supported. * [[features-streamingPerfCounters]] <see cref="M:streamingPerfCounters"/> specifies whether streaming performance counters are supported. * [[features-sqThreadTracing]] <see cref="M:sqThreadTracing"/> specifies whether thread tracing is supported. * [[features-clockModes]] <see cref="M:clockModes"/> specifies whether setting clock modes is supported.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 perfCounters;
+            
+            public vulkan.VkBool32 streamingPerfCounters;
+            
+            public vulkan.VkBool32 sqThreadTracing;
+            
+            public vulkan.VkBool32 clockModes;
+        }
+        
+        /// <summary>
+        /// Structure describing GPU performance API properties for a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceGpaPropertiesAMD()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_AMD;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            public vulkan.VkPhysicalDeviceGpaPropertiesFlagsAMD flags;
+            
+            /// <summary>
+            /// The SQTT buffer size per engine.
+            /// </summary>
+            public vulkan.VkDeviceSize maxSqttSeBufferSize;
+            
+            /// <summary>
+            /// The number of shader engines.
+            /// </summary>
+            public uint shaderEngineCount;
+            
+            /// <summary>
+            /// The number of entries in <see cref="M:pPerfBlocks"/>.
+            /// </summary>
+            public uint perfBlockCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkGpaPerfBlockPropertiesAMD"/> structures containing the available performance blocks.
+            /// </summary>
+            public vulkan.VkGpaPerfBlockPropertiesAMD* pPerfBlocks;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public readonly partial record struct VkPhysicalDeviceGpaPropertiesFlagsAMD(vulkan.VkFlags Value)
+        {
+            public static implicit operator vulkan.VkFlags (VkPhysicalDeviceGpaPropertiesFlagsAMD from) => from.Value;
+            
+            public static implicit operator VkPhysicalDeviceGpaPropertiesFlagsAMD (vulkan.VkFlags from) => new (from);
+        }
+        
+        /// <summary>
+        /// Structure describing additional GPU performance API properties for a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceGpaProperties2AMD()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GPA_PROPERTIES_2_AMD;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The GPU product identifier that may be used to classify its GPA behavior.
+            /// </summary>
+            public uint revisionId;
+        }
+        
+        /// <summary>
+        /// Structure specifying parameters of a GPA sample
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkGpaPerfCounterAMD
+        {
+            /// <summary>
+            /// A <see cref="T:VkGpaPerfBlockAMD"/> value specifying the GPU block type to sample.
+            /// </summary>
+            public vulkan.VkGpaPerfBlockAMD blockType;
+            
+            /// <summary>
+            /// A value specifying which instance of the GPU block to sample.
+            /// </summary>
+            public uint blockInstance;
+            
+            /// <summary>
+            /// A value specifying the hardware-specific identifier of the performance counter to sample.
+            /// </summary>
+            public uint eventID;
+        }
+        
+        /// <summary>
+        /// Structure specifying parameters of a GPA sample
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkGpaSampleBeginInfoAMD()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_GPA_SAMPLE_BEGIN_INFO_AMD;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkGpaSampleTypeAMD"/> value specifying the type of sample.
+            /// </summary>
+            public vulkan.VkGpaSampleTypeAMD sampleType;
+            
+            /// <summary>
+            /// A boolean indicating whether internal driver operations are included in the results.
+            /// </summary>
+            public vulkan.VkBool32 sampleInternalOperations;
+            
+            /// <summary>
+            /// A boolean indicating whether the driver should insert cache flush and invalidate events before and after every sample.
+            /// </summary>
+            public vulkan.VkBool32 cacheFlushOnCounterCollection;
+            
+            /// <summary>
+            /// A boolean indicating whether <see cref="M:sqShaderMask"/> specifies the shader stages to sample. If <see cref="T:VK_FALSE"/>, all shader stages are sampled.
+            /// </summary>
+            public vulkan.VkBool32 sqShaderMaskEnable;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkGpaSqShaderStageFlagBitsAMD"/> values specifying which shader stages to sample. Shader stage bits that are not relevant to the specific device are ignored.
+            /// </summary>
+            public vulkan.VkGpaSqShaderStageFlagsAMD sqShaderMask;
+            
+            /// <summary>
+            /// The number of counters in the <see cref="M:pPerfCounters"/> array
+            /// </summary>
+            public uint perfCounterCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkGpaPerfCounterAMD"/> structures specifying the counters to be sampled. If <see cref="M:sampleType"/> is <see cref="T:VK_GPA_SAMPLE_TYPE_CUMULATIVE_AMD"/> <see cref="M:pPerfCounters"/> specifies the counters that are sampled at the beginning and at end of the sample period. If <see cref="M:sampleType"/> is <see cref="T:VK_GPA_SAMPLE_TYPE_TRACE_AMD"/> then the SPM data will be added to the samples RGP data blob.
+            /// </summary>
+            public vulkan.VkGpaPerfCounterAMD* pPerfCounters;
+            
+            /// <summary>
+            /// A value specifying the period for SPM samples in cycles, and is ignored if <see cref="M:sampleType"/> is not <see cref="T:VK_GPA_SAMPLE_TYPE_TRACE_AMD"/>.
+            /// </summary>
+            public uint streamingPerfTraceSampleInterval;
+            
+            /// <summary>
+            /// A value specifying the maximum amount of GPU memory that this sample can allocate for SPM data. If <see cref="M:sampleType"/> is not <see cref="T:VK_GPA_SAMPLE_TYPE_TRACE_AMD"/> this value is ignored.
+            /// </summary>
+            public vulkan.VkDeviceSize perfCounterDeviceMemoryLimit;
+            
+            /// <summary>
+            /// A boolean specifying whether SQTT data should be included. If <see cref="M:sampleType"/> is not <see cref="T:VK_GPA_SAMPLE_TYPE_TRACE_AMD"/> this value is ignored.
+            /// </summary>
+            public vulkan.VkBool32 sqThreadTraceEnable;
+            
+            /// <summary>
+            /// A boolean specifying whether instruction-level SQTT tokens should be captured. If <see cref="T:VK_FALSE"/>, the amount of sample data is significantly reduced. If <see cref="M:sampleType"/> is not <see cref="T:VK_GPA_SAMPLE_TYPE_TRACE_AMD"/> this value is ignored.
+            /// </summary>
+            public vulkan.VkBool32 sqThreadTraceSuppressInstructionTokens;
+            
+            /// <summary>
+            /// A value specifying the maximum amount of GPU memory in bytes that this sample can allocate for the SQTT buffer. If `0`, the maximum size to prevent dropping tokens towards the end of the sample is allocated. If <see cref="M:sampleType"/> is not <see cref="T:VK_GPA_SAMPLE_TYPE_TRACE_AMD"/> this value is ignored.
+            /// </summary>
+            public vulkan.VkDeviceSize sqThreadTraceDeviceMemoryLimit;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages specifying where the begin timestamp should take place. If <see cref="M:sampleType"/> is not <see cref="T:VK_GPA_SAMPLE_TYPE_TIMING_AMD"/> this value is ignored.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags timingPreSample;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages specifying where the end timestamp should take place. If <see cref="M:sampleType"/> is not <see cref="T:VK_GPA_SAMPLE_TYPE_TIMING_AMD"/> this value is ignored.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags timingPostSample;
+        }
+        
+        /// <summary>
+        /// Structure containing returned clock ratios or clock mode to set
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkGpaDeviceClockModeInfoAMD()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_GPA_DEVICE_CLOCK_MODE_INFO_AMD;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A enum:VkGpaDeviceClockModeAMD value specify which clock mode to set, or whether to query the current clocks.
+            /// </summary>
+            public vulkan.VkGpaDeviceClockModeAMD clockMode;
+            
+            /// <summary>
+            /// The returned ratio of the current memory clock to the maximum memory clock, if <see cref="M:clockMode"/> is <see cref="T:VK_GPA_DEVICE_CLOCK_MODE_QUERY_AMD"/>.
+            /// </summary>
+            public float memoryClockRatioToPeak;
+            
+            /// <summary>
+            /// The returned ratio of the current engine clock to the maximum engine clock, if <see cref="M:clockMode"/> is <see cref="T:VK_GPA_DEVICE_CLOCK_MODE_QUERY_AMD"/>.
+            /// </summary>
+            public float engineClockRatioToPeak;
+        }
+        
+        /// <summary>
+        /// Structure containing returned clock ratios or clock mode to set
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkGpaDeviceGetClockInfoAMD()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_GPA_DEVICE_GET_CLOCK_INFO_AMD;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The returned ratio of the current memory clock to the maximum memory clock.
+            /// </summary>
+            public float memoryClockRatioToPeak;
+            
+            /// <summary>
+            /// The returned ratio of the current engine clock to the maximum engine clock.
+            /// </summary>
+            public float engineClockRatioToPeak;
+            
+            /// <summary>
+            /// The current memory clock frequency in MHz.
+            /// </summary>
+            public uint memoryClockFrequency;
+            
+            /// <summary>
+            /// The current engine clock frequency in MHz.
+            /// </summary>
+            public uint engineClockFrequency;
+        }
+        
+        /// <summary>
+        /// Structure specifying parameters of a newly created GPA session
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public partial struct VkGpaSessionCreateInfoAMD()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_GPA_SESSION_CREATE_INFO_AMD;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkGpaSessionAMD"/> handle whose results can: be copied into this session.
+            /// </summary>
+            public vulkan.VkGpaSessionAMD secondaryCopySource;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
+        public readonly partial struct VkGpaSessionAMD : IEquatable<VkGpaSessionAMD>
+        {
+            public VkGpaSessionAMD(vulkan.VkGpaSessionAMD_T value) => this.Value = value;
+            
+            public vulkan.VkGpaSessionAMD_T Value { get; }
+            
+            public override bool Equals(object obj) => obj is VkGpaSessionAMD other && Equals(other);
+            
+            public bool Equals(VkGpaSessionAMD other) => Value.Equals(other.Value);
+            
+            public override int GetHashCode() => Value.GetHashCode();
+            
+            public override string ToString() => Value.ToString();
+            
+            public static bool operator ==(VkGpaSessionAMD left, VkGpaSessionAMD right) => left.Equals(right);
+            
+            public static bool operator !=(VkGpaSessionAMD left, VkGpaSessionAMD right) => !left.Equals(right);
+            
+            public static implicit operator vulkan.VkGpaSessionAMD_T (VkGpaSessionAMD from) => from.Value;
+            
+            public static implicit operator VkGpaSessionAMD (vulkan.VkGpaSessionAMD_T from) => new (from);
+        }
+        
         public readonly partial record struct VkTensorARM_T(nint Handle)
         {
             public override string ToString() => "0x" + (nint.Size == 8 ? Handle.ToString("X16") : Handle.ToString("X8"));
@@ -55299,7 +57904,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[limits-samplerHeapAlignment]] <see cref="M:samplerHeapAlignment"/> specifies the required alignment of the <see cref="M:heapRange"/>-&gt;address member of <see cref="T:VkBindHeapInfoEXT"/> for binding sampler heaps. It must be a power-of-two value. * [[limits-resourceHeapAlignment]] <see cref="M:resourceHeapAlignment"/> specifies the required alignment of the <see cref="M:heapRange"/>-&gt;address member of <see cref="T:VkBindHeapInfoEXT"/> for binding resource heaps. It must be a power-of-two value. * [[limits-maxSamplerHeapSize]] <see cref="M:maxSamplerHeapSize"/> describes maximum value of the <see cref="M:size"/> member of <see cref="T:VkDeviceAddressRangeKHR"/> for binding sampler heaps, including the reservation, when embedded samplers are used. * [[limits-maxResourceHeapSize]] <see cref="M:maxResourceHeapSize"/> describes maximum value of the <see cref="M:size"/> member of <see cref="T:VkDeviceAddressRangeKHR"/> for binding resource heaps, including the reservation. * [[limits-minSamplerHeapReservedRange]] <see cref="M:minSamplerHeapReservedRange"/> specifies the minimum amount of data that the implementation needs to be reserved within the bound sampler heap range when embedded samplers are not used. * [[limits-minSamplerHeapReservedRangeWithEmbedded]] <see cref="M:minSamplerHeapReservedRangeWithEmbedded"/> specifies the minimum amount of data that the implementation needs to be reserved within the bound sampler heap range when embedded samplers are used. * [[limits-minResourceHeapReservedRange]] <see cref="M:minResourceHeapReservedRange"/> specifies the minimum amount of data that the implementation needs to be reserved within the bound resource heap range. * [[limits-samplerDescriptorSize]] <see cref="M:samplerDescriptorSize"/> specifies the size of sampler descriptors written by <see cref="M:vkWriteSamplerDescriptorsEXT"/>. It must: be a power-of-two value. * [[limits-imageDescriptorSize]] <see cref="M:imageDescriptorSize"/> specifies the maximum size of image and texel buffer descriptors written by <see cref="M:vkWriteResourceDescriptorsEXT"/>. It must: be a power-of-two value. * [[limits-bufferDescriptorSize]] <see cref="M:bufferDescriptorSize"/> specifies the maximum size of unformatted buffer descriptors or acceleration structures written by <see cref="M:vkWriteResourceDescriptorsEXT"/>. It must: be a power-of-two value. * [[limits-samplerDescriptorAlignment]] <see cref="M:samplerDescriptorAlignment"/> specifies the required alignment of sampler descriptors within a sampler heap. It must be a power-of-two value, and less than or equal to <see cref="M:samplerDescriptorSize"/>. * [[limits-imageDescriptorAlignment]] <see cref="M:imageDescriptorAlignment"/> specifies the required alignment of image descriptors within a resource heap. It must be a power-of-two value, and less than or equal to <see cref="M:imageDescriptorSize"/>. * [[limits-bufferDescriptorAlignment]] <see cref="M:bufferDescriptorAlignment"/> specifies the required alignment of buffer descriptors within a resource heap. It must be a power-of-two value, and less than or equal to <see cref="M:bufferDescriptorSize"/>. * [[limits-maxPushDataSize]] <see cref="M:maxPushDataSize"/> specifies the maximum total size of all push data. * [[limits-imageCaptureReplayOpaqueDataSize]] <see cref="M:imageCaptureReplayOpaqueDataSize"/> specifies the size of the opaque capture/replay data for an image. * [[limits-maxDescriptorHeapEmbeddedSamplers]] <see cref="M:maxDescriptorHeapEmbeddedSamplers"/> specifies the maximum number of unique embedded samplers across all pipelines. * [[limits-samplerYcbcrConversionCount]] <see cref="M:samplerYcbcrConversionCount"/> specifies the number of sampler descriptors required for any sampler using YC~B~C~R~ conversion. * [[limits-sparseDescriptorHeaps]] <see cref="M:sparseDescriptorHeaps"/> specifies whether descriptor heaps can be backed by sparse memory or not. If this value is <see cref="T:VK_FALSE"/>, buffers cannot be specified as both sparse and having descriptor heap usage. * [[limits-protectedDescriptorHeaps]] <see cref="M:protectedDescriptorHeaps"/> specifies whether descriptor heaps can be used with protected submissions or not. If this value is `VK_FALSE`, buffers cannot be specified as both protected and having descriptor heap usage.
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-samplerHeapAlignment]] <see cref="M:samplerHeapAlignment"/> specifies the required alignment of the <see cref="M:heapRange"/>-&gt;address member of <see cref="T:VkBindHeapInfoEXT"/> for binding sampler heaps. It must be a power-of-two value. * [[limits-resourceHeapAlignment]] <see cref="M:resourceHeapAlignment"/> specifies the required alignment of the <see cref="M:heapRange"/>-&gt;address member of <see cref="T:VkBindHeapInfoEXT"/> for binding resource heaps. It must be a power-of-two value. * [[limits-maxSamplerHeapSize]] <see cref="M:maxSamplerHeapSize"/> describes maximum value of the <see cref="M:size"/> member of <see cref="T:VkDeviceAddressRangeKHR"/> for binding sampler heaps, including the reservation, when embedded samplers are used. * [[limits-maxResourceHeapSize]] <see cref="M:maxResourceHeapSize"/> describes maximum value of the <see cref="M:size"/> member of <see cref="T:VkDeviceAddressRangeKHR"/> for binding resource heaps, including the reservation. * [[limits-minSamplerHeapReservedRange]] <see cref="M:minSamplerHeapReservedRange"/> specifies the minimum amount of data that the implementation needs to be reserved within the bound sampler heap range when embedded samplers are not used. * [[limits-minSamplerHeapReservedRangeWithEmbedded]] <see cref="M:minSamplerHeapReservedRangeWithEmbedded"/> specifies the minimum amount of data that the implementation needs to be reserved within the bound sampler heap range when embedded samplers are used. * [[limits-minResourceHeapReservedRange]] <see cref="M:minResourceHeapReservedRange"/> specifies the minimum amount of data that the implementation needs to be reserved within the bound resource heap range. * [[limits-samplerDescriptorSize]] <see cref="M:samplerDescriptorSize"/> specifies the size of sampler descriptors written by <see cref="M:vkWriteSamplerDescriptorsEXT"/>. It must: be a power-of-two value. * [[limits-imageDescriptorSize]] <see cref="M:imageDescriptorSize"/> specifies the maximum size of image and texel buffer descriptors written by <see cref="M:vkWriteResourceDescriptorsEXT"/>. It must: be a power-of-two value. * [[limits-bufferDescriptorSize]] <see cref="M:bufferDescriptorSize"/> specifies the maximum size of unformatted buffer descriptors or acceleration structures written by <see cref="M:vkWriteResourceDescriptorsEXT"/>. It must: be a power-of-two value. * [[limits-samplerDescriptorAlignment]] <see cref="M:samplerDescriptorAlignment"/> specifies the required alignment of sampler descriptors within a sampler heap. It must be a power-of-two value, and less than or equal to <see cref="M:samplerDescriptorSize"/>. * [[limits-imageDescriptorAlignment]] <see cref="M:imageDescriptorAlignment"/> specifies the required alignment of image descriptors within a resource heap. It must be a power-of-two value, and less than or equal to <see cref="M:imageDescriptorSize"/>. * [[limits-bufferDescriptorAlignment]] <see cref="M:bufferDescriptorAlignment"/> specifies the required alignment of unformatted buffer descriptors or acceleration structures within a resource heap. It must be a power-of-two value, and less than or equal to <see cref="M:bufferDescriptorSize"/>. * [[limits-maxPushDataSize]] <see cref="M:maxPushDataSize"/> specifies the maximum total size of all push data. It must be greater than or equal to maxPushConstantsSize * [[limits-imageCaptureReplayOpaqueDataSize]] <see cref="M:imageCaptureReplayOpaqueDataSize"/> specifies the size of the opaque capture/replay data for an image. * [[limits-maxDescriptorHeapEmbeddedSamplers]] <see cref="M:maxDescriptorHeapEmbeddedSamplers"/> specifies the maximum number of unique embedded samplers across all pipelines. * [[limits-samplerYcbcrConversionCount]] <see cref="M:samplerYcbcrConversionCount"/> specifies the number of sampler descriptors required for any sampler using YC~B~C~R~ conversion. * [[limits-sparseDescriptorHeaps]] <see cref="M:sparseDescriptorHeaps"/> specifies whether descriptor heaps can be backed by sparse memory or not. If this value is <see cref="T:VK_FALSE"/>, buffers cannot be specified as both sparse and having descriptor heap usage. * [[limits-protectedDescriptorHeaps]] <see cref="M:protectedDescriptorHeaps"/> specifies whether descriptor heaps can be used with protected submissions or not. If this value is `VK_FALSE`, buffers cannot be specified as both protected and having descriptor heap usage.
             /// </summary>
             public void* pNext;
             
@@ -56808,7 +59413,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A bitmask of <see cref="T:VkBuildAccelerationStructureFlagBitsNV"/> specifying additional parameters of the acceleration structure.
             /// </summary>
-            public vulkan.VkBuildAccelerationStructureFlagsNV flags;
+            public vulkan.VkBuildAccelerationStructureFlagsKHR flags;
             
             /// <summary>
             /// Specifies the number of instances that will be in the new acceleration structure.
@@ -56834,16 +59439,6 @@ namespace XenoAtom.Interop
             public static implicit operator vulkan.VkAccelerationStructureTypeKHR (VkAccelerationStructureTypeNV from) => from.Value;
             
             public static implicit operator VkAccelerationStructureTypeNV (vulkan.VkAccelerationStructureTypeKHR from) => new (from);
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_NV_ray_tracing</para>
-        /// </remarks>
-        public readonly partial record struct VkBuildAccelerationStructureFlagsNV(vulkan.VkBuildAccelerationStructureFlagsKHR Value)
-        {
-            public static implicit operator vulkan.VkBuildAccelerationStructureFlagsKHR (VkBuildAccelerationStructureFlagsNV from) => from.Value;
-            
-            public static implicit operator VkBuildAccelerationStructureFlagsNV (vulkan.VkBuildAccelerationStructureFlagsKHR from) => new (from);
         }
         
         /// <summary>
@@ -57300,6 +59895,27 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             public vulkan.VkBool32 cooperativeMatrixConversion;
+        }
+        
+        /// <summary>
+        /// Structure describing elapsed timer query features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_elapsed_timer_query</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceElapsedTimerQueryFeaturesQCOM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ELAPSED_TIMER_QUERY_FEATURES_QCOM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-elapsedTimerQuery]] <see cref="M:elapsedTimerQuery"/> indicates that the implementation supports <see cref="T:VK_QUERY_TYPE_TIME_ELAPSED_QCOM"/> queries.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 elapsedTimerQuery;
         }
         
         /// <summary>
@@ -58125,7 +60741,7 @@ namespace XenoAtom.Interop
             public nuint timeDomainId;
             
             /// <summary>
-            /// A valid tlink:VkPresentStageFlagsEXT value indicating which present stages the presentation engine will collect timing information for.
+            /// Zero or a valid tlink:VkPresentStageFlagsEXT value indicating which present stages the presentation engine will collect timing information for.
             /// </summary>
             public vulkan.VkPresentStageFlagsEXT presentStageQueries;
             
@@ -60461,6 +63077,183 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
+        /// Structure specifying the parameters used for setting a performance hint on a queue
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_queue_perf_hint</para>
+        /// </remarks>
+        public partial struct VkPerfHintInfoQCOM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PERF_HINT_INFO_QCOM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkPerfHintTypeQCOM"/> value indicating the type of performance hint to apply.
+            /// </summary>
+            public vulkan.VkPerfHintTypeQCOM type;
+            
+            /// <summary>
+            /// A normalized fixed-point scale factor.
+            /// </summary>
+            public uint scale;
+        }
+        
+        /// <summary>
+        /// Structure describing queue perf hint features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_queue_perf_hint</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceQueuePerfHintFeaturesQCOM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_FEATURES_QCOM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-queuePerfHint]] <see cref="M:queuePerfHint"/> specifies whether the implementation supports setting queue perf hints.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 queuePerfHint;
+        }
+        
+        /// <summary>
+        /// Structure describing queue perf hint properties for a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_queue_perf_hint</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceQueuePerfHintPropertiesQCOM()
+        {
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_QUEUE_PERF_HINT_PROPERTIES_QCOM;
+            
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkQueueFlagBits"/> indicating the types of queues on which setting perf hints are supported.
+            /// </summary>
+            public vulkan.VkQueueFlags supportedQueues;
+        }
+        
+        /// <summary>
+        /// Structure describing image processing features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_image_processing3</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceImageProcessing3FeaturesQCOM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_PROCESSING_3_FEATURES_QCOM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-imageGatherLinear]] <see cref="M:imageGatherLinear"/> indicates that the implementation supports shader modules that declare the <c>ImageGatherLinearQCOM</c> capability. * [[features-imageGatherExtendedModes]] <see cref="M:imageGatherExtendedModes"/> indicates that the implementation supports shader modules that declare the <c>ImageGatherExtendedModesQCOM</c> capability. * [[features-blockMatchExtendedClampToEdge]] <see cref="M:blockMatchExtendedClampToEdge"/> indicates that the implementation extends support for <see cref="T:VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE"/> to both input images of all block matching operations.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 imageGatherLinear;
+            
+            public vulkan.VkBool32 imageGatherExtendedModes;
+            
+            public vulkan.VkBool32 blockMatchExtendedClampToEdge;
+        }
+        
+        /// <summary>
+        /// Structure describing whether shader multiple wait queues can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_shader_multiple_wait_queues</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_FEATURES_QCOM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-shaderMultipleWaitQueues]] <see cref="M:shaderMultipleWaitQueues"/> indicates that the implementation supports SPIR-V modules declaring the <c>MultipleWaitQueuesQCOM</c> capability.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderMultipleWaitQueues;
+        }
+        
+        /// <summary>
+        /// Structure describing shader multiple wait queues properties that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_shader_multiple_wait_queues</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_MULTIPLE_WAIT_QUEUES_PROPERTIES_QCOM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-maxShaderWaitQueues]] <see cref="M:maxShaderWaitQueues"/> is the maximum number of wait queues that can: be set for a <c>MultipleWaitQueuesQCOM</c> loop control hint.
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxShaderWaitQueues;
+        }
+        
+        /// <summary>
+        /// Structure describing the shader split barrier features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_shader_split_barrier</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceShaderSplitBarrierFeaturesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-shaderSplitBarrier]] <see cref="M:shaderSplitBarrier"/> indicates that the implementation supports the <c>SplitBarrierEXT</c> SPIR-V capability.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderSplitBarrier;
+        }
+        
+        /// <summary>
+        /// Structure describing split barrier properties supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_shader_split_barrier</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceShaderSplitBarrierPropertiesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-splitBarrierReservedSharedMemory]] <see cref="M:splitBarrierReservedSharedMemory"/> is the number of bytes of shared memory reserved for the implementation when the module executes <c>OpControlBarrierArriveEXT</c> or <c>OpControlBarrierWaitEXT</c> instructions
+            /// </summary>
+            public void* pNext;
+            
+            public uint splitBarrierReservedSharedMemory;
+        }
+        
+        /// <summary>
         /// Structure describing tile shading features that can be supported by an implementation
         /// </summary>
         /// <remarks>
@@ -60721,27 +63514,6 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceSize resourceDescriptorBufferAddressSpaceSize;
             
             public vulkan.VkDeviceSize descriptorBufferAddressSpaceSize;
-        }
-        
-        /// <summary>
-        /// Structure describing descriptor buffer density map properties supported by an implementation
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_EXT_descriptor_buffer</para>
-        /// </remarks>
-        public partial struct VkPhysicalDeviceDescriptorBufferDensityMapPropertiesEXT()
-        {
-            /// <summary>
-            /// A <see cref="T:VkStructureType"/> value identifying this structure.
-            /// </summary>
-            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT;
-            
-            /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[limits-combinedImageSamplerDensityMapDescriptorSize]] <see cref="M:combinedImageSamplerDensityMapDescriptorSize"/> indicates the size in bytes of a <see cref="T:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER"/> descriptor when creating the descriptor with <see cref="T:VK_SAMPLER_CREATE_SUBSAMPLED_BIT_EXT"/> set.
-            /// </summary>
-            public void* pNext;
-            
-            public nuint combinedImageSamplerDensityMapDescriptorSize;
         }
         
         /// <summary>
@@ -61106,30 +63878,25 @@ namespace XenoAtom.Interop
             public vulkan.VkAccelerationStructureNV accelerationStructureNV;
         }
         
+        /// <summary>
+        /// Structure describing descriptor buffer density map properties supported by an implementation
+        /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// <para>Extension: VK_EXT_descriptor_buffer</para>
         /// </remarks>
-        public readonly partial struct VkAccelerationStructureKHR : IEquatable<VkAccelerationStructureKHR>
+        public partial struct VkPhysicalDeviceDescriptorBufferDensityMapPropertiesEXT()
         {
-            public VkAccelerationStructureKHR(vulkan.VkAccelerationStructureKHR_T value) => this.Value = value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_BUFFER_DENSITY_MAP_PROPERTIES_EXT;
             
-            public vulkan.VkAccelerationStructureKHR_T Value { get; }
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-combinedImageSamplerDensityMapDescriptorSize]] <see cref="M:combinedImageSamplerDensityMapDescriptorSize"/> indicates the size in bytes of a <see cref="T:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER"/> descriptor when creating the descriptor with <see cref="T:VK_SAMPLER_CREATE_SUBSAMPLED_BIT_EXT"/> set.
+            /// </summary>
+            public void* pNext;
             
-            public override bool Equals(object obj) => obj is VkAccelerationStructureKHR other && Equals(other);
-            
-            public bool Equals(VkAccelerationStructureKHR other) => Value.Equals(other.Value);
-            
-            public override int GetHashCode() => Value.GetHashCode();
-            
-            public override string ToString() => Value.ToString();
-            
-            public static bool operator ==(VkAccelerationStructureKHR left, VkAccelerationStructureKHR right) => left.Equals(right);
-            
-            public static bool operator !=(VkAccelerationStructureKHR left, VkAccelerationStructureKHR right) => !left.Equals(right);
-            
-            public static implicit operator vulkan.VkAccelerationStructureKHR_T (VkAccelerationStructureKHR from) => from.Value;
-            
-            public static implicit operator VkAccelerationStructureKHR (vulkan.VkAccelerationStructureKHR_T from) => new (from);
+            public nuint combinedImageSamplerDensityMapDescriptorSize;
         }
         
         /// <summary>
@@ -62002,17 +64769,17 @@ namespace XenoAtom.Interop
             public fixed byte description[256];
             
             /// <summary>
-            /// `NULL` or a pointer to an array of <see cref="T:VkDeviceFaultAddressInfoEXT"/> structures describing either memory accesses which may: have caused a page fault, or describing active instruction pointers at the time of the fault. If not `NULL`, each element of <see cref="M:pAddressInfos"/> describes the a bounded region of GPU virtual address space containing either the GPU virtual address accessed, or the value of an active instruction pointer.
+            /// `NULL` or a pointer to an array of <see cref="T:VkDeviceFaultAddressInfoEXT"/> structures describing either memory accesses which may: have caused a page fault, or describing active instruction pointers at the time of the fault. The length of <see cref="M:pAddressInfos"/> is specified by the <see cref="T:VkDeviceFaultCountsEXT.addressInfoCount"/> value passed to <see cref="M:vkGetDeviceFaultInfoEXT"/>. If not `NULL`, each element of <see cref="M:pAddressInfos"/> describes a bounded region of GPU virtual address space containing either the GPU virtual address accessed, or the value of an active instruction pointer.
             /// </summary>
             public vulkan.VkDeviceFaultAddressInfoKHR* pAddressInfos;
             
             /// <summary>
-            /// `NULL` or a pointer to an array of <see cref="T:VkDeviceFaultVendorInfoEXT"/> structures describing vendor-specific fault information.
+            /// `NULL` or a pointer to an array of <see cref="T:VkDeviceFaultVendorInfoEXT"/> structures describing vendor-specific fault information. The length of <see cref="M:pVendorInfos"/> is specified by the <see cref="T:VkDeviceFaultCountsEXT.vendorInfoCount"/> value passed to <see cref="M:vkGetDeviceFaultInfoEXT"/>.
             /// </summary>
             public vulkan.VkDeviceFaultVendorInfoKHR* pVendorInfos;
             
             /// <summary>
-            /// `NULL` or a pointer to <see cref="M:vendorBinarySize"/> number of bytes of data, which will be populated with a vendor-specific binary crash dump, as described in Vendor Binary Crash Dumps.
+            /// `NULL` or a pointer to memory which will be populated with a vendor-specific binary crash dump, as described in Vendor Binary Crash Dumps. The size of <see cref="M:pVendorBinaryData"/> is specified by the <see cref="T:VkDeviceFaultCountsEXT.vendorBinarySize"/> value passed to <see cref="M:vkGetDeviceFaultInfoEXT"/>.
             /// </summary>
             public void* pVendorBinaryData;
         }
@@ -63378,7 +66145,7 @@ namespace XenoAtom.Interop
             public vulkan.VkMicromapTypeEXT type;
             
             /// <summary>
-            /// The device address requested for the micromap if the <see cref="M:micromapCaptureReplay"/> feature is being used.
+            /// The device address requested for the micromap if the <see cref="T:VkPhysicalDeviceOpacityMicromapFeaturesEXT.micromapCaptureReplay"/> feature is being used.
             /// </summary>
             public vulkan.VkDeviceAddress deviceAddress;
         }
@@ -63397,7 +66164,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_FEATURES_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-micromap]] <see cref="M:micromap"/> indicates whether the implementation supports the micromap array feature. * [[features-micromapCaptureReplay]] <see cref="M:micromapCaptureReplay"/> indicates whether the implementation supports capture and replay of addresses for micromap arrays. * [[features-micromapHostCommands]] <see cref="M:micromapHostCommands"/> indicates whether the implementation supports host side micromap array commands.
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-micromapEXT]] <see cref="M:micromap"/> indicates whether the implementation supports the micromap array feature. * [[features-micromapCaptureReplayEXT]] <see cref="M:micromapCaptureReplay"/> indicates whether the implementation supports capture and replay of addresses for micromap arrays. * [[features-micromapHostCommandsEXT]] <see cref="M:micromapHostCommands"/> indicates whether the implementation supports host side micromap array commands.
             /// </summary>
             public void* pNext;
             
@@ -63405,6 +66172,9 @@ namespace XenoAtom.Interop
             
             public vulkan.VkBool32 micromapCaptureReplay;
             
+            /// <summary>
+            /// micromapHostCommands is legacy, but no reason was given in the API XML
+            /// </summary>
             public vulkan.VkBool32 micromapHostCommands;
         }
         
@@ -63422,18 +66192,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_OPACITY_MICROMAP_PROPERTIES_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-maxOpacity2StateSubdivisionLevelEXT]] <see cref="M:maxOpacity2StateSubdivisionLevel"/> is the maximum allowed <see cref="M:subdivisionLevel"/> when <see cref="M:format"/> is <see cref="T:VK_OPACITY_MICROMAP_FORMAT_2_STATE_KHR"/> * [[limits-maxOpacity4StateSubdivisionLevelEXT]] <see cref="M:maxOpacity4StateSubdivisionLevel"/> is the maximum allowed <see cref="M:subdivisionLevel"/> when <see cref="M:format"/> is <see cref="T:VK_OPACITY_MICROMAP_FORMAT_4_STATE_KHR"/>
             /// </summary>
             public void* pNext;
             
-            /// <summary>
-            /// The maximum allowed <see cref="M:subdivisionLevel"/> when <see cref="M:format"/> is <see cref="T:VK_OPACITY_MICROMAP_FORMAT_2_STATE_EXT"/>
-            /// </summary>
             public uint maxOpacity2StateSubdivisionLevel;
             
-            /// <summary>
-            /// The maximum allowed <see cref="M:subdivisionLevel"/> when <see cref="M:format"/> is <see cref="T:VK_OPACITY_MICROMAP_FORMAT_4_STATE_EXT"/>
-            /// </summary>
             public uint maxOpacity4StateSubdivisionLevel;
         }
         
@@ -63592,7 +66356,7 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceSize buildScratchSize;
             
             /// <summary>
-            /// Indicates whether or not the micromap object may be destroyed after an acceleration structure build or update. A false value means that acceleration structures built with this micromap may: contain references to the data contained therein, and the application must: not destroy the micromap until ray traversal has concluded. A true value means that the information in the micromap will be copied by value into the acceleration structure, and the micromap may: be destroyed after the acceleration structure build concludes.
+            /// Indicates whether or not the micromap object may be destroyed after an acceleration structure build or update. A false value means that acceleration structures built with this micromap may: contain references to the data contained therein, and the application must: not destroy the micromap until ray traversal has concluded. A true value means that the information in the micromap will be copied by value into the acceleration structure, and the micromap can: be destroyed after the acceleration structure build concludes.
             /// </summary>
             public vulkan.VkBool32 discardable;
         }
@@ -63654,30 +66418,6 @@ namespace XenoAtom.Interop
             /// The handle to the micromap object to include in this geometry.
             /// </summary>
             public vulkan.VkMicromapEXT micromap;
-        }
-        
-        /// <summary>
-        /// Structure specifying the micromap format and data for a triangle
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_EXT_opacity_micromap</para>
-        /// </remarks>
-        public partial struct VkMicromapTriangleEXT
-        {
-            /// <summary>
-            /// The offset in bytes of the start of the data for this triangle. This is a byte aligned value.
-            /// </summary>
-            public uint dataOffset;
-            
-            /// <summary>
-            /// The subdivision level of this triangle
-            /// </summary>
-            public ushort subdivisionLevel;
-            
-            /// <summary>
-            /// The format of this triangle
-            /// </summary>
-            public ushort format;
         }
         
         /// <summary>
@@ -63926,6 +66666,44 @@ namespace XenoAtom.Interop
             public static implicit operator vulkan.VkFlags64 (VkPhysicalDeviceSchedulingControlsFlagsARM from) => from.Value;
             
             public static implicit operator VkPhysicalDeviceSchedulingControlsFlagsARM (vulkan.VkFlags64 from) => new (from);
+        }
+        
+        /// <summary>
+        /// Structure specifying parameters that affect dispatch commands
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_scheduling_controls</para>
+        /// </remarks>
+        public partial struct VkDispatchParametersARM()
+        {
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DISPATCH_PARAMETERS_ARM;
+            
+            public void* pNext;
+            
+            public uint workGroupBatchSize;
+            
+            public uint maxQueuedWorkGroupBatches;
+            
+            public uint maxWarpsPerShaderCore;
+        }
+        
+        /// <summary>
+        /// Structure containing scheduling control dispatch parameters properties of a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_scheduling_controls</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM()
+        {
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_PROPERTIES_ARM;
+            
+            public void* pNext;
+            
+            public uint schedulingControlsMaxWarpsCount;
+            
+            public uint schedulingControlsMaxQueuedBatchesCount;
+            
+            public uint schedulingControlsMaxWorkGroupBatchSize;
         }
         
         /// <summary>
@@ -64282,7 +67060,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A bitmask of <see cref="T:VkMemoryDecompressionMethodFlagBitsNV"/> with a single bit set specifying the method used to decompress data.
             /// </summary>
-            public vulkan.VkMemoryDecompressionMethodFlagsNV decompressionMethod;
+            public vulkan.VkMemoryDecompressionMethodFlagsEXT decompressionMethod;
         }
         
         /// <remarks>
@@ -64293,16 +67071,6 @@ namespace XenoAtom.Interop
             public static implicit operator vulkan.VkFlags64 (VkMemoryDecompressionMethodFlagsEXT from) => from.Value;
             
             public static implicit operator VkMemoryDecompressionMethodFlagsEXT (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_NV_memory_decompression</para>
-        /// </remarks>
-        public readonly partial record struct VkMemoryDecompressionMethodFlagsNV(vulkan.VkMemoryDecompressionMethodFlagsEXT Value)
-        {
-            public static implicit operator vulkan.VkMemoryDecompressionMethodFlagsEXT (VkMemoryDecompressionMethodFlagsNV from) => from.Value;
-            
-            public static implicit operator VkMemoryDecompressionMethodFlagsNV (vulkan.VkMemoryDecompressionMethodFlagsEXT from) => new (from);
         }
         
         /// <summary>
@@ -67616,7 +70384,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A bitmask of <see cref="T:VkPipelineCreateFlagBits2KHR"/> specifying how the pipeline will be generated.
             /// </summary>
-            public vulkan.VkPipelineCreateFlags2KHR flags;
+            public vulkan.VkPipelineCreateFlags2 flags;
             
             /// <summary>
             /// The description of binding locations used by both the pipeline and descriptor sets used with the pipeline.
@@ -67632,16 +70400,6 @@ namespace XenoAtom.Interop
             /// A pointer to an array of <see cref="T:VkDataGraphPipelineResourceInfoARM"/> structures.
             /// </summary>
             public vulkan.VkDataGraphPipelineResourceInfoARM* pResourceInfos;
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance5</para>
-        /// </remarks>
-        public readonly partial record struct VkPipelineCreateFlags2KHR(vulkan.VkPipelineCreateFlags2 Value)
-        {
-            public static implicit operator vulkan.VkPipelineCreateFlags2 (VkPipelineCreateFlags2KHR from) => from.Value;
-            
-            public static implicit operator VkPipelineCreateFlags2KHR (vulkan.VkPipelineCreateFlags2 from) => new (from);
         }
         
         /// <summary>
@@ -68206,6 +70964,66 @@ namespace XenoAtom.Interop
             /// The number of tensor elements in a group.
             /// </summary>
             public uint groupSize;
+        }
+        
+        /// <summary>
+        /// Structure describing the name and quality level of a TOSA profile or extension
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_instruction_set_tosa</para>
+        /// </remarks>
+        public unsafe partial struct VkDataGraphTOSANameQualityARM
+        {
+            /// <summary>
+            /// A pointer to a null-terminated UTF-8 string specifying the name of the TOSA profile or extension.
+            /// </summary>
+            public fixed byte name[128];
+            
+            public vulkan.VkDataGraphTOSAQualityFlagsARM qualityFlags;
+        }
+        
+        /// <summary>
+        /// Structure describing the TOSA properties of a processing engine and operation set for a specific queue family of a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_instruction_set_tosa</para>
+        /// </remarks>
+        public partial struct VkQueueFamilyDataGraphTOSAPropertiesARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_TOSA_PROPERTIES_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The length of the <see cref="M:pProfiles"/> array.
+            /// </summary>
+            public uint profileCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkDataGraphTOSANameQualityARM"/> structures describing the TOSA profiles supported.
+            /// </summary>
+            public vulkan.VkDataGraphTOSANameQualityARM* pProfiles;
+            
+            /// <summary>
+            /// The length of the <see cref="M:pExtensions"/> array.
+            /// </summary>
+            public uint extensionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkDataGraphTOSANameQualityARM"/> structures describing the TOSA extensions supported.
+            /// </summary>
+            public vulkan.VkDataGraphTOSANameQualityARM* pExtensions;
+            
+            /// <summary>
+            /// A <see cref="T:VkDataGraphTOSALevelARM"/> describing the TOSA level supported.
+            /// </summary>
+            public vulkan.VkDataGraphTOSALevelARM level;
         }
         
         /// <summary>
@@ -68981,7 +71799,75 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// Structure describing float8 features that can be supported by the implementation
+        /// Structure specifying the parameters of a newly created tensor object with rolling backing
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_tensor_controls</para>
+        /// </remarks>
+        public unsafe partial struct VkTensorRollingBackingCreateInfoARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_TENSOR_ROLLING_BACKING_CREATE_INFO_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM"/> 32-bit integers specifying the size of the rolling window for the tensor along each of its dimensions.
+            /// </summary>
+            public fixed uint wraps[4];
+        }
+        
+        /// <summary>
+        /// Structure specifying properties of a format used to describe tensor elements with ARM-specific explicit tiling
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_tensor_controls</para>
+        /// </remarks>
+        public partial struct VkTensorExplicitTilingFormatPropertiesARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_TENSOR_EXPLICIT_TILING_FORMAT_PROPERTIES_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by tensors created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_TENSOR_TILING_BRICK_16_WIDE_ARM"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 brick16TilingTensorFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by tensors created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_TENSOR_TILING_BRICK_8_WIDE_ARM"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 brick8TilingTensorFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by tensors created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_TENSOR_TILING_BRICK_4_WIDE_ARM"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 brick4TilingTensorFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by tensors created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 blockUTilingTensorFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by tensors created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 blockU64kTilingTensorFeatures;
+        }
+        
+        /// <summary>
+        /// Structure describing float8 features that can be supported by an implementation
         /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_shader_float8</para>
@@ -71824,6 +74710,51 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
+        /// Structure describing whether multisampled rendering to single-sampled attachments is supported on swapchain images
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_multisampled_render_to_swapchain</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-multisampledRenderToSwapchain]] <see cref="M:multisampledRenderToSwapchain"/> indicates that the implementation supports multisampled rendering to single-sampled render pass attachments referencing swapchain images.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 multisampledRenderToSwapchain;
+        }
+        
+        /// <summary>
+        /// Structure describing supported swapchain create flags for a surface
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_multisampled_render_to_swapchain</para>
+        /// </remarks>
+        public partial struct VkSwapchainFlagsSurfaceCapabilitiesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of tlink:VkSwapchainCreateFlagsKHR representing the supported flags in <see cref="T:VkSwapchainCreateInfoKHR"/> when creating a swapchain for the surface on the specified device. If a <see cref="T:VkSurfacePresentModeKHR"/> structure is included in the <see cref="M:pNext"/> chain of <see cref="M:pSurfaceInfo"/> in <see cref="M:vkGetPhysicalDeviceSurfaceCapabilities2KHR"/>, this value represents the supported flags for the specified present mode and those compatible with it as returned in <see cref="T:VkSurfacePresentModeCompatibilityKHR"/>.
+            /// </summary>
+            public vulkan.VkSwapchainCreateFlagsKHR swapchainSupportedFlags;
+        }
+        
+        /// <summary>
         /// Structure describing whether the implementation supports cleared allocation functionality
         /// </summary>
         /// <remarks>
@@ -72029,6 +74960,289 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
+        /// Structure describing the data graph optical flow features supported by the implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceDataGraphOpticalFlowFeaturesARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_OPTICAL_FLOW_FEATURES_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-dataGraphOpticalFlow]] <see cref="M:dataGraphOpticalFlow"/> indicates whether the implementation supports optical flow graph pipelines.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 dataGraphOpticalFlow;
+        }
+        
+        /// <summary>
+        /// Structure describing optical flow properties of a processing engine and operation set for a specific queue family of a physical device
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkQueueFamilyDataGraphOpticalFlowPropertiesARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_DATA_GRAPH_OPTICAL_FLOW_PROPERTIES_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-supportedOutputGridSizesARM]] <see cref="M:supportedOutputGridSizes"/> are the supported tlink:VkDataGraphOpticalFlowGridSizeFlagsARM which can: be specified in <see cref="T:VkDataGraphPipelineOpticalFlowCreateInfoARM.outputGridSize"/>. * [[limits-supportedHintGridSizesARM]] <see cref="M:supportedHintGridSizes"/> are the supported tlink:VkDataGraphOpticalFlowGridSizeFlagsARM which can: be specified in <see cref="T:VkDataGraphPipelineOpticalFlowCreateInfoARM.hintGridSize"/>. * [[limits-hintSupportedARM]] <see cref="M:hintSupported"/> is a boolean describing whether using hint flow vector map is supported in an optical flow graph pipeline. * [[limits-costSupportedARM]] <see cref="M:costSupported"/> is a boolean describing whether cost map generation is supported in an optical flow graph pipeline. * [[limits-minWidthARM]] <see cref="M:minWidth"/> is the minimum width in pixels for images used in an optical flow graph pipeline. * [[limits-minHeightARM]] <see cref="M:minHeight"/> is the minimum height in pixels for images used in an optical flow graph pipeline. * [[limits-maxWidthARM]] <see cref="M:maxWidth"/> is the maximum width in pixels for images used in an optical flow graph pipeline. * [[limits-maxHeightARM]] <see cref="M:maxHeight"/> is the maximum height in pixels for images used in an optical flow graph pipeline.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM supportedOutputGridSizes;
+            
+            public vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM supportedHintGridSizes;
+            
+            public vulkan.VkBool32 hintSupported;
+            
+            public vulkan.VkBool32 costSupported;
+            
+            public uint minWidth;
+            
+            public uint minHeight;
+            
+            public uint maxWidth;
+            
+            public uint maxHeight;
+        }
+        
+        /// <summary>
+        /// Structure specifying the parameters of a newly-created optical flow graph pipeline
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkDataGraphPipelineOpticalFlowCreateInfoARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_CREATE_INFO_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The width in pixels of the input or reference image to be bound to this optical flow pipeline.
+            /// </summary>
+            public uint width;
+            
+            /// <summary>
+            /// The height in pixels of the input or reference image to be bound to this optical flow pipeline.
+            /// </summary>
+            public uint height;
+            
+            /// <summary>
+            /// The <see cref="T:VkFormat"/> of the input and reference image to be bound to this optical flow pipeline.
+            /// </summary>
+            public vulkan.VkFormat imageFormat;
+            
+            /// <summary>
+            /// The <see cref="T:VkFormat"/> of the flow vector maps (output or hint) to be bound to this optical flow pipeline.
+            /// </summary>
+            public vulkan.VkFormat flowVectorFormat;
+            
+            /// <summary>
+            /// The <see cref="T:VkFormat"/> of the cost maps to be bound to this optical flow pipeline.
+            /// </summary>
+            public vulkan.VkFormat costFormat;
+            
+            /// <summary>
+            /// Exactly one bit of tlink:VkDataGraphOpticalFlowGridSizeFlagsARM specifying the grid size of the output flow and cost maps to be bound to this optical flow pipeline. The size of the output flow and cost maps is a function of the input image dimensions and <see cref="M:outputGridSize"/> and is calculated as follows: + [eq]#OutputWidth = {lceil} <see cref="M:width"/> / OutputGridWidth {rceil}# + [eq]#OutputHeight = {lceil} <see cref="M:height"/> / OutputGridHeight {rceil}# + where OutputGridWidth and OutputGridHeight are determined by <see cref="M:outputGridSize"/>.
+            /// </summary>
+            public vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM outputGridSize;
+            
+            /// <summary>
+            /// One exactly bit of tlink:VkDataGraphOpticalFlowGridSizeFlagsARM specifying the grid size of the hint flow vector map to be bound to this optical flow pipeline. The size of the hint maps is a function of the input image dimensions and <see cref="M:hintGridSize"/> and is calculated as follows: + [eq]#HintWidth = {lceil} <see cref="M:width"/> / HintGridWidth {rceil}# + [eq]#HintHeight = {lceil} <see cref="M:height"/> / HintGridHeight {rceil}# + where HintGridWidth and HintGridHeight are determined by <see cref="M:hintGridSize"/>.
+            /// </summary>
+            public vulkan.VkDataGraphOpticalFlowGridSizeFlagsARM hintGridSize;
+            
+            /// <summary>
+            /// The <see cref="T:VkDataGraphOpticalFlowPerformanceLevelARM"/> used for this optical flow pipeline.
+            /// </summary>
+            public vulkan.VkDataGraphOpticalFlowPerformanceLevelARM performanceLevel;
+            
+            /// <summary>
+            /// Are the tlink:VkDataGraphOpticalFlowCreateFlagsARM used for this optical flow pipeline.
+            /// </summary>
+            public vulkan.VkDataGraphOpticalFlowCreateFlagsARM flags;
+        }
+        
+        /// <summary>
+        /// Structure describing properties of an optical flow image format
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkDataGraphOpticalFlowImageFormatPropertiesARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_PROPERTIES_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[opticalflow-formatARM]] <see cref="M:format"/> is a <see cref="T:VkFormat"/> that specifies the format that can: be used with the specified optical flow image usages.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkFormat format;
+        }
+        
+        /// <summary>
+        /// Structure describing data graph optical flow image format info
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkDataGraphOpticalFlowImageFormatInfoARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_OPTICAL_FLOW_IMAGE_FORMAT_INFO_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[opticalflow-usageARM]] <see cref="M:usage"/> is a bitmask of <see cref="T:VkDataGraphOpticalFlowImageUsageFlagBitsARM"/> describing the intended optical flow usage of the image.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkDataGraphOpticalFlowImageUsageFlagsARM usage;
+        }
+        
+        /// <summary>
+        /// Structure specifying parameters of a optical flow vector calculation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkDataGraphPipelineOpticalFlowDispatchInfoARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Are the tlink:VkDataGraphOpticalFlowExecuteFlagsARM used for this command.
+            /// </summary>
+            public vulkan.VkDataGraphOpticalFlowExecuteFlagsARM flags;
+            
+            /// <summary>
+            /// An integer used to hint to the implementation that the mean L1 norm of flow vectors is expected to be centered around this value (in number of pixels of the input image). The implementation may use this value to influence how flow vectors are computed. Different values may result in different flow vectors and will affect the cost of computing the flow vectors. A value of 0 means that the application does not wish to provide a hint.
+            /// </summary>
+            public uint meanFlowL1NormHint;
+        }
+        
+        /// <summary>
+        /// Structure specifying parameters of a graph pipeline image resource
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkDataGraphPipelineResourceInfoImageLayoutARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_RESOURCE_INFO_IMAGE_LAYOUT_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies the layout that the image subresource accessible from the view provided as a graph pipeline resource must: be in at the time where the graph pipeline being created is dispatched.
+            /// </summary>
+            public vulkan.VkImageLayout layout;
+        }
+        
+        /// <summary>
+        /// Structure describing a single connection between a data graph node and the pipeline layout of a graph pipeline
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkDataGraphPipelineSingleNodeConnectionARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CONNECTION_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The descriptor set number of the graph pipeline layout resource to be connected to this connection point.
+            /// </summary>
+            public uint set;
+            
+            /// <summary>
+            /// The binding number of the graph pipeline layout resource to be connected to this connection point.
+            /// </summary>
+            public uint binding;
+            
+            /// <summary>
+            /// A <see cref="T:VkDataGraphPipelineNodeConnectionTypeARM"/> specifying the connection point to link to a graph pipeline layout resource.
+            /// </summary>
+            public vulkan.VkDataGraphPipelineNodeConnectionTypeARM connection;
+        }
+        
+        /// <summary>
+        /// Structure specifying parameters of a newly-created single fixed-function node graph pipeline
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
+        public partial struct VkDataGraphPipelineSingleNodeCreateInfoARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SINGLE_NODE_CREATE_INFO_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkDataGraphPipelineNodeTypeARM"/> describing the type of this node.
+            /// </summary>
+            public vulkan.VkDataGraphPipelineNodeTypeARM nodeType;
+            
+            /// <summary>
+            /// The length of the <see cref="M:pConnections"/> array.
+            /// </summary>
+            public uint connectionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:connectionCount"/> <see cref="T:VkDataGraphPipelineSingleNodeConnectionARM"/> structures.
+            /// </summary>
+            public vulkan.VkDataGraphPipelineSingleNodeConnectionARM* pConnections;
+        }
+        
+        /// <summary>
         /// Structure describing long vector features that can be supported by an implementation
         /// </summary>
         /// <remarks>
@@ -72154,6 +75368,128 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
+        /// Structure specifying cooperative matrix properties
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_cooperative_matrix_maintenance1</para>
+        /// </remarks>
+        public partial struct VkCooperativeMatrixProperties2EXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_2_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The granularity of the number of rows in matrices <c>A</c>, <c>C</c>, and <c>Result</c>. The rows must: be an integer multiple of this value.
+            /// </summary>
+            public uint MGranularity;
+            
+            /// <summary>
+            /// The granularity of columns in matrices <c>B</c>, <c>C</c>, <c>Result</c>. The columns must: be an integer multiple of this value.
+            /// </summary>
+            public uint NGranularity;
+            
+            /// <summary>
+            /// The granularity of columns in matrix <c>A</c> and rows in matrix <c>B</c>. The columns/rows must: be an integer multiple of this value.
+            /// </summary>
+            public uint KGranularity;
+            
+            /// <summary>
+            /// The component type of matrix <c>A</c>, of type <see cref="T:VkComponentTypeKHR"/>.
+            /// </summary>
+            public vulkan.VkComponentTypeKHR AType;
+            
+            /// <summary>
+            /// The component type of matrix <c>B</c>, of type <see cref="T:VkComponentTypeKHR"/>.
+            /// </summary>
+            public vulkan.VkComponentTypeKHR BType;
+            
+            /// <summary>
+            /// The component type of matrix <c>C</c>, of type <see cref="T:VkComponentTypeKHR"/>.
+            /// </summary>
+            public vulkan.VkComponentTypeKHR CType;
+            
+            /// <summary>
+            /// The component type of matrix <c>Result</c>, of type <see cref="T:VkComponentTypeKHR"/>.
+            /// </summary>
+            public vulkan.VkComponentTypeKHR ResultType;
+        }
+        
+        /// <summary>
+        /// Structure specifying cooperative matrix properties info
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_cooperative_matrix_maintenance1</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceCooperativeMatrixInfo2EXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The scope of the matrices, of type <see cref="T:VkScopeKHR"/>.
+            /// </summary>
+            public vulkan.VkScopeKHR scope;
+            
+            /// <summary>
+            /// The number of invocations within the local workgroup. <see cref="M:invocations"/> is ignored unless <see cref="M:scope"/> is <see cref="T:VK_SCOPE_WORKGROUP_KHR"/>.
+            /// </summary>
+            public uint invocations;
+            
+            /// <summary>
+            /// The size of the subgroup.
+            /// </summary>
+            public uint subgroupSize;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkCooperativeMatrixFlagBitsEXT"/> selecting which class of matrix properties are being queried.
+            /// </summary>
+            public vulkan.VkCooperativeMatrixFlagsEXT flags;
+        }
+        
+        /// <summary>
+        /// Structure describing cooperative matrix features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_cooperative_matrix_maintenance1</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-cooperativeMatrixProperties2EXT]] <see cref="M:cooperativeMatrixProperties2"/> indicates that the implementation supports the <see cref="M:vkGetPhysicalDeviceCooperativeMatrixProperties2EXT"/> command. * [[features-cooperativeMatrixReductionsEXT]] <see cref="M:cooperativeMatrixReductions"/> indicates that the implementation supports the <c>CooperativeMatrixReductionsEXT</c> SPIR-V capability. This allows performing (row, column, 2x2, or all element) reductions on matrices. * [[features-cooperativeMatrixConversionsEXT]] <see cref="M:cooperativeMatrixConversions"/> indicates that the implementation supports the <c>CooperativeMatrixConversionsEXT</c> SPIR-V capability. This allows converting accumulator matrices to A or B matrices. * [[features-cooperativeMatrixPerElementOperationsEXT]] <see cref="M:cooperativeMatrixPerElementOperations"/> indicates that the implementation supports the <c>CooperativeMatrixPerElementOperationsEXT</c> SPIR-V capability. This allows performing element-wise operations on matrix elements using a callback function. * [[features-cooperativeMatrixGetCoordinateEXT]] <see cref="M:cooperativeMatrixGetCoordinate"/> indicates that the implementation supports the <c>CooperativeMatrixGetCoordinateEXT</c> SPIR-V capability. This allows querying locations for a matrix element.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 cooperativeMatrixProperties2;
+            
+            public vulkan.VkBool32 cooperativeMatrixReductions;
+            
+            public vulkan.VkBool32 cooperativeMatrixConversions;
+            
+            public vulkan.VkBool32 cooperativeMatrixPerElementOperations;
+            
+            public vulkan.VkBool32 cooperativeMatrixGetCoordinate;
+        }
+        
+        /// <summary>
         /// Structure describing shader subgroup partitioned features that can be supported by an implementation
         /// </summary>
         /// <remarks>
@@ -72172,6 +75508,33 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             public vulkan.VkBool32 shaderSubgroupPartitioned;
+        }
+        
+        /// <summary>
+        /// Structure describing OCP microscaling types features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_shader_ocp_microscaling_types</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-shaderFloat4]] <see cref="M:shaderFloat4"/> indicates whether the implementation supports shaders with the <c>Float4EXT</c> or <c>BitcastExtractEXT</c> capabilities. * [[features-shaderFloat6]] <see cref="M:shaderFloat6"/> indicates whether the implementation supports shaders with the <c>Float6EXT</c> or <c>BitcastExtractEXT</c> capabilities. * [[features-shaderFloat8UnsignedE8M0]] <see cref="M:shaderFloat8UnsignedE8M0"/> indicates whether the implementation supports shaders with the <c>Float8UnsignedE8M0EXT</c> capability. * [[features-shaderMXInt8]] <see cref="M:shaderMXInt8"/> indicates whether the implementation supports shaders with the <c>MXInt8EXT</c> capability.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderFloat4;
+            
+            public vulkan.VkBool32 shaderFloat6;
+            
+            public vulkan.VkBool32 shaderFloat8UnsignedE8M0;
+            
+            public vulkan.VkBool32 shaderMXInt8;
         }
         
         /// <summary>
@@ -72199,6 +75562,183 @@ namespace XenoAtom.Interop
             public vulkan.VkBool32 shaderMixedFloatDotProductBFloat16Acc;
             
             public vulkan.VkBool32 shaderMixedFloatDotProductFloat8AccFloat32;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_SEC_throttle_hint</para>
+        /// </remarks>
+        public partial struct VkThrottleHintSubmitInfoSEC()
+        {
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_THROTTLE_HINT_SUBMIT_INFO_SEC;
+            
+            public void* pNext;
+            
+            public vulkan.VkThrottleHintTypeSEC throttleHint;
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_SEC_throttle_hint</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceThrottleHintFeaturesSEC()
+        {
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_THROTTLE_HINT_FEATURES_SEC;
+            
+            public void* pNext;
+            
+            public vulkan.VkBool32 throttleHint;
+        }
+        
+        /// <summary>
+        /// Structure describing features to control data graph neural accelerator statistics
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_neural_accelerator_statistics</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceDataGraphNeuralAcceleratorStatisticsFeaturesARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_FEATURES_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-dataGraphNeuralAcceleratorStatistics]] <see cref="M:dataGraphNeuralAcceleratorStatistics"/> indicates that the implementation supports gathering neural accelerator statistics for data graphs.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 dataGraphNeuralAcceleratorStatistics;
+        }
+        
+        /// <summary>
+        /// Structure specifying neural statistics parameters of a newly created graph pipeline
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_neural_accelerator_statistics</para>
+        /// </remarks>
+        public partial struct VkDataGraphPipelineNeuralStatisticsCreateInfoARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_NEURAL_STATISTICS_CREATE_INFO_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies whether sessions for the newly created pipeline may: enable neural statistics reporting.
+            /// </summary>
+            public vulkan.VkBool32 allowNeuralStatistics;
+        }
+        
+        /// <summary>
+        /// Structure specifying neural statistics parameters of a newly created data graph pipeline session
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_neural_accelerator_statistics</para>
+        /// </remarks>
+        public partial struct VkDataGraphPipelineSessionNeuralStatisticsCreateInfoARM()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_SESSION_NEURAL_STATISTICS_CREATE_INFO_ARM;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkNeuralAcceleratorStatisticsModeARM"/> specifying the neural statistics mode for the session being created.
+            /// </summary>
+            public vulkan.VkNeuralAcceleratorStatisticsModeARM mode;
+        }
+        
+        /// <summary>
+        /// Structure describing features to configure primitive restart index
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_primitive_restart_index</para>
+        /// </remarks>
+        public partial struct VkPhysicalDevicePrimitiveRestartIndexFeaturesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIMITIVE_RESTART_INDEX_FEATURES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-primitiveRestartIndex]] <see cref="M:primitiveRestartIndex"/> specifies whether the index for primitive restart can be set
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 primitiveRestartIndex;
+        }
+        
+        /// <summary>
+        /// Structure describing features supported by VK_EXT_image_tiling_control
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_image_tiling_control</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceImageTilingControlFeaturesEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_TILING_CONTROL_FEATURES_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-imageTilingControl]] <see cref="M:imageTilingControl"/> indicates that the implementation supports control of optimal tiling arrangements at image creation time.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 imageTilingControl;
+        }
+        
+        /// <summary>
+        /// Specifies additional creation parameters for image tiling
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_image_tiling_control</para>
+        /// </remarks>
+        public partial struct VkImageTilingControlCreateInfoEXT()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkImageTilingControlEXT tilingControl;
+        }
+        
+        /// <summary>
+        /// Structure describing cooperative matrix decode vector features that can be supported by an implementation
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cooperative_matrix_decode_vector</para>
+        /// </remarks>
+        public partial struct VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV()
+        {
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_DECODE_VECTOR_FEATURES_NV;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-cooperativeMatrixDecodeVector]] <see cref="M:cooperativeMatrixDecodeVector"/> indicates that the implementation supports the <c>CooperativeMatrixDecodeVectorNV</c> SPIR-V capability. This allows <c>OpCooperativeMatrixLoadTensorNV</c> to use an optional *DecodeVectorFunc* operand to decode multiple block-adjacent elements per callback, as defined in <c>SPV_NV_cooperative_matrix_decode_vector</c>.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 cooperativeMatrixDecodeVector;
         }
         
         /// <summary>
@@ -72570,6 +76110,9 @@ namespace XenoAtom.Interop
             
             public vulkan.VkBool32 accelerationStructureIndirectBuild;
             
+            /// <summary>
+            /// accelerationStructureHostCommands is legacy, but no reason was given in the API XML
+            /// </summary>
             public vulkan.VkBool32 accelerationStructureHostCommands;
             
             public vulkan.VkBool32 descriptorBindingAccelerationStructureUpdateAfterBind;
@@ -84845,7 +88388,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query surface capabilities
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain.</param>
             /// <param name="pSurfaceCapabilities">A pointer to a <see cref="T:VkSurfaceCapabilitiesKHR"/> structure in which the capabilities are returned.</param>
             /// <remarks>
@@ -84855,7 +88398,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_surface</para>
+            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, vulkan.VkSurfaceCapabilitiesKHR* pSurfaceCapabilities)
             {
@@ -84869,7 +88412,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query surface capabilities
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain.</param>
             /// <param name="pSurfaceCapabilities">A pointer to a <see cref="T:VkSurfaceCapabilitiesKHR"/> structure in which the capabilities are returned.</param>
             /// <remarks>
@@ -84879,7 +88422,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_surface</para>
+            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, out vulkan.VkSurfaceCapabilitiesKHR pSurfaceCapabilities)
             {
@@ -84918,7 +88461,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query color formats supported by surface
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pSurfaceFormatCount">A pointer to an integer related to the number of format pairs available or queried, as described below.</param>
             /// <param name="pSurfaceFormats">Either `NULL` or a pointer to an array of <see cref="T:VkSurfaceFormatKHR"/> structures. This parameter is optional.</param>
@@ -84929,7 +88472,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_surface</para>
+            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, uint* pSurfaceFormatCount, vulkan.VkSurfaceFormatKHR* pSurfaceFormats)
             {
@@ -84943,7 +88486,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query color formats supported by surface
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pSurfaceFormatCount">A pointer to an integer related to the number of format pairs available or queried, as described below.</param>
             /// <param name="pSurfaceFormats">Either `NULL` or a pointer to an array of <see cref="T:VkSurfaceFormatKHR"/> structures. This parameter is optional.</param>
@@ -84954,7 +88497,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_surface</para>
+            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, Span<vulkan.VkSurfaceFormatKHR> pSurfaceFormats)
             {
@@ -84966,7 +88509,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query color formats supported by surface
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pSurfaceFormatCount">A pointer to an integer related to the number of format pairs available or queried, as described below.</param>
             /// <param name="pSurfaceFormats">Either `NULL` or a pointer to an array of <see cref="T:VkSurfaceFormatKHR"/> structures. This parameter is optional.</param>
@@ -84977,7 +88520,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_surface</para>
+            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, out uint pSurfaceFormatCount)
             {
@@ -85017,7 +88560,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query supported presentation modes
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
             /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
@@ -85042,7 +88585,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query supported presentation modes
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
             /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
@@ -85065,7 +88608,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query supported presentation modes
             /// </summary>
-            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
+            /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
             /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
@@ -95890,7 +99433,17 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance5</para>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public readonly partial record struct VkPipelineCreateFlags2KHR(vulkan.VkPipelineCreateFlags2 Value)
+        {
+            public static implicit operator vulkan.VkPipelineCreateFlags2 (VkPipelineCreateFlags2KHR from) => from.Value;
+            
+            public static implicit operator VkPipelineCreateFlags2KHR (vulkan.VkPipelineCreateFlags2 from) => new (from);
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkPipelineCreateFlagBits2KHR(vulkan.VkPipelineCreateFlagBits2 Value)
         {
@@ -95900,7 +99453,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance5</para>
+        /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkBufferUsageFlags2KHR(vulkan.VkBufferUsageFlags2 Value)
         {
@@ -95910,7 +99463,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance5</para>
+        /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkBufferUsageFlagBits2KHR(vulkan.VkBufferUsageFlagBits2 Value)
         {
@@ -95980,7 +99533,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance5</para>
+        /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkPipelineCreateFlags2CreateInfoKHR(vulkan.VkPipelineCreateFlags2CreateInfo Value)
         {
@@ -95990,7 +99543,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance5</para>
+        /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkBufferUsageFlags2CreateInfoKHR(vulkan.VkBufferUsageFlags2CreateInfo Value)
         {
@@ -97830,6 +101383,45 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
+        }
+        
+        /// <summary>
+        /// Flag bits for VkFormatFeatureFlagBits4KHR
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public readonly partial record struct VkFormatFeatureFlagBits4KHR(vulkan.VkFlags64 Value)
+        {
+            public static implicit operator vulkan.VkFlags64 (VkFormatFeatureFlagBits4KHR from) => from.Value;
+            
+            public static implicit operator VkFormatFeatureFlagBits4KHR (vulkan.VkFlags64 from) => new (from);
+        }
+        
+        /// <summary>
+        /// Flag bits for VkImageUsageFlagBits2KHR
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public readonly partial record struct VkImageUsageFlagBits2KHR(vulkan.VkFlags64 Value)
+        {
+            public static implicit operator vulkan.VkFlags64 (VkImageUsageFlagBits2KHR from) => from.Value;
+            
+            public static implicit operator VkImageUsageFlagBits2KHR (vulkan.VkFlags64 from) => new (from);
+        }
+        
+        /// <summary>
+        /// Flag bits for VkImageCreateFlagBits2KHR
+        /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
+        public readonly partial record struct VkImageCreateFlagBits2KHR(vulkan.VkFlags64 Value)
+        {
+            public static implicit operator vulkan.VkFlags64 (VkImageCreateFlagBits2KHR from) => from.Value;
+            
+            public static implicit operator VkImageCreateFlagBits2KHR (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <remarks>
@@ -101154,6 +104746,695 @@ namespace XenoAtom.Interop
             public static implicit operator VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT (vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties from) => new (from);
         }
         
+        public readonly partial struct PFN_vkCreateGpaSessionAMD : IEquatable<PFN_vkCreateGpaSessionAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateGpaSessionAMD>
+        {
+            public PFN_vkCreateGpaSessionAMD(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionCreateInfoAMD*, vulkan.VkAllocationCallbacks*, vulkan.VkGpaSessionAMD*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionCreateInfoAMD*, vulkan.VkAllocationCallbacks*, vulkan.VkGpaSessionAMD*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCreateGpaSessionAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkCreateGpaSessionAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCreateGpaSessionAMD left, PFN_vkCreateGpaSessionAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCreateGpaSessionAMD left, PFN_vkCreateGpaSessionAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionCreateInfoAMD*, vulkan.VkAllocationCallbacks*, vulkan.VkGpaSessionAMD*, vulkan.VkResult> (PFN_vkCreateGpaSessionAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkCreateGpaSessionAMD (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionCreateInfoAMD*, vulkan.VkAllocationCallbacks*, vulkan.VkGpaSessionAMD*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCreateGpaSessionAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCreateGpaSessionAMD"u8;
+            
+            /// <summary>
+            /// Create a new GPA session object
+            /// </summary>
+            /// <param name="device">The logical device that creates the GPA session object.</param>
+            /// <param name="pCreateInfo">A pointer to a <see cref="T:VkGpaSessionCreateInfoAMD"/> structure containing information about how the GPA session object is to be created.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+            /// <param name="pGpaSession">A pointer to a handle in which the resulting GPA session object is returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkGpaSessionCreateInfoAMD* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkGpaSessionAMD* pGpaSession)
+            {
+                return Value(device, pCreateInfo, pAllocator, pGpaSession);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Create a new GPA session object
+            /// </summary>
+            /// <param name="device">The logical device that creates the GPA session object.</param>
+            /// <param name="pCreateInfo">A pointer to a <see cref="T:VkGpaSessionCreateInfoAMD"/> structure containing information about how the GPA session object is to be created.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+            /// <param name="pGpaSession">A pointer to a handle in which the resulting GPA session object is returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkGpaSessionCreateInfoAMD pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkGpaSessionAMD pGpaSession)
+            {
+                fixed (vulkan.VkGpaSessionCreateInfoAMD* __pCreateInfo_local = &pCreateInfo)
+                fixed (vulkan.VkGpaSessionAMD* __pGpaSession_local = &pGpaSession)
+                return this.Invoke(device, __pCreateInfo_local, pAllocator, __pGpaSession_local);
+            }
+        }
+        
+        public readonly partial struct PFN_vkDestroyGpaSessionAMD : IEquatable<PFN_vkDestroyGpaSessionAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkDestroyGpaSessionAMD>
+        {
+            public PFN_vkDestroyGpaSessionAMD(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkAllocationCallbacks*, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkAllocationCallbacks*, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkDestroyGpaSessionAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkDestroyGpaSessionAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkDestroyGpaSessionAMD left, PFN_vkDestroyGpaSessionAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkDestroyGpaSessionAMD left, PFN_vkDestroyGpaSessionAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkAllocationCallbacks*, void> (PFN_vkDestroyGpaSessionAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkDestroyGpaSessionAMD (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkAllocationCallbacks*, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkDestroyGpaSessionAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkDestroyGpaSessionAMD"u8;
+            
+            /// <summary>
+            /// Destroy a GPA session object
+            /// </summary>
+            /// <param name="device">The logical device that destroys the GPA session.</param>
+            /// <param name="gpaSession">The handle of the GPA session to destroy. This parameter is optional.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+            /// <remarks>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device, vulkan.VkGpaSessionAMD gpaSession, vulkan.VkAllocationCallbacks* pAllocator)
+            {
+                Value(device, gpaSession, pAllocator);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkSetGpaDeviceClockModeAMD : IEquatable<PFN_vkSetGpaDeviceClockModeAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkSetGpaDeviceClockModeAMD>
+        {
+            public PFN_vkSetGpaDeviceClockModeAMD(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceClockModeInfoAMD*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceClockModeInfoAMD*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkSetGpaDeviceClockModeAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkSetGpaDeviceClockModeAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkSetGpaDeviceClockModeAMD left, PFN_vkSetGpaDeviceClockModeAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkSetGpaDeviceClockModeAMD left, PFN_vkSetGpaDeviceClockModeAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceClockModeInfoAMD*, vulkan.VkResult> (PFN_vkSetGpaDeviceClockModeAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkSetGpaDeviceClockModeAMD (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceClockModeInfoAMD*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkSetGpaDeviceClockModeAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkSetGpaDeviceClockModeAMD"u8;
+            
+            /// <summary>
+            /// Setting a device clock
+            /// </summary>
+            /// <param name="device">The logical device that sets the clocks.</param>
+            /// <param name="pInfo">A pointer to a <see cref="T:VkGpaDeviceClockModeInfoAMD"/> structure specifying the clock mode to set or query.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkGpaDeviceClockModeInfoAMD* pInfo)
+            {
+                return Value(device, pInfo);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Setting a device clock
+            /// </summary>
+            /// <param name="device">The logical device that sets the clocks.</param>
+            /// <param name="pInfo">A pointer to a <see cref="T:VkGpaDeviceClockModeInfoAMD"/> structure specifying the clock mode to set or query.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ref vulkan.VkGpaDeviceClockModeInfoAMD pInfo)
+            {
+                fixed (vulkan.VkGpaDeviceClockModeInfoAMD* __pInfo_local = &pInfo)
+                return this.Invoke(device, __pInfo_local);
+            }
+        }
+        
+        public readonly partial struct PFN_vkGetGpaDeviceClockInfoAMD : IEquatable<PFN_vkGetGpaDeviceClockInfoAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetGpaDeviceClockInfoAMD>
+        {
+            public PFN_vkGetGpaDeviceClockInfoAMD(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceGetClockInfoAMD*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceGetClockInfoAMD*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetGpaDeviceClockInfoAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkGetGpaDeviceClockInfoAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetGpaDeviceClockInfoAMD left, PFN_vkGetGpaDeviceClockInfoAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetGpaDeviceClockInfoAMD left, PFN_vkGetGpaDeviceClockInfoAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceGetClockInfoAMD*, vulkan.VkResult> (PFN_vkGetGpaDeviceClockInfoAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkGetGpaDeviceClockInfoAMD (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaDeviceGetClockInfoAMD*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetGpaDeviceClockInfoAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetGpaDeviceClockInfoAMD"u8;
+            
+            /// <summary>
+            /// Getting device clocks and ratios
+            /// </summary>
+            /// <param name="device">The logical device to get clock information from.</param>
+            /// <param name="pInfo">A pointer to a <see cref="T:VkGpaDeviceGetClockInfoAMD"/> structure in which the clock values are returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkGpaDeviceGetClockInfoAMD* pInfo)
+            {
+                return Value(device, pInfo);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Getting device clocks and ratios
+            /// </summary>
+            /// <param name="device">The logical device to get clock information from.</param>
+            /// <param name="pInfo">A pointer to a <see cref="T:VkGpaDeviceGetClockInfoAMD"/> structure in which the clock values are returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ref vulkan.VkGpaDeviceGetClockInfoAMD pInfo)
+            {
+                fixed (vulkan.VkGpaDeviceGetClockInfoAMD* __pInfo_local = &pInfo)
+                return this.Invoke(device, __pInfo_local);
+            }
+        }
+        
+        public readonly partial struct PFN_vkCmdBeginGpaSessionAMD : IEquatable<PFN_vkCmdBeginGpaSessionAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdBeginGpaSessionAMD>
+        {
+            public PFN_vkCmdBeginGpaSessionAMD(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCmdBeginGpaSessionAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkCmdBeginGpaSessionAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCmdBeginGpaSessionAMD left, PFN_vkCmdBeginGpaSessionAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCmdBeginGpaSessionAMD left, PFN_vkCmdBeginGpaSessionAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> (PFN_vkCmdBeginGpaSessionAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkCmdBeginGpaSessionAMD (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCmdBeginGpaSessionAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCmdBeginGpaSessionAMD"u8;
+            
+            /// <summary>
+            /// Begin a GPA session
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="gpaSession">The handle of the GPA session to begin.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkGpaSessionAMD gpaSession)
+            {
+                return Value(commandBuffer, gpaSession);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkCmdEndGpaSessionAMD : IEquatable<PFN_vkCmdEndGpaSessionAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdEndGpaSessionAMD>
+        {
+            public PFN_vkCmdEndGpaSessionAMD(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCmdEndGpaSessionAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkCmdEndGpaSessionAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCmdEndGpaSessionAMD left, PFN_vkCmdEndGpaSessionAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCmdEndGpaSessionAMD left, PFN_vkCmdEndGpaSessionAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> (PFN_vkCmdEndGpaSessionAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkCmdEndGpaSessionAMD (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCmdEndGpaSessionAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCmdEndGpaSessionAMD"u8;
+            
+            /// <summary>
+            /// End a GPA session
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="gpaSession">The handle of the GPA session to end.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkGpaSessionAMD gpaSession)
+            {
+                return Value(commandBuffer, gpaSession);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkCmdBeginGpaSampleAMD : IEquatable<PFN_vkCmdBeginGpaSampleAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdBeginGpaSampleAMD>
+        {
+            public PFN_vkCmdBeginGpaSampleAMD(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkGpaSampleBeginInfoAMD*, uint*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkGpaSampleBeginInfoAMD*, uint*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCmdBeginGpaSampleAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkCmdBeginGpaSampleAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCmdBeginGpaSampleAMD left, PFN_vkCmdBeginGpaSampleAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCmdBeginGpaSampleAMD left, PFN_vkCmdBeginGpaSampleAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkGpaSampleBeginInfoAMD*, uint*, vulkan.VkResult> (PFN_vkCmdBeginGpaSampleAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkCmdBeginGpaSampleAMD (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, vulkan.VkGpaSampleBeginInfoAMD*, uint*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCmdBeginGpaSampleAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCmdBeginGpaSampleAMD"u8;
+            
+            /// <summary>
+            /// Beginning a sample
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="gpaSession">The handle of the GPA session to record the sample.</param>
+            /// <param name="pGpaSampleBeginInfo">A pointer to a <see cref="T:VkGpaSampleBeginInfoAMD"/> structure describing the sample parameters.</param>
+            /// <param name="pSampleID">The unique sample ID returned for this sample.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkGpaSessionAMD gpaSession, vulkan.VkGpaSampleBeginInfoAMD* pGpaSampleBeginInfo, uint* pSampleID)
+            {
+                return Value(commandBuffer, gpaSession, pGpaSampleBeginInfo, pSampleID);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Beginning a sample
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="gpaSession">The handle of the GPA session to record the sample.</param>
+            /// <param name="pGpaSampleBeginInfo">A pointer to a <see cref="T:VkGpaSampleBeginInfoAMD"/> structure describing the sample parameters.</param>
+            /// <param name="pSampleID">The unique sample ID returned for this sample.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkGpaSessionAMD gpaSession, in vulkan.VkGpaSampleBeginInfoAMD pGpaSampleBeginInfo, out uint pSampleID)
+            {
+                fixed (vulkan.VkGpaSampleBeginInfoAMD* __pGpaSampleBeginInfo_local = &pGpaSampleBeginInfo)
+                fixed (uint* __pSampleID_local = &pSampleID)
+                return this.Invoke(commandBuffer, gpaSession, __pGpaSampleBeginInfo_local, __pSampleID_local);
+            }
+        }
+        
+        public readonly partial struct PFN_vkCmdEndGpaSampleAMD : IEquatable<PFN_vkCmdEndGpaSampleAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdEndGpaSampleAMD>
+        {
+            public PFN_vkCmdEndGpaSampleAMD(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, uint, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, uint, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCmdEndGpaSampleAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkCmdEndGpaSampleAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCmdEndGpaSampleAMD left, PFN_vkCmdEndGpaSampleAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCmdEndGpaSampleAMD left, PFN_vkCmdEndGpaSampleAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, uint, void> (PFN_vkCmdEndGpaSampleAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkCmdEndGpaSampleAMD (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, uint, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCmdEndGpaSampleAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCmdEndGpaSampleAMD"u8;
+            
+            /// <summary>
+            /// Ending a sample
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="gpaSession">The handle of the GPA session that is recording the sample.</param>
+            /// <param name="sampleID">A unique sample ID returned by a previous call to <see cref="M:vkCmdBeginGpaSampleAMD"/>.</param>
+            /// <remarks>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkGpaSessionAMD gpaSession, uint sampleID)
+            {
+                Value(commandBuffer, gpaSession, sampleID);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkGetGpaSessionStatusAMD : IEquatable<PFN_vkGetGpaSessionStatusAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetGpaSessionStatusAMD>
+        {
+            public PFN_vkGetGpaSessionStatusAMD(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetGpaSessionStatusAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkGetGpaSessionStatusAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetGpaSessionStatusAMD left, PFN_vkGetGpaSessionStatusAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetGpaSessionStatusAMD left, PFN_vkGetGpaSessionStatusAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> (PFN_vkGetGpaSessionStatusAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkGetGpaSessionStatusAMD (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetGpaSessionStatusAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetGpaSessionStatusAMD"u8;
+            
+            /// <summary>
+            /// Getting the status of a GPA session
+            /// </summary>
+            /// <param name="device">The logical device used to create the GPA session.</param>
+            /// <param name="gpaSession">The session whose status is queried.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkGpaSessionAMD gpaSession)
+            {
+                return Value(device, gpaSession);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkGetGpaSessionResultsAMD : IEquatable<PFN_vkGetGpaSessionResultsAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetGpaSessionResultsAMD>
+        {
+            public PFN_vkGetGpaSessionResultsAMD(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, uint, nuint*, void*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, uint, nuint*, void*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetGpaSessionResultsAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkGetGpaSessionResultsAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetGpaSessionResultsAMD left, PFN_vkGetGpaSessionResultsAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetGpaSessionResultsAMD left, PFN_vkGetGpaSessionResultsAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, uint, nuint*, void*, vulkan.VkResult> (PFN_vkGetGpaSessionResultsAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkGetGpaSessionResultsAMD (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, uint, nuint*, void*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetGpaSessionResultsAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetGpaSessionResultsAMD"u8;
+            
+            /// <summary>
+            /// Getting the status of a GPA session
+            /// </summary>
+            /// <param name="device">The logical device used to create the GPA session.</param>
+            /// <param name="gpaSession">The session whose results are queried.</param>
+            /// <param name="sampleID">The sample ID, returned by <see cref="M:vkCmdBeginGpaSampleAMD"/>, whose results are to be queried.</param>
+            /// <param name="pSizeInBytes">A pointer to a <c>size_t</c> value related to the size of the results data, as described below.</param>
+            /// <param name="pData">Either `NULL` or a pointer to an array of <paramref name="pSizeInBytes"/> bytes where the results will be written. This parameter is optional.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkGpaSessionAMD gpaSession, uint sampleID, nuint* pSizeInBytes, void* pData)
+            {
+                return Value(device, gpaSession, sampleID, pSizeInBytes, pData);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkResetGpaSessionAMD : IEquatable<PFN_vkResetGpaSessionAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkResetGpaSessionAMD>
+        {
+            public PFN_vkResetGpaSessionAMD(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkResetGpaSessionAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkResetGpaSessionAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkResetGpaSessionAMD left, PFN_vkResetGpaSessionAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkResetGpaSessionAMD left, PFN_vkResetGpaSessionAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> (PFN_vkResetGpaSessionAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkResetGpaSessionAMD (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkGpaSessionAMD, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkResetGpaSessionAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkResetGpaSessionAMD"u8;
+            
+            /// <summary>
+            /// Reset a GPA session
+            /// </summary>
+            /// <param name="device">The logical device the GPA session was created from.</param>
+            /// <param name="gpaSession">The handle of the GPA session to reset.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkGpaSessionAMD gpaSession)
+            {
+                return Value(device, gpaSession);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkCmdCopyGpaSessionResultsAMD : IEquatable<PFN_vkCmdCopyGpaSessionResultsAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdCopyGpaSessionResultsAMD>
+        {
+            public PFN_vkCmdCopyGpaSessionResultsAMD(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCmdCopyGpaSessionResultsAMD other && Equals(other);
+            
+            public bool Equals(PFN_vkCmdCopyGpaSessionResultsAMD other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCmdCopyGpaSessionResultsAMD left, PFN_vkCmdCopyGpaSessionResultsAMD right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCmdCopyGpaSessionResultsAMD left, PFN_vkCmdCopyGpaSessionResultsAMD right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, void> (PFN_vkCmdCopyGpaSessionResultsAMD from) => from.Value;
+            
+            public static implicit operator PFN_vkCmdCopyGpaSessionResultsAMD (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkGpaSessionAMD, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCmdCopyGpaSessionResultsAMD`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCmdCopyGpaSessionResultsAMD"u8;
+            
+            /// <summary>
+            /// Copying GPA session results
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="gpaSession">The handle of the GPA session that is the destination of the copy.</param>
+            /// <remarks>
+            /// <para>Extension: VK_AMD_gpa_interface</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkGpaSessionAMD gpaSession)
+            {
+                Value(commandBuffer, gpaSession);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
         /// <summary>
         /// Flag bits for VkTensorViewCreateFlagBitsARM
         /// </summary>
@@ -102639,6 +106920,16 @@ namespace XenoAtom.Interop
         /// <remarks>
         /// <para>Extension: VK_NV_ray_tracing</para>
         /// </remarks>
+        public readonly partial record struct VkBuildAccelerationStructureFlagsNV(vulkan.VkBuildAccelerationStructureFlagsKHR Value)
+        {
+            public static implicit operator vulkan.VkBuildAccelerationStructureFlagsKHR (VkBuildAccelerationStructureFlagsNV from) => from.Value;
+            
+            public static implicit operator VkBuildAccelerationStructureFlagsNV (vulkan.VkBuildAccelerationStructureFlagsKHR from) => new (from);
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_NV_ray_tracing</para>
+        /// </remarks>
         public readonly partial record struct VkTransformMatrixNV(vulkan.VkTransformMatrixKHR Value)
         {
             public static implicit operator vulkan.VkTransformMatrixKHR (VkTransformMatrixNV from) => from.Value;
@@ -102790,9 +107081,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetAccelerationStructureMemoryRequirementsNV : IEquatable<PFN_vkGetAccelerationStructureMemoryRequirementsNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetAccelerationStructureMemoryRequirementsNV>
         {
-            public PFN_vkGetAccelerationStructureMemoryRequirementsNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2KHR*, void> value) => this.Value = value;
+            public PFN_vkGetAccelerationStructureMemoryRequirementsNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2KHR*, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetAccelerationStructureMemoryRequirementsNV other && Equals(other);
             
@@ -102806,9 +107097,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetAccelerationStructureMemoryRequirementsNV left, PFN_vkGetAccelerationStructureMemoryRequirementsNV right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2KHR*, void> (PFN_vkGetAccelerationStructureMemoryRequirementsNV from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2*, void> (PFN_vkGetAccelerationStructureMemoryRequirementsNV from) => from.Value;
             
-            public static implicit operator PFN_vkGetAccelerationStructureMemoryRequirementsNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2KHR*, void> from) => new (from);
+            public static implicit operator PFN_vkGetAccelerationStructureMemoryRequirementsNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV*, vulkan.VkMemoryRequirements2*, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetAccelerationStructureMemoryRequirementsNV`.
@@ -102824,7 +107115,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NV_ray_tracing</para>
             /// </remarks>
-            public void Invoke(vulkan.VkDevice device, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV* pInfo, vulkan.VkMemoryRequirements2KHR* pMemoryRequirements)
+            public void Invoke(vulkan.VkDevice device, vulkan.VkAccelerationStructureMemoryRequirementsInfoNV* pInfo, vulkan.VkMemoryRequirements2* pMemoryRequirements)
             {
                 Value(device, pInfo, pMemoryRequirements);
             }
@@ -102842,10 +107133,10 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NV_ray_tracing</para>
             /// </remarks>
-            public void Invoke(vulkan.VkDevice device, in vulkan.VkAccelerationStructureMemoryRequirementsInfoNV pInfo, out vulkan.VkMemoryRequirements2KHR pMemoryRequirements)
+            public void Invoke(vulkan.VkDevice device, in vulkan.VkAccelerationStructureMemoryRequirementsInfoNV pInfo, ref vulkan.VkMemoryRequirements2 pMemoryRequirements)
             {
                 fixed (vulkan.VkAccelerationStructureMemoryRequirementsInfoNV* __pInfo_local = &pInfo)
-                fixed (vulkan.VkMemoryRequirements2KHR* __pMemoryRequirements_local = &pMemoryRequirements)
+                fixed (vulkan.VkMemoryRequirements2* __pMemoryRequirements_local = &pMemoryRequirements)
                 this.Invoke(device, __pInfo_local, __pMemoryRequirements_local);
             }
         }
@@ -107403,7 +111694,7 @@ namespace XenoAtom.Interop
             /// Acquire access to a VkDisplayKHR using DRM
             /// </summary>
             /// <param name="physicalDevice">The physical device the display is on.</param>
-            /// <param name="drmFd">DRM primary file descriptor.</param>
+            /// <param name="drmFd">The DRM primary file descriptor.</param>
             /// <param name="display">The display the caller wishes Vulkan to control.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -107455,9 +111746,9 @@ namespace XenoAtom.Interop
             /// Query the VkDisplayKHR corresponding to a DRM connector ID
             /// </summary>
             /// <param name="physicalDevice">The physical device to query the display from.</param>
-            /// <param name="drmFd">DRM primary file descriptor.</param>
-            /// <param name="connectorId">Identifier of the specified DRM connector.</param>
-            /// <param name="display">The corresponding <see cref="T:VkDisplayKHR"/> handle will be returned here.</param>
+            /// <param name="drmFd">The DRM primary file descriptor.</param>
+            /// <param name="connectorId">The identifier of the specified DRM connector.</param>
+            /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -107480,9 +111771,9 @@ namespace XenoAtom.Interop
             /// Query the VkDisplayKHR corresponding to a DRM connector ID
             /// </summary>
             /// <param name="physicalDevice">The physical device to query the display from.</param>
-            /// <param name="drmFd">DRM primary file descriptor.</param>
-            /// <param name="connectorId">Identifier of the specified DRM connector.</param>
-            /// <param name="display">The corresponding <see cref="T:VkDisplayKHR"/> handle will be returned here.</param>
+            /// <param name="drmFd">The DRM primary file descriptor.</param>
+            /// <param name="connectorId">The identifier of the specified DRM connector.</param>
+            /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -107758,6 +112049,77 @@ namespace XenoAtom.Interop
             public static implicit operator VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT (vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures from) => new (from);
         }
         
+        public readonly partial struct PFN_vkQueueSetPerfHintQCOM : IEquatable<PFN_vkQueueSetPerfHintQCOM>, IvkDeviceFunctionPointer<vulkan.PFN_vkQueueSetPerfHintQCOM>
+        {
+            public PFN_vkQueueSetPerfHintQCOM(delegate*unmanaged[Stdcall]<vulkan.VkQueue, vulkan.VkPerfHintInfoQCOM*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkQueue, vulkan.VkPerfHintInfoQCOM*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkQueueSetPerfHintQCOM other && Equals(other);
+            
+            public bool Equals(PFN_vkQueueSetPerfHintQCOM other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkQueueSetPerfHintQCOM left, PFN_vkQueueSetPerfHintQCOM right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkQueueSetPerfHintQCOM left, PFN_vkQueueSetPerfHintQCOM right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkQueue, vulkan.VkPerfHintInfoQCOM*, vulkan.VkResult> (PFN_vkQueueSetPerfHintQCOM from) => from.Value;
+            
+            public static implicit operator PFN_vkQueueSetPerfHintQCOM (delegate*unmanaged[Stdcall]<vulkan.VkQueue, vulkan.VkPerfHintInfoQCOM*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkQueueSetPerfHintQCOM`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkQueueSetPerfHintQCOM"u8;
+            
+            /// <summary>
+            /// Set a performance hint on a queue
+            /// </summary>
+            /// <param name="queue">The queue to set the performance hint on.</param>
+            /// <param name="pPerfHintInfo">A pointer to a <see cref="T:VkPerfHintInfoQCOM"/> structure, describing the performance hint to set.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_QCOM_queue_perf_hint</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkQueue queue, vulkan.VkPerfHintInfoQCOM* pPerfHintInfo)
+            {
+                return Value(queue, pPerfHintInfo);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Set a performance hint on a queue
+            /// </summary>
+            /// <param name="queue">The queue to set the performance hint on.</param>
+            /// <param name="pPerfHintInfo">A pointer to a <see cref="T:VkPerfHintInfoQCOM"/> structure, describing the performance hint to set.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_QCOM_queue_perf_hint</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkQueue queue, in vulkan.VkPerfHintInfoQCOM pPerfHintInfo)
+            {
+                fixed (vulkan.VkPerfHintInfoQCOM* __pPerfHintInfo_local = &pPerfHintInfo)
+                return this.Invoke(queue, __pPerfHintInfo_local);
+            }
+        }
+        
         public readonly partial struct PFN_vkCmdDispatchTileQCOM : IEquatable<PFN_vkCmdDispatchTileQCOM>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdDispatchTileQCOM>
         {
             public PFN_vkCmdDispatchTileQCOM(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDispatchTileInfoQCOM*, void> value) => this.Value = value;
@@ -107933,6 +112295,295 @@ namespace XenoAtom.Interop
                 fixed (vulkan.VkPerTileEndInfoQCOM* __pPerTileEndInfo_local = &pPerTileEndInfo)
                 this.Invoke(commandBuffer, __pPerTileEndInfo_local);
             }
+        }
+        
+        public readonly partial struct PFN_vkSetLatencySleepModeLegacyNV : IEquatable<PFN_vkSetLatencySleepModeLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkSetLatencySleepModeLegacyNV>
+        {
+            public PFN_vkSetLatencySleepModeLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32, vulkan.VkBool32, uint, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32, vulkan.VkBool32, uint, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkSetLatencySleepModeLegacyNV other && Equals(other);
+            
+            public bool Equals(PFN_vkSetLatencySleepModeLegacyNV other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkSetLatencySleepModeLegacyNV left, PFN_vkSetLatencySleepModeLegacyNV right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkSetLatencySleepModeLegacyNV left, PFN_vkSetLatencySleepModeLegacyNV right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32, vulkan.VkBool32, uint, void> (PFN_vkSetLatencySleepModeLegacyNV from) => from.Value;
+            
+            public static implicit operator PFN_vkSetLatencySleepModeLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32, vulkan.VkBool32, uint, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkSetLatencySleepModeLegacyNV`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkSetLatencySleepModeLegacyNV"u8;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device, vulkan.VkBool32 lowLatencyMode, vulkan.VkBool32 lowLatencyBoost, uint minimumIntervalUs)
+            {
+                Value(device, lowLatencyMode, lowLatencyBoost, minimumIntervalUs);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkLatencySleepLegacyNV : IEquatable<PFN_vkLatencySleepLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkLatencySleepLegacyNV>
+        {
+            public PFN_vkLatencySleepLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkLatencySleepLegacyNV other && Equals(other);
+            
+            public bool Equals(PFN_vkLatencySleepLegacyNV other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkLatencySleepLegacyNV left, PFN_vkLatencySleepLegacyNV right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkLatencySleepLegacyNV left, PFN_vkLatencySleepLegacyNV right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> (PFN_vkLatencySleepLegacyNV from) => from.Value;
+            
+            public static implicit operator PFN_vkLatencySleepLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkLatencySleepLegacyNV`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkLatencySleepLegacyNV"u8;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device, vulkan.VkSemaphore signalSemaphore, nuint value)
+            {
+                Value(device, signalSemaphore, value);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkSetLatencyMarkerLegacyNV : IEquatable<PFN_vkSetLatencyMarkerLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkSetLatencyMarkerLegacyNV>
+        {
+            public PFN_vkSetLatencyMarkerLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkSetLatencyMarkerLegacyNV other && Equals(other);
+            
+            public bool Equals(PFN_vkSetLatencyMarkerLegacyNV other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkSetLatencyMarkerLegacyNV left, PFN_vkSetLatencyMarkerLegacyNV right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkSetLatencyMarkerLegacyNV left, PFN_vkSetLatencyMarkerLegacyNV right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> (PFN_vkSetLatencyMarkerLegacyNV from) => from.Value;
+            
+            public static implicit operator PFN_vkSetLatencyMarkerLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkSetLatencyMarkerLegacyNV`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkSetLatencyMarkerLegacyNV"u8;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device, nuint frameID, uint marker)
+            {
+                Value(device, frameID, marker);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkGetLatencyTimingsLegacyNV : IEquatable<PFN_vkGetLatencyTimingsLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetLatencyTimingsLegacyNV>
+        {
+            public PFN_vkGetLatencyTimingsLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, void*, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, void*, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetLatencyTimingsLegacyNV other && Equals(other);
+            
+            public bool Equals(PFN_vkGetLatencyTimingsLegacyNV other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetLatencyTimingsLegacyNV left, PFN_vkGetLatencyTimingsLegacyNV right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetLatencyTimingsLegacyNV left, PFN_vkGetLatencyTimingsLegacyNV right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, void*, void> (PFN_vkGetLatencyTimingsLegacyNV from) => from.Value;
+            
+            public static implicit operator PFN_vkGetLatencyTimingsLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, void*, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetLatencyTimingsLegacyNV`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetLatencyTimingsLegacyNV"u8;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device, void* pTimings)
+            {
+                Value(device, pTimings);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkQueueNotifyOutOfBandLegacyNV : IEquatable<PFN_vkQueueNotifyOutOfBandLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkQueueNotifyOutOfBandLegacyNV>
+        {
+            public PFN_vkQueueNotifyOutOfBandLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkQueue, uint, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkQueue, uint, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkQueueNotifyOutOfBandLegacyNV other && Equals(other);
+            
+            public bool Equals(PFN_vkQueueNotifyOutOfBandLegacyNV other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkQueueNotifyOutOfBandLegacyNV left, PFN_vkQueueNotifyOutOfBandLegacyNV right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkQueueNotifyOutOfBandLegacyNV left, PFN_vkQueueNotifyOutOfBandLegacyNV right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkQueue, uint, void> (PFN_vkQueueNotifyOutOfBandLegacyNV from) => from.Value;
+            
+            public static implicit operator PFN_vkQueueNotifyOutOfBandLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkQueue, uint, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkQueueNotifyOutOfBandLegacyNV`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkQueueNotifyOutOfBandLegacyNV"u8;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkQueue queue, uint queueType)
+            {
+                Value(queue, queueType);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+        }
+        
+        public readonly partial struct PFN_vkGetSleepStatusLegacyNV : IEquatable<PFN_vkGetSleepStatusLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetSleepStatusLegacyNV>
+        {
+            public PFN_vkGetSleepStatusLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32*, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32*, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetSleepStatusLegacyNV other && Equals(other);
+            
+            public bool Equals(PFN_vkGetSleepStatusLegacyNV other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetSleepStatusLegacyNV left, PFN_vkGetSleepStatusLegacyNV right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetSleepStatusLegacyNV left, PFN_vkGetSleepStatusLegacyNV right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32*, void> (PFN_vkGetSleepStatusLegacyNV from) => from.Value;
+            
+            public static implicit operator PFN_vkGetSleepStatusLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBool32*, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetSleepStatusLegacyNV`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetSleepStatusLegacyNV"u8;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device, vulkan.VkBool32* pLowLatencyMode)
+            {
+                Value(device, pLowLatencyMode);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device, out vulkan.VkBool32 pLowLatencyMode)
+            {
+                fixed (vulkan.VkBool32* __pLowLatencyMode_local = &pLowLatencyMode)
+                this.Invoke(device, __pLowLatencyMode_local);
+            }
+        }
+        
+        public readonly partial struct PFN_vkShutdownLatencyDeviceLegacyNV : IEquatable<PFN_vkShutdownLatencyDeviceLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkShutdownLatencyDeviceLegacyNV>
+        {
+            public PFN_vkShutdownLatencyDeviceLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkShutdownLatencyDeviceLegacyNV other && Equals(other);
+            
+            public bool Equals(PFN_vkShutdownLatencyDeviceLegacyNV other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkShutdownLatencyDeviceLegacyNV left, PFN_vkShutdownLatencyDeviceLegacyNV right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkShutdownLatencyDeviceLegacyNV left, PFN_vkShutdownLatencyDeviceLegacyNV right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, void> (PFN_vkShutdownLatencyDeviceLegacyNV from) => from.Value;
+            
+            public static implicit operator PFN_vkShutdownLatencyDeviceLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkShutdownLatencyDeviceLegacyNV`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkShutdownLatencyDeviceLegacyNV"u8;
+            
+            /// <remarks>
+            /// <para>Extension: VK_NV_low_latency</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkDevice device)
+            {
+                Value(device);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
         }
         
         public readonly partial struct PFN_vkGetDescriptorSetLayoutSizeEXT : IEquatable<PFN_vkGetDescriptorSetLayoutSizeEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDescriptorSetLayoutSizeEXT>
@@ -109014,6 +113665,27 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Query maximum supported subpass shading workgroup size for a give render pass
+            /// </summary>
+            /// <param name="device">A handle to a local device object that was used to create the given render pass.</param>
+            /// <param name="renderpass">A handle to a render pass object describing the environment in which the pipeline will be used. The pipeline must: only be used with a render pass instance compatible with the one provided. See Render Pass Compatibility for more information.</param>
+            /// <param name="pMaxWorkgroupSize">A pointer to a <see cref="T:VkExtent2D"/> structure.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_HUAWEI_subpass_shading</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkRenderPass renderpass, out vulkan.VkExtent2D pMaxWorkgroupSize)
+            {
+                fixed (vulkan.VkExtent2D* __pMaxWorkgroupSize_local = &pMaxWorkgroupSize)
+                return this.Invoke(device, renderpass, __pMaxWorkgroupSize_local);
+            }
         }
         
         public readonly partial struct PFN_vkCmdSubpassShadingHUAWEI : IEquatable<PFN_vkCmdSubpassShadingHUAWEI>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSubpassShadingHUAWEI>
@@ -109218,9 +113890,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetPipelinePropertiesEXT : IEquatable<PFN_vkGetPipelinePropertiesEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetPipelinePropertiesEXT>
         {
-            public PFN_vkGetPipelinePropertiesEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoEXT*, vulkan.VkBaseOutStructure*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetPipelinePropertiesEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoKHR*, vulkan.VkBaseOutStructure*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoEXT*, vulkan.VkBaseOutStructure*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoKHR*, vulkan.VkBaseOutStructure*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetPipelinePropertiesEXT other && Equals(other);
             
@@ -109234,9 +113906,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetPipelinePropertiesEXT left, PFN_vkGetPipelinePropertiesEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoEXT*, vulkan.VkBaseOutStructure*, vulkan.VkResult> (PFN_vkGetPipelinePropertiesEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoKHR*, vulkan.VkBaseOutStructure*, vulkan.VkResult> (PFN_vkGetPipelinePropertiesEXT from) => from.Value;
             
-            public static implicit operator PFN_vkGetPipelinePropertiesEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoEXT*, vulkan.VkBaseOutStructure*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetPipelinePropertiesEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineInfoKHR*, vulkan.VkBaseOutStructure*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetPipelinePropertiesEXT`.
@@ -109258,7 +113930,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_pipeline_properties</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineInfoEXT* pPipelineInfo, vulkan.VkBaseOutStructure* pPipelineProperties)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineInfoKHR* pPipelineInfo, vulkan.VkBaseOutStructure* pPipelineProperties)
             {
                 return Value(device, pPipelineInfo, pPipelineProperties);
             }
@@ -109282,9 +113954,9 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_pipeline_properties</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkPipelineInfoEXT pPipelineInfo, ref vulkan.VkBaseOutStructure pPipelineProperties)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkPipelineInfoKHR pPipelineInfo, ref vulkan.VkBaseOutStructure pPipelineProperties)
             {
-                fixed (vulkan.VkPipelineInfoEXT* __pPipelineInfo_local = &pPipelineInfo)
+                fixed (vulkan.VkPipelineInfoKHR* __pPipelineInfo_local = &pPipelineInfo)
                 fixed (vulkan.VkBaseOutStructure* __pPipelineProperties_local = &pPipelineProperties)
                 return this.Invoke(device, __pPipelineInfo_local, __pPipelineProperties_local);
             }
@@ -109720,6 +114392,36 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
+        public readonly partial record struct VkOpacityMicromapFormatEXT(vulkan.VkOpacityMicromapFormatKHR Value)
+        {
+            public static implicit operator vulkan.VkOpacityMicromapFormatKHR (VkOpacityMicromapFormatEXT from) => from.Value;
+            
+            public static implicit operator VkOpacityMicromapFormatEXT (vulkan.VkOpacityMicromapFormatKHR from) => new (from);
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
+        public readonly partial record struct VkOpacityMicromapSpecialIndexEXT(vulkan.VkOpacityMicromapSpecialIndexKHR Value)
+        {
+            public static implicit operator vulkan.VkOpacityMicromapSpecialIndexKHR (VkOpacityMicromapSpecialIndexEXT from) => from.Value;
+            
+            public static implicit operator VkOpacityMicromapSpecialIndexEXT (vulkan.VkOpacityMicromapSpecialIndexKHR from) => new (from);
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
+        public readonly partial record struct VkMicromapTriangleEXT(vulkan.VkMicromapTriangleKHR Value)
+        {
+            public static implicit operator vulkan.VkMicromapTriangleKHR (VkMicromapTriangleEXT from) => from.Value;
+            
+            public static implicit operator VkMicromapTriangleEXT (vulkan.VkMicromapTriangleKHR from) => new (from);
+        }
+        
         public readonly partial struct PFN_vkCreateMicromapEXT : IEquatable<PFN_vkCreateMicromapEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateMicromapEXT>
         {
             public PFN_vkCreateMicromapEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkMicromapCreateInfoEXT*, vulkan.VkAllocationCallbacks*, vulkan.VkMicromapEXT*, vulkan.VkResult> value) => this.Value = value;
@@ -109750,7 +114452,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Create a new micromap object
             /// </summary>
-            /// <param name="device">The logical device that creates the micromap object.</param>
+            /// <param name="device">The logical device that creates the micromap structure object.</param>
             /// <param name="pCreateInfo">A pointer to a <see cref="T:VkMicromapCreateInfoEXT"/> structure containing parameters affecting creation of the micromap.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pMicromap">A pointer to a <see cref="T:VkMicromapEXT"/> handle in which the resulting micromap object is returned.</param>
@@ -109775,7 +114477,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Create a new micromap object
             /// </summary>
-            /// <param name="device">The logical device that creates the micromap object.</param>
+            /// <param name="device">The logical device that creates the micromap structure object.</param>
             /// <param name="pCreateInfo">A pointer to a <see cref="T:VkMicromapCreateInfoEXT"/> structure containing parameters affecting creation of the micromap.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pMicromap">A pointer to a <see cref="T:VkMicromapEXT"/> handle in which the resulting micromap object is returned.</param>
@@ -110373,7 +115075,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pInfo">An a pointer to a <see cref="T:VkCopyMicromapToMemoryInfoEXT"/> structure defining the copy operation.</param>
             /// <param name="VK_UUID_SIZE">Bytes of data matching <see cref="T:VkPhysicalDeviceIDProperties.driverUUID"/></param>
-            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceMicromapCompatibilityEXT"/> The serialized data is written to the buffer (or read from the buffer) according to the host endianness.</param>
+            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceMicromapCompatibilityEXT"/></param>
             /// <remarks>
             /// <para>Extension: VK_EXT_opacity_micromap</para>
             /// </remarks>
@@ -110392,7 +115094,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pInfo">An a pointer to a <see cref="T:VkCopyMicromapToMemoryInfoEXT"/> structure defining the copy operation.</param>
             /// <param name="VK_UUID_SIZE">Bytes of data matching <see cref="T:VkPhysicalDeviceIDProperties.driverUUID"/></param>
-            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceMicromapCompatibilityEXT"/> The serialized data is written to the buffer (or read from the buffer) according to the host endianness.</param>
+            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceMicromapCompatibilityEXT"/></param>
             /// <remarks>
             /// <para>Extension: VK_EXT_opacity_micromap</para>
             /// </remarks>
@@ -110808,6 +115510,65 @@ namespace XenoAtom.Interop
             public static implicit operator VkPhysicalDeviceSchedulingControlsFlagBitsARM (vulkan.VkFlags64 from) => new (from);
         }
         
+        public readonly partial struct PFN_vkCmdSetDispatchParametersARM : IEquatable<PFN_vkCmdSetDispatchParametersARM>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetDispatchParametersARM>
+        {
+            public PFN_vkCmdSetDispatchParametersARM(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDispatchParametersARM*, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDispatchParametersARM*, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCmdSetDispatchParametersARM other && Equals(other);
+            
+            public bool Equals(PFN_vkCmdSetDispatchParametersARM other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCmdSetDispatchParametersARM left, PFN_vkCmdSetDispatchParametersARM right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCmdSetDispatchParametersARM left, PFN_vkCmdSetDispatchParametersARM right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDispatchParametersARM*, void> (PFN_vkCmdSetDispatchParametersARM from) => from.Value;
+            
+            public static implicit operator PFN_vkCmdSetDispatchParametersARM (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDispatchParametersARM*, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCmdSetDispatchParametersARM`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCmdSetDispatchParametersARM"u8;
+            
+            /// <summary>
+            /// Set parameters that affect dispatch commands
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="pDispatchParameters">A pointer to a <see cref="T:VkDispatchParametersARM"/> structure specifying the dispatch parameters to be set.</param>
+            /// <remarks>
+            /// <para>Extension: VK_ARM_scheduling_controls</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkDispatchParametersARM* pDispatchParameters)
+            {
+                Value(commandBuffer, pDispatchParameters);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Set parameters that affect dispatch commands
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="pDispatchParameters">A pointer to a <see cref="T:VkDispatchParametersARM"/> structure specifying the dispatch parameters to be set.</param>
+            /// <remarks>
+            /// <para>Extension: VK_ARM_scheduling_controls</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkDispatchParametersARM pDispatchParameters)
+            {
+                fixed (vulkan.VkDispatchParametersARM* __pDispatchParameters_local = &pDispatchParameters)
+                this.Invoke(commandBuffer, __pDispatchParameters_local);
+            }
+        }
+        
         public readonly partial struct PFN_vkGetDescriptorSetLayoutHostMappingInfoVALVE : IEquatable<PFN_vkGetDescriptorSetLayoutHostMappingInfoVALVE>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDescriptorSetLayoutHostMappingInfoVALVE>
         {
             public PFN_vkGetDescriptorSetLayoutHostMappingInfoVALVE(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDescriptorSetBindingReferenceVALVE*, vulkan.VkDescriptorSetLayoutHostMappingInfoVALVE*, void> value) => this.Value = value;
@@ -111115,6 +115876,16 @@ namespace XenoAtom.Interop
             public static implicit operator vulkan.VkMemoryDecompressionMethodFlagBitsEXT (VkMemoryDecompressionMethodFlagBitsNV from) => from.Value;
             
             public static implicit operator VkMemoryDecompressionMethodFlagBitsNV (vulkan.VkMemoryDecompressionMethodFlagBitsEXT from) => new (from);
+        }
+        
+        /// <remarks>
+        /// <para>Extension: VK_NV_memory_decompression</para>
+        /// </remarks>
+        public readonly partial record struct VkMemoryDecompressionMethodFlagsNV(vulkan.VkMemoryDecompressionMethodFlagsEXT Value)
+        {
+            public static implicit operator vulkan.VkMemoryDecompressionMethodFlagsEXT (VkMemoryDecompressionMethodFlagsNV from) => from.Value;
+            
+            public static implicit operator VkMemoryDecompressionMethodFlagsNV (vulkan.VkMemoryDecompressionMethodFlagsEXT from) => new (from);
         }
         
         /// <remarks>
@@ -116094,6 +120865,82 @@ namespace XenoAtom.Interop
             }
         }
         
+        public readonly partial struct PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM : IEquatable<PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM>
+        {
+            public PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkBaseOutStructure*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkBaseOutStructure*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM other && Equals(other);
+            
+            public bool Equals(PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM left, PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM left, PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkBaseOutStructure*, vulkan.VkResult> (PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM from) => from.Value;
+            
+            public static implicit operator PFN_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkBaseOutStructure*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM"u8;
+            
+            /// <summary>
+            /// Query the properties of a data graph processing engine and operation set combination for a specific queue family of a physical device
+            /// </summary>
+            /// <param name="physicalDevice">The physical device to query.</param>
+            /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
+            /// <param name="pQueueFamilyDataGraphProperties">A pointer to a <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structure that selects the processing engine and operation set for which the properties are queried.</param>
+            /// <param name="pProperties">A pointer to a structure in which the properties are returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, vulkan.VkQueueFamilyDataGraphPropertiesARM* pQueueFamilyDataGraphProperties, vulkan.VkBaseOutStructure* pProperties)
+            {
+                return Value(physicalDevice, queueFamilyIndex, pQueueFamilyDataGraphProperties, pProperties);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Query the properties of a data graph processing engine and operation set combination for a specific queue family of a physical device
+            /// </summary>
+            /// <param name="physicalDevice">The physical device to query.</param>
+            /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
+            /// <param name="pQueueFamilyDataGraphProperties">A pointer to a <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structure that selects the processing engine and operation set for which the properties are queried.</param>
+            /// <param name="pProperties">A pointer to a structure in which the properties are returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, in vulkan.VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, ref vulkan.VkBaseOutStructure pProperties)
+            {
+                fixed (vulkan.VkQueueFamilyDataGraphPropertiesARM* __pQueueFamilyDataGraphProperties_local = &pQueueFamilyDataGraphProperties)
+                fixed (vulkan.VkBaseOutStructure* __pProperties_local = &pProperties)
+                return this.Invoke(physicalDevice, queueFamilyIndex, __pQueueFamilyDataGraphProperties_local, __pProperties_local);
+            }
+        }
+        
         public readonly partial struct PFN_vkCmdSetAttachmentFeedbackLoopEnableEXT : IEquatable<PFN_vkCmdSetAttachmentFeedbackLoopEnableEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetAttachmentFeedbackLoopEnableEXT>
         {
             public PFN_vkCmdSetAttachmentFeedbackLoopEnableEXT(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkImageAspectFlags, void> value) => this.Value = value;
@@ -117874,7 +122721,7 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that was used to capture shader instrumentation data.</param>
             /// <param name="instrumentation">The shader instrumentation object to retrieve values from</param>
             /// <param name="pMetricBlockCount">A pointer to an integer related to the number of metric blocks available or queried.</param>
-            /// <param name="pMetricValues">Either `NULL` or a pointer to an application-allocated buffer where the results will be written.</param>
+            /// <param name="pMetricValues">Either `NULL` or a pointer to an application-allocated buffer where the results will be written. This parameter is optional.</param>
             /// <param name="flags">Reserved for future use. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -117885,7 +122732,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_ARM_shader_instrumentation</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkShaderInstrumentationARM instrumentation, uint* pMetricBlockCount, void* pMetricValues, vulkan.VkShaderInstrumentationValuesFlagsARM flags = default)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkShaderInstrumentationARM instrumentation, uint* pMetricBlockCount, void* pMetricValues = default, vulkan.VkShaderInstrumentationValuesFlagsARM flags = default)
             {
                 return Value(device, instrumentation, pMetricBlockCount, pMetricValues, flags);
             }
@@ -117900,7 +122747,7 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that was used to capture shader instrumentation data.</param>
             /// <param name="instrumentation">The shader instrumentation object to retrieve values from</param>
             /// <param name="pMetricBlockCount">A pointer to an integer related to the number of metric blocks available or queried.</param>
-            /// <param name="pMetricValues">Either `NULL` or a pointer to an application-allocated buffer where the results will be written.</param>
+            /// <param name="pMetricValues">Either `NULL` or a pointer to an application-allocated buffer where the results will be written. This parameter is optional.</param>
             /// <param name="flags">Reserved for future use. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -117911,7 +122758,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_ARM_shader_instrumentation</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkShaderInstrumentationARM instrumentation, out uint pMetricBlockCount, void* pMetricValues, vulkan.VkShaderInstrumentationValuesFlagsARM flags = default)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkShaderInstrumentationARM instrumentation, out uint pMetricBlockCount, void* pMetricValues = default, vulkan.VkShaderInstrumentationValuesFlagsARM flags = default)
             {
                 fixed (uint* __pMetricBlockCount_local = &pMetricBlockCount)
                 return this.Invoke(device, instrumentation, __pMetricBlockCount_local, pMetricValues, flags);
@@ -118058,6 +122905,115 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        public readonly partial struct PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM : IEquatable<PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM>
+        {
+            public PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkDataGraphOpticalFlowImageFormatInfoARM*, uint*, vulkan.VkDataGraphOpticalFlowImageFormatPropertiesARM*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkDataGraphOpticalFlowImageFormatInfoARM*, uint*, vulkan.VkDataGraphOpticalFlowImageFormatPropertiesARM*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM other && Equals(other);
+            
+            public bool Equals(PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM left, PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM left, PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkDataGraphOpticalFlowImageFormatInfoARM*, uint*, vulkan.VkDataGraphOpticalFlowImageFormatPropertiesARM*, vulkan.VkResult> (PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM from) => from.Value;
+            
+            public static implicit operator PFN_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkQueueFamilyDataGraphPropertiesARM*, vulkan.VkDataGraphOpticalFlowImageFormatInfoARM*, uint*, vulkan.VkDataGraphOpticalFlowImageFormatPropertiesARM*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM"u8;
+            
+            /// <summary>
+            /// Query image formats for data graph optical flow
+            /// </summary>
+            /// <param name="physicalDevice">The physical device being queried.</param>
+            /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
+            /// <param name="pQueueFamilyDataGraphProperties">A pointer to a <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structure that selects the processing engine and operation set for which the properties are queried.</param>
+            /// <param name="pOpticalFlowImageFormatInfo">A pointer to a <see cref="T:VkDataGraphOpticalFlowImageFormatInfoARM"/> structure specifying the optical flow usage for which information is returned.</param>
+            /// <param name="pFormatCount">A pointer to an integer related to the number of optical flow properties available or queried, as described below.</param>
+            /// <param name="pImageFormatProperties">A pointer to an array of <see cref="T:VkDataGraphOpticalFlowImageFormatPropertiesARM"/> structures in which supported formats and image parameters are returned. This parameter is optional.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_EXTENSION_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_INITIALIZATION_FAILED</c></description></item><item><description><c>VK_ERROR_FORMAT_NOT_SUPPORTED</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, vulkan.VkQueueFamilyDataGraphPropertiesARM* pQueueFamilyDataGraphProperties, vulkan.VkDataGraphOpticalFlowImageFormatInfoARM* pOpticalFlowImageFormatInfo, uint* pFormatCount, vulkan.VkDataGraphOpticalFlowImageFormatPropertiesARM* pImageFormatProperties)
+            {
+                return Value(physicalDevice, queueFamilyIndex, pQueueFamilyDataGraphProperties, pOpticalFlowImageFormatInfo, pFormatCount, pImageFormatProperties);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Query image formats for data graph optical flow
+            /// </summary>
+            /// <param name="physicalDevice">The physical device being queried.</param>
+            /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
+            /// <param name="pQueueFamilyDataGraphProperties">A pointer to a <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structure that selects the processing engine and operation set for which the properties are queried.</param>
+            /// <param name="pOpticalFlowImageFormatInfo">A pointer to a <see cref="T:VkDataGraphOpticalFlowImageFormatInfoARM"/> structure specifying the optical flow usage for which information is returned.</param>
+            /// <param name="pFormatCount">A pointer to an integer related to the number of optical flow properties available or queried, as described below.</param>
+            /// <param name="pImageFormatProperties">A pointer to an array of <see cref="T:VkDataGraphOpticalFlowImageFormatPropertiesARM"/> structures in which supported formats and image parameters are returned. This parameter is optional.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_EXTENSION_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_INITIALIZATION_FAILED</c></description></item><item><description><c>VK_ERROR_FORMAT_NOT_SUPPORTED</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, in vulkan.VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, in vulkan.VkDataGraphOpticalFlowImageFormatInfoARM pOpticalFlowImageFormatInfo, Span<vulkan.VkDataGraphOpticalFlowImageFormatPropertiesARM> pImageFormatProperties)
+            {
+                uint __pFormatCount_local = checked((uint)pImageFormatProperties.Length);
+                fixed (vulkan.VkQueueFamilyDataGraphPropertiesARM* __pQueueFamilyDataGraphProperties_local = &pQueueFamilyDataGraphProperties)
+                fixed (vulkan.VkDataGraphOpticalFlowImageFormatInfoARM* __pOpticalFlowImageFormatInfo_local = &pOpticalFlowImageFormatInfo)
+                fixed (vulkan.VkDataGraphOpticalFlowImageFormatPropertiesARM* __pImageFormatProperties_local = pImageFormatProperties)
+                return this.Invoke(physicalDevice, queueFamilyIndex, __pQueueFamilyDataGraphProperties_local, __pOpticalFlowImageFormatInfo_local, &__pFormatCount_local, __pImageFormatProperties_local);
+            }
+            
+            /// <summary>
+            /// Query image formats for data graph optical flow
+            /// </summary>
+            /// <param name="physicalDevice">The physical device being queried.</param>
+            /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
+            /// <param name="pQueueFamilyDataGraphProperties">A pointer to a <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structure that selects the processing engine and operation set for which the properties are queried.</param>
+            /// <param name="pOpticalFlowImageFormatInfo">A pointer to a <see cref="T:VkDataGraphOpticalFlowImageFormatInfoARM"/> structure specifying the optical flow usage for which information is returned.</param>
+            /// <param name="pFormatCount">A pointer to an integer related to the number of optical flow properties available or queried, as described below.</param>
+            /// <param name="pImageFormatProperties">A pointer to an array of <see cref="T:VkDataGraphOpticalFlowImageFormatPropertiesARM"/> structures in which supported formats and image parameters are returned. This parameter is optional.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_EXTENSION_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_INITIALIZATION_FAILED</c></description></item><item><description><c>VK_ERROR_FORMAT_NOT_SUPPORTED</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, in vulkan.VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, in vulkan.VkDataGraphOpticalFlowImageFormatInfoARM pOpticalFlowImageFormatInfo, out uint pFormatCount)
+            {
+                pFormatCount = default;
+                fixed (vulkan.VkQueueFamilyDataGraphPropertiesARM* __pQueueFamilyDataGraphProperties_local = &pQueueFamilyDataGraphProperties)
+                fixed (vulkan.VkDataGraphOpticalFlowImageFormatInfoARM* __pOpticalFlowImageFormatInfo_local = &pOpticalFlowImageFormatInfo)
+                fixed (uint* __pFormatCount_local = &pFormatCount)
+                return this.Invoke(physicalDevice, queueFamilyIndex, __pQueueFamilyDataGraphProperties_local, __pOpticalFlowImageFormatInfo_local, __pFormatCount_local, default);
+            }
+        }
+        
         public readonly partial struct PFN_vkCmdSetComputeOccupancyPriorityNV : IEquatable<PFN_vkCmdSetComputeOccupancyPriorityNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetComputeOccupancyPriorityNV>
         {
             public PFN_vkCmdSetComputeOccupancyPriorityNV(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkComputeOccupancyPriorityParametersNV*, void> value) => this.Value = value;
@@ -118115,6 +123071,167 @@ namespace XenoAtom.Interop
                 fixed (vulkan.VkComputeOccupancyPriorityParametersNV* __pParameters_local = &pParameters)
                 this.Invoke(commandBuffer, __pParameters_local);
             }
+        }
+        
+        public readonly partial struct PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT : IEquatable<PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT>
+        {
+            public PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT(delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT*, uint*, vulkan.VkCooperativeMatrixProperties2EXT*, vulkan.VkResult> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT*, uint*, vulkan.VkCooperativeMatrixProperties2EXT*, vulkan.VkResult> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT other && Equals(other);
+            
+            public bool Equals(PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT left, PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT left, PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT*, uint*, vulkan.VkCooperativeMatrixProperties2EXT*, vulkan.VkResult> (PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT from) => from.Value;
+            
+            public static implicit operator PFN_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT*, uint*, vulkan.VkCooperativeMatrixProperties2EXT*, vulkan.VkResult> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkGetPhysicalDeviceCooperativeMatrixProperties2EXT`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT"u8;
+            
+            /// <summary>
+            /// Returns properties describing what cooperative matrix types are supported
+            /// </summary>
+            /// <param name="physicalDevice">The physical device.</param>
+            /// <param name="pCooperativeMatrixInfo">A pointer to a <see cref="T:VkPhysicalDeviceCooperativeMatrixInfo2EXT"/> structure describing which cooperative matrix properties to query.</param>
+            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
+            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixProperties2EXT"/> structures. This parameter is optional.</param>
+            /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is `0`</param>
+            /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> * if the <see cref="T:VkPhysicalDeviceCooperativeMatrix2FeaturesNV.cooperativeMatrixWorkgroupScope"/> feature is supported: <paramref name="scope"/> equals <see cref="T:VK_SCOPE_WORKGROUP_KHR"/>, <paramref name="invocations"/> is any power of two between <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> and <paramref name="cooperativeMatrixWorkgroupScopeMaxWorkgroupSize"/> inclusive, and <paramref name="subgroupSize"/> is either `0` or equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_FLOAT32_KHR"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_UINT8_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_UINT32_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_SINT32_KHR"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_SINT8_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are <see cref="T:VK_COMPONENT_TYPE_SINT32_KHR"/></param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_EXT_cooperative_matrix_maintenance1</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT* pCooperativeMatrixInfo, uint* pPropertyCount, vulkan.VkCooperativeMatrixProperties2EXT* pProperties)
+            {
+                return Value(physicalDevice, pCooperativeMatrixInfo, pPropertyCount, pProperties);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Returns properties describing what cooperative matrix types are supported
+            /// </summary>
+            /// <param name="physicalDevice">The physical device.</param>
+            /// <param name="pCooperativeMatrixInfo">A pointer to a <see cref="T:VkPhysicalDeviceCooperativeMatrixInfo2EXT"/> structure describing which cooperative matrix properties to query.</param>
+            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
+            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixProperties2EXT"/> structures. This parameter is optional.</param>
+            /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is `0`</param>
+            /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> * if the <see cref="T:VkPhysicalDeviceCooperativeMatrix2FeaturesNV.cooperativeMatrixWorkgroupScope"/> feature is supported: <paramref name="scope"/> equals <see cref="T:VK_SCOPE_WORKGROUP_KHR"/>, <paramref name="invocations"/> is any power of two between <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> and <paramref name="cooperativeMatrixWorkgroupScopeMaxWorkgroupSize"/> inclusive, and <paramref name="subgroupSize"/> is either `0` or equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_FLOAT32_KHR"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_UINT8_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_UINT32_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_SINT32_KHR"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_SINT8_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are <see cref="T:VK_COMPONENT_TYPE_SINT32_KHR"/></param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_EXT_cooperative_matrix_maintenance1</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, in vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT pCooperativeMatrixInfo, Span<vulkan.VkCooperativeMatrixProperties2EXT> pProperties)
+            {
+                uint __pPropertyCount_local = checked((uint)pProperties.Length);
+                fixed (vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT* __pCooperativeMatrixInfo_local = &pCooperativeMatrixInfo)
+                fixed (vulkan.VkCooperativeMatrixProperties2EXT* __pProperties_local = pProperties)
+                return this.Invoke(physicalDevice, __pCooperativeMatrixInfo_local, &__pPropertyCount_local, __pProperties_local);
+            }
+            
+            /// <summary>
+            /// Returns properties describing what cooperative matrix types are supported
+            /// </summary>
+            /// <param name="physicalDevice">The physical device.</param>
+            /// <param name="pCooperativeMatrixInfo">A pointer to a <see cref="T:VkPhysicalDeviceCooperativeMatrixInfo2EXT"/> structure describing which cooperative matrix properties to query.</param>
+            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
+            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixProperties2EXT"/> structures. This parameter is optional.</param>
+            /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is `0`</param>
+            /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> * if the <see cref="T:VkPhysicalDeviceCooperativeMatrix2FeaturesNV.cooperativeMatrixWorkgroupScope"/> feature is supported: <paramref name="scope"/> equals <see cref="T:VK_SCOPE_WORKGROUP_KHR"/>, <paramref name="invocations"/> is any power of two between <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> and <paramref name="cooperativeMatrixWorkgroupScopeMaxWorkgroupSize"/> inclusive, and <paramref name="subgroupSize"/> is either `0` or equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_FLOAT32_KHR"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_UINT8_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_UINT32_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_SINT32_KHR"/></param>
+            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_SINT8_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are <see cref="T:VK_COMPONENT_TYPE_SINT32_KHR"/></param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_EXT_cooperative_matrix_maintenance1</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, in vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT pCooperativeMatrixInfo, out uint pPropertyCount)
+            {
+                pPropertyCount = default;
+                fixed (vulkan.VkPhysicalDeviceCooperativeMatrixInfo2EXT* __pCooperativeMatrixInfo_local = &pCooperativeMatrixInfo)
+                fixed (uint* __pPropertyCount_local = &pPropertyCount)
+                return this.Invoke(physicalDevice, __pCooperativeMatrixInfo_local, __pPropertyCount_local, default);
+            }
+        }
+        
+        public readonly partial struct PFN_vkCmdSetPrimitiveRestartIndexEXT : IEquatable<PFN_vkCmdSetPrimitiveRestartIndexEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetPrimitiveRestartIndexEXT>
+        {
+            public PFN_vkCmdSetPrimitiveRestartIndexEXT(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, uint, void> value) => this.Value = value;
+            
+            public delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, uint, void> Value { get; }
+            
+            public override bool Equals(object obj) => obj is PFN_vkCmdSetPrimitiveRestartIndexEXT other && Equals(other);
+            
+            public bool Equals(PFN_vkCmdSetPrimitiveRestartIndexEXT other) => Value == other.Value;
+            
+            public override int GetHashCode() => ((nint)(void*)Value).GetHashCode();
+            
+            public override string ToString() => ((nint)(void*)Value).ToString();
+            
+            public static bool operator ==(PFN_vkCmdSetPrimitiveRestartIndexEXT left, PFN_vkCmdSetPrimitiveRestartIndexEXT right) => left.Equals(right);
+            
+            public static bool operator !=(PFN_vkCmdSetPrimitiveRestartIndexEXT left, PFN_vkCmdSetPrimitiveRestartIndexEXT right) => !left.Equals(right);
+            
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, uint, void> (PFN_vkCmdSetPrimitiveRestartIndexEXT from) => from.Value;
+            
+            public static implicit operator PFN_vkCmdSetPrimitiveRestartIndexEXT (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, uint, void> from) => new (from);
+            
+            /// <summary>
+            /// Gets the prototype of the function `vkCmdSetPrimitiveRestartIndexEXT`.
+            /// </summary>
+            public static ReadOnlyMemoryUtf8 Name => "vkCmdSetPrimitiveRestartIndexEXT"u8;
+            
+            /// <summary>
+            /// Set primitive assembly restart index dynamically for a command buffer
+            /// </summary>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="primitiveRestartIndex">Controls which special vertex index value is treated as restarting the assembly of primitives. This overrides the default restart index value as defined as part of the description of the <see cref="T:VkPipelineInputAssemblyStateCreateInfo.primitiveRestartEnable"/> state. Default values are applied when binding an index buffer. This parameter is optional.</param>
+            /// <remarks>
+            /// <para>Extension: VK_EXT_primitive_restart_index</para>
+            /// </remarks>
+            public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint primitiveRestartIndex = default)
+            {
+                Value(commandBuffer, primitiveRestartIndex);
+            }
+            
+            public nint Pointer => (nint)Value;
+            
+            public bool IsNull => (nint)Value == 0;
         }
         
         public readonly partial struct PFN_vkCreateAccelerationStructureKHR : IEquatable<PFN_vkCreateAccelerationStructureKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateAccelerationStructureKHR>
@@ -118844,7 +123961,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyAccelerationStructureToMemoryInfoKHR"/> structure defining the copy operation.</param>
             /// <param name="VK_UUID_SIZE">Bytes of data matching <see cref="T:VkPhysicalDeviceIDProperties.driverUUID"/></param>
-            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceAccelerationStructureCompatibilityKHR"/> * A 64-bit integer of the total size matching the value queried using <see cref="T:VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR"/> * A 64-bit integer of the deserialized size to be passed in to <see cref="T:VkAccelerationStructureCreateInfoKHR.size"/> * A 64-bit integer of the count of the number of acceleration structure handles following. This value matches the value queried using <see cref="T:VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_BOTTOM_LEVEL_POINTERS_KHR"/>. This will be zero for a bottom-level acceleration structure. For top-level acceleration structures this number is implementation-dependent; the number of and ordering of the handles may not match the instance descriptions which were used to build the acceleration structure.</param>
+            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceAccelerationStructureCompatibilityKHR"/></param>
             /// <remarks>
             /// <para>Extension: VK_KHR_acceleration_structure</para>
             /// </remarks>
@@ -118863,7 +123980,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyAccelerationStructureToMemoryInfoKHR"/> structure defining the copy operation.</param>
             /// <param name="VK_UUID_SIZE">Bytes of data matching <see cref="T:VkPhysicalDeviceIDProperties.driverUUID"/></param>
-            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceAccelerationStructureCompatibilityKHR"/> * A 64-bit integer of the total size matching the value queried using <see cref="T:VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR"/> * A 64-bit integer of the deserialized size to be passed in to <see cref="T:VkAccelerationStructureCreateInfoKHR.size"/> * A 64-bit integer of the count of the number of acceleration structure handles following. This value matches the value queried using <see cref="T:VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_BOTTOM_LEVEL_POINTERS_KHR"/>. This will be zero for a bottom-level acceleration structure. For top-level acceleration structures this number is implementation-dependent; the number of and ordering of the handles may not match the instance descriptions which were used to build the acceleration structure.</param>
+            /// <param name="VK_UUID_SIZE">Bytes of data identifying the compatibility for comparison using <see cref="M:vkGetDeviceAccelerationStructureCompatibilityKHR"/></param>
             /// <remarks>
             /// <para>Extension: VK_KHR_acceleration_structure</para>
             /// </remarks>
@@ -120547,6 +125664,12 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_KHR_VIDEO_MAINTENANCE_2_EXTENSION_NAME => "VK_KHR_video_maintenance2"u8;
         
+        public const int VK_KHR_video_encode_feedback2 = 1;
+        
+        public const int VK_KHR_VIDEO_ENCODE_FEEDBACK_2_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_KHR_VIDEO_ENCODE_FEEDBACK_2_EXTENSION_NAME => "VK_KHR_video_encode_feedback2"u8;
+        
         public const int VK_KHR_depth_clamp_zero_one = 1;
         
         public const int VK_KHR_DEPTH_CLAMP_ZERO_ONE_SPEC_VERSION = 1;
@@ -120565,11 +125688,29 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_KHR_PRESENT_MODE_FIFO_LATEST_READY_EXTENSION_NAME => "VK_KHR_present_mode_fifo_latest_ready"u8;
         
+        public const int VK_KHR_opacity_micromap = 1;
+        
+        public const int VK_KHR_OPACITY_MICROMAP_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_KHR_OPACITY_MICROMAP_EXTENSION_NAME => "VK_KHR_opacity_micromap"u8;
+        
         public const int VK_KHR_maintenance10 = 1;
         
         public const int VK_KHR_MAINTENANCE_10_SPEC_VERSION = 1;
         
         public static ReadOnlyMemoryUtf8 VK_KHR_MAINTENANCE_10_EXTENSION_NAME => "VK_KHR_maintenance10"u8;
+        
+        public const int VK_KHR_maintenance11 = 1;
+        
+        public const int VK_KHR_MAINTENANCE_11_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_KHR_MAINTENANCE_11_EXTENSION_NAME => "VK_KHR_maintenance11"u8;
+        
+        public const int VK_KHR_extended_flags = 1;
+        
+        public const int VK_KHR_EXTENDED_FLAGS_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_KHR_EXTENDED_FLAGS_EXTENSION_NAME => "VK_KHR_extended_flags"u8;
         
         public const int VK_EXT_debug_report = 1;
         
@@ -120889,6 +126030,12 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_AMD_GPU_SHADER_INT16_EXTENSION_NAME => "VK_AMD_gpu_shader_int16"u8;
         
+        public const int VK_AMD_gpa_interface = 1;
+        
+        public const int VK_AMD_GPA_INTERFACE_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_AMD_GPA_INTERFACE_EXTENSION_NAME => "VK_AMD_gpa_interface"u8;
+        
         public const int VK_EXT_descriptor_heap = 1;
         
         public const int VK_EXT_DESCRIPTOR_HEAP_SPEC_VERSION = 1;
@@ -121024,6 +126171,12 @@ namespace XenoAtom.Interop
         public const int VK_QCOM_COOPERATIVE_MATRIX_CONVERSION_SPEC_VERSION = 1;
         
         public static ReadOnlyMemoryUtf8 VK_QCOM_COOPERATIVE_MATRIX_CONVERSION_EXTENSION_NAME => "VK_QCOM_cooperative_matrix_conversion"u8;
+        
+        public const int VK_QCOM_elapsed_timer_query = 1;
+        
+        public const int VK_QCOM_ELAPSED_TIMER_QUERY_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_QCOM_ELAPSED_TIMER_QUERY_EXTENSION_NAME => "VK_QCOM_elapsed_timer_query"u8;
         
         public const int VK_EXT_global_priority = 1;
         
@@ -121443,6 +126596,30 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_QCOM_RENDER_PASS_STORE_OPS_EXTENSION_NAME => "VK_QCOM_render_pass_store_ops"u8;
         
+        public const int VK_QCOM_queue_perf_hint = 1;
+        
+        public const int VK_QCOM_QUEUE_PERF_HINT_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_QCOM_QUEUE_PERF_HINT_EXTENSION_NAME => "VK_QCOM_queue_perf_hint"u8;
+        
+        public const int VK_QCOM_image_processing3 = 1;
+        
+        public const int VK_QCOM_IMAGE_PROCESSING_3_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_QCOM_IMAGE_PROCESSING_3_EXTENSION_NAME => "VK_QCOM_image_processing3"u8;
+        
+        public const int VK_QCOM_shader_multiple_wait_queues = 1;
+        
+        public const int VK_QCOM_SHADER_MULTIPLE_WAIT_QUEUES_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_QCOM_SHADER_MULTIPLE_WAIT_QUEUES_EXTENSION_NAME => "VK_QCOM_shader_multiple_wait_queues"u8;
+        
+        public const int VK_EXT_shader_split_barrier = 1;
+        
+        public const int VK_EXT_SHADER_SPLIT_BARRIER_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_EXT_SHADER_SPLIT_BARRIER_EXTENSION_NAME => "VK_EXT_shader_split_barrier"u8;
+        
         public const int VK_QCOM_tile_shading = 1;
         
         public const int VK_QCOM_TILE_SHADING_SPEC_VERSION = 2;
@@ -121451,7 +126628,7 @@ namespace XenoAtom.Interop
         
         public const int VK_NV_low_latency = 1;
         
-        public const int VK_NV_LOW_LATENCY_SPEC_VERSION = 1;
+        public const int VK_NV_LOW_LATENCY_SPEC_VERSION = 2;
         
         public static ReadOnlyMemoryUtf8 VK_NV_LOW_LATENCY_EXTENSION_NAME => "VK_NV_low_latency"u8;
         
@@ -121717,7 +126894,7 @@ namespace XenoAtom.Interop
         
         public const int VK_ARM_scheduling_controls = 1;
         
-        public const int VK_ARM_SCHEDULING_CONTROLS_SPEC_VERSION = 1;
+        public const int VK_ARM_SCHEDULING_CONTROLS_SPEC_VERSION = 2;
         
         public static ReadOnlyMemoryUtf8 VK_ARM_SCHEDULING_CONTROLS_EXTENSION_NAME => "VK_ARM_scheduling_controls"u8;
         
@@ -121973,6 +127150,14 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_ARM_DATA_GRAPH_EXTENSION_NAME => "VK_ARM_data_graph"u8;
         
+        public const int VK_ARM_data_graph_instruction_set_tosa = 1;
+        
+        public const uint VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM = 128;
+        
+        public const int VK_ARM_DATA_GRAPH_INSTRUCTION_SET_TOSA_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_ARM_DATA_GRAPH_INSTRUCTION_SET_TOSA_EXTENSION_NAME => "VK_ARM_data_graph_instruction_set_tosa"u8;
+        
         public const int VK_QCOM_multiview_per_view_render_areas = 1;
         
         public const int VK_QCOM_MULTIVIEW_PER_VIEW_RENDER_AREAS_SPEC_VERSION = 1;
@@ -122069,6 +127254,14 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_EXT_SHADER_REPLICATED_COMPOSITES_EXTENSION_NAME => "VK_EXT_shader_replicated_composites"u8;
         
+        public const int VK_ARM_tensor_controls = 1;
+        
+        public const uint VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM = 4;
+        
+        public const int VK_ARM_TENSOR_CONTROLS_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_ARM_TENSOR_CONTROLS_EXTENSION_NAME => "VK_ARM_tensor_controls"u8;
+        
         public const int VK_EXT_shader_float8 = 1;
         
         public const int VK_EXT_SHADER_FLOAT8_SPEC_VERSION = 1;
@@ -122107,7 +127300,7 @@ namespace XenoAtom.Interop
         
         public const int VK_EXT_ray_tracing_invocation_reorder = 1;
         
-        public const int VK_EXT_RAY_TRACING_INVOCATION_REORDER_SPEC_VERSION = 1;
+        public const int VK_EXT_RAY_TRACING_INVOCATION_REORDER_SPEC_VERSION = 2;
         
         public static ReadOnlyMemoryUtf8 VK_EXT_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME => "VK_EXT_ray_tracing_invocation_reorder"u8;
         
@@ -122134,6 +127327,12 @@ namespace XenoAtom.Interop
         public const int VK_ARM_PIPELINE_OPACITY_MICROMAP_SPEC_VERSION = 1;
         
         public static ReadOnlyMemoryUtf8 VK_ARM_PIPELINE_OPACITY_MICROMAP_EXTENSION_NAME => "VK_ARM_pipeline_opacity_micromap"u8;
+        
+        public const int VK_IMG_filter_linear_2d = 1;
+        
+        public const int VK_IMG_FILTER_LINEAR_2D_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_IMG_FILTER_LINEAR_2D_EXTENSION_NAME => "VK_IMG_filter_linear_2d"u8;
         
         public const int VK_ARM_performance_counters_by_region = 1;
         
@@ -122171,6 +127370,12 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_NV_PRESENT_METERING_EXTENSION_NAME => "VK_NV_present_metering"u8;
         
+        public const int VK_EXT_multisampled_render_to_swapchain = 1;
+        
+        public const int VK_EXT_MULTISAMPLED_RENDER_TO_SWAPCHAIN_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_EXT_MULTISAMPLED_RENDER_TO_SWAPCHAIN_EXTENSION_NAME => "VK_EXT_multisampled_render_to_swapchain"u8;
+        
         public const int VK_EXT_fragment_density_map_offset = 1;
         
         public const int VK_EXT_FRAGMENT_DENSITY_MAP_OFFSET_SPEC_VERSION = 1;
@@ -122201,6 +127406,12 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_QCOM_DATA_GRAPH_MODEL_EXTENSION_NAME => "VK_QCOM_data_graph_model"u8;
         
+        public const int VK_ARM_data_graph_optical_flow = 1;
+        
+        public const int VK_ARM_DATA_GRAPH_OPTICAL_FLOW_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_ARM_DATA_GRAPH_OPTICAL_FLOW_EXTENSION_NAME => "VK_ARM_data_graph_optical_flow"u8;
+        
         public const int VK_EXT_shader_long_vector = 1;
         
         public const int VK_EXT_SHADER_LONG_VECTOR_SPEC_VERSION = 1;
@@ -122225,17 +127436,59 @@ namespace XenoAtom.Interop
         
         public static ReadOnlyMemoryUtf8 VK_NV_COMPUTE_OCCUPANCY_PRIORITY_EXTENSION_NAME => "VK_NV_compute_occupancy_priority"u8;
         
+        public const int VK_EXT_cooperative_matrix_maintenance1 = 1;
+        
+        public const int VK_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_EXTENSION_NAME => "VK_EXT_cooperative_matrix_maintenance1"u8;
+        
         public const int VK_EXT_shader_subgroup_partitioned = 1;
         
         public const int VK_EXT_SHADER_SUBGROUP_PARTITIONED_SPEC_VERSION = 1;
         
         public static ReadOnlyMemoryUtf8 VK_EXT_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME => "VK_EXT_shader_subgroup_partitioned"u8;
         
+        public const int VK_EXT_shader_ocp_microscaling_types = 1;
+        
+        public const int VK_EXT_SHADER_OCP_MICROSCALING_TYPES_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_EXT_SHADER_OCP_MICROSCALING_TYPES_EXTENSION_NAME => "VK_EXT_shader_ocp_microscaling_types"u8;
+        
         public const int VK_VALVE_shader_mixed_float_dot_product = 1;
         
         public const int VK_VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_SPEC_VERSION = 1;
         
         public static ReadOnlyMemoryUtf8 VK_VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME => "VK_VALVE_shader_mixed_float_dot_product"u8;
+        
+        public const int VK_SEC_throttle_hint = 1;
+        
+        public const int VK_SEC_THROTTLE_HINT_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_SEC_THROTTLE_HINT_EXTENSION_NAME => "VK_SEC_throttle_hint"u8;
+        
+        public const int VK_ARM_data_graph_neural_accelerator_statistics = 1;
+        
+        public const int VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_ARM_DATA_GRAPH_NEURAL_ACCELERATOR_STATISTICS_EXTENSION_NAME => "VK_ARM_data_graph_neural_accelerator_statistics"u8;
+        
+        public const int VK_EXT_primitive_restart_index = 1;
+        
+        public const int VK_EXT_PRIMITIVE_RESTART_INDEX_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_EXT_PRIMITIVE_RESTART_INDEX_EXTENSION_NAME => "VK_EXT_primitive_restart_index"u8;
+        
+        public const int VK_EXT_image_tiling_control = 1;
+        
+        public const int VK_EXT_IMAGE_TILING_CONTROL_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_EXT_IMAGE_TILING_CONTROL_EXTENSION_NAME => "VK_EXT_image_tiling_control"u8;
+        
+        public const int VK_NV_cooperative_matrix_decode_vector = 1;
+        
+        public const int VK_NV_COOPERATIVE_MATRIX_DECODE_VECTOR_SPEC_VERSION = 1;
+        
+        public static ReadOnlyMemoryUtf8 VK_NV_COOPERATIVE_MATRIX_DECODE_VECTOR_EXTENSION_NAME => "VK_NV_cooperative_matrix_decode_vector"u8;
         
         public const int VK_KHR_acceleration_structure = 1;
         

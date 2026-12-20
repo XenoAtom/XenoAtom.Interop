@@ -1718,7 +1718,7 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device on which to query the display handle.</param>
             /// <param name="deviceRelativeId">The value of the https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget.adapterrelativeid["`AdapterRelativeId`"] property of a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget["`DisplayTarget`"] that is enumerated by a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter["`DisplayAdapter`"] with an https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter.id["`Id`"] property matching the <paramref name="deviceLUID"/> property of a <see cref="T:VkPhysicalDeviceIDProperties"/> for <paramref name="physicalDevice"/>.</param>
-            /// <param name="pDisplay">The corresponding <see cref="T:VkDisplayKHR"/> handle will be returned here.</param>
+            /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -1742,7 +1742,7 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device on which to query the display handle.</param>
             /// <param name="deviceRelativeId">The value of the https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget.adapterrelativeid["`AdapterRelativeId`"] property of a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget["`DisplayTarget`"] that is enumerated by a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter["`DisplayAdapter`"] with an https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter.id["`Id`"] property matching the <paramref name="deviceLUID"/> property of a <see cref="T:VkPhysicalDeviceIDProperties"/> for <paramref name="physicalDevice"/>.</param>
-            /// <param name="pDisplay">The corresponding <see cref="T:VkDisplayKHR"/> handle will be returned here.</param>
+            /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>

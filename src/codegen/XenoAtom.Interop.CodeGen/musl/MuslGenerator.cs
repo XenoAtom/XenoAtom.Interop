@@ -83,7 +83,7 @@ internal partial class MuslGenerator : GeneratorBase
                                                 }
                                                 """);
         Console.WriteLine("Writing MuslGenerator.MapLibCFunctionToArgumentNames.cs");
-        File.WriteAllText("MuslGenerator.MapLibCFunctionToArgumentNames.cs", functionWithArgumentsBuilder.ToString(), Encoding.UTF8);
+        File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "MuslGenerator.MapLibCFunctionToArgumentNames.cs"), functionWithArgumentsBuilder.ToString(), Encoding.UTF8);
         
         var mapArchToCompilation = new Dictionary<string, CSharpCompilation>();
 

@@ -250,6 +250,10 @@ namespace XenoAtom.Interop
             GIT_OPT_GET_USER_AGENT_PRODUCT = unchecked((uint)44),
             
             GIT_OPT_ADD_SSL_X509_CERT = unchecked((uint)45),
+            
+            GIT_OPT_GET_PACK_MAX_OBJECT_SIZE = unchecked((uint)46),
+            
+            GIT_OPT_SET_PACK_MAX_OBJECT_SIZE = unchecked((uint)47),
         }
         
         public const libgit2.git_libgit2_opt_t GIT_OPT_GET_MWINDOW_SIZE = git_libgit2_opt_t.GIT_OPT_GET_MWINDOW_SIZE;
@@ -343,6 +347,10 @@ namespace XenoAtom.Interop
         public const libgit2.git_libgit2_opt_t GIT_OPT_GET_USER_AGENT_PRODUCT = git_libgit2_opt_t.GIT_OPT_GET_USER_AGENT_PRODUCT;
         
         public const libgit2.git_libgit2_opt_t GIT_OPT_ADD_SSL_X509_CERT = git_libgit2_opt_t.GIT_OPT_ADD_SSL_X509_CERT;
+        
+        public const libgit2.git_libgit2_opt_t GIT_OPT_GET_PACK_MAX_OBJECT_SIZE = git_libgit2_opt_t.GIT_OPT_GET_PACK_MAX_OBJECT_SIZE;
+        
+        public const libgit2.git_libgit2_opt_t GIT_OPT_SET_PACK_MAX_OBJECT_SIZE = git_libgit2_opt_t.GIT_OPT_SET_PACK_MAX_OBJECT_SIZE;
         
         /// <summary>
         /// Return the version of the libgit2 library

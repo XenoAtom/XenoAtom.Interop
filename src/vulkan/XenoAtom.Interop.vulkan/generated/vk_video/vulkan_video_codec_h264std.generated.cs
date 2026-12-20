@@ -49,6 +49,10 @@ namespace XenoAtom.Interop
             
             STD_VIDEO_H264_PROFILE_IDC_HIGH = unchecked((uint)100),
             
+            STD_VIDEO_H264_PROFILE_IDC_HIGH_10 = unchecked((uint)110),
+            
+            STD_VIDEO_H264_PROFILE_IDC_HIGH_422 = unchecked((uint)122),
+            
             STD_VIDEO_H264_PROFILE_IDC_HIGH_444_PREDICTIVE = unchecked((uint)244),
             
             STD_VIDEO_H264_PROFILE_IDC_INVALID = unchecked((uint)2147483647),
@@ -61,6 +65,10 @@ namespace XenoAtom.Interop
         public const vulkan.StdVideoH264ProfileIdc STD_VIDEO_H264_PROFILE_IDC_MAIN = StdVideoH264ProfileIdc.STD_VIDEO_H264_PROFILE_IDC_MAIN;
         
         public const vulkan.StdVideoH264ProfileIdc STD_VIDEO_H264_PROFILE_IDC_HIGH = StdVideoH264ProfileIdc.STD_VIDEO_H264_PROFILE_IDC_HIGH;
+        
+        public const vulkan.StdVideoH264ProfileIdc STD_VIDEO_H264_PROFILE_IDC_HIGH_10 = StdVideoH264ProfileIdc.STD_VIDEO_H264_PROFILE_IDC_HIGH_10;
+        
+        public const vulkan.StdVideoH264ProfileIdc STD_VIDEO_H264_PROFILE_IDC_HIGH_422 = StdVideoH264ProfileIdc.STD_VIDEO_H264_PROFILE_IDC_HIGH_422;
         
         public const vulkan.StdVideoH264ProfileIdc STD_VIDEO_H264_PROFILE_IDC_HIGH_444_PREDICTIVE = StdVideoH264ProfileIdc.STD_VIDEO_H264_PROFILE_IDC_HIGH_444_PREDICTIVE;
         

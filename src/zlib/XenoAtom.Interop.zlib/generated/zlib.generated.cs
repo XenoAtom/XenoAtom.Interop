@@ -170,15 +170,15 @@ namespace XenoAtom.Interop
             public int done;
         }
         
-        public const string ZLIB_VERSION = "1.3.2";
+        public const string ZLIB_VERSION = "1.4";
         
-        public const int ZLIB_VERNUM = 4896;
+        public const int ZLIB_VERNUM = 5120;
         
         public const int ZLIB_VER_MAJOR = 1;
         
-        public const int ZLIB_VER_MINOR = 3;
+        public const int ZLIB_VER_MINOR = 4;
         
-        public const int ZLIB_VER_REVISION = 2;
+        public const int ZLIB_VER_REVISION = 0;
         
         public const int ZLIB_VER_SUBREVISION = 0;
         

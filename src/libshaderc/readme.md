@@ -32,9 +32,9 @@ The following packages were tested and are compatible with **XenoAtom.Interop.li
 
 > This package is based on the following header version:
 > 
-> - libshaderc C include headers: [`shaderc-dev`](https://pkgs.alpinelinux.org/package/v3.24/community/x86_64/shaderc-dev)
+> - libshaderc C include headers: [`shaderc-dev`](https://pkgs.alpinelinux.org/package/v3.25/community/x86_64/shaderc-dev)
 > - Version: `2026.1-r0`
-> - Distribution: AlpineLinux `v3.24`
+> - Distribution: AlpineLinux `v3.25`
 
 The following API were automatically generated from the C/C++ code:
 

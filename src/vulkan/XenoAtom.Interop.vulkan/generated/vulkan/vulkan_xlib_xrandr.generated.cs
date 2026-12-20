@@ -103,7 +103,7 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device to query the display handle on.</param>
             /// <param name="dpy">A connection to the X11 server from which <paramref name="rrOutput"/> was queried.</param>
             /// <param name="rrOutput">An X11 RandR output ID.</param>
-            /// <param name="pDisplay">The corresponding <see cref="T:VkDisplayKHR"/> handle will be returned here.</param>
+            /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -128,7 +128,7 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device to query the display handle on.</param>
             /// <param name="dpy">A connection to the X11 server from which <paramref name="rrOutput"/> was queried.</param>
             /// <param name="rrOutput">An X11 RandR output ID.</param>
-            /// <param name="pDisplay">The corresponding <see cref="T:VkDisplayKHR"/> handle will be returned here.</param>
+            /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>

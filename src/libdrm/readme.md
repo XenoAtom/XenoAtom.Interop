@@ -25,9 +25,9 @@ Other OS might require a different setup.
 
 > This package is based on the following header version:
 > 
-> - libdrm C include headers: [`libdrm-dev`](https://pkgs.alpinelinux.org/package/v3.24/main/x86_64/libdrm-dev)
+> - libdrm C include headers: [`libdrm-dev`](https://pkgs.alpinelinux.org/package/v3.25/main/x86_64/libdrm-dev)
 > - Version: `2.4.134-r0`
-> - Distribution: AlpineLinux `v3.24`
+> - Distribution: AlpineLinux `v3.25`
 
 The following API were automatically generated from the C/C++ code:
 
