@@ -34,12 +34,17 @@ jobs:
 
       - name: Enable virtual DRM device (vkms / vgem)
         run: |
-          if [ ! -d /dev/dri ]; then
-            sudo apt-get update
-            sudo apt-get install -y "linux-modules-extra-$(uname -r)" || true
-            sudo modprobe vkms || sudo modprobe vgem || true
+          if [ ! -d /dev/dri ] || ! ls /dev/dri/renderD* >/dev/null 2>&1; then
+            sudo modprobe vgem || sudo modprobe vkms || {
+              sudo apt-get update
+              sudo apt-get install -y "linux-modules-extra-$(uname -r)" || true
+              sudo modprobe vgem || sudo modprobe vkms || true
+            }
           fi
           ls -la /dev/dri || echo "No /dev/dri available on this runner"
+          for d in /sys/class/drm/card* /sys/class/drm/renderD*; do
+            [ -e "$d" ] && echo "$d -> $(readlink -f "$d/device/subsystem" 2>/dev/null || echo unknown)"
+          done
 
       - name: Run Alpine 3.25 tests (${{ matrix.arch }})
         run: |

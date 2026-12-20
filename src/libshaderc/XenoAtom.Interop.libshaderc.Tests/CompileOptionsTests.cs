@@ -447,10 +447,10 @@ public class CompileOptionsTests
             shaderc_compile_options_set_optimization_level(options, shaderc_optimization_level_performance);
             shaderc_compile_options_set_max_id_bound(options, 1024u);
         }
-        catch (EntryPointNotFoundException) when (OperatingSystem.IsWindows() && !TestPlatform.IsAlpineTestEnvironment)
+        catch (EntryPointNotFoundException) when (!TestPlatform.IsAlpineTestEnvironment)
         {
-            // Older Windows Silk.NET.Shaderc.Native binaries do not export shaderc_compile_options_set_max_id_bound.
-            Assert.Inconclusive("The bundled Windows shaderc_shared.dll does not export shaderc_compile_options_set_max_id_bound.");
+            // Older bundled Silk.NET.Shaderc.Native binaries (Windows/glibc Linux) do not export shaderc_compile_options_set_max_id_bound.
+            Assert.Inconclusive("The bundled shaderc native library does not export shaderc_compile_options_set_max_id_bound.");
         }
 
         const string source = """

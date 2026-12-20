@@ -13,12 +13,73 @@ using static XenoAtom.Interop.libdrm;
 [TestClass]
 public unsafe class DeviceMetadataTests
 {
+    private static bool IsLibdrmSupportedBus(string devicePath, out string? subsystem)
+    {
+        subsystem = null;
+        string nodeName = Path.GetFileName(devicePath);
+        string subsystemLink = $"/sys/class/drm/{nodeName}/device/subsystem";
+        try
+        {
+            var info = new FileInfo(subsystemLink);
+            string? target = info.LinkTarget;
+            if (!string.IsNullOrEmpty(target))
+            {
+                subsystem = Path.GetFileName(target.TrimEnd('/'));
+                return subsystem is "pci" or "usb" or "platform" or "host1x" or "faux";
+            }
+        }
+        catch
+        {
+            // Fall through when sysfs link is unavailable.
+        }
+
+        return true;
+    }
+
+    private static string[] GetAllDriDevicePaths()
+    {
+        if (!Directory.Exists("/dev/dri"))
+        {
+            return [];
+        }
+
+        var cards = Directory.GetFiles("/dev/dri", "card*");
+        var renders = Directory.GetFiles("/dev/dri", "renderD*");
+        Array.Sort(cards, StringComparer.Ordinal);
+        Array.Sort(renders, StringComparer.Ordinal);
+        return [.. cards, .. renders];
+    }
+
     [TestMethod]
     public void DrmGetDevices2_EnumeratesAtLeastOneDriDevice()
     {
         using var handle = DrmTestHelper.OpenDriDevice(out _);
 
         int count = drmGetDevices2(0, null, 0);
+        if (count == 0)
+        {
+            var allPaths = GetAllDriDevicePaths();
+            var unsupportedSubsystems = new List<string>();
+            bool anySupported = false;
+            foreach (var p in allPaths)
+            {
+                if (IsLibdrmSupportedBus(p, out var sub))
+                {
+                    anySupported = true;
+                }
+                else
+                {
+                    unsupportedSubsystems.Add($"{Path.GetFileName(p)}({sub ?? "unknown"})");
+                }
+            }
+
+            if (!anySupported && unsupportedSubsystems.Count > 0)
+            {
+                Assert.Inconclusive(
+                    $"drmGetDevices2 returned 0 because all /dev/dri nodes are on buses not enumerated by libdrm (e.g. vmbus/hyperv_drm): {string.Join(", ", unsupportedSubsystems)}.");
+            }
+        }
+
         Assert.IsTrue(count >= 1, $"Expected at least 1 DRM device from drmGetDevices2, got {count}.");
 
         var devices = new drmDevice*[count];
@@ -82,12 +143,62 @@ public unsafe class DeviceMetadataTests
     [TestMethod]
     public void DrmGetDevice2_AndDrmDevicesEqual_InspectOpenDevice()
     {
-        using var handle = DrmTestHelper.OpenDriDevice(out _);
-        int fd = DrmTestHelper.GetFd(handle);
+        DrmTestHelper.RequireLibdrm();
+        _ = TestPlatform.RequireDriDevicePath(preferRenderNode: false);
 
+        // Scan accessible /dev/dri nodes so that hosts with an unsupported bus (e.g. Azure hyperv_drm on vmbus)
+        // alongside a supported bus (e.g. vgem/vkms on faux/platform or a PCI GPU) still exercise drmGetDevice2.
+        Microsoft.Win32.SafeHandles.SafeFileHandle? selectedHandle = null;
         drmDevice* dev = null;
-        int rc = drmGetDevice2(fd, 0, &dev);
-        Assert.AreEqual(0, rc, $"drmGetDevice2 failed with {rc}.");
+        int lastRc = 0;
+        var unsupportedNotes = new List<string>();
+
+        foreach (var path in GetAllDriDevicePaths())
+        {
+            Microsoft.Win32.SafeHandles.SafeFileHandle candidate;
+            try
+            {
+                candidate = File.OpenHandle(path, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite);
+            }
+            catch
+            {
+                continue;
+            }
+
+            int candidateFd = DrmTestHelper.GetFd(candidate);
+            drmDevice* candidateDev = null;
+            int rc = drmGetDevice2(candidateFd, 0, &candidateDev);
+            if (rc == 0 && candidateDev != null)
+            {
+                selectedHandle = candidate;
+                dev = candidateDev;
+                break;
+            }
+
+            candidate.Dispose();
+            lastRc = rc;
+            if (rc == -DrmTestHelper.EINVAL && !IsLibdrmSupportedBus(path, out var sub))
+            {
+                unsupportedNotes.Add($"{Path.GetFileName(path)}({sub ?? "unknown"})");
+                continue;
+            }
+
+            Assert.Fail($"drmGetDevice2 on '{path}' failed with unexpected error {rc}.");
+        }
+
+        if (selectedHandle == null || dev == null)
+        {
+            if (unsupportedNotes.Count > 0)
+            {
+                Assert.Inconclusive(
+                    $"drmGetDevice2 returned -EINVAL on all accessible /dev/dri nodes due to unsupported bus subsystem (e.g. vmbus/hyperv_drm): {string.Join(", ", unsupportedNotes)}.");
+            }
+
+            Assert.Fail($"drmGetDevice2 failed with {lastRc} across all accessible /dev/dri nodes.");
+        }
+
+        using var handle = selectedHandle;
+        int fd = DrmTestHelper.GetFd(handle);
         Assert.IsTrue(dev != null);
         try
         {
