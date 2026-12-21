@@ -33,21 +33,21 @@ namespace XenoAtom.Interop
             
             public byte chroma_log2_weight_denom;
             
-            public fixed byte luma_weight_l0[32];
+            public fixed sbyte luma_weight_l0[32];
             
-            public fixed byte luma_offset_l0[32];
+            public fixed sbyte luma_offset_l0[32];
             
-            public FixedArray32<FixedArray2<byte>> chroma_weight_l0;
+            public FixedArray32<FixedArray2<sbyte>> chroma_weight_l0;
             
-            public FixedArray32<FixedArray2<byte>> chroma_offset_l0;
+            public FixedArray32<FixedArray2<sbyte>> chroma_offset_l0;
             
-            public fixed byte luma_weight_l1[32];
+            public fixed sbyte luma_weight_l1[32];
             
-            public fixed byte luma_offset_l1[32];
+            public fixed sbyte luma_offset_l1[32];
             
-            public FixedArray32<FixedArray2<byte>> chroma_weight_l1;
+            public FixedArray32<FixedArray2<sbyte>> chroma_weight_l1;
             
-            public FixedArray32<FixedArray2<byte>> chroma_offset_l1;
+            public FixedArray32<FixedArray2<sbyte>> chroma_offset_l1;
         }
         
         public partial struct StdVideoEncodeH264SliceHeaderFlags
@@ -335,11 +335,11 @@ namespace XenoAtom.Interop
             
             public vulkan.StdVideoH264SliceType slice_type;
             
-            public byte slice_alpha_c0_offset_div2;
+            public sbyte slice_alpha_c0_offset_div2;
             
-            public byte slice_beta_offset_div2;
+            public sbyte slice_beta_offset_div2;
             
-            public byte slice_qp_delta;
+            public sbyte slice_qp_delta;
             
             public byte reserved1;
             

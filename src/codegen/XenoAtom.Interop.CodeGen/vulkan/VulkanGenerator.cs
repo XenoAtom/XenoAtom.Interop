@@ -117,7 +117,14 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
             {
                 vulkanInclude
             },
+            // CppAst resolves a typedef of a system header to its underlying type: (u)int64_t would be an (unsigned) long mapped to
+            // nint/nuint like size_t, and int8_t a char mapped to byte. Declaring them again here, after <stdint.h>, keeps their names,
+            // which are mapped to long/ulong/sbyte.
             PreHeaderText = @"
+#include <stdint.h>
+typedef signed char int8_t;
+typedef signed long int64_t;
+typedef unsigned long uint64_t;
 #define LUID unsigned long long
 ",
 
@@ -174,7 +181,7 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
                 _structFunctionPointers.Add(csStruct.Name["PFN_".Length..], csStruct);
             }
         }
-        
+
         foreach (var csFunction in csCompilation.AllFunctions.Distinct())
         {
             ProcessVulkanFunction(csFunction);
@@ -267,7 +274,16 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
         {
             csStruct.IsRecord = true;
         }
-        
+
+        // The element type of a fixed buffer is converted from the canonical type (char => byte), which loses the sign of int8_t
+        foreach (var csField in csStruct.Members.OfType<CSharpField>())
+        {
+            if (csField is { FieldType: CSharpFixedArrayType fixedArrayType, CppElement: CppField { Type: CppArrayType { ElementType: CppTypedef { Name: "int8_t" } } } })
+            {
+                csField.FieldType = new CSharpFixedArrayType(CSharpPrimitiveType.SByte(), fixedArrayType.Size);
+            }
+        }
+
         if (!_mapStructToFieldsWithDefaultValue.TryGetValue(cppName, out var fieldsWithDefaultValue))
         {
             return;

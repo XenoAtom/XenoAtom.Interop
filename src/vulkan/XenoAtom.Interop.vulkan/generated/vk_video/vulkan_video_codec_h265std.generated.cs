@@ -1768,17 +1768,17 @@ namespace XenoAtom.Interop
             
             public byte num_ref_idx_l1_default_active_minus1;
             
-            public byte init_qp_minus26;
+            public sbyte init_qp_minus26;
             
             public byte diff_cu_qp_delta_depth;
             
-            public byte pps_cb_qp_offset;
+            public sbyte pps_cb_qp_offset;
             
-            public byte pps_cr_qp_offset;
+            public sbyte pps_cr_qp_offset;
             
-            public byte pps_beta_offset_div2;
+            public sbyte pps_beta_offset_div2;
             
-            public byte pps_tc_offset_div2;
+            public sbyte pps_tc_offset_div2;
             
             public byte log2_parallel_merge_level_minus2;
             
@@ -1788,19 +1788,19 @@ namespace XenoAtom.Interop
             
             public byte chroma_qp_offset_list_len_minus1;
             
-            public fixed byte cb_qp_offset_list[6];
+            public fixed sbyte cb_qp_offset_list[6];
             
-            public fixed byte cr_qp_offset_list[6];
+            public fixed sbyte cr_qp_offset_list[6];
             
             public byte log2_sao_offset_scale_luma;
             
             public byte log2_sao_offset_scale_chroma;
             
-            public byte pps_act_y_qp_offset_plus5;
+            public sbyte pps_act_y_qp_offset_plus5;
             
-            public byte pps_act_cb_qp_offset_plus5;
+            public sbyte pps_act_cb_qp_offset_plus5;
             
-            public byte pps_act_cr_qp_offset_plus3;
+            public sbyte pps_act_cr_qp_offset_plus3;
             
             public byte pps_num_palette_predictor_initializers;
             

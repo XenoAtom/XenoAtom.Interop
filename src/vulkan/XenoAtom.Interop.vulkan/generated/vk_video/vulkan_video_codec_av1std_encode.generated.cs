@@ -501,7 +501,7 @@ namespace XenoAtom.Interop
             
             public fixed byte ref_order_hint[8];
             
-            public fixed byte ref_frame_idx[7];
+            public fixed sbyte ref_frame_idx[7];
             
             public fixed byte reserved1[3];
             

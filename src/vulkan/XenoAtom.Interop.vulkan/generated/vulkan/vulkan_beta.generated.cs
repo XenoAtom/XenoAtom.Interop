@@ -322,7 +322,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The byte stride between successive payloads in <see cref="M:payloads"/>
             /// </summary>
-            public nuint payloadStride;
+            public ulong payloadStride;
         }
         
         /// <summary>
@@ -346,7 +346,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The byte stride between successive <see cref="T:VkDispatchGraphInfoAMDX"/> structures in <see cref="M:infos"/>
             /// </summary>
-            public nuint stride;
+            public ulong stride;
         }
         
         /// <summary>

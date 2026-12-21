@@ -82,7 +82,7 @@ public unsafe class VulkanBufferAndImageTests
             // 3. Inline update [3072..3136) with 64-byte payload
             fixed (byte* pUpdate = updatePayload)
             {
-                vkCmdUpdateBuffer(cmd, dstBuffer.Handle, 3072, (nuint)updatePayload.Length, pUpdate);
+                vkCmdUpdateBuffer(cmd, dstBuffer.Handle, 3072, (ulong)updatePayload.Length, pUpdate);
             }
 
             // 4. Copy [3136..4096) from src -> dst
@@ -168,8 +168,8 @@ public unsafe class VulkanBufferAndImageTests
     {
         using var ctx = VulkanDeviceContext.Create(VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT);
 
-        nuint atomSize = Math.Max((nuint)1, (nuint)ctx.Properties.limits.nonCoherentAtomSize);
-        nuint payloadSize = VulkanTestHelper.AlignUp(512, atomSize);
+        ulong atomSize = Math.Max(1UL, ctx.Properties.limits.nonCoherentAtomSize);
+        ulong payloadSize = VulkanTestHelper.AlignUp(512, atomSize);
 
         // Prefer a genuine non-coherent HOST_VISIBLE memory type if the device exposes one.
         bool hasNonCoherent = VulkanTestHelper.TryFindMemoryTypeIndex(
@@ -261,8 +261,8 @@ public unsafe class VulkanBufferAndImageTests
             }
         }
 
-        using var stagingSrc = ctx.CreateBuffer((nuint)byteSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT);
-        using var stagingDst = ctx.CreateBuffer((nuint)byteSize, VK_BUFFER_USAGE_TRANSFER_DST_BIT);
+        using var stagingSrc = ctx.CreateBuffer((ulong)byteSize, VK_BUFFER_USAGE_TRANSFER_SRC_BIT);
+        using var stagingDst = ctx.CreateBuffer((ulong)byteSize, VK_BUFFER_USAGE_TRANSFER_DST_BIT);
         stagingSrc.WriteData<byte>(expectedPixels);
         stagingDst.WriteData<byte>(new byte[byteSize]);
 
@@ -291,7 +291,7 @@ public unsafe class VulkanBufferAndImageTests
             cmd = ctx.AllocateCommandBuffer();
 
             vkGetImageMemoryRequirements(ctx.Device, image, out var memReq);
-            Assert.IsTrue((nuint)memReq.size >= (nuint)byteSize);
+            Assert.IsTrue(memReq.size >= (ulong)byteSize);
 
             if (!VulkanTestHelper.TryFindMemoryTypeIndex(
                     ctx.MemoryProperties,

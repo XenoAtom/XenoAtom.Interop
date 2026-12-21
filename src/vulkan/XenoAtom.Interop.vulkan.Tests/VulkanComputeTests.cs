@@ -75,7 +75,7 @@ public unsafe class VulkanComputeTests
         using var ctx = VulkanDeviceContext.Create(VK_QUEUE_COMPUTE_BIT);
 
         const uint elementCount = 256; // 16 workgroups * 16 threads/workgroup
-        const nuint bufferBytes = elementCount * sizeof(uint);
+        const ulong bufferBytes = elementCount * sizeof(uint);
 
         using var srcBuffer = ctx.CreateBuffer(bufferBytes, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
         using var dstBuffer = ctx.CreateBuffer(bufferBytes, VK_BUFFER_USAGE_STORAGE_BUFFER_BIT);
@@ -432,7 +432,7 @@ public unsafe class VulkanComputeTests
                 queryPool,
                 0,
                 2,
-                (nuint)(2 * sizeof(ulong)),
+                2 * sizeof(ulong),
                 timestamps,
                 sizeof(ulong),
                 VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT);

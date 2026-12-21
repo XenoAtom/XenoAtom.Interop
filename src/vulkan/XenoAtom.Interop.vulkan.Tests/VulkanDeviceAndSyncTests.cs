@@ -185,7 +185,7 @@ public unsafe class VulkanDeviceAndSyncTests
         {
             // Initial counter value must be 10
             vkGetSemaphoreCounterValue(ctx.Device, timelineSem, out var counter).VkCheck("vkGetSemaphoreCounterValue");
-            Assert.AreEqual((nuint)10, counter);
+            Assert.AreEqual(10UL, counter);
 
             // Host signal from 10 -> 25
             var signalInfo = new VkSemaphoreSignalInfo
@@ -196,10 +196,10 @@ public unsafe class VulkanDeviceAndSyncTests
             vkSignalSemaphore(ctx.Device, signalInfo).VkCheck("vkSignalSemaphore");
 
             vkGetSemaphoreCounterValue(ctx.Device, timelineSem, out counter).VkCheck();
-            Assert.AreEqual((nuint)25, counter);
+            Assert.AreEqual(25UL, counter);
 
             // Host wait for already-reached value 25 succeeds immediately
-            nuint waitVal25 = 25;
+            ulong waitVal25 = 25;
             var waitInfo25 = new VkSemaphoreWaitInfo
             {
                 semaphoreCount = 1,
@@ -209,7 +209,7 @@ public unsafe class VulkanDeviceAndSyncTests
             Assert.AreEqual(VK_SUCCESS, vkWaitSemaphores(ctx.Device, waitInfo25, 0));
 
             // Host wait for future value 30 times out immediately with timeout=0
-            nuint waitVal30 = 30;
+            ulong waitVal30 = 30;
             var waitInfo30 = new VkSemaphoreWaitInfo
             {
                 semaphoreCount = 1,
@@ -219,8 +219,8 @@ public unsafe class VulkanDeviceAndSyncTests
             Assert.AreEqual(VK_TIMEOUT, vkWaitSemaphores(ctx.Device, waitInfo30, 0));
 
             // Queue submit waiting on 25 and signaling 42
-            nuint queueWaitVal = 25;
-            nuint queueSignalVal = 42;
+            ulong queueWaitVal = 25;
+            ulong queueSignalVal = 42;
             var timelineSubmitInfo = new VkTimelineSemaphoreSubmitInfo
             {
                 waitSemaphoreValueCount = 1,
@@ -242,7 +242,7 @@ public unsafe class VulkanDeviceAndSyncTests
 
             vkQueueSubmit(ctx.Queue, 1, &submitInfo, default).VkCheck("vkQueueSubmit(timeline)");
 
-            nuint waitVal42 = 42;
+            ulong waitVal42 = 42;
             var waitInfo42 = new VkSemaphoreWaitInfo
             {
                 semaphoreCount = 1,
@@ -252,7 +252,7 @@ public unsafe class VulkanDeviceAndSyncTests
             Assert.AreEqual(VK_SUCCESS, vkWaitSemaphores(ctx.Device, waitInfo42, VulkanTestHelper.DefaultWaitTimeoutNs));
 
             vkGetSemaphoreCounterValue(ctx.Device, timelineSem, out counter).VkCheck();
-            Assert.AreEqual((nuint)42, counter);
+            Assert.AreEqual(42UL, counter);
         }
         finally
         {

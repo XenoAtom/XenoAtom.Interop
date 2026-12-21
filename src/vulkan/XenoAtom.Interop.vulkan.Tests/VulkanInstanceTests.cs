@@ -415,7 +415,7 @@ public unsafe class VulkanInstanceTests
             mask = 0xABu,
             instanceShaderBindingTableRecordOffset = 0x654321u,
             flags = VK_GEOMETRY_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT_KHR | VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR,
-            accelerationStructureReference = unchecked((nuint)0x1122334455667788UL),
+            accelerationStructureReference = 0x1122334455667788UL,
         };
 
         Assert.AreEqual(0x123456u, instance.instanceCustomIndex);
@@ -424,7 +424,7 @@ public unsafe class VulkanInstanceTests
         Assert.AreEqual(
             VK_GEOMETRY_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT_KHR | VK_GEOMETRY_INSTANCE_FORCE_OPAQUE_BIT_KHR,
             instance.flags);
-        Assert.AreEqual(unchecked((nuint)0x1122334455667788UL), instance.accelerationStructureReference);
+        Assert.AreEqual(0x1122334455667788UL, instance.accelerationStructureReference);
 
         // Verify exact raw bit packing: transform (48 bytes), word0 (customIndex:24 | mask:8), word1 (sbtOffset:24 | flags:8)
         Assert.AreEqual(64, sizeof(VkAccelerationStructureInstanceKHR));
@@ -481,7 +481,7 @@ public unsafe class VulkanInstanceTests
         {
             PFN_vkGetCalibratedTimestampsKHR pfn = default;
             VkCalibratedTimestampInfoKHR[] infos = [new VkCalibratedTimestampInfoKHR(), new VkCalibratedTimestampInfoKHR()];
-            nuint[] shortTimestamps = new nuint[1];
+            ulong[] shortTimestamps = new ulong[1];
             pfn.Invoke(default, infos, shortTimestamps, out _);
         });
     }

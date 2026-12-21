@@ -323,11 +323,11 @@ namespace XenoAtom.Interop
             
             public byte update_ref_delta;
             
-            public fixed byte loop_filter_ref_deltas[4];
+            public fixed sbyte loop_filter_ref_deltas[4];
             
             public byte update_mode_delta;
             
-            public fixed byte loop_filter_mode_deltas[2];
+            public fixed sbyte loop_filter_mode_deltas[2];
         }
         
         public partial struct StdVideoVP9SegmentationFlags

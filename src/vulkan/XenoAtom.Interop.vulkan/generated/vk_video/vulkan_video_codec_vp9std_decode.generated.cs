@@ -147,11 +147,11 @@ namespace XenoAtom.Interop
             
             public byte base_q_idx;
             
-            public byte delta_q_y_dc;
+            public sbyte delta_q_y_dc;
             
-            public byte delta_q_uv_dc;
+            public sbyte delta_q_uv_dc;
             
-            public byte delta_q_uv_ac;
+            public sbyte delta_q_uv_ac;
             
             public byte tile_cols_log2;
             

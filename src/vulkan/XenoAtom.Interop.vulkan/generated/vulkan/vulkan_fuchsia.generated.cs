@@ -524,7 +524,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The Sysmem <c>PixelFormatType</c> as defined in `fuchsia.sysmem/image_formats.fidl`
             /// </summary>
-            public nuint sysmemPixelFormat;
+            public ulong sysmemPixelFormat;
             
             /// <summary>
             /// A bitmask of <see cref="T:VkFormatFeatureFlagBits"/> shared by the buffer collection
@@ -598,7 +598,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A <c>PixelFormatType</c> value from the `fuchsia.sysmem/image_formats.fidl` FIDL interface
             /// </summary>
-            public nuint sysmemPixelFormat;
+            public ulong sysmemPixelFormat;
             
             /// <summary>
             /// The element count of <see cref="M:pColorSpaces"/>

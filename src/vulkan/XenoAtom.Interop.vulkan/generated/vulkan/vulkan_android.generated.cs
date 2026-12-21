@@ -94,7 +94,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Returns the Android hardware buffer usage flags.
             /// </summary>
-            public nuint androidHardwareBufferUsage;
+            public ulong androidHardwareBufferUsage;
         }
         
         /// <summary>
@@ -152,7 +152,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatANDROID"/>. It must: not be zero.
             /// </summary>
-            public nuint externalFormat;
+            public ulong externalFormat;
             
             /// <summary>
             /// Describes the capabilities of this external format when used with an image bound to memory imported from <see cref="M:buffer"/>.
@@ -254,7 +254,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// An implementation-defined identifier for the external format
             /// </summary>
-            public nuint externalFormat;
+            public ulong externalFormat;
         }
         
         /// <summary>
@@ -283,7 +283,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatANDROID"/>. It must: not be zero.
             /// </summary>
-            public nuint externalFormat;
+            public ulong externalFormat;
             
             /// <summary>
             /// Describes the capabilities of this external format when used with an image bound to memory imported from <see cref="M:buffer"/>.

@@ -205,7 +205,7 @@ public unsafe class VulkanPhysicalDeviceTests
 
             for (int i = 0; i < (int)memProps.memoryHeapCount; i++)
             {
-                Assert.IsTrue((nuint)memProps.memoryHeaps[i].size > 0, $"Memory heap {i} reported size 0.");
+                Assert.IsTrue(memProps.memoryHeaps[i].size > 0UL, $"Memory heap {i} reported size 0.");
             }
 
             // Queue family properties
@@ -325,7 +325,7 @@ public unsafe class VulkanPhysicalDeviceTests
             Assert.IsTrue(imgFmtProps.maxMipLevels >= 1);
             Assert.IsTrue(imgFmtProps.maxArrayLayers >= 1);
             Assert.IsTrue((imgFmtProps.sampleCounts & VK_SAMPLE_COUNT_1_BIT) != 0);
-            Assert.IsTrue((nuint)imgFmtProps.maxResourceSize > 0);
+            Assert.IsTrue(imgFmtProps.maxResourceSize > 0UL);
         }
         finally
         {

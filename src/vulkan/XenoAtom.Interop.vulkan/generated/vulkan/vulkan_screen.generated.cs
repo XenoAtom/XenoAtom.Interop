@@ -124,12 +124,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatQNX"/>. It must: not be zero.
             /// </summary>
-            public nuint externalFormat;
+            public ulong externalFormat;
             
             /// <summary>
             /// An implementation-defined external usage identifier for the QNX Screen buffer.
             /// </summary>
-            public nuint screenUsage;
+            public ulong screenUsage;
             
             /// <summary>
             /// Describes the capabilities of this external format when used with an image bound to memory imported from <see cref="M:buffer"/>.
@@ -212,7 +212,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// An implementation-defined identifier for the external format
             /// </summary>
-            public nuint externalFormat;
+            public ulong externalFormat;
         }
         
         /// <summary>

@@ -732,11 +732,11 @@ namespace XenoAtom.Interop
             
             public byte update_ref_delta;
             
-            public fixed byte loop_filter_ref_deltas[8];
+            public fixed sbyte loop_filter_ref_deltas[8];
             
             public byte update_mode_delta;
             
-            public fixed byte loop_filter_mode_deltas[2];
+            public fixed sbyte loop_filter_mode_deltas[2];
         }
         
         public partial struct StdVideoAV1QuantizationFlags
@@ -786,15 +786,15 @@ namespace XenoAtom.Interop
             
             public byte base_q_idx;
             
-            public byte DeltaQYDc;
+            public sbyte DeltaQYDc;
             
-            public byte DeltaQUDc;
+            public sbyte DeltaQUDc;
             
-            public byte DeltaQUAc;
+            public sbyte DeltaQUAc;
             
-            public byte DeltaQVDc;
+            public sbyte DeltaQVDc;
             
-            public byte DeltaQVAc;
+            public sbyte DeltaQVAc;
             
             public byte qm_y;
             
@@ -990,11 +990,11 @@ namespace XenoAtom.Interop
             
             public fixed byte point_cr_scaling[10];
             
-            public fixed byte ar_coeffs_y_plus_128[24];
+            public fixed sbyte ar_coeffs_y_plus_128[24];
             
-            public fixed byte ar_coeffs_cb_plus_128[25];
+            public fixed sbyte ar_coeffs_cb_plus_128[25];
             
-            public fixed byte ar_coeffs_cr_plus_128[25];
+            public fixed sbyte ar_coeffs_cr_plus_128[25];
             
             public byte cb_mult;
             

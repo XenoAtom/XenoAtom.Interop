@@ -32109,11 +32109,11 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
-        public readonly partial record struct VkDeviceSize(nuint Value)
+        public readonly partial record struct VkDeviceSize(ulong Value)
         {
-            public static implicit operator nuint (VkDeviceSize from) => from.Value;
+            public static implicit operator ulong (VkDeviceSize from) => from.Value;
             
-            public static implicit operator VkDeviceSize (nuint from) => new (from);
+            public static implicit operator VkDeviceSize (ulong from) => new (from);
         }
         
         /// <summary>
@@ -39260,7 +39260,7 @@ namespace XenoAtom.Interop
             
             public vulkan.VkBool32 filterMinmaxImageComponentMapping;
             
-            public nuint maxTimelineSemaphoreValueDifference;
+            public ulong maxTimelineSemaphoreValueDifference;
             
             public vulkan.VkSampleCountFlags framebufferIntegerColorSampleCounts;
         }
@@ -39384,7 +39384,7 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
-            public nuint maxTimelineSemaphoreValueDifference;
+            public ulong maxTimelineSemaphoreValueDifference;
         }
         
         /// <summary>
@@ -39414,7 +39414,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The initial payload value if <see cref="M:semaphoreType"/> is <see cref="T:VK_SEMAPHORE_TYPE_TIMELINE"/>.
             /// </summary>
-            public nuint initialValue;
+            public ulong initialValue;
         }
         
         /// <summary>
@@ -39444,7 +39444,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of <see cref="M:waitSemaphoreValueCount"/> values for the corresponding semaphores in <see cref="T:VkSubmitInfo.pWaitSemaphores"/> to wait for.
             /// </summary>
-            public nuint* pWaitSemaphoreValues;
+            public ulong* pWaitSemaphoreValues;
             
             /// <summary>
             /// The number of semaphore signal values specified in <see cref="M:pSignalSemaphoreValues"/>.
@@ -39454,7 +39454,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array <see cref="M:signalSemaphoreValueCount"/> values for the corresponding semaphores in <see cref="T:VkSubmitInfo.pSignalSemaphores"/> to set when signaled.
             /// </summary>
-            public nuint* pSignalSemaphoreValues;
+            public ulong* pSignalSemaphoreValues;
         }
         
         /// <summary>
@@ -39494,7 +39494,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of <see cref="M:semaphoreCount"/> timeline semaphore values.
             /// </summary>
-            public nuint* pValues;
+            public ulong* pValues;
         }
         
         /// <summary>
@@ -39524,7 +39524,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The value to signal.
             /// </summary>
-            public nuint value;
+            public ulong value;
         }
         
         /// <summary>
@@ -39600,7 +39600,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The opaque capture address requested for the buffer.
             /// </summary>
-            public nuint opaqueCaptureAddress;
+            public ulong opaqueCaptureAddress;
         }
         
         /// <summary>
@@ -39625,7 +39625,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The opaque capture address requested for the memory allocation.
             /// </summary>
-            public nuint opaqueCaptureAddress;
+            public ulong opaqueCaptureAddress;
         }
         
         /// <summary>
@@ -41091,11 +41091,11 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkFlags64(nuint Value)
+        public readonly partial record struct VkFlags64(ulong Value)
         {
-            public static implicit operator nuint (VkFlags64 from) => from.Value;
+            public static implicit operator ulong (VkFlags64 from) => from.Value;
             
-            public static implicit operator VkFlags64 (nuint from) => new (from);
+            public static implicit operator VkFlags64 (ulong from) => new (from);
         }
         
         /// <remarks>
@@ -41337,7 +41337,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Either the value used to signal <see cref="M:semaphore"/> or the value waited on by <see cref="M:semaphore"/>, if <see cref="M:semaphore"/> is a timeline semaphore. Otherwise it is ignored.
             /// </summary>
-            public nuint value;
+            public ulong value;
             
             /// <summary>
             /// A tlink:VkPipelineStageFlags2 mask of pipeline stages which limit the first synchronization scope of a semaphore signal operation, or second synchronization scope of a semaphore wait operation as described in the semaphore wait operation and semaphore signal operation sections of the synchronization chapter.
@@ -41936,7 +41936,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The duration spent creating a pipeline or pipeline stage in nanoseconds.
             /// </summary>
-            public nuint duration;
+            public ulong duration;
         }
         
         /// <summary>
@@ -45030,7 +45030,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Specifies how long the function waits, in nanoseconds, if no image is available.
             /// </summary>
-            public nuint timeout;
+            public ulong timeout;
             
             /// <summary>
             /// Dlink:VK_NULL_HANDLE or a semaphore that defines a semaphore signal operation.
@@ -48249,7 +48249,7 @@ namespace XenoAtom.Interop
             /// A 64-bit signed integer value.
             /// </summary>
             [FieldOffset(0)]
-            public nint int64;
+            public long int64;
             
             /// <summary>
             /// A 32-bit unsigned integer value.
@@ -48261,7 +48261,7 @@ namespace XenoAtom.Interop
             /// A 64-bit unsigned integer value.
             /// </summary>
             [FieldOffset(0)]
-            public nuint uint64;
+            public ulong uint64;
             
             /// <summary>
             /// A 32-bit floating-point value.
@@ -48302,7 +48302,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Indicates how long the function waits, in nanoseconds, if the profiling lock is not available.
             /// </summary>
-            public nuint timeout;
+            public ulong timeout;
         }
         
         /// <summary>
@@ -49025,7 +49025,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The size of <see cref="M:pMessageData"/> in bytes. If <see cref="M:pMessageData"/> is `NULL`, this value is populated by the implementation.
             /// </summary>
-            public nuint messageDataSize;
+            public ulong messageDataSize;
             
             /// <summary>
             /// `NULL` or a pointer to <see cref="M:messageDataSize"/> bytes of data, which will be populated with data for messages reported via <c>OpAbortKHR</c>. If `pMessageData` is `NULL` then <see cref="M:messageDataSize"/> will be populated with the required size.
@@ -49045,7 +49045,7 @@ namespace XenoAtom.Interop
             
             public void* pNext;
             
-            public nuint maxShaderAbortMessageSize;
+            public ulong maxShaderAbortMessageSize;
         }
         
         /// <summary>
@@ -49245,13 +49245,13 @@ namespace XenoAtom.Interop
             /// The signed 64-bit integer value if the <see cref="T:VkPipelineExecutableStatisticFormatKHR"/> is <see cref="T:VK_PIPELINE_EXECUTABLE_STATISTIC_FORMAT_INT64_KHR"/>.
             /// </summary>
             [FieldOffset(0)]
-            public nint i64;
+            public long i64;
             
             /// <summary>
             /// The unsigned 64-bit integer value if the <see cref="T:VkPipelineExecutableStatisticFormatKHR"/> is <see cref="T:VK_PIPELINE_EXECUTABLE_STATISTIC_FORMAT_UINT64_KHR"/>.
             /// </summary>
             [FieldOffset(0)]
-            public nuint u64;
+            public ulong u64;
             
             /// <summary>
             /// The 64-bit floating-point value if the <see cref="T:VkPipelineExecutableStatisticFormatKHR"/> is <see cref="T:VK_PIPELINE_EXECUTABLE_STATISTIC_FORMAT_FLOAT64_KHR"/>.
@@ -49398,7 +49398,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// `NULL` or a pointer to an array of <c>uint64_t</c> with <see cref="M:swapchainCount"/> entries. If not `NULL`, each non-zero value in <see cref="M:pPresentIds"/> specifies the present id to be associated with the presentation of the swapchain with the same index in the <see cref="M:vkQueuePresentKHR"/> call.
             /// </summary>
-            public nuint* pPresentIds;
+            public ulong* pPresentIds;
         }
         
         /// <summary>
@@ -49522,7 +49522,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Indicates the maximum supported bitrate.
             /// </summary>
-            public nuint maxBitrate;
+            public ulong maxBitrate;
             
             /// <summary>
             /// Indicates the number of discrete video encode quality levels supported. Implementations must: support at least one quality level.
@@ -49619,12 +49619,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The average bitrate to be targeted by the implementation's rate control algorithm.
             /// </summary>
-            public nuint averageBitrate;
+            public ulong averageBitrate;
             
             /// <summary>
             /// The peak bitrate to be targeted by the implementation's rate control algorithm.
             /// </summary>
-            public nuint maxBitrate;
+            public ulong maxBitrate;
             
             /// <summary>
             /// The numerator of the frame rate assumed by the implementation's rate control algorithm.
@@ -49854,11 +49854,11 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
-        public readonly partial record struct VkDeviceAddress(nuint Value)
+        public readonly partial record struct VkDeviceAddress(ulong Value)
         {
-            public static implicit operator nuint (VkDeviceAddress from) => from.Value;
+            public static implicit operator ulong (VkDeviceAddress from) => from.Value;
             
-            public static implicit operator VkDeviceAddress (nuint from) => new (from);
+            public static implicit operator VkDeviceAddress (ulong from) => new (from);
         }
         
         /// <summary>
@@ -50753,7 +50753,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// `NULL` or a pointer to an array of uint64_t with <see cref="M:swapchainCount"/> entries. If not `NULL`, each non-zero value in <see cref="M:pPresentIds"/> specifies the present id to be associated with the presentation of the swapchain with the same index in the <see cref="M:vkQueuePresentKHR"/> call.
             /// </summary>
-            public nuint* pPresentIds;
+            public ulong* pPresentIds;
         }
         
         /// <summary>
@@ -50843,12 +50843,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The presentation presentId to wait for.
             /// </summary>
-            public nuint presentId;
+            public ulong presentId;
             
             /// <summary>
             /// The timeout period in units of nanoseconds. <see cref="M:timeout"/> is adjusted to the closest value allowed by the implementation-dependent timeout accuracy, which may: be substantially longer than one nanosecond, and may: be longer than the requested period.
             /// </summary>
-            public nuint timeout;
+            public ulong timeout;
         }
         
         /// <summary>
@@ -53587,12 +53587,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The vendor-specific fault code for this fault.
             /// </summary>
-            public nuint vendorFaultCode;
+            public ulong vendorFaultCode;
             
             /// <summary>
             /// The vendor-specific fault data associated with this fault.
             /// </summary>
-            public nuint vendorFaultData;
+            public ulong vendorFaultData;
         }
         
         /// <summary>
@@ -53618,7 +53618,7 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkDeviceFaultFlagsKHR flags;
             
-            public nuint groupId;
+            public ulong groupId;
             
             /// <summary>
             /// An array of <see cref="T:VK_MAX_DESCRIPTION_SIZE"/> <c>char</c> containing a null-terminated UTF-8 string which is a human readable description of the fault.
@@ -54282,7 +54282,7 @@ namespace XenoAtom.Interop
             
             public uint maxOpacityLossy4StateSubdivisionLevel;
             
-            public nuint maxMicromapTriangles;
+            public ulong maxMicromapTriangles;
         }
         
         /// <summary>
@@ -54796,9 +54796,9 @@ namespace XenoAtom.Interop
         /// </remarks>
         public readonly partial struct PFN_vkDebugReportCallbackEXT : IEquatable<PFN_vkDebugReportCallbackEXT>
         {
-            public PFN_vkDebugReportCallbackEXT(delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void*, vulkan.VkBool32> value) => this.Value = value;
+            public PFN_vkDebugReportCallbackEXT(delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void*, vulkan.VkBool32> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void*, vulkan.VkBool32> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void*, vulkan.VkBool32> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkDebugReportCallbackEXT other && Equals(other);
             
@@ -54812,9 +54812,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkDebugReportCallbackEXT left, PFN_vkDebugReportCallbackEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void*, vulkan.VkBool32> (PFN_vkDebugReportCallbackEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void*, vulkan.VkBool32> (PFN_vkDebugReportCallbackEXT from) => from.Value;
             
-            public static implicit operator PFN_vkDebugReportCallbackEXT (delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void*, vulkan.VkBool32> from) => new (from);
+            public static implicit operator PFN_vkDebugReportCallbackEXT (delegate*unmanaged[Stdcall]<vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void*, vulkan.VkBool32> from) => new (from);
         }
         
         /// <summary>
@@ -54864,7 +54864,7 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkDebugReportObjectTypeEXT objectType;
             
-            public nuint @object;
+            public ulong @object;
             
             /// <summary>
             /// A null-terminated UTF-8 string specifying the name to apply to <see cref="M:object"/>.
@@ -54895,12 +54895,12 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkDebugReportObjectTypeEXT objectType;
             
-            public nuint @object;
+            public ulong @object;
             
             /// <summary>
             /// A numerical identifier of the tag.
             /// </summary>
-            public nuint tagName;
+            public ulong tagName;
             
             /// <summary>
             /// The number of bytes of data to attach to the object.
@@ -55875,7 +55875,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The number of nanoseconds from the start of one refresh cycle to the next.
             /// </summary>
-            public nuint refreshDuration;
+            public ulong refreshDuration;
         }
         
         /// <summary>
@@ -55894,22 +55894,22 @@ namespace XenoAtom.Interop
             /// <summary>
             /// An application-provided value that was given to a previous <see cref="M:vkQueuePresentKHR"/> command via <see cref="T:VkPresentTimeGOOGLE.desiredPresentTime"/>. If non-zero, it was used by the application to indicate that an image not be presented any sooner than <see cref="M:desiredPresentTime"/>.
             /// </summary>
-            public nuint desiredPresentTime;
+            public ulong desiredPresentTime;
             
             /// <summary>
             /// The time when the image of the <see cref="M:swapchain"/> was actually displayed.
             /// </summary>
-            public nuint actualPresentTime;
+            public ulong actualPresentTime;
             
             /// <summary>
             /// The time when the image of the <see cref="M:swapchain"/> could have been displayed. This may: differ from <see cref="M:actualPresentTime"/> if the application requested that the image be presented no sooner than <see cref="T:VkPresentTimeGOOGLE.desiredPresentTime"/>.
             /// </summary>
-            public nuint earliestPresentTime;
+            public ulong earliestPresentTime;
             
             /// <summary>
             /// An indication of how early the <see cref="M:vkQueuePresentKHR"/> command was processed compared to how soon it needed to be processed, and still be presented at <see cref="M:earliestPresentTime"/>.
             /// </summary>
-            public nuint presentMargin;
+            public ulong presentMargin;
         }
         
         /// <summary>
@@ -55928,7 +55928,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Specifies that the image given should: not be displayed to the user any earlier than this time. <see cref="M:desiredPresentTime"/> is a time in nanoseconds, relative to a monotonically-increasing clock (e.g. `CLOCK_MONOTONIC` (see clock_gettime(2)) on Android and Linux). A value of zero specifies that the presentation engine may: display the image at any time. This is useful when the application desires to provide <see cref="M:presentID"/>, but does not need a specific <see cref="M:desiredPresentTime"/>.
             /// </summary>
-            public nuint desiredPresentTime;
+            public ulong desiredPresentTime;
         }
         
         /// <summary>
@@ -56453,7 +56453,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The object to be named.
             /// </summary>
-            public nuint objectHandle;
+            public ulong objectHandle;
             
             /// <summary>
             /// Either `NULL` or a null-terminated UTF-8 string specifying the name to apply to <see cref="M:objectHandle"/>.
@@ -56646,12 +56646,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The object to be tagged.
             /// </summary>
-            public nuint objectHandle;
+            public ulong objectHandle;
             
             /// <summary>
             /// A numerical identifier of the tag.
             /// </summary>
-            public nuint tagName;
+            public ulong tagName;
             
             /// <summary>
             /// The number of bytes of data to attach to the object.
@@ -58600,7 +58600,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A _Linux DRM format modifier_.
             /// </summary>
-            public nuint drmFormatModifier;
+            public ulong drmFormatModifier;
             
             /// <summary>
             /// The number of _memory planes_ in any image created with <see cref="M:format"/> and <see cref="M:drmFormatModifier"/>. An image's _memory planecount_ is distinct from its _format planecount_, as explained below.
@@ -58663,7 +58663,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The image's _Linux DRM format modifier_, corresponding to <see cref="T:VkImageDrmFormatModifierExplicitCreateInfoEXT.drmFormatModifier"/> or to <see cref="T:VkImageDrmFormatModifierListCreateInfoEXT.pDrmFormatModifiers"/>.
             /// </summary>
-            public nuint drmFormatModifier;
+            public ulong drmFormatModifier;
             
             /// <summary>
             /// Specifies how the image will be accessed by multiple queue families.
@@ -58707,7 +58707,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of _Linux DRM format modifiers_.
             /// </summary>
-            public nuint* pDrmFormatModifiers;
+            public ulong* pDrmFormatModifiers;
         }
         
         /// <summary>
@@ -58731,7 +58731,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The _Linux DRM format modifier_ with which the image will be created.
             /// </summary>
-            public nuint drmFormatModifier;
+            public ulong drmFormatModifier;
             
             /// <summary>
             /// The number of _memory planes_ in the image (as reported by <see cref="T:VkDrmFormatModifierPropertiesEXT"/>) as well as the length of the <see cref="M:pPlaneLayouts"/> array.
@@ -58765,7 +58765,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Returns the image's Linux DRM format modifier.
             /// </summary>
-            public nuint drmFormatModifier;
+            public ulong drmFormatModifier;
         }
         
         /// <summary>
@@ -58779,7 +58779,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A _Linux DRM format modifier_.
             /// </summary>
-            public nuint drmFormatModifier;
+            public ulong drmFormatModifier;
             
             /// <summary>
             /// The number of _memory planes_ in any image created with <see cref="M:format"/> and <see cref="M:drmFormatModifier"/>. An image's _memory planecount_ is distinct from its _format planecount_, as explained below.
@@ -59636,17 +59636,17 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The maximum number of geometries in the bottom level acceleration structure.
             /// </summary>
-            public nuint maxGeometryCount;
+            public ulong maxGeometryCount;
             
             /// <summary>
             /// The maximum number of instances in the top level acceleration structure.
             /// </summary>
-            public nuint maxInstanceCount;
+            public ulong maxInstanceCount;
             
             /// <summary>
             /// The maximum number of triangles in all geometries in the bottom level acceleration structure.
             /// </summary>
-            public nuint maxTriangleCount;
+            public ulong maxTriangleCount;
             
             /// <summary>
             /// The maximum number of acceleration structure descriptors that are allowed in a descriptor set.
@@ -59775,7 +59775,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// : ** a device address containing the value obtained from for a bottom level acceleration structure (used by device operations which reference acceleration structures) ** a device address containing a bottom level cluster acceleration structure built using <see cref="M:vkCmdBuildClusterAccelerationStructureIndirectNV"/> ** a <see cref="T:VkAccelerationStructureKHR"/> object (used by host operations which reference acceleration structures).
             /// </summary>
-            public nuint accelerationStructureReference;
+            public ulong accelerationStructureReference;
         }
         
         /// <summary>
@@ -60500,7 +60500,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The id for the opaque time domain being calibrated.
             /// </summary>
-            public nuint timeDomainId;
+            public ulong timeDomainId;
         }
         
         /// <summary>
@@ -60524,12 +60524,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Zero or an indication of the duration of a refresh cycle.
             /// </summary>
-            public nuint refreshDuration;
+            public ulong refreshDuration;
             
             /// <summary>
             /// Zero or a duration in nanoseconds indicating the interval between refresh cycle durations.
             /// </summary>
-            public nuint refreshInterval;
+            public ulong refreshInterval;
         }
         
         /// <summary>
@@ -60563,7 +60563,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of unique identifiers for each time domain.
             /// </summary>
-            public nuint* pTimeDomainIds;
+            public ulong* pTimeDomainIds;
         }
         
         /// <summary>
@@ -60611,7 +60611,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A time in nanoseconds associated with the <see cref="M:stage"/>.
             /// </summary>
-            public nuint time;
+            public ulong time;
         }
         
         /// <summary>
@@ -60635,12 +60635,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Zero or a value that was given to a previous <see cref="M:vkQueuePresentKHR"/> command via <see cref="T:VkPresentId2KHR.pPresentIds"/>.
             /// </summary>
-            public nuint presentId;
+            public ulong presentId;
             
             /// <summary>
             /// The application-provided target absolute time or duration of the associated presentation request in <see cref="T:VkPresentTimingInfoEXT.targetTime"/>.
             /// </summary>
-            public nuint targetTime;
+            public ulong targetTime;
             
             /// <summary>
             /// A count of items contained in <see cref="M:pPresentStages"/>.
@@ -60660,7 +60660,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The id associated with <see cref="M:timeDomain"/>.
             /// </summary>
-            public nuint timeDomainId;
+            public ulong timeDomainId;
             
             /// <summary>
             /// <see cref="T:VK_TRUE"/> if the presentation engine has reported all the requested results in <see cref="M:pPresentStages"/>.
@@ -60689,12 +60689,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A 64-bit unsigned integer set by the implementation to the current value of the swapchain's internal timing properties counter.
             /// </summary>
-            public nuint timingPropertiesCounter;
+            public ulong timingPropertiesCounter;
             
             /// <summary>
             /// A 64-bit unsigned integer set by the implementation to the current value of the swapchain's internal time domains list counter.
             /// </summary>
-            public nuint timeDomainsCounter;
+            public ulong timeDomainsCounter;
             
             /// <summary>
             /// An integer related to the number of <see cref="T:VkPastPresentationTimingEXT"/> structures available or queried, as described below.
@@ -60733,12 +60733,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Zero or a value specifying the target present time or duration, in nanoseconds, of the presentation request.
             /// </summary>
-            public nuint targetTime;
+            public ulong targetTime;
             
             /// <summary>
             /// The id of the time domain used to specify the absolute target present time and the timing results obtained in a subsequent <see cref="M:vkGetPastPresentationTimingEXT"/> call for the current presentation request.
             /// </summary>
-            public nuint timeDomainId;
+            public ulong timeDomainId;
             
             /// <summary>
             /// Zero or a valid tlink:VkPresentStageFlagsEXT value indicating which present stages the presentation engine will collect timing information for.
@@ -60825,7 +60825,7 @@ namespace XenoAtom.Interop
             /// Represents 64-bit integer data.
             /// </summary>
             [FieldOffset(0)]
-            public nuint value64;
+            public ulong value64;
             
             /// <summary>
             /// Represents floating-point data.
@@ -60934,7 +60934,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The marker value that will be recorded into the opaque query results.
             /// </summary>
-            public nuint marker;
+            public ulong marker;
         }
         
         /// <summary>
@@ -60992,7 +60992,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A potential required parameter for the override.
             /// </summary>
-            public nuint parameter;
+            public ulong parameter;
         }
         
         /// <summary>
@@ -62810,7 +62810,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The unique id for the underlying memory object as described below.
             /// </summary>
-            public nuint memoryObjectId;
+            public ulong memoryObjectId;
             
             /// <summary>
             /// The size of the memory object in bytes. If <see cref="M:type"/> is <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_ALLOCATE_EXT"/>, <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_IMPORT_EXT"/> or <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_ALLOCATION_FAILED_EXT"/>, <see cref="M:size"/> is a valid basetype:VkDeviceSize value. Otherwise, <see cref="M:size"/> is undefined:.
@@ -62825,7 +62825,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The object this device memory report event is attributed to. If <see cref="M:type"/> is <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_ALLOCATE_EXT"/>, <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_FREE_EXT"/>, <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_IMPORT_EXT"/> or <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_UNIMPORT_EXT"/>, <see cref="M:objectHandle"/> is a valid Vulkan handle of the type associated with <see cref="M:objectType"/> as defined in the `VkObjectType` and Vulkan Handle Relationship table. Otherwise, <see cref="M:objectHandle"/> is undefined:.
             /// </summary>
-            public nuint objectHandle;
+            public ulong objectHandle;
             
             /// <summary>
             /// Describes which memory heap this device memory allocation is made from. If <see cref="M:type"/> is <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_ALLOCATE_EXT"/> or <see cref="T:VK_DEVICE_MEMORY_REPORT_EVENT_TYPE_ALLOCATION_FAILED_EXT"/>, <see cref="M:heapIndex"/> corresponds to one of the valid heaps from the <see cref="T:VkPhysicalDeviceMemoryProperties"/> structure. Otherwise, <see cref="M:heapIndex"/> is undefined:.
@@ -64220,7 +64220,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Either: ** a device address containing the value obtained from (used by device operations which reference acceleration structures) or, ** a <see cref="T:VkAccelerationStructureKHR"/> object (used by host operations which reference acceleration structures).
             /// </summary>
-            public nuint accelerationStructureReference;
+            public ulong accelerationStructureReference;
         }
         
         /// <summary>
@@ -64385,7 +64385,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Either: ** a device address containing the value obtained from (used by device operations which reference acceleration structures) or, ** a <see cref="T:VkAccelerationStructureKHR"/> object (used by host operations which reference acceleration structures).
             /// </summary>
-            public nuint accelerationStructureReference;
+            public ulong accelerationStructureReference;
         }
         
         /// <summary>
@@ -65029,22 +65029,22 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The DRM primary node major number, if any.
             /// </summary>
-            public nint primaryMajor;
+            public long primaryMajor;
             
             /// <summary>
             /// The DRM primary node minor number, if any.
             /// </summary>
-            public nint primaryMinor;
+            public long primaryMinor;
             
             /// <summary>
             /// The DRM render node major number, if any.
             /// </summary>
-            public nint renderMajor;
+            public long renderMajor;
             
             /// <summary>
             /// The DRM render node minor number, if any.
             /// </summary>
-            public nint renderMinor;
+            public long renderMinor;
         }
         
         /// <summary>
@@ -65409,7 +65409,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The frame identifier.
             /// </summary>
-            public nuint frameID;
+            public ulong frameID;
             
             /// <summary>
             /// The number of images that store frame results.
@@ -65434,7 +65434,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A numerical identifier for tag data.
             /// </summary>
-            public nuint tagName;
+            public ulong tagName;
             
             /// <summary>
             /// The number of bytes of tag data.
@@ -67120,7 +67120,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Specifies the maximum supported count value identified by either <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/> or the value specified in <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/>
             /// </summary>
-            public nuint maxDecompressionIndirectCount;
+            public ulong maxDecompressionIndirectCount;
         }
         
         /// <summary>
@@ -68071,12 +68071,12 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of integers of size <see cref="M:dimensionCount"/> providing the number of data elements in each dimension.
             /// </summary>
-            public nint* pDimensions;
+            public long* pDimensions;
             
             /// <summary>
             /// Either `NULL` or is an array of size <see cref="M:dimensionCount"/> providing the strides in bytes for the tensor in each dimension.
             /// </summary>
-            public nint* pStrides;
+            public long* pStrides;
             
             /// <summary>
             /// A bitmask of <see cref="T:VkTensorUsageFlagBitsARM"/> specifying the usage of the tensor.
@@ -68310,13 +68310,13 @@ namespace XenoAtom.Interop
             
             public uint maxTensorDimensionCount;
             
-            public nuint maxTensorElements;
+            public ulong maxTensorElements;
             
-            public nuint maxPerDimensionTensorElements;
+            public ulong maxPerDimensionTensorElements;
             
-            public nint maxTensorStride;
+            public long maxTensorStride;
             
-            public nuint maxTensorSize;
+            public ulong maxTensorSize;
             
             public uint maxTensorShaderAccessArrayLength;
             
@@ -68493,17 +68493,17 @@ namespace XenoAtom.Interop
             /// <summary>
             /// `NULL` or an array of size <see cref="M:dimensionCount"/> providing an offset into the source tensor. When <see cref="M:pSrcOffset"/> is `NULL`, the offset into the source tensor is `0` in all dimensions.
             /// </summary>
-            public nuint* pSrcOffset;
+            public ulong* pSrcOffset;
             
             /// <summary>
             /// `NULL` or an array of size <see cref="M:dimensionCount"/> providing an offset into the destination tensor. When <see cref="M:pDstOffset"/> is `NULL`, the offset into the destination tensor is `0` in all dimensions.
             /// </summary>
-            public nuint* pDstOffset;
+            public ulong* pDstOffset;
             
             /// <summary>
             /// `NULL` or an array of size <see cref="M:dimensionCount"/> providing the number of elements to copy in each dimension. When <see cref="M:pExtent"/> is `NULL`, the number of elements to copy is taken as the total number of elements in each dimension of the source tensor.
             /// </summary>
-            public nuint* pExtent;
+            public ulong* pExtent;
         }
         
         /// <summary>
@@ -69210,7 +69210,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Set just before the application processes input data (<see cref="T:VK_ANTI_LAG_STAGE_INPUT_AMD"/>). The same <see cref="M:frameIndex"/> value should: be set before the frame with current input data will be presented by <see cref="M:vkQueuePresentKHR"/> (<see cref="T:VK_ANTI_LAG_STAGE_PRESENT_AMD"/>). This should: be done for each frame.
             /// </summary>
-            public nuint frameIndex;
+            public ulong frameIndex;
         }
         
         /// <summary>
@@ -69464,9 +69464,9 @@ namespace XenoAtom.Interop
             
             public void* pNext;
             
-            public nuint firstDrawTimestamp;
+            public ulong firstDrawTimestamp;
             
-            public nuint swapBufferTimestamp;
+            public ulong swapBufferTimestamp;
         }
         
         /// <summary>
@@ -69897,7 +69897,7 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
-            public nuint shaderCoreMask;
+            public ulong shaderCoreMask;
             
             public uint shaderCoreCount;
             
@@ -70000,7 +70000,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The value that <see cref="M:signalSemaphore"/> is set to for resuming sampling work.
             /// </summary>
-            public nuint value;
+            public ulong value;
         }
         
         /// <summary>
@@ -70024,7 +70024,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// An application provided value that is used to associate the timestamp with a <see cref="M:vkQueuePresentKHR"/> command using ifndef::VK_KHR_present_id2[<see cref="T:VkPresentIdKHR.pPresentIds"/>] for a given present.
             /// </summary>
-            public nuint presentID;
+            public ulong presentID;
             
             /// <summary>
             /// The type of timestamp to be recorded.
@@ -70053,63 +70053,63 @@ namespace XenoAtom.Interop
             /// <summary>
             /// The application provided value that is used to associate the timestamp with a <see cref="M:vkQueuePresentKHR"/> command using ifndef::VK_KHR_present_id2[<see cref="T:VkPresentIdKHR.pPresentIds"/>] for a given present.
             /// </summary>
-            public nuint presentID;
+            public ulong presentID;
             
-            public nuint inputSampleTimeUs;
+            public ulong inputSampleTimeUs;
             
             /// <summary>
             /// The timestamp written when <see cref="M:vkSetLatencyMarkerNV"/> is called with the <see cref="T:VkLatencyMarkerNV"/> enum <see cref="T:VK_LATENCY_MARKER_SIMULATION_START_NV"/>.
             /// </summary>
-            public nuint simStartTimeUs;
+            public ulong simStartTimeUs;
             
             /// <summary>
             /// The timestamp written when <see cref="M:vkSetLatencyMarkerNV"/> is called with the <see cref="T:VkLatencyMarkerNV"/> enum <see cref="T:VK_LATENCY_MARKER_SIMULATION_END_NV"/>
             /// </summary>
-            public nuint simEndTimeUs;
+            public ulong simEndTimeUs;
             
-            public nuint renderSubmitStartTimeUs;
+            public ulong renderSubmitStartTimeUs;
             
-            public nuint renderSubmitEndTimeUs;
+            public ulong renderSubmitEndTimeUs;
             
             /// <summary>
             /// The timestamp written when <see cref="M:vkSetLatencyMarkerNV"/> is called with the <see cref="T:VkLatencyMarkerNV"/> enum <see cref="T:VK_LATENCY_MARKER_PRESENT_START_NV"/>.
             /// </summary>
-            public nuint presentStartTimeUs;
+            public ulong presentStartTimeUs;
             
             /// <summary>
             /// The timestamp written when <see cref="M:vkSetLatencyMarkerNV"/> is called with the <see cref="T:VkLatencyMarkerNV"/> enum <see cref="T:VK_LATENCY_MARKER_PRESENT_END_NV"/>.
             /// </summary>
-            public nuint presentEndTimeUs;
+            public ulong presentEndTimeUs;
             
             /// <summary>
             /// The timestamp written when the first <see cref="M:vkQueueSubmit"/> for the frame is called.
             /// </summary>
-            public nuint driverStartTimeUs;
+            public ulong driverStartTimeUs;
             
             /// <summary>
             /// The timestamp written when the final <see cref="M:vkQueueSubmit"/> hands off from the Vulkan Driver.
             /// </summary>
-            public nuint driverEndTimeUs;
+            public ulong driverEndTimeUs;
             
             /// <summary>
             /// The timestamp written when the final <see cref="M:vkQueueSubmit"/> hands off from the Vulkan Driver.
             /// </summary>
-            public nuint osRenderQueueStartTimeUs;
+            public ulong osRenderQueueStartTimeUs;
             
             /// <summary>
             /// The timestamp written when the first submission reaches the GPU.
             /// </summary>
-            public nuint osRenderQueueEndTimeUs;
+            public ulong osRenderQueueEndTimeUs;
             
             /// <summary>
             /// The timestamp written when the first submission reaches the GPU.
             /// </summary>
-            public nuint gpuRenderStartTimeUs;
+            public ulong gpuRenderStartTimeUs;
             
             /// <summary>
             /// The timestamp written when the final submission finishes on the GPU for the frame.
             /// </summary>
-            public nuint gpuRenderEndTimeUs;
+            public ulong gpuRenderEndTimeUs;
         }
         
         /// <summary>
@@ -70162,7 +70162,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Used to associate the <see cref="M:vkQueueSubmit"/> with the presentId used for a given <see cref="M:vkQueuePresentKHR"/> via ifndef::VK_KHR_present_id2[<see cref="T:VkPresentIdKHR.pPresentIds"/>.]
             /// </summary>
-            public nuint presentID;
+            public ulong presentID;
         }
         
         /// <summary>
@@ -76136,11 +76136,11 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
-            public nuint maxGeometryCount;
+            public ulong maxGeometryCount;
             
-            public nuint maxInstanceCount;
+            public ulong maxInstanceCount;
             
-            public nuint maxPrimitiveCount;
+            public ulong maxPrimitiveCount;
             
             public uint maxPerStageDescriptorAccelerationStructures;
             
@@ -78724,9 +78724,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkWaitForFences : IEquatable<PFN_vkWaitForFences>, IvkDeviceFunctionPointer<vulkan.PFN_vkWaitForFences>
         {
-            public PFN_vkWaitForFences(delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, nuint, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkWaitForFences(delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, ulong, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, nuint, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, ulong, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkWaitForFences other && Equals(other);
             
@@ -78740,9 +78740,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkWaitForFences left, PFN_vkWaitForFences right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, nuint, vulkan.VkResult> (PFN_vkWaitForFences from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, ulong, vulkan.VkResult> (PFN_vkWaitForFences from) => from.Value;
             
-            public static implicit operator PFN_vkWaitForFences (delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, nuint, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkWaitForFences (delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkFence*, vulkan.VkBool32, ulong, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkWaitForFences`.
@@ -78766,7 +78766,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>API Version: 1.0</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, uint fenceCount, vulkan.VkFence* pFences, vulkan.VkBool32 waitAll, nuint timeout)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, uint fenceCount, vulkan.VkFence* pFences, vulkan.VkBool32 waitAll, ulong timeout)
             {
                 return Value(device, fenceCount, pFences, waitAll, timeout);
             }
@@ -84931,9 +84931,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetSemaphoreCounterValue : IEquatable<PFN_vkGetSemaphoreCounterValue>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetSemaphoreCounterValue>
         {
-            public PFN_vkGetSemaphoreCounterValue(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetSemaphoreCounterValue(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetSemaphoreCounterValue other && Equals(other);
             
@@ -84947,9 +84947,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetSemaphoreCounterValue left, PFN_vkGetSemaphoreCounterValue right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> (PFN_vkGetSemaphoreCounterValue from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> (PFN_vkGetSemaphoreCounterValue from) => from.Value;
             
-            public static implicit operator PFN_vkGetSemaphoreCounterValue (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetSemaphoreCounterValue (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetSemaphoreCounterValue`.
@@ -84971,7 +84971,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>API Version: 1.2</para><para>Extension: VK_KHR_timeline_semaphore</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, nuint* pValue)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, ulong* pValue)
             {
                 return Value(device, semaphore, pValue);
             }
@@ -84983,9 +84983,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkWaitSemaphores : IEquatable<PFN_vkWaitSemaphores>, IvkDeviceFunctionPointer<vulkan.PFN_vkWaitSemaphores>
         {
-            public PFN_vkWaitSemaphores(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkWaitSemaphores(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkWaitSemaphores other && Equals(other);
             
@@ -84999,9 +84999,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkWaitSemaphores left, PFN_vkWaitSemaphores right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> (PFN_vkWaitSemaphores from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> (PFN_vkWaitSemaphores from) => from.Value;
             
-            public static implicit operator PFN_vkWaitSemaphores (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkWaitSemaphores (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkWaitSemaphores`.
@@ -85023,7 +85023,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>API Version: 1.2</para><para>Extension: VK_KHR_timeline_semaphore</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphoreWaitInfo* pWaitInfo, nuint timeout)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphoreWaitInfo* pWaitInfo, ulong timeout)
             {
                 return Value(device, pWaitInfo, timeout);
             }
@@ -85131,9 +85131,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetBufferOpaqueCaptureAddress : IEquatable<PFN_vkGetBufferOpaqueCaptureAddress>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetBufferOpaqueCaptureAddress>
         {
-            public PFN_vkGetBufferOpaqueCaptureAddress(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> value) => this.Value = value;
+            public PFN_vkGetBufferOpaqueCaptureAddress(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetBufferOpaqueCaptureAddress other && Equals(other);
             
@@ -85147,9 +85147,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetBufferOpaqueCaptureAddress left, PFN_vkGetBufferOpaqueCaptureAddress right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> (PFN_vkGetBufferOpaqueCaptureAddress from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> (PFN_vkGetBufferOpaqueCaptureAddress from) => from.Value;
             
-            public static implicit operator PFN_vkGetBufferOpaqueCaptureAddress (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> from) => new (from);
+            public static implicit operator PFN_vkGetBufferOpaqueCaptureAddress (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetBufferOpaqueCaptureAddress`.
@@ -85164,7 +85164,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>API Version: 1.2</para><para>Extension: VK_KHR_buffer_device_address</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, vulkan.VkBufferDeviceAddressInfo* pInfo)
+            public ulong Invoke(vulkan.VkDevice device, vulkan.VkBufferDeviceAddressInfo* pInfo)
             {
                 return Value(device, pInfo);
             }
@@ -85176,9 +85176,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetDeviceMemoryOpaqueCaptureAddress : IEquatable<PFN_vkGetDeviceMemoryOpaqueCaptureAddress>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceMemoryOpaqueCaptureAddress>
         {
-            public PFN_vkGetDeviceMemoryOpaqueCaptureAddress(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> value) => this.Value = value;
+            public PFN_vkGetDeviceMemoryOpaqueCaptureAddress(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetDeviceMemoryOpaqueCaptureAddress other && Equals(other);
             
@@ -85192,9 +85192,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetDeviceMemoryOpaqueCaptureAddress left, PFN_vkGetDeviceMemoryOpaqueCaptureAddress right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> (PFN_vkGetDeviceMemoryOpaqueCaptureAddress from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> (PFN_vkGetDeviceMemoryOpaqueCaptureAddress from) => from.Value;
             
-            public static implicit operator PFN_vkGetDeviceMemoryOpaqueCaptureAddress (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> from) => new (from);
+            public static implicit operator PFN_vkGetDeviceMemoryOpaqueCaptureAddress (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetDeviceMemoryOpaqueCaptureAddress`.
@@ -85209,7 +85209,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>API Version: 1.2</para><para>Extension: VK_KHR_buffer_device_address</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo)
+            public ulong Invoke(vulkan.VkDevice device, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo)
             {
                 return Value(device, pInfo);
             }
@@ -85731,9 +85731,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkSetPrivateData : IEquatable<PFN_vkSetPrivateData>, IvkDeviceFunctionPointer<vulkan.PFN_vkSetPrivateData>
         {
-            public PFN_vkSetPrivateData(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkSetPrivateData(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkSetPrivateData other && Equals(other);
             
@@ -85747,9 +85747,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkSetPrivateData left, PFN_vkSetPrivateData right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> (PFN_vkSetPrivateData from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> (PFN_vkSetPrivateData from) => from.Value;
             
-            public static implicit operator PFN_vkSetPrivateData (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkSetPrivateData (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkSetPrivateData`.
@@ -85773,7 +85773,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>API Version: 1.3</para><para>Extension: VK_EXT_private_data</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, nuint data)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, ulong data)
             {
                 return Value(device, objectType, objectHandle, privateDataSlot, data);
             }
@@ -85785,9 +85785,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetPrivateData : IEquatable<PFN_vkGetPrivateData>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetPrivateData>
         {
-            public PFN_vkGetPrivateData(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> value) => this.Value = value;
+            public PFN_vkGetPrivateData(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetPrivateData other && Equals(other);
             
@@ -85801,9 +85801,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetPrivateData left, PFN_vkGetPrivateData right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> (PFN_vkGetPrivateData from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> (PFN_vkGetPrivateData from) => from.Value;
             
-            public static implicit operator PFN_vkGetPrivateData (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> from) => new (from);
+            public static implicit operator PFN_vkGetPrivateData (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetPrivateData`.
@@ -85821,7 +85821,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>API Version: 1.3</para><para>Extension: VK_EXT_private_data</para>
             /// </remarks>
-            public void Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, nuint* pData)
+            public void Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, ulong* pData)
             {
                 Value(device, objectType, objectHandle, privateDataSlot, pData);
             }
@@ -88829,9 +88829,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkAcquireNextImageKHR : IEquatable<PFN_vkAcquireNextImageKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkAcquireNextImageKHR>
         {
-            public PFN_vkAcquireNextImageKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkAcquireNextImageKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkAcquireNextImageKHR other && Equals(other);
             
@@ -88845,9 +88845,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkAcquireNextImageKHR left, PFN_vkAcquireNextImageKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> (PFN_vkAcquireNextImageKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> (PFN_vkAcquireNextImageKHR from) => from.Value;
             
-            public static implicit operator PFN_vkAcquireNextImageKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkAcquireNextImageKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, vulkan.VkSemaphore, vulkan.VkFence, uint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkAcquireNextImageKHR`.
@@ -88872,7 +88872,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_swapchain</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, nuint timeout, vulkan.VkSemaphore semaphore, vulkan.VkFence fence, uint* pImageIndex)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, ulong timeout, vulkan.VkSemaphore semaphore, vulkan.VkFence fence, uint* pImageIndex)
             {
                 return Value(device, swapchain, timeout, semaphore, fence, pImageIndex);
             }
@@ -88899,7 +88899,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_swapchain</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, nuint timeout, vulkan.VkSemaphore semaphore, vulkan.VkFence fence, out uint pImageIndex)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, ulong timeout, vulkan.VkSemaphore semaphore, vulkan.VkFence fence, out uint pImageIndex)
             {
                 fixed (uint* __pImageIndex_local = &pImageIndex)
                 return this.Invoke(device, swapchain, timeout, semaphore, fence, __pImageIndex_local);
@@ -95306,9 +95306,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetSemaphoreCounterValueKHR : IEquatable<PFN_vkGetSemaphoreCounterValueKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetSemaphoreCounterValueKHR>
         {
-            public PFN_vkGetSemaphoreCounterValueKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetSemaphoreCounterValueKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetSemaphoreCounterValueKHR other && Equals(other);
             
@@ -95322,9 +95322,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetSemaphoreCounterValueKHR left, PFN_vkGetSemaphoreCounterValueKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> (PFN_vkGetSemaphoreCounterValueKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> (PFN_vkGetSemaphoreCounterValueKHR from) => from.Value;
             
-            public static implicit operator PFN_vkGetSemaphoreCounterValueKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetSemaphoreCounterValueKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetSemaphoreCounterValueKHR`.
@@ -95334,7 +95334,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_timeline_semaphore</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, nuint* pValue)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, ulong* pValue)
             {
                 return Value(device, semaphore, pValue);
             }
@@ -95346,18 +95346,18 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_timeline_semaphore</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, out nuint pValue)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, out ulong pValue)
             {
-                fixed (nuint* __pValue_local = &pValue)
+                fixed (ulong* __pValue_local = &pValue)
                 return this.Invoke(device, semaphore, __pValue_local);
             }
         }
         
         public readonly partial struct PFN_vkWaitSemaphoresKHR : IEquatable<PFN_vkWaitSemaphoresKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkWaitSemaphoresKHR>
         {
-            public PFN_vkWaitSemaphoresKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkWaitSemaphoresKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkWaitSemaphoresKHR other && Equals(other);
             
@@ -95371,9 +95371,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkWaitSemaphoresKHR left, PFN_vkWaitSemaphoresKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> (PFN_vkWaitSemaphoresKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> (PFN_vkWaitSemaphoresKHR from) => from.Value;
             
-            public static implicit operator PFN_vkWaitSemaphoresKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, nuint, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkWaitSemaphoresKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreWaitInfo*, ulong, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkWaitSemaphoresKHR`.
@@ -95383,7 +95383,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_timeline_semaphore</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphoreWaitInfo* pWaitInfo, nuint timeout)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSemaphoreWaitInfo* pWaitInfo, ulong timeout)
             {
                 return Value(device, pWaitInfo, timeout);
             }
@@ -95395,7 +95395,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_timeline_semaphore</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkSemaphoreWaitInfo pWaitInfo, nuint timeout)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkSemaphoreWaitInfo pWaitInfo, ulong timeout)
             {
                 fixed (vulkan.VkSemaphoreWaitInfo* __pWaitInfo_local = &pWaitInfo)
                 return this.Invoke(device, __pWaitInfo_local, timeout);
@@ -95788,9 +95788,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkWaitForPresentKHR : IEquatable<PFN_vkWaitForPresentKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkWaitForPresentKHR>
         {
-            public PFN_vkWaitForPresentKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, nuint, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkWaitForPresentKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, ulong, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, nuint, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, ulong, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkWaitForPresentKHR other && Equals(other);
             
@@ -95804,9 +95804,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkWaitForPresentKHR left, PFN_vkWaitForPresentKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, nuint, vulkan.VkResult> (PFN_vkWaitForPresentKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, ulong, vulkan.VkResult> (PFN_vkWaitForPresentKHR from) => from.Value;
             
-            public static implicit operator PFN_vkWaitForPresentKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, nuint, nuint, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkWaitForPresentKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, ulong, ulong, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkWaitForPresentKHR`.
@@ -95829,7 +95829,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_present_wait</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, nuint presentId, nuint timeout)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, ulong presentId, ulong timeout)
             {
                 return Value(device, swapchain, presentId, timeout);
             }
@@ -95950,9 +95950,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetBufferOpaqueCaptureAddressKHR : IEquatable<PFN_vkGetBufferOpaqueCaptureAddressKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetBufferOpaqueCaptureAddressKHR>
         {
-            public PFN_vkGetBufferOpaqueCaptureAddressKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> value) => this.Value = value;
+            public PFN_vkGetBufferOpaqueCaptureAddressKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetBufferOpaqueCaptureAddressKHR other && Equals(other);
             
@@ -95966,9 +95966,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetBufferOpaqueCaptureAddressKHR left, PFN_vkGetBufferOpaqueCaptureAddressKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> (PFN_vkGetBufferOpaqueCaptureAddressKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> (PFN_vkGetBufferOpaqueCaptureAddressKHR from) => from.Value;
             
-            public static implicit operator PFN_vkGetBufferOpaqueCaptureAddressKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, nuint> from) => new (from);
+            public static implicit operator PFN_vkGetBufferOpaqueCaptureAddressKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferDeviceAddressInfo*, ulong> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetBufferOpaqueCaptureAddressKHR`.
@@ -95978,7 +95978,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_buffer_device_address</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, vulkan.VkBufferDeviceAddressInfo* pInfo)
+            public ulong Invoke(vulkan.VkDevice device, vulkan.VkBufferDeviceAddressInfo* pInfo)
             {
                 return Value(device, pInfo);
             }
@@ -95990,7 +95990,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_buffer_device_address</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, in vulkan.VkBufferDeviceAddressInfo pInfo)
+            public ulong Invoke(vulkan.VkDevice device, in vulkan.VkBufferDeviceAddressInfo pInfo)
             {
                 fixed (vulkan.VkBufferDeviceAddressInfo* __pInfo_local = &pInfo)
                 return this.Invoke(device, __pInfo_local);
@@ -95999,9 +95999,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR : IEquatable<PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR>
         {
-            public PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> value) => this.Value = value;
+            public PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR other && Equals(other);
             
@@ -96015,9 +96015,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR left, PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> (PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> (PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR from) => from.Value;
             
-            public static implicit operator PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, nuint> from) => new (from);
+            public static implicit operator PFN_vkGetDeviceMemoryOpaqueCaptureAddressKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo*, ulong> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetDeviceMemoryOpaqueCaptureAddressKHR`.
@@ -96027,7 +96027,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_buffer_device_address</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo)
+            public ulong Invoke(vulkan.VkDevice device, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo)
             {
                 return Value(device, pInfo);
             }
@@ -96039,7 +96039,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_KHR_buffer_device_address</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, in vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo pInfo)
+            public ulong Invoke(vulkan.VkDevice device, in vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo pInfo)
             {
                 fixed (vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* __pInfo_local = &pInfo)
                 return this.Invoke(device, __pInfo_local);
@@ -100578,9 +100578,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetCalibratedTimestampsKHR : IEquatable<PFN_vkGetCalibratedTimestampsKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetCalibratedTimestampsKHR>
         {
-            public PFN_vkGetCalibratedTimestampsKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetCalibratedTimestampsKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetCalibratedTimestampsKHR other && Equals(other);
             
@@ -100594,9 +100594,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetCalibratedTimestampsKHR left, PFN_vkGetCalibratedTimestampsKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> (PFN_vkGetCalibratedTimestampsKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> (PFN_vkGetCalibratedTimestampsKHR from) => from.Value;
             
-            public static implicit operator PFN_vkGetCalibratedTimestampsKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetCalibratedTimestampsKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetCalibratedTimestampsKHR`.
@@ -100620,7 +100620,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_calibrated_timestamps</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, uint timestampCount, vulkan.VkCalibratedTimestampInfoKHR* pTimestampInfos, nuint* pTimestamps, nuint* pMaxDeviation)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, uint timestampCount, vulkan.VkCalibratedTimestampInfoKHR* pTimestampInfos, ulong* pTimestamps, ulong* pMaxDeviation)
             {
                 return Value(device, timestampCount, pTimestampInfos, pTimestamps, pMaxDeviation);
             }
@@ -100646,7 +100646,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_calibrated_timestamps</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkCalibratedTimestampInfoKHR> pTimestampInfos, Span<nuint> pTimestamps, out nuint pMaxDeviation)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkCalibratedTimestampInfoKHR> pTimestampInfos, Span<ulong> pTimestamps, out ulong pMaxDeviation)
             {
                 uint __timestampCount_local = checked((uint)pTimestampInfos.Length);
                 if (pTimestamps.Length != (int)__timestampCount_local)
@@ -100654,8 +100654,8 @@ namespace XenoAtom.Interop
                     throw new ArgumentException($"The length of 'pTimestamps' ({pTimestamps.Length}) must match the expected count ({__timestampCount_local}).", nameof(pTimestamps));
                 }
                 fixed (vulkan.VkCalibratedTimestampInfoKHR* __pTimestampInfos_local = pTimestampInfos)
-                fixed (nuint* __pTimestamps_local = pTimestamps)
-                fixed (nuint* __pMaxDeviation_local = &pMaxDeviation)
+                fixed (ulong* __pTimestamps_local = pTimestamps)
+                fixed (ulong* __pMaxDeviation_local = &pMaxDeviation)
                 return this.Invoke(device, __timestampCount_local, __pTimestampInfos_local, __pTimestamps_local, __pMaxDeviation_local);
             }
         }
@@ -101174,9 +101174,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetDeviceFaultReportsKHR : IEquatable<PFN_vkGetDeviceFaultReportsKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceFaultReportsKHR>
         {
-            public PFN_vkGetDeviceFaultReportsKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetDeviceFaultReportsKHR(delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetDeviceFaultReportsKHR other && Equals(other);
             
@@ -101190,9 +101190,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetDeviceFaultReportsKHR left, PFN_vkGetDeviceFaultReportsKHR right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> (PFN_vkGetDeviceFaultReportsKHR from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> (PFN_vkGetDeviceFaultReportsKHR from) => from.Value;
             
-            public static implicit operator PFN_vkGetDeviceFaultReportsKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetDeviceFaultReportsKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint*, vulkan.VkDeviceFaultInfoKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetDeviceFaultReportsKHR`.
@@ -101215,7 +101215,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_device_fault</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, nuint timeout, uint* pFaultCounts, vulkan.VkDeviceFaultInfoKHR* pFaultInfo)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ulong timeout, uint* pFaultCounts, vulkan.VkDeviceFaultInfoKHR* pFaultInfo)
             {
                 return Value(device, timeout, pFaultCounts, pFaultInfo);
             }
@@ -101240,7 +101240,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_device_fault</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, nuint timeout, Span<vulkan.VkDeviceFaultInfoKHR> pFaultInfo)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ulong timeout, Span<vulkan.VkDeviceFaultInfoKHR> pFaultInfo)
             {
                 uint __pFaultCounts_local = checked((uint)pFaultInfo.Length);
                 fixed (vulkan.VkDeviceFaultInfoKHR* __pFaultInfo_local = pFaultInfo)
@@ -101263,7 +101263,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_KHR_device_fault</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, nuint timeout, out uint pFaultCounts, Span<vulkan.VkDeviceFaultInfoKHR> pFaultInfo)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ulong timeout, out uint pFaultCounts, Span<vulkan.VkDeviceFaultInfoKHR> pFaultInfo)
             {
                 pFaultCounts = default;
                 fixed (uint* __pFaultCounts_local = &pFaultCounts)
@@ -101590,9 +101590,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkDebugReportMessageEXT : IEquatable<PFN_vkDebugReportMessageEXT>, IvkInstanceFunctionPointer<vulkan.PFN_vkDebugReportMessageEXT>
         {
-            public PFN_vkDebugReportMessageEXT(delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void> value) => this.Value = value;
+            public PFN_vkDebugReportMessageEXT(delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkDebugReportMessageEXT other && Equals(other);
             
@@ -101606,9 +101606,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkDebugReportMessageEXT left, PFN_vkDebugReportMessageEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void> (PFN_vkDebugReportMessageEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void> (PFN_vkDebugReportMessageEXT from) => from.Value;
             
-            public static implicit operator PFN_vkDebugReportMessageEXT (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, nuint, nuint, int, byte*, byte*, void> from) => new (from);
+            public static implicit operator PFN_vkDebugReportMessageEXT (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDebugReportFlagsEXT, vulkan.VkDebugReportObjectTypeEXT, ulong, nuint, int, byte*, byte*, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkDebugReportMessageEXT`.
@@ -101629,7 +101629,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_EXT_debug_report</para>
             /// </remarks>
-            public void Invoke(vulkan.VkInstance instance, vulkan.VkDebugReportFlagsEXT flags, vulkan.VkDebugReportObjectTypeEXT objectType, nuint @object, nuint location, int messageCode, byte* pLayerPrefix, byte* pMessage)
+            public void Invoke(vulkan.VkInstance instance, vulkan.VkDebugReportFlagsEXT flags, vulkan.VkDebugReportObjectTypeEXT objectType, ulong @object, nuint location, int messageCode, byte* pLayerPrefix, byte* pMessage)
             {
                 Value(instance, flags, objectType, @object, location, messageCode, pLayerPrefix, pMessage);
             }
@@ -101652,7 +101652,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_EXT_debug_report</para>
             /// </remarks>
-            public void Invoke(vulkan.VkInstance instance, vulkan.VkDebugReportFlagsEXT flags, vulkan.VkDebugReportObjectTypeEXT objectType, nuint @object, nuint location, int messageCode, ReadOnlySpan<char> pLayerPrefix, ReadOnlySpan<char> pMessage)
+            public void Invoke(vulkan.VkInstance instance, vulkan.VkDebugReportFlagsEXT flags, vulkan.VkDebugReportObjectTypeEXT objectType, ulong @object, nuint location, int messageCode, ReadOnlySpan<char> pLayerPrefix, ReadOnlySpan<char> pMessage)
             {
                 byte* __pLayerPrefix_local = default;
                 global::XenoAtom.Interop.Utf8CustomMarshaller.ManagedToUnmanagedIn __pLayerPrefix_local__marshaller = new();
@@ -102633,9 +102633,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetImageViewHandle64NVX : IEquatable<PFN_vkGetImageViewHandle64NVX>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetImageViewHandle64NVX>
         {
-            public PFN_vkGetImageViewHandle64NVX(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, nuint> value) => this.Value = value;
+            public PFN_vkGetImageViewHandle64NVX(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, ulong> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, nuint> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, ulong> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetImageViewHandle64NVX other && Equals(other);
             
@@ -102649,9 +102649,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetImageViewHandle64NVX left, PFN_vkGetImageViewHandle64NVX right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, nuint> (PFN_vkGetImageViewHandle64NVX from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, ulong> (PFN_vkGetImageViewHandle64NVX from) => from.Value;
             
-            public static implicit operator PFN_vkGetImageViewHandle64NVX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, nuint> from) => new (from);
+            public static implicit operator PFN_vkGetImageViewHandle64NVX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImageViewHandleInfoNVX*, ulong> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetImageViewHandle64NVX`.
@@ -102666,7 +102666,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NVX_image_view_handle</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, vulkan.VkImageViewHandleInfoNVX* pInfo)
+            public ulong Invoke(vulkan.VkDevice device, vulkan.VkImageViewHandleInfoNVX* pInfo)
             {
                 return Value(device, pInfo);
             }
@@ -102683,7 +102683,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NVX_image_view_handle</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, in vulkan.VkImageViewHandleInfoNVX pInfo)
+            public ulong Invoke(vulkan.VkDevice device, in vulkan.VkImageViewHandleInfoNVX pInfo)
             {
                 fixed (vulkan.VkImageViewHandleInfoNVX* __pInfo_local = &pInfo)
                 return this.Invoke(device, __pInfo_local);
@@ -102765,9 +102765,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetDeviceCombinedImageSamplerIndexNVX : IEquatable<PFN_vkGetDeviceCombinedImageSamplerIndexNVX>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceCombinedImageSamplerIndexNVX>
         {
-            public PFN_vkGetDeviceCombinedImageSamplerIndexNVX(delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, nuint, nuint> value) => this.Value = value;
+            public PFN_vkGetDeviceCombinedImageSamplerIndexNVX(delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, ulong, ulong> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, nuint, nuint> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, ulong, ulong> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetDeviceCombinedImageSamplerIndexNVX other && Equals(other);
             
@@ -102781,9 +102781,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetDeviceCombinedImageSamplerIndexNVX left, PFN_vkGetDeviceCombinedImageSamplerIndexNVX right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, nuint, nuint> (PFN_vkGetDeviceCombinedImageSamplerIndexNVX from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, ulong, ulong> (PFN_vkGetDeviceCombinedImageSamplerIndexNVX from) => from.Value;
             
-            public static implicit operator PFN_vkGetDeviceCombinedImageSamplerIndexNVX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, nuint, nuint> from) => new (from);
+            public static implicit operator PFN_vkGetDeviceCombinedImageSamplerIndexNVX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, ulong, ulong> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetDeviceCombinedImageSamplerIndexNVX`.
@@ -102799,7 +102799,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NVX_image_view_handle</para>
             /// </remarks>
-            public nuint Invoke(vulkan.VkDevice device, nuint imageViewIndex, nuint samplerIndex)
+            public ulong Invoke(vulkan.VkDevice device, ulong imageViewIndex, ulong samplerIndex)
             {
                 return Value(device, imageViewIndex, samplerIndex);
             }
@@ -103607,9 +103607,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetSwapchainCounterEXT : IEquatable<PFN_vkGetSwapchainCounterEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetSwapchainCounterEXT>
         {
-            public PFN_vkGetSwapchainCounterEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, nuint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetSwapchainCounterEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, ulong*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, nuint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, ulong*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetSwapchainCounterEXT other && Equals(other);
             
@@ -103623,9 +103623,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetSwapchainCounterEXT left, PFN_vkGetSwapchainCounterEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, nuint*, vulkan.VkResult> (PFN_vkGetSwapchainCounterEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, ulong*, vulkan.VkResult> (PFN_vkGetSwapchainCounterEXT from) => from.Value;
             
-            public static implicit operator PFN_vkGetSwapchainCounterEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, nuint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetSwapchainCounterEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSurfaceCounterFlagsEXT, ulong*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetSwapchainCounterEXT`.
@@ -103648,7 +103648,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_display_control</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSurfaceCounterFlagsEXT counter, nuint* pCounterValue)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSurfaceCounterFlagsEXT counter, ulong* pCounterValue)
             {
                 return Value(device, swapchain, counter, pCounterValue);
             }
@@ -103673,9 +103673,9 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_display_control</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSurfaceCounterFlagsEXT counter, out nuint pCounterValue)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSurfaceCounterFlagsEXT counter, out ulong pCounterValue)
             {
-                fixed (nuint* __pCounterValue_local = &pCounterValue)
+                fixed (ulong* __pCounterValue_local = &pCounterValue)
                 return this.Invoke(device, swapchain, counter, __pCounterValue_local);
             }
         }
@@ -108035,9 +108035,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetCalibratedTimestampsEXT : IEquatable<PFN_vkGetCalibratedTimestampsEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetCalibratedTimestampsEXT>
         {
-            public PFN_vkGetCalibratedTimestampsEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetCalibratedTimestampsEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetCalibratedTimestampsEXT other && Equals(other);
             
@@ -108051,9 +108051,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetCalibratedTimestampsEXT left, PFN_vkGetCalibratedTimestampsEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> (PFN_vkGetCalibratedTimestampsEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> (PFN_vkGetCalibratedTimestampsEXT from) => from.Value;
             
-            public static implicit operator PFN_vkGetCalibratedTimestampsEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, nuint*, nuint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetCalibratedTimestampsEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, uint, vulkan.VkCalibratedTimestampInfoKHR*, ulong*, ulong*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetCalibratedTimestampsEXT`.
@@ -108063,7 +108063,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_EXT_calibrated_timestamps</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, uint timestampCount, vulkan.VkCalibratedTimestampInfoKHR* pTimestampInfos, nuint* pTimestamps, nuint* pMaxDeviation)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, uint timestampCount, vulkan.VkCalibratedTimestampInfoKHR* pTimestampInfos, ulong* pTimestamps, ulong* pMaxDeviation)
             {
                 return Value(device, timestampCount, pTimestampInfos, pTimestamps, pMaxDeviation);
             }
@@ -108075,7 +108075,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_EXT_calibrated_timestamps</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkCalibratedTimestampInfoKHR> pTimestampInfos, Span<nuint> pTimestamps, out nuint pMaxDeviation)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkCalibratedTimestampInfoKHR> pTimestampInfos, Span<ulong> pTimestamps, out ulong pMaxDeviation)
             {
                 uint __timestampCount_local = checked((uint)pTimestampInfos.Length);
                 if (pTimestamps.Length != (int)__timestampCount_local)
@@ -108083,8 +108083,8 @@ namespace XenoAtom.Interop
                     throw new ArgumentException($"The length of 'pTimestamps' ({pTimestamps.Length}) must match the expected count ({__timestampCount_local}).", nameof(pTimestamps));
                 }
                 fixed (vulkan.VkCalibratedTimestampInfoKHR* __pTimestampInfos_local = pTimestampInfos)
-                fixed (nuint* __pTimestamps_local = pTimestamps)
-                fixed (nuint* __pMaxDeviation_local = &pMaxDeviation)
+                fixed (ulong* __pTimestamps_local = pTimestamps)
+                fixed (ulong* __pMaxDeviation_local = &pMaxDeviation)
                 return this.Invoke(device, __timestampCount_local, __pTimestampInfos_local, __pTimestamps_local, __pMaxDeviation_local);
             }
         }
@@ -108706,9 +108706,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetSwapchainTimingPropertiesEXT : IEquatable<PFN_vkGetSwapchainTimingPropertiesEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetSwapchainTimingPropertiesEXT>
         {
-            public PFN_vkGetSwapchainTimingPropertiesEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, nuint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetSwapchainTimingPropertiesEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, ulong*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, nuint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, ulong*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetSwapchainTimingPropertiesEXT other && Equals(other);
             
@@ -108722,9 +108722,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetSwapchainTimingPropertiesEXT left, PFN_vkGetSwapchainTimingPropertiesEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, nuint*, vulkan.VkResult> (PFN_vkGetSwapchainTimingPropertiesEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, ulong*, vulkan.VkResult> (PFN_vkGetSwapchainTimingPropertiesEXT from) => from.Value;
             
-            public static implicit operator PFN_vkGetSwapchainTimingPropertiesEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, nuint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetSwapchainTimingPropertiesEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimingPropertiesEXT*, ulong*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetSwapchainTimingPropertiesEXT`.
@@ -108747,7 +108747,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_present_timing</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSwapchainTimingPropertiesEXT* pSwapchainTimingProperties, nuint* pSwapchainTimingPropertiesCounter)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSwapchainTimingPropertiesEXT* pSwapchainTimingProperties, ulong* pSwapchainTimingPropertiesCounter)
             {
                 return Value(device, swapchain, pSwapchainTimingProperties, pSwapchainTimingPropertiesCounter);
             }
@@ -108772,7 +108772,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_present_timing</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, ref vulkan.VkSwapchainTimingPropertiesEXT pSwapchainTimingProperties, nuint* pSwapchainTimingPropertiesCounter)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, ref vulkan.VkSwapchainTimingPropertiesEXT pSwapchainTimingProperties, ulong* pSwapchainTimingPropertiesCounter)
             {
                 fixed (vulkan.VkSwapchainTimingPropertiesEXT* __pSwapchainTimingProperties_local = &pSwapchainTimingProperties)
                 return this.Invoke(device, swapchain, __pSwapchainTimingProperties_local, pSwapchainTimingPropertiesCounter);
@@ -108781,9 +108781,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetSwapchainTimeDomainPropertiesEXT : IEquatable<PFN_vkGetSwapchainTimeDomainPropertiesEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetSwapchainTimeDomainPropertiesEXT>
         {
-            public PFN_vkGetSwapchainTimeDomainPropertiesEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, nuint*, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkGetSwapchainTimeDomainPropertiesEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, ulong*, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, nuint*, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, ulong*, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetSwapchainTimeDomainPropertiesEXT other && Equals(other);
             
@@ -108797,9 +108797,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetSwapchainTimeDomainPropertiesEXT left, PFN_vkGetSwapchainTimeDomainPropertiesEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, nuint*, vulkan.VkResult> (PFN_vkGetSwapchainTimeDomainPropertiesEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, ulong*, vulkan.VkResult> (PFN_vkGetSwapchainTimeDomainPropertiesEXT from) => from.Value;
             
-            public static implicit operator PFN_vkGetSwapchainTimeDomainPropertiesEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, nuint*, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkGetSwapchainTimeDomainPropertiesEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkSwapchainTimeDomainPropertiesEXT*, ulong*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetSwapchainTimeDomainPropertiesEXT`.
@@ -108822,7 +108822,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_present_timing</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSwapchainTimeDomainPropertiesEXT* pSwapchainTimeDomainProperties, nuint* pTimeDomainsCounter)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, vulkan.VkSwapchainTimeDomainPropertiesEXT* pSwapchainTimeDomainProperties, ulong* pTimeDomainsCounter)
             {
                 return Value(device, swapchain, pSwapchainTimeDomainProperties, pTimeDomainsCounter);
             }
@@ -108847,7 +108847,7 @@ namespace XenoAtom.Interop
             /// </list>
             /// <para>Extension: VK_EXT_present_timing</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, ref vulkan.VkSwapchainTimeDomainPropertiesEXT pSwapchainTimeDomainProperties, nuint* pTimeDomainsCounter)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSwapchainKHR swapchain, ref vulkan.VkSwapchainTimeDomainPropertiesEXT pSwapchainTimeDomainProperties, ulong* pTimeDomainsCounter)
             {
                 fixed (vulkan.VkSwapchainTimeDomainPropertiesEXT* __pSwapchainTimeDomainProperties_local = &pSwapchainTimeDomainProperties)
                 return this.Invoke(device, swapchain, __pSwapchainTimeDomainProperties_local, pTimeDomainsCounter);
@@ -112020,9 +112020,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkSetPrivateDataEXT : IEquatable<PFN_vkSetPrivateDataEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkSetPrivateDataEXT>
         {
-            public PFN_vkSetPrivateDataEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> value) => this.Value = value;
+            public PFN_vkSetPrivateDataEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkSetPrivateDataEXT other && Equals(other);
             
@@ -112036,9 +112036,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkSetPrivateDataEXT left, PFN_vkSetPrivateDataEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> (PFN_vkSetPrivateDataEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> (PFN_vkSetPrivateDataEXT from) => from.Value;
             
-            public static implicit operator PFN_vkSetPrivateDataEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint, vulkan.VkResult> from) => new (from);
+            public static implicit operator PFN_vkSetPrivateDataEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong, vulkan.VkResult> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkSetPrivateDataEXT`.
@@ -112048,7 +112048,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_EXT_private_data</para>
             /// </remarks>
-            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, nuint data)
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, ulong data)
             {
                 return Value(device, objectType, objectHandle, privateDataSlot, data);
             }
@@ -112060,9 +112060,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkGetPrivateDataEXT : IEquatable<PFN_vkGetPrivateDataEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetPrivateDataEXT>
         {
-            public PFN_vkGetPrivateDataEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> value) => this.Value = value;
+            public PFN_vkGetPrivateDataEXT(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkGetPrivateDataEXT other && Equals(other);
             
@@ -112076,9 +112076,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkGetPrivateDataEXT left, PFN_vkGetPrivateDataEXT right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> (PFN_vkGetPrivateDataEXT from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> (PFN_vkGetPrivateDataEXT from) => from.Value;
             
-            public static implicit operator PFN_vkGetPrivateDataEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, nuint, vulkan.VkPrivateDataSlot, nuint*, void> from) => new (from);
+            public static implicit operator PFN_vkGetPrivateDataEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkObjectType, ulong, vulkan.VkPrivateDataSlot, ulong*, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkGetPrivateDataEXT`.
@@ -112088,7 +112088,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_EXT_private_data</para>
             /// </remarks>
-            public void Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, nuint* pData)
+            public void Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, ulong* pData)
             {
                 Value(device, objectType, objectHandle, privateDataSlot, pData);
             }
@@ -112100,9 +112100,9 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_EXT_private_data</para>
             /// </remarks>
-            public void Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, out nuint pData)
+            public void Invoke(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, out ulong pData)
             {
-                fixed (nuint* __pData_local = &pData)
+                fixed (ulong* __pData_local = &pData)
                 this.Invoke(device, objectType, objectHandle, privateDataSlot, __pData_local);
             }
         }
@@ -112407,9 +112407,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkLatencySleepLegacyNV : IEquatable<PFN_vkLatencySleepLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkLatencySleepLegacyNV>
         {
-            public PFN_vkLatencySleepLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> value) => this.Value = value;
+            public PFN_vkLatencySleepLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkLatencySleepLegacyNV other && Equals(other);
             
@@ -112423,9 +112423,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkLatencySleepLegacyNV left, PFN_vkLatencySleepLegacyNV right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> (PFN_vkLatencySleepLegacyNV from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong, void> (PFN_vkLatencySleepLegacyNV from) => from.Value;
             
-            public static implicit operator PFN_vkLatencySleepLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, nuint, void> from) => new (from);
+            public static implicit operator PFN_vkLatencySleepLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphore, ulong, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkLatencySleepLegacyNV`.
@@ -112435,7 +112435,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NV_low_latency</para>
             /// </remarks>
-            public void Invoke(vulkan.VkDevice device, vulkan.VkSemaphore signalSemaphore, nuint value)
+            public void Invoke(vulkan.VkDevice device, vulkan.VkSemaphore signalSemaphore, ulong value)
             {
                 Value(device, signalSemaphore, value);
             }
@@ -112447,9 +112447,9 @@ namespace XenoAtom.Interop
         
         public readonly partial struct PFN_vkSetLatencyMarkerLegacyNV : IEquatable<PFN_vkSetLatencyMarkerLegacyNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkSetLatencyMarkerLegacyNV>
         {
-            public PFN_vkSetLatencyMarkerLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> value) => this.Value = value;
+            public PFN_vkSetLatencyMarkerLegacyNV(delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint, void> value) => this.Value = value;
             
-            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> Value { get; }
+            public delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint, void> Value { get; }
             
             public override bool Equals(object obj) => obj is PFN_vkSetLatencyMarkerLegacyNV other && Equals(other);
             
@@ -112463,9 +112463,9 @@ namespace XenoAtom.Interop
             
             public static bool operator !=(PFN_vkSetLatencyMarkerLegacyNV left, PFN_vkSetLatencyMarkerLegacyNV right) => !left.Equals(right);
             
-            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> (PFN_vkSetLatencyMarkerLegacyNV from) => from.Value;
+            public static implicit operator delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint, void> (PFN_vkSetLatencyMarkerLegacyNV from) => from.Value;
             
-            public static implicit operator PFN_vkSetLatencyMarkerLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, nuint, uint, void> from) => new (from);
+            public static implicit operator PFN_vkSetLatencyMarkerLegacyNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, ulong, uint, void> from) => new (from);
             
             /// <summary>
             /// Gets the prototype of the function `vkSetLatencyMarkerLegacyNV`.
@@ -112475,7 +112475,7 @@ namespace XenoAtom.Interop
             /// <remarks>
             /// <para>Extension: VK_NV_low_latency</para>
             /// </remarks>
-            public void Invoke(vulkan.VkDevice device, nuint frameID, uint marker)
+            public void Invoke(vulkan.VkDevice device, ulong frameID, uint marker)
             {
                 Value(device, frameID, marker);
             }
@@ -129031,7 +129031,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkWaitForFences")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_0)]
-        public static partial vulkan.VkResult vkWaitForFences(vulkan.VkDevice device, uint fenceCount, vulkan.VkFence* pFences, vulkan.VkBool32 waitAll, nuint timeout);
+        public static partial vulkan.VkResult vkWaitForFences(vulkan.VkDevice device, uint fenceCount, vulkan.VkFence* pFences, vulkan.VkBool32 waitAll, ulong timeout);
         
         /// <summary>
         /// Wait for one or more fences to become signaled
@@ -129051,7 +129051,7 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
-        public static vulkan.VkResult vkWaitForFences(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkFence> pFences, vulkan.VkBool32 waitAll, nuint timeout)
+        public static vulkan.VkResult vkWaitForFences(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkFence> pFences, vulkan.VkBool32 waitAll, ulong timeout)
         {
             uint __fenceCount_local = checked((uint)pFences.Length);
             fixed (vulkan.VkFence* __pFences_local = pFences)
@@ -132563,7 +132563,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetSemaphoreCounterValue")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_2)]
-        public static partial vulkan.VkResult vkGetSemaphoreCounterValue(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, nuint* pValue);
+        public static partial vulkan.VkResult vkGetSemaphoreCounterValue(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, ulong* pValue);
         
         /// <summary>
         /// Query the current state of a timeline semaphore
@@ -132581,9 +132581,9 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.2</para><para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
-        public static vulkan.VkResult vkGetSemaphoreCounterValue(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, out nuint pValue)
+        public static vulkan.VkResult vkGetSemaphoreCounterValue(vulkan.VkDevice device, vulkan.VkSemaphore semaphore, out ulong pValue)
         {
-            fixed (nuint* __pValue_local = &pValue)
+            fixed (ulong* __pValue_local = &pValue)
             return vkGetSemaphoreCounterValue(device, semaphore, __pValue_local);
         }
         
@@ -132605,7 +132605,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkWaitSemaphores")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_2)]
-        public static partial vulkan.VkResult vkWaitSemaphores(vulkan.VkDevice device, vulkan.VkSemaphoreWaitInfo* pWaitInfo, nuint timeout);
+        public static partial vulkan.VkResult vkWaitSemaphores(vulkan.VkDevice device, vulkan.VkSemaphoreWaitInfo* pWaitInfo, ulong timeout);
         
         /// <summary>
         /// Wait for timeline semaphores on the host
@@ -132623,7 +132623,7 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.2</para><para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
-        public static vulkan.VkResult vkWaitSemaphores(vulkan.VkDevice device, in vulkan.VkSemaphoreWaitInfo pWaitInfo, nuint timeout)
+        public static vulkan.VkResult vkWaitSemaphores(vulkan.VkDevice device, in vulkan.VkSemaphoreWaitInfo pWaitInfo, ulong timeout)
         {
             fixed (vulkan.VkSemaphoreWaitInfo* __pWaitInfo_local = &pWaitInfo)
             return vkWaitSemaphores(device, __pWaitInfo_local, timeout);
@@ -132708,7 +132708,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetBufferOpaqueCaptureAddress")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_2)]
-        public static partial nuint vkGetBufferOpaqueCaptureAddress(vulkan.VkDevice device, vulkan.VkBufferDeviceAddressInfo* pInfo);
+        public static partial ulong vkGetBufferOpaqueCaptureAddress(vulkan.VkDevice device, vulkan.VkBufferDeviceAddressInfo* pInfo);
         
         /// <summary>
         /// Query an opaque capture address of a buffer
@@ -132719,7 +132719,7 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.2</para><para>Extension: VK_KHR_buffer_device_address</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
-        public static nuint vkGetBufferOpaqueCaptureAddress(vulkan.VkDevice device, in vulkan.VkBufferDeviceAddressInfo pInfo)
+        public static ulong vkGetBufferOpaqueCaptureAddress(vulkan.VkDevice device, in vulkan.VkBufferDeviceAddressInfo pInfo)
         {
             fixed (vulkan.VkBufferDeviceAddressInfo* __pInfo_local = &pInfo)
             return vkGetBufferOpaqueCaptureAddress(device, __pInfo_local);
@@ -132736,7 +132736,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetDeviceMemoryOpaqueCaptureAddress")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_2)]
-        public static partial nuint vkGetDeviceMemoryOpaqueCaptureAddress(vulkan.VkDevice device, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo);
+        public static partial ulong vkGetDeviceMemoryOpaqueCaptureAddress(vulkan.VkDevice device, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* pInfo);
         
         /// <summary>
         /// Query an opaque capture address of a memory object
@@ -132747,7 +132747,7 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.2</para><para>Extension: VK_KHR_buffer_device_address</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
-        public static nuint vkGetDeviceMemoryOpaqueCaptureAddress(vulkan.VkDevice device, in vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo pInfo)
+        public static ulong vkGetDeviceMemoryOpaqueCaptureAddress(vulkan.VkDevice device, in vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo pInfo)
         {
             fixed (vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo* __pInfo_local = &pInfo)
             return vkGetDeviceMemoryOpaqueCaptureAddress(device, __pInfo_local);
@@ -133069,7 +133069,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkSetPrivateData")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_3)]
-        public static partial vulkan.VkResult vkSetPrivateData(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, nuint data);
+        public static partial vulkan.VkResult vkSetPrivateData(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, ulong data);
         
         /// <summary>
         /// Retrieve data associated with a Vulkan object
@@ -133085,7 +133085,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPrivateData")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_3)]
-        public static partial void vkGetPrivateData(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, nuint* pData);
+        public static partial void vkGetPrivateData(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, ulong* pData);
         
         /// <summary>
         /// Retrieve data associated with a Vulkan object
@@ -133099,9 +133099,9 @@ namespace XenoAtom.Interop
         /// <para>API Version: 1.3</para><para>Extension: VK_EXT_private_data</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
-        public static void vkGetPrivateData(vulkan.VkDevice device, vulkan.VkObjectType objectType, nuint objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, out nuint pData)
+        public static void vkGetPrivateData(vulkan.VkDevice device, vulkan.VkObjectType objectType, ulong objectHandle, vulkan.VkPrivateDataSlot privateDataSlot, out ulong pData)
         {
-            fixed (nuint* __pData_local = &pData)
+            fixed (ulong* __pData_local = &pData)
             vkGetPrivateData(device, objectType, objectHandle, privateDataSlot, __pData_local);
         }
         

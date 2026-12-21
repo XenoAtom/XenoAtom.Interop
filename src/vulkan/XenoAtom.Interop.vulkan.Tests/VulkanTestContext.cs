@@ -11,8 +11,8 @@ using static XenoAtom.Interop.vulkan;
 
 internal static unsafe class VulkanTestHelper
 {
-    public static readonly nuint DefaultWaitTimeoutNs = unchecked((nuint)30_000_000_000UL); // 30 seconds
-    public static readonly VkDeviceSize WholeSize = unchecked((nuint)VK_WHOLE_SIZE);
+    public const ulong DefaultWaitTimeoutNs = 30_000_000_000UL; // 30 seconds
+    public static readonly VkDeviceSize WholeSize = VK_WHOLE_SIZE;
 
     public static uint QueryLoaderApiVersion()
     {
@@ -344,7 +344,7 @@ internal static unsafe class VulkanTestHelper
         return Encoding.UTF8.GetString(span);
     }
 
-    public static nuint AlignUp(nuint value, nuint alignment)
+    public static ulong AlignUp(ulong value, ulong alignment)
     {
         if (alignment <= 1)
         {
@@ -505,7 +505,7 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
     }
 
     public VulkanBuffer CreateBuffer(
-        nuint size,
+        ulong size,
         VkBufferUsageFlags usage,
         VkMemoryPropertyFlags memoryProperties = VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT,
         VkMemoryPropertyFlags forbiddenMemoryProperties = default)
@@ -628,8 +628,8 @@ internal sealed unsafe class VulkanBuffer : IDisposable
 
     public VkBuffer Handle { get; }
     public VkDeviceMemory Memory { get; }
-    public nuint Size { get; }
-    public nuint AllocationSize { get; }
+    public ulong Size { get; }
+    public ulong AllocationSize { get; }
     public VkMemoryPropertyFlags MemoryPropertyFlags { get; }
     public bool IsHostCoherent { get; }
 
@@ -637,8 +637,8 @@ internal sealed unsafe class VulkanBuffer : IDisposable
         VkDevice device,
         VkBuffer handle,
         VkDeviceMemory memory,
-        nuint size,
-        nuint allocationSize,
+        ulong size,
+        ulong allocationSize,
         VkMemoryPropertyFlags memoryPropertyFlags,
         bool isHostCoherent)
     {
@@ -653,7 +653,7 @@ internal sealed unsafe class VulkanBuffer : IDisposable
 
     public void WriteData<T>(ReadOnlySpan<T> data) where T : unmanaged
     {
-        nuint byteCount = checked((nuint)data.Length * (nuint)sizeof(T));
+        ulong byteCount = checked((ulong)data.Length * (ulong)sizeof(T));
         if (byteCount > Size)
         {
             throw new ArgumentOutOfRangeException(nameof(data), $"Data size ({byteCount} bytes) exceeds buffer size ({Size} bytes).");
@@ -685,7 +685,7 @@ internal sealed unsafe class VulkanBuffer : IDisposable
 
     public void ReadData<T>(Span<T> destination) where T : unmanaged
     {
-        nuint byteCount = checked((nuint)destination.Length * (nuint)sizeof(T));
+        ulong byteCount = checked((ulong)destination.Length * (ulong)sizeof(T));
         if (byteCount > Size)
         {
             throw new ArgumentOutOfRangeException(nameof(destination), $"Destination size ({byteCount} bytes) exceeds buffer size ({Size} bytes).");

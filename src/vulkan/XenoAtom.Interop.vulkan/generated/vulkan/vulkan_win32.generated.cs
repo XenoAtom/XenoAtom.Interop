@@ -264,7 +264,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of mutex key values to wait for prior to beginning the submitted work. Entries refer to the keyed mutex associated with the corresponding entries in <see cref="M:pAcquireSyncs"/>.
             /// </summary>
-            public nuint* pAcquireKeys;
+            public ulong* pAcquireKeys;
             
             /// <summary>
             /// A pointer to an array of timeout values, in millisecond units, for each acquire specified in <see cref="M:pAcquireKeys"/>.
@@ -284,7 +284,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of mutex key values to set when the submitted work has completed. Entries refer to the keyed mutex associated with the corresponding entries in <see cref="M:pReleaseSyncs"/>.
             /// </summary>
-            public nuint* pReleaseKeys;
+            public ulong* pReleaseKeys;
         }
         
         /// <summary>
@@ -391,7 +391,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of <see cref="M:waitSemaphoreValuesCount"/> values for the corresponding semaphores in <see cref="T:VkSubmitInfo.pWaitSemaphores"/> to wait for.
             /// </summary>
-            public nuint* pWaitSemaphoreValues;
+            public ulong* pWaitSemaphoreValues;
             
             /// <summary>
             /// The number of semaphore signal values specified in <see cref="M:pSignalSemaphoreValues"/>.
@@ -401,7 +401,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of <see cref="M:signalSemaphoreValuesCount"/> values for the corresponding semaphores in <see cref="T:VkSubmitInfo.pSignalSemaphores"/> to set when signaled.
             /// </summary>
-            public nuint* pSignalSemaphoreValues;
+            public ulong* pSignalSemaphoreValues;
         }
         
         /// <summary>
@@ -629,7 +629,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of mutex key values to wait for prior to beginning the submitted work. Entries refer to the keyed mutex associated with the corresponding entries in <see cref="M:pAcquireSyncs"/>.
             /// </summary>
-            public nuint* pAcquireKeys;
+            public ulong* pAcquireKeys;
             
             /// <summary>
             /// A pointer to an array of timeout values, in millisecond units, for each acquire specified in <see cref="M:pAcquireKeys"/>.
@@ -649,7 +649,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// A pointer to an array of mutex key values to set when the submitted work has completed. Entries refer to the keyed mutex associated with the corresponding entries in <see cref="M:pReleaseSyncs"/>.
             /// </summary>
-            public nuint* pReleaseKeys;
+            public ulong* pReleaseKeys;
         }
         
         /// <summary>
