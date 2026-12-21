@@ -1197,6 +1197,16 @@ typedef unsigned long uint64_t;
         LoadStructureTypesFromRegistry(registry);
     }
 
+    /// <summary>
+    /// Checks if an element of the registry applies to the Vulkan API. Its optional `api` attribute is a comma-separated
+    /// list (e.g. `vulkan,vulkanbase` or `vulkansc`), an element without it applies to all APIs.
+    /// </summary>
+    private static bool IsForVulkanApi(XElement element)
+    {
+        var api = element.Attribute("api")?.Value;
+        return api is null || api.Split(',').Contains("vulkan");
+    }
+
     private void AddVulkanVersionAndExtensionInfoToCSharpElement(CSharpElement element)
     {
         var cppElement = (ICppMember)element.CppElement!;
@@ -1246,24 +1256,25 @@ typedef unsigned long uint64_t;
     
     private void LoadApiVersionsAndExtensionsFromRegistry(XElement registry)
     {
+        // Only the `require` elements introduce types and commands: the `deprecate` and `remove` elements are listing
+        // the ones introduced by an earlier version or by another extension
         var features = registry.Elements("feature");
         foreach (var feature in features)
         {
-            var api = feature.Attribute("api")!.Value!;
             var version = feature.Attribute("number")!.Value!;
-            if (!api.Split(",").Contains("vulkan"))
+            if (!IsForVulkanApi(feature))
             {
                 continue;
             }
 
-            foreach (var type in feature.Descendants("type"))
+            foreach (var type in feature.Elements("require").Elements("type"))
             {
                 var name = type.Attribute("name")!.Value!;
                 var info = GetOrCreateVulkanElementInfo(name);
                 info.ApiVersion = version;
             }
 
-            foreach (var command in feature.Descendants("command"))
+            foreach (var command in feature.Elements("require").Elements("command"))
             {
                 var name = command.Attribute("name")!.Value!;
                 var info = GetOrCreateVulkanElementInfo(name);
@@ -1299,7 +1310,7 @@ typedef unsigned long uint64_t;
                     continue;
                 }
                 
-                foreach (var type in extension.Descendants("type"))
+                foreach (var type in extension.Elements("require").Elements("type"))
                 {
                     var name = type.Attribute("name")!.Value!;
                     var info = GetOrCreateVulkanElementInfo(name);
@@ -1307,7 +1318,7 @@ typedef unsigned long uint64_t;
                     info.Extension = extensionName;
                 }
 
-                foreach (var command in extension.Descendants("command"))
+                foreach (var command in extension.Elements("require").Elements("command"))
                 {
                     var name = command.Attribute("name")!.Value!;
                     var info = GetOrCreateVulkanElementInfo(name);
@@ -1366,7 +1377,7 @@ typedef unsigned long uint64_t;
                 continue;
             }
 
-            if (xmlCommand.Attribute("api") != null && xmlCommand.Attribute("api")!.Value != "vulkan")
+            if (!IsForVulkanApi(xmlCommand))
             {
                 // Process only vulkan api commands
                 continue;
@@ -1377,7 +1388,7 @@ typedef unsigned long uint64_t;
 
             var proto = xmlCommand.Element("proto")!;
             name = proto.Element("name")!.Value;
-            var parameters = xmlCommand.Elements("param").ToList();
+            var parameters = xmlCommand.Elements("param").Where(IsForVulkanApi).ToList();
 
             var vulcanCommand = new VulkanCommand(name)
             {

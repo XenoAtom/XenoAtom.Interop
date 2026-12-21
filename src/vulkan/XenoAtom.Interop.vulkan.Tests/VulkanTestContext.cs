@@ -461,9 +461,7 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
                 pQueueCreateInfos = &queueCreateInfo,
             };
 
-            VkDevice createdDevice = default;
-            vkCreateDevice(physicalDevice, &deviceCreateInfo, null, &createdDevice).VkCheck("vkCreateDevice");
-            var device = createdDevice;
+            vkCreateDevice(physicalDevice, deviceCreateInfo, null, out var device).VkCheck("vkCreateDevice");
 
             try
             {

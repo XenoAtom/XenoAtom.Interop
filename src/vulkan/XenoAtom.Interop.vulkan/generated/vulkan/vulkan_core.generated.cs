@@ -14961,7 +14961,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify how commands in the first subpass of a render pass are provided
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public enum VkSubpassContents : uint
         {
             /// <summary>
@@ -15000,7 +15000,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying features supported by a buffer
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkFormatFeatureFlags : uint
         {
@@ -16428,7 +16428,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying pipeline stages
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineStageFlags : uint
         {
@@ -17242,7 +17242,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying allowed usage of a buffer
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkBufferUsageFlags : uint
         {
@@ -17558,7 +17558,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying memory access types that will participate in a memory dependency
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkAccessFlags : uint
         {
@@ -18176,7 +18176,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling how a pipeline is created
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineCreateFlags : uint
         {
@@ -18914,7 +18914,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional properties of an attachment
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkAttachmentDescriptionFlags : uint
         {
@@ -18944,7 +18944,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying framebuffer properties
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkFramebufferCreateFlags : uint
         {
@@ -18970,7 +18970,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional properties of a render pass
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkRenderPassCreateFlags : uint
         {
@@ -18996,7 +18996,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying usage of a subpass
         /// </summary>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkSubpassDescriptionFlags : uint
         {
@@ -32870,9 +32870,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a queue submit operation
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkSubmitInfo()
         {
             /// <summary>
@@ -33977,9 +33977,9 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkRenderPass : IEquatable<VkRenderPass>
         {
             public VkRenderPass(vulkan.VkRenderPass_T value) => this.Value = value;
@@ -34004,9 +34004,9 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkFramebuffer : IEquatable<VkFramebuffer>
         {
             public VkFramebuffer(vulkan.VkFramebuffer_T value) => this.Value = value;
@@ -34182,9 +34182,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a buffer memory barrier
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkBufferMemoryBarrier()
         {
             /// <summary>
@@ -34237,9 +34237,9 @@ namespace XenoAtom.Interop
         /// Structure specifying the parameters of an image memory barrier
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkImageMemoryBarrier()
         {
             /// <summary>
@@ -34297,9 +34297,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a global memory barrier
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkMemoryBarrier()
         {
             /// <summary>
@@ -34718,7 +34718,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkPipelineLayout : IEquatable<VkPipelineLayout>
@@ -34775,7 +34775,7 @@ namespace XenoAtom.Interop
         /// Structure specifying a push constant range
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkPushConstantRange
@@ -34797,7 +34797,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the parameters of a newly created pipeline layout object
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkPipelineLayoutCreateInfo()
@@ -34839,7 +34839,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkDescriptorSetLayout : IEquatable<VkDescriptorSetLayout>
@@ -34960,7 +34960,7 @@ namespace XenoAtom.Interop
         /// Structure specifying a copy descriptor set operation
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkCopyDescriptorSet()
@@ -34994,7 +34994,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkDescriptorSet : IEquatable<VkDescriptorSet>
@@ -35024,7 +35024,7 @@ namespace XenoAtom.Interop
         /// Structure specifying descriptor buffer information
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkDescriptorBufferInfo
@@ -35049,7 +35049,7 @@ namespace XenoAtom.Interop
         /// Structure specifying descriptor image information
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkDescriptorImageInfo
@@ -35071,7 +35071,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkSampler : IEquatable<VkSampler>
@@ -35128,7 +35128,7 @@ namespace XenoAtom.Interop
         /// Structure specifying descriptor pool size
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkDescriptorPoolSize
@@ -35148,7 +35148,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a newly created descriptor pool
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkDescriptorPoolCreateInfo()
@@ -35188,7 +35188,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the allocation parameters for descriptor sets
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkDescriptorSetAllocateInfo()
@@ -35220,7 +35220,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkDescriptorPool : IEquatable<VkDescriptorPool>
@@ -35250,7 +35250,7 @@ namespace XenoAtom.Interop
         /// Structure specifying a descriptor set layout binding
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkDescriptorSetLayoutBinding
@@ -35285,7 +35285,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a newly created descriptor set layout
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkDescriptorSetLayoutCreateInfo()
@@ -35320,7 +35320,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the parameters of a descriptor set write operation
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkWriteDescriptorSet()
@@ -35377,7 +35377,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial struct VkBufferView : IEquatable<VkBufferView>
@@ -36312,9 +36312,9 @@ namespace XenoAtom.Interop
         /// Structure specifying an attachment description
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkAttachmentDescription
         {
             /// <summary>
@@ -36367,9 +36367,9 @@ namespace XenoAtom.Interop
         /// Structure specifying an attachment reference
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkAttachmentReference
         {
             /// <summary>
@@ -36387,9 +36387,9 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a newly created framebuffer
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkFramebufferCreateInfo()
         {
             /// <summary>
@@ -36433,9 +36433,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a subpass dependency
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkSubpassDependency
         {
             /// <summary>
@@ -36478,9 +36478,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a subpass description
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkSubpassDescription
         {
             /// <summary>
@@ -36538,9 +36538,9 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a newly created render pass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkRenderPassCreateInfo()
         {
             /// <summary>
@@ -36745,9 +36745,9 @@ namespace XenoAtom.Interop
         /// Structure specifying render pass begin information
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public partial struct VkRenderPassBeginInfo()
         {
             /// <summary>
@@ -38665,9 +38665,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a subpass/input attachment pair and an aspect mask that can: be read.
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.1</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_1)]
         public partial struct VkInputAttachmentAspectReference
         {
             /// <summary>
@@ -38690,9 +38690,9 @@ namespace XenoAtom.Interop
         /// Structure specifying, for a given subpass/input attachment pair, which aspect can: be read.
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.1</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_1)]
         public partial struct VkRenderPassInputAttachmentAspectCreateInfo()
         {
             /// <summary>
@@ -38745,9 +38745,9 @@ namespace XenoAtom.Interop
         /// Structure containing multiview information for all subpasses
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.1</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_1)]
         public partial struct VkRenderPassMultiviewCreateInfo()
         {
             /// <summary>
@@ -39785,7 +39785,7 @@ namespace XenoAtom.Interop
         /// Structure specifying creation flags for descriptor set layout bindings
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkDescriptorSetLayoutBindingFlagsCreateInfo()
@@ -39941,7 +39941,7 @@ namespace XenoAtom.Interop
         /// Structure specifying additional allocation parameters for descriptor sets
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkDescriptorSetVariableDescriptorCountAllocateInfo()
@@ -40111,9 +40111,9 @@ namespace XenoAtom.Interop
         /// Structure specifying an attachment description
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkAttachmentDescription2()
         {
             /// <summary>
@@ -40176,9 +40176,9 @@ namespace XenoAtom.Interop
         /// Structure specifying an attachment reference
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkAttachmentReference2()
         {
             /// <summary>
@@ -40211,9 +40211,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a subpass description
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkSubpassDescription2()
         {
             /// <summary>
@@ -40286,9 +40286,9 @@ namespace XenoAtom.Interop
         /// Structure specifying a subpass dependency
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkSubpassDependency2()
         {
             /// <summary>
@@ -40346,9 +40346,9 @@ namespace XenoAtom.Interop
         /// Structure specifying subpass begin information
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkSubpassBeginInfo()
         {
             /// <summary>
@@ -40371,9 +40371,9 @@ namespace XenoAtom.Interop
         /// Structure specifying subpass end information
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkSubpassEndInfo()
         {
             /// <summary>
@@ -40391,9 +40391,9 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a newly created render pass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkRenderPassCreateInfo2()
         {
             /// <summary>
@@ -40456,9 +40456,9 @@ namespace XenoAtom.Interop
         /// Structure specifying depth/stencil resolve operations for a subpass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkSubpassDescriptionDepthStencilResolve()
         {
             /// <summary>
@@ -40566,9 +40566,9 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of an image that will be used with a framebuffer
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkFramebufferAttachmentImageInfo()
         {
             /// <summary>
@@ -40621,9 +40621,9 @@ namespace XenoAtom.Interop
         /// Structure specifying images to be used as framebuffer attachments
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkRenderPassAttachmentBeginInfo()
         {
             /// <summary>
@@ -40651,9 +40651,9 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of images that will be used with a framebuffer
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkFramebufferAttachmentsCreateInfo()
         {
             /// <summary>
@@ -40728,9 +40728,9 @@ namespace XenoAtom.Interop
         /// Structure specifying an attachment description
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public partial struct VkAttachmentDescriptionStencilLayout()
         {
             /// <summary>
@@ -41124,7 +41124,7 @@ namespace XenoAtom.Interop
         /// Structure specifying a buffer memory barrier
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkBufferMemoryBarrier2()
@@ -41461,7 +41461,7 @@ namespace XenoAtom.Interop
         /// Structure specifying a buffer copy operation
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkBufferCopy2()
@@ -41496,7 +41496,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a buffer copy command
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkCopyBufferInfo2()
@@ -41625,7 +41625,7 @@ namespace XenoAtom.Interop
         /// Structure specifying a buffer image copy operation
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkBufferImageCopy2()
@@ -41672,7 +41672,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a buffer to image copy command
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkCopyBufferToImageInfo2()
@@ -41717,7 +41717,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of an image to buffer copy command
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkCopyImageToBufferInfo2()
@@ -42219,7 +42219,7 @@ namespace XenoAtom.Interop
         /// Structure specifying inline uniform block data
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkWriteDescriptorSetInlineUniformBlock()
@@ -42249,7 +42249,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the maximum number of inline uniform block bindings of a newly created descriptor pool
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.3</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public partial struct VkDescriptorPoolInlineUniformBlockCreateInfo()
@@ -44672,7 +44672,7 @@ namespace XenoAtom.Interop
         /// Structure describing capabilities of a surface
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
+        /// <para>Extension: VK_KHR_surface</para>
         /// </remarks>
         public partial struct VkSurfaceCapabilitiesKHR
         {
@@ -44731,7 +44731,7 @@ namespace XenoAtom.Interop
         /// Structure describing a supported swapchain format-color space pair
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
+        /// <para>Extension: VK_KHR_surface</para>
         /// </remarks>
         public partial struct VkSurfaceFormatKHR
         {
@@ -48766,9 +48766,8 @@ namespace XenoAtom.Interop
         /// Structure specifying a fragment shading rate attachment for a subpass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>Extension: VK_KHR_fragment_shading_rate</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkFragmentShadingRateAttachmentInfoKHR()
         {
             /// <summary>
@@ -55597,7 +55596,7 @@ namespace XenoAtom.Interop
         /// Structure specifying conditional rendering begin information
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>Extension: VK_EXT_conditional_rendering</para>
         /// </remarks>
         public partial struct VkConditionalRenderingBeginInfoEXT()
         {
@@ -58203,9 +58202,8 @@ namespace XenoAtom.Interop
         /// Structure specifying the sample locations state to use in the initial layout transition of attachments
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>Extension: VK_EXT_sample_locations</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkAttachmentSampleLocationsEXT
         {
             /// <summary>
@@ -58223,9 +58221,8 @@ namespace XenoAtom.Interop
         /// Structure specifying the sample locations state to use for layout transitions of attachments performed after a given subpass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>Extension: VK_EXT_sample_locations</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkSubpassSampleLocationsEXT
         {
             /// <summary>
@@ -58243,9 +58240,8 @@ namespace XenoAtom.Interop
         /// Structure specifying sample locations to use for the layout transition of custom sample locations compatible depth/stencil attachments
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>Extension: VK_EXT_sample_locations</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkRenderPassSampleLocationsBeginInfoEXT()
         {
             /// <summary>
@@ -61160,9 +61156,8 @@ namespace XenoAtom.Interop
         /// Structure containing fragment density map attachment for render pass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>Extension: VK_EXT_fragment_density_map</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkRenderPassFragmentDensityMapCreateInfoEXT()
         {
             /// <summary>
@@ -67766,9 +67761,8 @@ namespace XenoAtom.Interop
         /// Control about the creation of render pass or subpass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_subpass_merge_feedback</para>
+        /// <para>Extension: VK_EXT_subpass_merge_feedback</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkRenderPassCreationControlEXT()
         {
             /// <summary>
@@ -67791,9 +67785,8 @@ namespace XenoAtom.Interop
         /// Feedback about the creation of a render pass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_subpass_merge_feedback</para>
+        /// <para>Extension: VK_EXT_subpass_merge_feedback</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkRenderPassCreationFeedbackInfoEXT
         {
             /// <summary>
@@ -67806,9 +67799,8 @@ namespace XenoAtom.Interop
         /// Request feedback about the creation of render pass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_subpass_merge_feedback</para>
+        /// <para>Extension: VK_EXT_subpass_merge_feedback</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkRenderPassCreationFeedbackCreateInfoEXT()
         {
             /// <summary>
@@ -67831,9 +67823,8 @@ namespace XenoAtom.Interop
         /// Feedback about the creation of subpass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_subpass_merge_feedback</para>
+        /// <para>Extension: VK_EXT_subpass_merge_feedback</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public unsafe partial struct VkRenderPassSubpassFeedbackInfoEXT
         {
             /// <summary>
@@ -67856,9 +67847,8 @@ namespace XenoAtom.Interop
         /// Request for feedback about the creation of subpass
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_subpass_merge_feedback</para>
+        /// <para>Extension: VK_EXT_subpass_merge_feedback</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
         public partial struct VkRenderPassSubpassFeedbackCreateInfoEXT()
         {
             /// <summary>
@@ -76012,7 +76002,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the parameters of a newly created acceleration structure object
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
         /// </remarks>
         public partial struct VkAccelerationStructureCreateInfoKHR()
         {
@@ -76930,7 +76920,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public readonly partial record struct VkDescriptorPoolResetFlags(vulkan.VkFlags Value)
@@ -77122,7 +77112,7 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device from which to query the supported features.</param>
             /// <param name="pFeatures">A pointer to a <see cref="T:VkPhysicalDeviceFeatures"/> structure in which the physical device features are returned. For each feature, a value of <see cref="T:VK_TRUE"/> specifies that the feature is supported on this physical device, and <see cref="T:VK_FALSE"/> specifies that the feature is not supported.</param>
             /// <remarks>
-            /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkPhysicalDeviceFeatures* pFeatures)
             {
@@ -77168,7 +77158,7 @@ namespace XenoAtom.Interop
             /// <param name="format">The format whose properties are queried.</param>
             /// <param name="pFormatProperties">A pointer to a <see cref="T:VkFormatProperties"/> structure in which physical device properties for <paramref name="format"/> are returned.</param>
             /// <remarks>
-            /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkFormatProperties* pFormatProperties)
             {
@@ -77224,7 +77214,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FORMAT_NOT_SUPPORTED</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkImageType type, vulkan.VkImageTiling tiling, vulkan.VkImageUsageFlags usage, vulkan.VkImageCreateFlags flags, vulkan.VkImageFormatProperties* pImageFormatProperties)
             {
@@ -77269,7 +77259,7 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
             /// <param name="pProperties">A pointer to a <see cref="T:VkPhysicalDeviceProperties"/> structure in which properties are returned.</param>
             /// <remarks>
-            /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkPhysicalDeviceProperties* pProperties)
             {
@@ -77315,7 +77305,7 @@ namespace XenoAtom.Interop
             /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described below.</param>
             /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties"/> structures. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkPhysicalDevice physicalDevice, uint* pQueueFamilyPropertyCount, vulkan.VkQueueFamilyProperties* pQueueFamilyProperties)
             {
@@ -77360,7 +77350,7 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The handle to the device to query.</param>
             /// <param name="pMemoryProperties">A pointer to a <see cref="T:VkPhysicalDeviceMemoryProperties"/> structure in which the properties are returned.</param>
             /// <remarks>
-            /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkPhysicalDeviceMemoryProperties* pMemoryProperties)
             {
@@ -77404,9 +77394,15 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">Must: be one of the device handles returned from a call to <see cref="M:vkEnumeratePhysicalDevices"/> (see Physical Device Enumeration).</param>
             /// <param name="pCreateInfo">A pointer to a <see cref="T:VkDeviceCreateInfo"/> structure containing information about how to create the device.</param>
-            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pDevice">A pointer to a handle in which the created <see cref="T:VkDevice"/> is returned.</param>
             /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INITIALIZATION_FAILED</c></description></item><item><description><c>VK_ERROR_EXTENSION_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_FEATURE_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_TOO_MANY_OBJECTS</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
             /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkDeviceCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkDevice* pDevice)
@@ -77607,8 +77603,14 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device that will be queried.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures.</param>
+            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
             /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
             /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint* pPropertyCount, vulkan.VkLayerProperties* pProperties)
@@ -77709,7 +77711,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkQueue queue, uint submitCount, vulkan.VkSubmitInfo* pSubmits, vulkan.VkFence fence = default)
             {
@@ -78455,7 +78457,7 @@ namespace XenoAtom.Interop
             /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties"/> structures. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkImageType type, vulkan.VkSampleCountFlags samples, vulkan.VkImageUsageFlags usage, vulkan.VkImageTiling tiling, uint* pPropertyCount, vulkan.VkSparseImageFormatProperties* pProperties)
             {
@@ -80009,7 +80011,7 @@ namespace XenoAtom.Interop
             /// <param name="dataSize">The number of bytes to update, and must: be a multiple of 4.</param>
             /// <param name="pData">A pointer to the source data for the buffer update, and must: be at least <paramref name="dataSize"/> bytes in size.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer dstBuffer, vulkan.VkDeviceSize dstOffset, vulkan.VkDeviceSize dataSize, void* pData)
             {
@@ -80057,7 +80059,7 @@ namespace XenoAtom.Interop
             /// <param name="size">The number of bytes to fill, and must: be either a multiple of 4, or <see cref="T:VK_WHOLE_SIZE"/> to fill the range from <paramref name="offset"/> to the end of the buffer. If <see cref="T:VK_WHOLE_SIZE"/> is used and the remaining size of the buffer is not a multiple of 4, then the nearest smaller multiple is used.</param>
             /// <param name="data">The 4-byte word written repeatedly to the buffer to fill <paramref name="size"/> bytes of data. The data word is written to memory according to the host endianness.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer dstBuffer, vulkan.VkDeviceSize dstOffset, vulkan.VkDeviceSize size, uint data)
             {
@@ -80110,7 +80112,7 @@ namespace XenoAtom.Interop
             /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
             /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineStageFlags srcStageMask, vulkan.VkPipelineStageFlags dstStageMask, vulkan.VkDependencyFlags dependencyFlags, uint memoryBarrierCount, vulkan.VkMemoryBarrier* pMemoryBarriers, uint bufferMemoryBarrierCount, vulkan.VkBufferMemoryBarrier* pBufferMemoryBarriers, uint imageMemoryBarrierCount, vulkan.VkImageMemoryBarrier* pImageMemoryBarriers)
             {
@@ -80297,7 +80299,7 @@ namespace XenoAtom.Interop
             /// <param name="queryPool">The query pool that will manage the timestamp.</param>
             /// <param name="query">The query within the query pool that will contain the timestamp.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineStageFlags pipelineStage, vulkan.VkQueryPool queryPool, uint query)
             {
@@ -80348,7 +80350,7 @@ namespace XenoAtom.Interop
             /// <param name="stride">The stride in bytes between results for individual queries within <paramref name="dstBuffer"/>. The required size of the backing memory for <paramref name="dstBuffer"/> is determined as described above for <see cref="M:vkGetQueryPoolResults"/>.</param>
             /// <param name="flags">A bitmask of <see cref="T:VkQueryResultFlagBits"/> specifying how and when results are returned. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkQueryPool queryPool, uint firstQuery, uint queryCount, vulkan.VkBuffer dstBuffer, vulkan.VkDeviceSize dstOffset, vulkan.VkDeviceSize stride, vulkan.VkQueryResultFlags flags = default)
             {
@@ -80699,7 +80701,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkBufferViewCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkBufferView* pView)
             {
@@ -80745,7 +80747,7 @@ namespace XenoAtom.Interop
             /// <param name="bufferView">The buffer view to destroy. This parameter is optional.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkBufferView bufferView, vulkan.VkAllocationCallbacks* pAllocator)
             {
@@ -80888,9 +80890,15 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that creates the pipeline cache object.</param>
             /// <param name="pCreateInfo">A pointer to a <see cref="T:VkPipelineCacheCreateInfo"/> structure containing initial parameters for the pipeline cache object.</param>
-            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelineCache">A pointer to a <see cref="T:VkPipelineCache"/> handle in which the resulting pipeline cache object is returned.</param>
             /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
             /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineCacheCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipelineCache* pPipelineCache)
@@ -81086,12 +81094,18 @@ namespace XenoAtom.Interop
             /// Creates a new compute pipeline object
             /// </summary>
             /// <param name="device">The logical device that creates the compute pipelines.</param>
-            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command.</param>
+            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
             /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkComputePipelineCreateInfo"/> structures.</param>
-            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting compute pipeline objects are returned.</param>
             /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
             /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, uint createInfoCount, vulkan.VkComputePipelineCreateInfo* pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipeline* pPipelines)
@@ -81191,7 +81205,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineLayoutCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipelineLayout* pPipelineLayout)
             {
@@ -81237,7 +81251,7 @@ namespace XenoAtom.Interop
             /// <param name="pipelineLayout">The pipeline layout to destroy. This parameter is optional.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkPipelineLayout pipelineLayout, vulkan.VkAllocationCallbacks* pAllocator)
             {
@@ -81290,7 +81304,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSamplerCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkSampler* pSampler)
             {
@@ -81336,7 +81350,7 @@ namespace XenoAtom.Interop
             /// <param name="sampler">The sampler to destroy. This parameter is optional.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkSampler sampler, vulkan.VkAllocationCallbacks* pAllocator)
             {
@@ -81389,7 +81403,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDescriptorSetLayoutCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkDescriptorSetLayout* pSetLayout)
             {
@@ -81435,7 +81449,7 @@ namespace XenoAtom.Interop
             /// <param name="descriptorSetLayout">The descriptor set layout to destroy. This parameter is optional.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkDescriptorSetLayout descriptorSetLayout, vulkan.VkAllocationCallbacks* pAllocator)
             {
@@ -81488,7 +81502,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FRAGMENTATION_EXT</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDescriptorPoolCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkDescriptorPool* pDescriptorPool)
             {
@@ -81534,7 +81548,7 @@ namespace XenoAtom.Interop
             /// <param name="descriptorPool">The descriptor pool to destroy. This parameter is optional.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkDescriptorPool descriptorPool, vulkan.VkAllocationCallbacks* pAllocator)
             {
@@ -81586,7 +81600,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDescriptorPool descriptorPool, vulkan.VkDescriptorPoolResetFlags flags = default)
             {
@@ -81638,7 +81652,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FRAGMENTED_POOL</c></description></item><item><description><c>VK_ERROR_OUT_OF_POOL_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDescriptorSetAllocateInfo* pAllocateInfo, vulkan.VkDescriptorSet* pDescriptorSets)
             {
@@ -81691,7 +81705,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDescriptorPool descriptorPool, uint descriptorSetCount, vulkan.VkDescriptorSet* pDescriptorSets)
             {
@@ -81739,7 +81753,7 @@ namespace XenoAtom.Interop
             /// <param name="descriptorCopyCount">The number of elements in the <paramref name="pDescriptorCopies"/> array. This parameter is optional.</param>
             /// <param name="pDescriptorCopies">A pointer to an array of <see cref="T:VkCopyDescriptorSet"/> structures describing the descriptor sets to copy between.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, uint descriptorWriteCount, vulkan.VkWriteDescriptorSet* pDescriptorWrites, uint descriptorCopyCount, vulkan.VkCopyDescriptorSet* pDescriptorCopies)
             {
@@ -81836,7 +81850,7 @@ namespace XenoAtom.Interop
             /// <param name="dynamicOffsetCount">The number of dynamic offsets in the <paramref name="pDynamicOffsets"/> array. This parameter is optional.</param>
             /// <param name="pDynamicOffsets">A pointer to an array of <c>uint32_t</c> values specifying dynamic offsets.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineBindPoint pipelineBindPoint, vulkan.VkPipelineLayout layout, uint firstSet, uint descriptorSetCount, vulkan.VkDescriptorSet* pDescriptorSets, uint dynamicOffsetCount, uint* pDynamicOffsets)
             {
@@ -81978,7 +81992,7 @@ namespace XenoAtom.Interop
             /// <param name="buffer">The buffer containing dispatch parameters.</param>
             /// <param name="offset">The byte offset into <paramref name="buffer"/> where parameters begin.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset)
             {
@@ -82024,7 +82038,7 @@ namespace XenoAtom.Interop
             /// <param name="event">The event that will be signaled.</param>
             /// <param name="stageMask">Specifies the source stage mask used to determine the first synchronization scope. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkEvent @event, vulkan.VkPipelineStageFlags stageMask = default)
             {
@@ -82070,7 +82084,7 @@ namespace XenoAtom.Interop
             /// <param name="event">The event that will be unsignaled.</param>
             /// <param name="stageMask">A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the source stage mask used to determine when the <paramref name="event"/> is unsignaled. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkEvent @event, vulkan.VkPipelineStageFlags stageMask = default)
             {
@@ -82124,7 +82138,7 @@ namespace XenoAtom.Interop
             /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
             /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint eventCount, vulkan.VkEvent* pEvents, vulkan.VkPipelineStageFlags srcStageMask, vulkan.VkPipelineStageFlags dstStageMask, uint memoryBarrierCount, vulkan.VkMemoryBarrier* pMemoryBarriers, uint bufferMemoryBarrierCount, vulkan.VkBufferMemoryBarrier* pBufferMemoryBarriers, uint imageMemoryBarrierCount, vulkan.VkImageMemoryBarrier* pImageMemoryBarriers)
             {
@@ -82173,7 +82187,7 @@ namespace XenoAtom.Interop
             /// <param name="size">The size of the push constant range to update, in units of bytes.</param>
             /// <param name="pValues">A pointer to an array of <paramref name="size"/> bytes containing the new push constant values.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineLayout layout, vulkan.VkShaderStageFlags stageFlags, uint offset, uint size, void* pValues)
             {
@@ -82216,12 +82230,18 @@ namespace XenoAtom.Interop
             /// Create graphics pipelines
             /// </summary>
             /// <param name="device">The logical device that creates the graphics pipelines.</param>
-            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command.</param>
+            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
             /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkGraphicsPipelineCreateInfo"/> structures.</param>
-            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting graphics pipeline objects are returned.</param>
             /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
             /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, uint createInfoCount, vulkan.VkGraphicsPipelineCreateInfo* pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipeline* pPipelines)
@@ -82275,7 +82295,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkFramebufferCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkFramebuffer* pFramebuffer)
             {
@@ -82321,7 +82341,7 @@ namespace XenoAtom.Interop
             /// <param name="framebuffer">The handle of the framebuffer to destroy. This parameter is optional.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkFramebuffer framebuffer, vulkan.VkAllocationCallbacks* pAllocator)
             {
@@ -82374,7 +82394,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkRenderPassCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkRenderPass* pRenderPass)
             {
@@ -82420,7 +82440,7 @@ namespace XenoAtom.Interop
             /// <param name="renderPass">The handle of the render pass to destroy. This parameter is optional.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkRenderPass renderPass, vulkan.VkAllocationCallbacks* pAllocator)
             {
@@ -82466,7 +82486,7 @@ namespace XenoAtom.Interop
             /// <param name="renderPass">A handle to a render pass.</param>
             /// <param name="pGranularity">A pointer to a <see cref="T:VkExtent2D"/> structure in which the granularity is returned.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkRenderPass renderPass, vulkan.VkExtent2D* pGranularity)
             {
@@ -83121,7 +83141,7 @@ namespace XenoAtom.Interop
             /// <param name="drawCount">The number of draws to execute, and can: be zero.</param>
             /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset, uint drawCount, uint stride)
             {
@@ -83169,7 +83189,7 @@ namespace XenoAtom.Interop
             /// <param name="drawCount">The number of draws to execute, and can: be zero.</param>
             /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset, uint drawCount, uint stride)
             {
@@ -83413,7 +83433,7 @@ namespace XenoAtom.Interop
             /// <param name="pRenderPassBegin">A pointer to a <see cref="T:VkRenderPassBeginInfo"/> structure specifying the render pass to begin an instance of, and the framebuffer the instance uses.</param>
             /// <param name="contents">A <see cref="T:VkSubpassContents"/> value specifying how the commands in the first subpass will be provided.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkRenderPassBeginInfo* pRenderPassBegin, vulkan.VkSubpassContents contents)
             {
@@ -83458,7 +83478,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer in which to record the command.</param>
             /// <param name="contents">Specifies how the commands in the next subpass will be provided, in the same fashion as the corresponding parameter of <see cref="M:vkCmdBeginRenderPass"/>.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSubpassContents contents)
             {
@@ -83502,7 +83522,7 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer in which to end the current render pass instance.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+            /// <para>API Version: 1.0</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer)
             {
@@ -85257,7 +85277,7 @@ namespace XenoAtom.Interop
             /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
             /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset, vulkan.VkBuffer countBuffer, vulkan.VkDeviceSize countBufferOffset, uint maxDrawCount, uint stride)
             {
@@ -85307,7 +85327,7 @@ namespace XenoAtom.Interop
             /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
             /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset, vulkan.VkBuffer countBuffer, vulkan.VkDeviceSize countBufferOffset, uint maxDrawCount, uint stride)
             {
@@ -85360,7 +85380,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkRenderPassCreateInfo2* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkRenderPass* pRenderPass)
             {
@@ -85406,7 +85426,7 @@ namespace XenoAtom.Interop
             /// <param name="pRenderPassBegin">A pointer to a <see cref="T:VkRenderPassBeginInfo"/> structure specifying the render pass to begin an instance of, and the framebuffer the instance uses. After recording this command, the render pass and framebuffer may: be accessed at any point that <paramref name="commandBuffer"/> is in the recording or pending state until it is reset.</param>
             /// <param name="pSubpassBeginInfo">A pointer to a <see cref="T:VkSubpassBeginInfo"/> structure containing information about the subpass which is about to begin rendering.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkRenderPassBeginInfo* pRenderPassBegin, vulkan.VkSubpassBeginInfo* pSubpassBeginInfo)
             {
@@ -85452,7 +85472,7 @@ namespace XenoAtom.Interop
             /// <param name="pSubpassBeginInfo">A pointer to a <see cref="T:VkSubpassBeginInfo"/> structure containing information about the subpass which is about to begin rendering.</param>
             /// <param name="pSubpassEndInfo">A pointer to a <see cref="T:VkSubpassEndInfo"/> structure containing information about how the previous subpass will be ended.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSubpassBeginInfo* pSubpassBeginInfo, vulkan.VkSubpassEndInfo* pSubpassEndInfo)
             {
@@ -85497,7 +85517,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer in which to end the current render pass instance.</param>
             /// <param name="pSubpassEndInfo">A pointer to a <see cref="T:VkSubpassEndInfo"/> structure containing information about how the last subpass will be ended.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSubpassEndInfo* pSubpassEndInfo)
             {
@@ -86009,7 +86029,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pCopyBufferInfo">A pointer to a <see cref="T:VkCopyBufferInfo2"/> structure describing the copy parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCopyBufferInfo2* pCopyBufferInfo)
             {
@@ -86101,7 +86121,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pCopyBufferToImageInfo">A pointer to a <see cref="T:VkCopyBufferToImageInfo2"/> structure describing the copy parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCopyBufferToImageInfo2* pCopyBufferToImageInfo)
             {
@@ -86146,7 +86166,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pCopyImageToBufferInfo">A pointer to a <see cref="T:VkCopyImageToBufferInfo2"/> structure describing the copy parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCopyImageToBufferInfo2* pCopyImageToBufferInfo)
             {
@@ -87860,7 +87880,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer that the descriptor sets will be bound to.</param>
             /// <param name="pBindDescriptorSetsInfo">A pointer to a <see cref="T:VkBindDescriptorSetsInfo"/> structure.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance6</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBindDescriptorSetsInfo* pBindDescriptorSetsInfo)
             {
@@ -87905,7 +87925,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer in which the push constant update will be recorded.</param>
             /// <param name="pPushConstantsInfo">A pointer to a <see cref="T:VkPushConstantsInfo"/> structure.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_EXT_descriptor_heap</para>
+            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance6</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPushConstantsInfo* pPushConstantsInfo)
             {
@@ -88089,7 +88109,7 @@ namespace XenoAtom.Interop
             /// <param name="size">The size in bytes of index data bound from <paramref name="buffer"/>.</param>
             /// <param name="indexType">A <see cref="T:VkIndexType"/> value specifying the size of the indices.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance5</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset, vulkan.VkDeviceSize size, vulkan.VkIndexType indexType)
             {
@@ -88398,7 +88418,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
+            /// <para>Extension: VK_KHR_surface</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, vulkan.VkSurfaceCapabilitiesKHR* pSurfaceCapabilities)
             {
@@ -88422,7 +88442,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
+            /// <para>Extension: VK_KHR_surface</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, out vulkan.VkSurfaceCapabilitiesKHR pSurfaceCapabilities)
             {
@@ -88472,7 +88492,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
+            /// <para>Extension: VK_KHR_surface</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, uint* pSurfaceFormatCount, vulkan.VkSurfaceFormatKHR* pSurfaceFormats)
             {
@@ -88497,7 +88517,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
+            /// <para>Extension: VK_KHR_surface</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, Span<vulkan.VkSurfaceFormatKHR> pSurfaceFormats)
             {
@@ -88520,7 +88540,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_get_surface_capabilities2</para>
+            /// <para>Extension: VK_KHR_surface</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, out uint pSurfaceFormatCount)
             {
@@ -88680,6 +88700,29 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Create a swapchain
+            /// </summary>
+            /// <param name="device">The device to create the swapchain for.</param>
+            /// <param name="pCreateInfo">A pointer to a <see cref="T:VkSwapchainCreateInfoKHR"/> structure specifying the parameters of the created swapchain.</param>
+            /// <param name="pAllocator">The allocator used for host memory allocated for the swapchain object when there is no more specific allocator available (see Memory Allocation). This parameter is optional.</param>
+            /// <param name="pSwapchain">A pointer to a <see cref="T:VkSwapchainKHR"/> handle in which the created swapchain object will be returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_NATIVE_WINDOW_IN_USE_KHR</c></description></item><item><description><c>VK_ERROR_INITIALIZATION_FAILED</c></description></item><item><description><c>VK_ERROR_COMPRESSION_EXHAUSTED_EXT</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_KHR_swapchain</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkSwapchainCreateInfoKHR pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkSwapchainKHR pSwapchain)
+            {
+                fixed (vulkan.VkSwapchainCreateInfoKHR* __pCreateInfo_local = &pCreateInfo)
+                fixed (vulkan.VkSwapchainKHR* __pSwapchain_local = &pSwapchain)
+                return this.Invoke(device, __pCreateInfo_local, pAllocator, __pSwapchain_local);
+            }
         }
         
         public readonly partial struct PFN_vkDestroySwapchainKHR : IEquatable<PFN_vkDestroySwapchainKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkDestroySwapchainKHR>
@@ -89944,6 +89987,35 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Create multiple swapchains that share presentable images
+            /// </summary>
+            /// <param name="device">The device to create the swapchains for.</param>
+            /// <param name="swapchainCount">The number of swapchains to create.</param>
+            /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkSwapchainCreateInfoKHR"/> structures specifying the parameters of the created swapchains.</param>
+            /// <param name="pAllocator">The allocator used for host memory allocated for the swapchain objects when there is no more specific allocator available (see Memory Allocation). This parameter is optional.</param>
+            /// <param name="pSwapchains">A pointer to an array of <see cref="T:VkSwapchainKHR"/> handles in which the created swapchain objects will be returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INCOMPATIBLE_DISPLAY_KHR</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_KHR_display_swapchain</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkSwapchainCreateInfoKHR> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkSwapchainKHR> pSwapchains)
+            {
+                uint __swapchainCount_local = checked((uint)pCreateInfos.Length);
+                if (pSwapchains.Length != (int)__swapchainCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pSwapchains' ({pSwapchains.Length}) must match the expected count ({__swapchainCount_local}).", nameof(pSwapchains));
+                }
+                fixed (vulkan.VkSwapchainCreateInfoKHR* __pCreateInfos_local = pCreateInfos)
+                fixed (vulkan.VkSwapchainKHR* __pSwapchains_local = pSwapchains)
+                return this.Invoke(device, __swapchainCount_local, __pCreateInfos_local, pAllocator, __pSwapchains_local);
+            }
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceVideoCapabilitiesKHR : IEquatable<PFN_vkGetPhysicalDeviceVideoCapabilitiesKHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceVideoCapabilitiesKHR>
@@ -102015,7 +102087,7 @@ namespace XenoAtom.Interop
             /// <param name="pOffsets">A pointer to an array of buffer offsets.</param>
             /// <param name="pSizes">`NULL` or a pointer to an array of basetype:VkDeviceSize buffer sizes, specifying the maximum number of bytes to capture to the corresponding transform feedback buffer. If <paramref name="pSizes"/> is `NULL`, it is equivalent to setting a <paramref name="pSizes"/> array where every element is <see cref="T:VK_WHOLE_SIZE"/>. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_transform_feedback</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, uint bindingCount, vulkan.VkBuffer* pBuffers, vulkan.VkDeviceSize* pOffsets, vulkan.VkDeviceSize* pSizes)
             {
@@ -102036,7 +102108,7 @@ namespace XenoAtom.Interop
             /// <param name="pOffsets">A pointer to an array of buffer offsets.</param>
             /// <param name="pSizes">`NULL` or a pointer to an array of basetype:VkDeviceSize buffer sizes, specifying the maximum number of bytes to capture to the corresponding transform feedback buffer. If <paramref name="pSizes"/> is `NULL`, it is equivalent to setting a <paramref name="pSizes"/> array where every element is <see cref="T:VK_WHOLE_SIZE"/>. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_transform_feedback</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, ReadOnlySpan<vulkan.VkBuffer> pBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets, ReadOnlySpan<vulkan.VkDeviceSize> pSizes)
             {
@@ -102092,7 +102164,7 @@ namespace XenoAtom.Interop
             /// <param name="pCounterBuffers">`NULL` or a pointer to an array of <see cref="T:VkBuffer"/> handles to counter buffers. Each buffer contains a 4 byte integer value representing the byte offset from the start of the corresponding transform feedback buffer from where to start capturing vertex data. If the byte offset stored to the counter buffer location was done using <see cref="M:vkCmdEndTransformFeedbackEXT"/> it can be used to resume transform feedback from the previous location. In that case, a pipeline barrier is required between the calls to <see cref="M:vkCmdEndTransformFeedbackEXT"/> and <see cref="M:vkCmdBeginTransformFeedbackEXT"/>, with <see cref="T:VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT"/> as the source and destination stages, <see cref="T:VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT"/> as the source access and <see cref="T:VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT"/> as the destination access. If <paramref name="pCounterBuffers"/> is `NULL`, then transform feedback will start capturing vertex data to byte offset zero in all bound transform feedback buffers. For each element of <paramref name="pCounterBuffers"/> that is dlink:VK_NULL_HANDLE, transform feedback will start capturing vertex data to byte zero in the corresponding bound transform feedback buffer.</param>
             /// <param name="pCounterBufferOffsets">`NULL` or a pointer to an array of basetype:VkDeviceSize values specifying offsets within each of the <paramref name="pCounterBuffers"/> where the counter values were previously written. The location in each counter buffer at these offsets must: be large enough to contain 4 bytes of data. This data is the number of bytes captured by the previous transform feedback to this buffer. If <paramref name="pCounterBufferOffsets"/> is `NULL`, then it is assumed the offsets are zero. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_transform_feedback</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstCounterBuffer, uint counterBufferCount, vulkan.VkBuffer* pCounterBuffers, vulkan.VkDeviceSize* pCounterBufferOffsets)
             {
@@ -102112,7 +102184,7 @@ namespace XenoAtom.Interop
             /// <param name="pCounterBuffers">`NULL` or a pointer to an array of <see cref="T:VkBuffer"/> handles to counter buffers. Each buffer contains a 4 byte integer value representing the byte offset from the start of the corresponding transform feedback buffer from where to start capturing vertex data. If the byte offset stored to the counter buffer location was done using <see cref="M:vkCmdEndTransformFeedbackEXT"/> it can be used to resume transform feedback from the previous location. In that case, a pipeline barrier is required between the calls to <see cref="M:vkCmdEndTransformFeedbackEXT"/> and <see cref="M:vkCmdBeginTransformFeedbackEXT"/>, with <see cref="T:VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT"/> as the source and destination stages, <see cref="T:VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT"/> as the source access and <see cref="T:VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT"/> as the destination access. If <paramref name="pCounterBuffers"/> is `NULL`, then transform feedback will start capturing vertex data to byte offset zero in all bound transform feedback buffers. For each element of <paramref name="pCounterBuffers"/> that is dlink:VK_NULL_HANDLE, transform feedback will start capturing vertex data to byte zero in the corresponding bound transform feedback buffer.</param>
             /// <param name="pCounterBufferOffsets">`NULL` or a pointer to an array of basetype:VkDeviceSize values specifying offsets within each of the <paramref name="pCounterBuffers"/> where the counter values were previously written. The location in each counter buffer at these offsets must: be large enough to contain 4 bytes of data. This data is the number of bytes captured by the previous transform feedback to this buffer. If <paramref name="pCounterBufferOffsets"/> is `NULL`, then it is assumed the offsets are zero. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_transform_feedback</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstCounterBuffer, ReadOnlySpan<vulkan.VkBuffer> pCounterBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pCounterBufferOffsets)
             {
@@ -102163,7 +102235,7 @@ namespace XenoAtom.Interop
             /// <param name="pCounterBuffers">`NULL` or a pointer to an array of <see cref="T:VkBuffer"/> handles to counter buffers. The counter buffers are used to record the current byte positions of each transform feedback buffer where the next vertex output data would be captured. This can: be used by a subsequent <see cref="M:vkCmdBeginTransformFeedbackEXT"/> call to resume transform feedback capture from this position. It can also be used by <see cref="M:vkCmdDrawIndirectByteCountEXT"/> to determine the vertex count of the draw call.</param>
             /// <param name="pCounterBufferOffsets">`NULL` or a pointer to an array of basetype:VkDeviceSize values specifying offsets within each of the <paramref name="pCounterBuffers"/> where the counter values can be written. The location in each counter buffer at these offsets must: be large enough to contain 4 bytes of data. The data stored at this location is the byte offset from the start of the transform feedback buffer binding where the next vertex data would be written. If <paramref name="pCounterBufferOffsets"/> is `NULL`, then it is assumed the offsets are zero. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_transform_feedback</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstCounterBuffer, uint counterBufferCount, vulkan.VkBuffer* pCounterBuffers, vulkan.VkDeviceSize* pCounterBufferOffsets)
             {
@@ -102183,7 +102255,7 @@ namespace XenoAtom.Interop
             /// <param name="pCounterBuffers">`NULL` or a pointer to an array of <see cref="T:VkBuffer"/> handles to counter buffers. The counter buffers are used to record the current byte positions of each transform feedback buffer where the next vertex output data would be captured. This can: be used by a subsequent <see cref="M:vkCmdBeginTransformFeedbackEXT"/> call to resume transform feedback capture from this position. It can also be used by <see cref="M:vkCmdDrawIndirectByteCountEXT"/> to determine the vertex count of the draw call.</param>
             /// <param name="pCounterBufferOffsets">`NULL` or a pointer to an array of basetype:VkDeviceSize values specifying offsets within each of the <paramref name="pCounterBuffers"/> where the counter values can be written. The location in each counter buffer at these offsets must: be large enough to contain 4 bytes of data. The data stored at this location is the byte offset from the start of the transform feedback buffer binding where the next vertex data would be written. If <paramref name="pCounterBufferOffsets"/> is `NULL`, then it is assumed the offsets are zero. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_transform_feedback</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstCounterBuffer, ReadOnlySpan<vulkan.VkBuffer> pCounterBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pCounterBufferOffsets)
             {
@@ -102331,7 +102403,7 @@ namespace XenoAtom.Interop
             /// <param name="counterOffset">Subtracted from the byte count read from the <paramref name="counterBuffer"/> at the <paramref name="counterBufferOffset"/></param>
             /// <param name="vertexStride">The stride in bytes between each element of the vertex data that is used to calculate the vertex count from the counter value. This value is typically the same value that was used in the graphics pipeline state when the transform feedback was captured as the <c>XfbStride</c>.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_transform_feedback</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint instanceCount, uint firstInstance, vulkan.VkBuffer counterBuffer, vulkan.VkDeviceSize counterBufferOffset, uint counterOffset, uint vertexStride)
             {
@@ -103120,7 +103192,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which this command will be recorded.</param>
             /// <param name="pConditionalRenderingBegin">A pointer to a <see cref="T:VkConditionalRenderingBeginInfoEXT"/> structure specifying parameters of conditional rendering.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_conditional_rendering</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkConditionalRenderingBeginInfoEXT* pConditionalRenderingBegin)
             {
@@ -103137,7 +103209,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which this command will be recorded.</param>
             /// <param name="pConditionalRenderingBegin">A pointer to a <see cref="T:VkConditionalRenderingBeginInfoEXT"/> structure specifying parameters of conditional rendering.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_EXT_conditional_rendering</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkConditionalRenderingBeginInfoEXT pConditionalRenderingBegin)
             {
@@ -107476,12 +107548,18 @@ namespace XenoAtom.Interop
             /// Creates a new ray tracing pipeline object
             /// </summary>
             /// <param name="device">The logical device that creates the ray tracing pipelines.</param>
-            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command.</param>
+            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
             /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoNV"/> structures.</param>
-            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array in which the resulting ray tracing pipeline objects are returned.</param>
             /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
             /// <para>Extension: VK_NV_ray_tracing</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, uint createInfoCount, vulkan.VkRayTracingPipelineCreateInfoNV* pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipeline* pPipelines)
@@ -107492,6 +107570,36 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Creates a new ray tracing pipeline object
+            /// </summary>
+            /// <param name="device">The logical device that creates the ray tracing pipelines.</param>
+            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
+            /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
+            /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoNV"/> structures.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+            /// <param name="pPipelines">A pointer to an array in which the resulting ray tracing pipeline objects are returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_NV_ray_tracing</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkRayTracingPipelineCreateInfoNV> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
+            {
+                uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
+                if (pPipelines.Length != (int)__createInfoCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pPipelines' ({pPipelines.Length}) must match the expected count ({__createInfoCount_local}).", nameof(pPipelines));
+                }
+                fixed (vulkan.VkRayTracingPipelineCreateInfoNV* __pCreateInfos_local = pCreateInfos)
+                fixed (vulkan.VkPipeline* __pPipelines_local = pPipelines)
+                return this.Invoke(device, pipelineCache, __createInfoCount_local, __pCreateInfos_local, pAllocator, __pPipelines_local);
+            }
         }
         
         public readonly partial struct PFN_vkGetRayTracingShaderGroupHandlesKHR : IEquatable<PFN_vkGetRayTracingShaderGroupHandlesKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetRayTracingShaderGroupHandlesKHR>
@@ -107941,7 +108049,7 @@ namespace XenoAtom.Interop
             /// <param name="dstOffset">The byte offset into the buffer where the marker will be written.</param>
             /// <param name="marker">The 32-bit value of the marker.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_AMD_buffer_marker</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineStageFlags2 stage, vulkan.VkBuffer dstBuffer, vulkan.VkDeviceSize dstOffset, uint marker)
             {
@@ -123367,7 +123475,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_KHR_acceleration_structure</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkAccelerationStructureCreateInfoKHR* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkAccelerationStructureKHR* pAccelerationStructure)
             {
@@ -123392,7 +123500,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_address_commands</para>
+            /// <para>Extension: VK_KHR_acceleration_structure</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkAccelerationStructureCreateInfoKHR pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkAccelerationStructureKHR pAccelerationStructure)
             {
@@ -124510,13 +124618,19 @@ namespace XenoAtom.Interop
             /// Creates a new ray tracing pipeline object
             /// </summary>
             /// <param name="device">The logical device that creates the ray tracing pipelines.</param>
-            /// <param name="deferredOperation">Dlink:VK_NULL_HANDLE or the handle of a valid <see cref="T:VkDeferredOperationKHR"/> request deferral object for this command.</param>
-            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command.</param>
+            /// <param name="deferredOperation">Dlink:VK_NULL_HANDLE or the handle of a valid <see cref="T:VkDeferredOperationKHR"/> request deferral object for this command. This parameter is optional.</param>
+            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
             /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoKHR"/> structures.</param>
-            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array in which the resulting ray tracing pipeline objects are returned.</param>
             /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
             /// <para>Extension: VK_KHR_ray_tracing_pipeline</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, vulkan.VkPipelineCache pipelineCache, uint createInfoCount, vulkan.VkRayTracingPipelineCreateInfoKHR* pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipeline* pPipelines)
@@ -124527,6 +124641,37 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
+            
+            /// <summary>
+            /// Creates a new ray tracing pipeline object
+            /// </summary>
+            /// <param name="device">The logical device that creates the ray tracing pipelines.</param>
+            /// <param name="deferredOperation">Dlink:VK_NULL_HANDLE or the handle of a valid <see cref="T:VkDeferredOperationKHR"/> request deferral object for this command. This parameter is optional.</param>
+            /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
+            /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
+            /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoKHR"/> structures.</param>
+            /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+            /// <param name="pPipelines">A pointer to an array in which the resulting ray tracing pipeline objects are returned.</param>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+            /// </list>
+            /// <list type="bullet">
+            /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+            /// </list>
+            /// <para>Extension: VK_KHR_ray_tracing_pipeline</para>
+            /// </remarks>
+            public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkRayTracingPipelineCreateInfoKHR> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
+            {
+                uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
+                if (pPipelines.Length != (int)__createInfoCount_local)
+                {
+                    throw new ArgumentException($"The length of 'pPipelines' ({pPipelines.Length}) must match the expected count ({__createInfoCount_local}).", nameof(pPipelines));
+                }
+                fixed (vulkan.VkRayTracingPipelineCreateInfoKHR* __pCreateInfos_local = pCreateInfos)
+                fixed (vulkan.VkPipeline* __pPipelines_local = pPipelines)
+                return this.Invoke(device, deferredOperation, pipelineCache, __createInfoCount_local, __pCreateInfos_local, pAllocator, __pPipelines_local);
+            }
         }
         
         public readonly partial struct PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR : IEquatable<PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR>
@@ -127742,11 +127887,11 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The physical device from which to query the supported features.</param>
         /// <param name="pFeatures">A pointer to a <see cref="T:VkPhysicalDeviceFeatures"/> structure in which the physical device features are returned. For each feature, a value of <see cref="T:VK_TRUE"/> specifies that the feature is supported on this physical device, and <see cref="T:VK_FALSE"/> specifies that the feature is not supported.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPhysicalDeviceFeatures")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkGetPhysicalDeviceFeatures(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkPhysicalDeviceFeatures* pFeatures);
         
         /// <summary>
@@ -127755,9 +127900,9 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The physical device from which to query the supported features.</param>
         /// <param name="pFeatures">A pointer to a <see cref="T:VkPhysicalDeviceFeatures"/> structure in which the physical device features are returned. For each feature, a value of <see cref="T:VK_TRUE"/> specifies that the feature is supported on this physical device, and <see cref="T:VK_FALSE"/> specifies that the feature is not supported.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceFeatures(vulkan.VkPhysicalDevice physicalDevice, out vulkan.VkPhysicalDeviceFeatures pFeatures)
         {
             fixed (vulkan.VkPhysicalDeviceFeatures* __pFeatures_local = &pFeatures)
@@ -127771,11 +127916,11 @@ namespace XenoAtom.Interop
         /// <param name="format">The format whose properties are queried.</param>
         /// <param name="pFormatProperties">A pointer to a <see cref="T:VkFormatProperties"/> structure in which physical device properties for <paramref name="format"/> are returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPhysicalDeviceFormatProperties")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkGetPhysicalDeviceFormatProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkFormatProperties* pFormatProperties);
         
         /// <summary>
@@ -127785,9 +127930,9 @@ namespace XenoAtom.Interop
         /// <param name="format">The format whose properties are queried.</param>
         /// <param name="pFormatProperties">A pointer to a <see cref="T:VkFormatProperties"/> structure in which physical device properties for <paramref name="format"/> are returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceFormatProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, out vulkan.VkFormatProperties pFormatProperties)
         {
             fixed (vulkan.VkFormatProperties* __pFormatProperties_local = &pFormatProperties)
@@ -127811,11 +127956,11 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FORMAT_NOT_SUPPORTED</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPhysicalDeviceImageFormatProperties")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkGetPhysicalDeviceImageFormatProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkImageType type, vulkan.VkImageTiling tiling, vulkan.VkImageUsageFlags usage, vulkan.VkImageCreateFlags flags, vulkan.VkImageFormatProperties* pImageFormatProperties);
         
         /// <summary>
@@ -127835,9 +127980,9 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FORMAT_NOT_SUPPORTED</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkGetPhysicalDeviceImageFormatProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkImageType type, vulkan.VkImageTiling tiling, vulkan.VkImageUsageFlags usage, vulkan.VkImageCreateFlags flags, out vulkan.VkImageFormatProperties pImageFormatProperties)
         {
             fixed (vulkan.VkImageFormatProperties* __pImageFormatProperties_local = &pImageFormatProperties)
@@ -127850,11 +127995,11 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
         /// <param name="pProperties">A pointer to a <see cref="T:VkPhysicalDeviceProperties"/> structure in which properties are returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPhysicalDeviceProperties")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkGetPhysicalDeviceProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkPhysicalDeviceProperties* pProperties);
         
         /// <summary>
@@ -127863,9 +128008,9 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
         /// <param name="pProperties">A pointer to a <see cref="T:VkPhysicalDeviceProperties"/> structure in which properties are returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceProperties(vulkan.VkPhysicalDevice physicalDevice, out vulkan.VkPhysicalDeviceProperties pProperties)
         {
             fixed (vulkan.VkPhysicalDeviceProperties* __pProperties_local = &pProperties)
@@ -127879,11 +128024,11 @@ namespace XenoAtom.Interop
         /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described below.</param>
         /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPhysicalDeviceQueueFamilyProperties")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkGetPhysicalDeviceQueueFamilyProperties(vulkan.VkPhysicalDevice physicalDevice, uint* pQueueFamilyPropertyCount, vulkan.VkQueueFamilyProperties* pQueueFamilyProperties);
         
         /// <summary>
@@ -127893,9 +128038,9 @@ namespace XenoAtom.Interop
         /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described below.</param>
         /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceQueueFamilyProperties(vulkan.VkPhysicalDevice physicalDevice, out uint pQueueFamilyPropertyCount)
         {
             pQueueFamilyPropertyCount = default;
@@ -127910,9 +128055,9 @@ namespace XenoAtom.Interop
         /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described below.</param>
         /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceQueueFamilyProperties(vulkan.VkPhysicalDevice physicalDevice, Span<vulkan.VkQueueFamilyProperties> pQueueFamilyProperties)
         {
             uint __pQueueFamilyPropertyCount_local = checked((uint)pQueueFamilyProperties.Length);
@@ -127926,11 +128071,11 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The handle to the device to query.</param>
         /// <param name="pMemoryProperties">A pointer to a <see cref="T:VkPhysicalDeviceMemoryProperties"/> structure in which the properties are returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPhysicalDeviceMemoryProperties")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkGetPhysicalDeviceMemoryProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkPhysicalDeviceMemoryProperties* pMemoryProperties);
         
         /// <summary>
@@ -127939,9 +128084,9 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The handle to the device to query.</param>
         /// <param name="pMemoryProperties">A pointer to a <see cref="T:VkPhysicalDeviceMemoryProperties"/> structure in which the properties are returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceMemoryProperties(vulkan.VkPhysicalDevice physicalDevice, out vulkan.VkPhysicalDeviceMemoryProperties pMemoryProperties)
         {
             fixed (vulkan.VkPhysicalDeviceMemoryProperties* __pMemoryProperties_local = &pMemoryProperties)
@@ -128025,15 +128170,45 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">Must: be one of the device handles returned from a call to <see cref="M:vkEnumeratePhysicalDevices"/> (see Physical Device Enumeration).</param>
         /// <param name="pCreateInfo">A pointer to a <see cref="T:VkDeviceCreateInfo"/> structure containing information about how to create the device.</param>
-        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <param name="pDevice">A pointer to a handle in which the created <see cref="T:VkDevice"/> is returned.</param>
         /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INITIALIZATION_FAILED</c></description></item><item><description><c>VK_ERROR_EXTENSION_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_FEATURE_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_TOO_MANY_OBJECTS</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateDevice")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkCreateDevice(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkDeviceCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkDevice* pDevice);
+        
+        /// <summary>
+        /// Create a new device instance
+        /// </summary>
+        /// <param name="physicalDevice">Must: be one of the device handles returned from a call to <see cref="M:vkEnumeratePhysicalDevices"/> (see Physical Device Enumeration).</param>
+        /// <param name="pCreateInfo">A pointer to a <see cref="T:VkDeviceCreateInfo"/> structure containing information about how to create the device.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+        /// <param name="pDevice">A pointer to a handle in which the created <see cref="T:VkDevice"/> is returned.</param>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INITIALIZATION_FAILED</c></description></item><item><description><c>VK_ERROR_EXTENSION_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_FEATURE_NOT_PRESENT</c></description></item><item><description><c>VK_ERROR_TOO_MANY_OBJECTS</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
+        [VkVersion(VK_API_VERSION_1_0)]
+        public static vulkan.VkResult vkCreateDevice(vulkan.VkPhysicalDevice physicalDevice, in vulkan.VkDeviceCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkDevice pDevice)
+        {
+            fixed (vulkan.VkDeviceCreateInfo* __pCreateInfo_local = &pCreateInfo)
+            fixed (vulkan.VkDevice* __pDevice_local = &pDevice)
+            return vkCreateDevice(physicalDevice, __pCreateInfo_local, pAllocator, __pDevice_local);
+        }
         
         /// <summary>
         /// Destroy a logical device
@@ -128295,14 +128470,66 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">The physical device that will be queried.</param>
         /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried.</param>
-        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures.</param>
+        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkEnumerateDeviceLayerProperties")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkEnumerateDeviceLayerProperties(vulkan.VkPhysicalDevice physicalDevice, uint* pPropertyCount, vulkan.VkLayerProperties* pProperties);
+        
+        /// <summary>
+        /// Returns properties of available physical device layers
+        /// </summary>
+        /// <param name="physicalDevice">The physical device that will be queried.</param>
+        /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried.</param>
+        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
+        [VkVersion(VK_API_VERSION_1_0)]
+        public static vulkan.VkResult vkEnumerateDeviceLayerProperties(vulkan.VkPhysicalDevice physicalDevice, out uint pPropertyCount)
+        {
+            pPropertyCount = default;
+            fixed (uint* __pPropertyCount_local = &pPropertyCount)
+            return vkEnumerateDeviceLayerProperties(physicalDevice, __pPropertyCount_local, default);
+        }
+        
+        /// <summary>
+        /// Returns properties of available physical device layers
+        /// </summary>
+        /// <param name="physicalDevice">The physical device that will be queried.</param>
+        /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried.</param>
+        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
+        [VkVersion(VK_API_VERSION_1_0)]
+        public static vulkan.VkResult vkEnumerateDeviceLayerProperties(vulkan.VkPhysicalDevice physicalDevice, Span<vulkan.VkLayerProperties> pProperties)
+        {
+            uint __pPropertyCount_local = checked((uint)pProperties.Length);
+            fixed (vulkan.VkLayerProperties* __pProperties_local = pProperties)
+            return vkEnumerateDeviceLayerProperties(physicalDevice, &__pPropertyCount_local, __pProperties_local);
+        }
         
         /// <summary>
         /// Get a queue handle from a device
@@ -128350,11 +128577,11 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkQueueSubmit")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkQueueSubmit(vulkan.VkQueue queue, uint submitCount, vulkan.VkSubmitInfo* pSubmits, vulkan.VkFence fence = default);
         
         /// <summary>
@@ -128371,9 +128598,9 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkQueueSubmit(vulkan.VkQueue queue, ReadOnlySpan<vulkan.VkSubmitInfo> pSubmits, vulkan.VkFence fence = default)
         {
             uint __submitCount_local = checked((uint)pSubmits.Length);
@@ -128794,11 +129021,11 @@ namespace XenoAtom.Interop
         /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetPhysicalDeviceSparseImageFormatProperties")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkGetPhysicalDeviceSparseImageFormatProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkImageType type, vulkan.VkSampleCountFlags samples, vulkan.VkImageUsageFlags usage, vulkan.VkImageTiling tiling, uint* pPropertyCount, vulkan.VkSparseImageFormatProperties* pProperties);
         
         /// <summary>
@@ -128813,9 +129040,9 @@ namespace XenoAtom.Interop
         /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceSparseImageFormatProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkImageType type, vulkan.VkSampleCountFlags samples, vulkan.VkImageUsageFlags usage, vulkan.VkImageTiling tiling, out uint pPropertyCount)
         {
             pPropertyCount = default;
@@ -128835,9 +129062,9 @@ namespace XenoAtom.Interop
         /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_1)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetPhysicalDeviceSparseImageFormatProperties(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkFormat format, vulkan.VkImageType type, vulkan.VkSampleCountFlags samples, vulkan.VkImageUsageFlags usage, vulkan.VkImageTiling tiling, Span<vulkan.VkSparseImageFormatProperties> pProperties)
         {
             uint __pPropertyCount_local = checked((uint)pProperties.Length);
@@ -129799,7 +130026,7 @@ namespace XenoAtom.Interop
         /// <param name="dataSize">The number of bytes to update, and must: be a multiple of 4.</param>
         /// <param name="pData">A pointer to the source data for the buffer update, and must: be at least <paramref name="dataSize"/> bytes in size.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdUpdateBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -129815,7 +130042,7 @@ namespace XenoAtom.Interop
         /// <param name="size">The number of bytes to fill, and must: be either a multiple of 4, or <see cref="T:VK_WHOLE_SIZE"/> to fill the range from <paramref name="offset"/> to the end of the buffer. If <see cref="T:VK_WHOLE_SIZE"/> is used and the remaining size of the buffer is not a multiple of 4, then the nearest smaller multiple is used.</param>
         /// <param name="data">The 4-byte word written repeatedly to the buffer to fill <paramref name="size"/> bytes of data. The data word is written to memory according to the host endianness.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdFillBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -129836,11 +130063,11 @@ namespace XenoAtom.Interop
         /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdPipelineBarrier")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdPipelineBarrier(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineStageFlags srcStageMask, vulkan.VkPipelineStageFlags dstStageMask, vulkan.VkDependencyFlags dependencyFlags, uint memoryBarrierCount, vulkan.VkMemoryBarrier* pMemoryBarriers, uint bufferMemoryBarrierCount, vulkan.VkBufferMemoryBarrier* pBufferMemoryBarriers, uint imageMemoryBarrierCount, vulkan.VkImageMemoryBarrier* pImageMemoryBarriers);
         
         /// <summary>
@@ -129857,9 +130084,9 @@ namespace XenoAtom.Interop
         /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkCmdPipelineBarrier(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineStageFlags srcStageMask, vulkan.VkPipelineStageFlags dstStageMask, vulkan.VkDependencyFlags dependencyFlags, ReadOnlySpan<vulkan.VkMemoryBarrier> pMemoryBarriers, ReadOnlySpan<vulkan.VkBufferMemoryBarrier> pBufferMemoryBarriers, ReadOnlySpan<vulkan.VkImageMemoryBarrier> pImageMemoryBarriers)
         {
             uint __memoryBarrierCount_local = checked((uint)pMemoryBarriers.Length);
@@ -129923,11 +130150,11 @@ namespace XenoAtom.Interop
         /// <param name="queryPool">The query pool that will manage the timestamp.</param>
         /// <param name="query">The query within the query pool that will contain the timestamp.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdWriteTimestamp")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdWriteTimestamp(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineStageFlags pipelineStage, vulkan.VkQueryPool queryPool, uint query);
         
         /// <summary>
@@ -129942,7 +130169,7 @@ namespace XenoAtom.Interop
         /// <param name="stride">The stride in bytes between results for individual queries within <paramref name="dstBuffer"/>. The required size of the backing memory for <paramref name="dstBuffer"/> is determined as described above for <see cref="M:vkGetQueryPoolResults"/>.</param>
         /// <param name="flags">A bitmask of <see cref="T:VkQueryResultFlagBits"/> specifying how and when results are returned. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdCopyQueryPoolResults")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130110,7 +130337,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateBufferView")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130131,7 +130358,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkCreateBufferView(vulkan.VkDevice device, in vulkan.VkBufferViewCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkBufferView pView)
@@ -130148,7 +130375,7 @@ namespace XenoAtom.Interop
         /// <param name="bufferView">The buffer view to destroy. This parameter is optional.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkDestroyBufferView")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130219,15 +130446,45 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that creates the pipeline cache object.</param>
         /// <param name="pCreateInfo">A pointer to a <see cref="T:VkPipelineCacheCreateInfo"/> structure containing initial parameters for the pipeline cache object.</param>
-        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <param name="pPipelineCache">A pointer to a <see cref="T:VkPipelineCache"/> handle in which the resulting pipeline cache object is returned.</param>
         /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreatePipelineCache")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkCreatePipelineCache(vulkan.VkDevice device, vulkan.VkPipelineCacheCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipelineCache* pPipelineCache);
+        
+        /// <summary>
+        /// Creates a new pipeline cache
+        /// </summary>
+        /// <param name="device">The logical device that creates the pipeline cache object.</param>
+        /// <param name="pCreateInfo">A pointer to a <see cref="T:VkPipelineCacheCreateInfo"/> structure containing initial parameters for the pipeline cache object.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+        /// <param name="pPipelineCache">A pointer to a <see cref="T:VkPipelineCache"/> handle in which the resulting pipeline cache object is returned.</param>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
+        [VkVersion(VK_API_VERSION_1_0)]
+        public static vulkan.VkResult vkCreatePipelineCache(vulkan.VkDevice device, in vulkan.VkPipelineCacheCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkPipelineCache pPipelineCache)
+        {
+            fixed (vulkan.VkPipelineCacheCreateInfo* __pCreateInfo_local = &pCreateInfo)
+            fixed (vulkan.VkPipelineCache* __pPipelineCache_local = &pPipelineCache)
+            return vkCreatePipelineCache(device, __pCreateInfo_local, pAllocator, __pPipelineCache_local);
+        }
         
         /// <summary>
         /// Destroy a pipeline cache object
@@ -130313,18 +130570,55 @@ namespace XenoAtom.Interop
         /// Creates a new compute pipeline object
         /// </summary>
         /// <param name="device">The logical device that creates the compute pipelines.</param>
-        /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command.</param>
+        /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
         /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
         /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkComputePipelineCreateInfo"/> structures.</param>
-        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting compute pipeline objects are returned.</param>
         /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateComputePipelines")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkCreateComputePipelines(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, uint createInfoCount, vulkan.VkComputePipelineCreateInfo* pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipeline* pPipelines);
+        
+        /// <summary>
+        /// Creates a new compute pipeline object
+        /// </summary>
+        /// <param name="device">The logical device that creates the compute pipelines.</param>
+        /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
+        /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
+        /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkComputePipelineCreateInfo"/> structures.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+        /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting compute pipeline objects are returned.</param>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
+        [VkVersion(VK_API_VERSION_1_0)]
+        public static vulkan.VkResult vkCreateComputePipelines(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkComputePipelineCreateInfo> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
+        {
+            uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
+            if (pPipelines.Length != (int)__createInfoCount_local)
+            {
+                throw new ArgumentException($"The length of 'pPipelines' ({pPipelines.Length}) must match the expected count ({__createInfoCount_local}).", nameof(pPipelines));
+            }
+            fixed (vulkan.VkComputePipelineCreateInfo* __pCreateInfos_local = pCreateInfos)
+            fixed (vulkan.VkPipeline* __pPipelines_local = pPipelines)
+            return vkCreateComputePipelines(device, pipelineCache, __createInfoCount_local, __pCreateInfos_local, pAllocator, __pPipelines_local);
+        }
         
         /// <summary>
         /// Destroy a pipeline object
@@ -130354,7 +130648,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreatePipelineLayout")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130375,7 +130669,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkCreatePipelineLayout(vulkan.VkDevice device, in vulkan.VkPipelineLayoutCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkPipelineLayout pPipelineLayout)
@@ -130392,7 +130686,7 @@ namespace XenoAtom.Interop
         /// <param name="pipelineLayout">The pipeline layout to destroy. This parameter is optional.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkDestroyPipelineLayout")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130413,7 +130707,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateSampler")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130434,7 +130728,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkCreateSampler(vulkan.VkDevice device, in vulkan.VkSamplerCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkSampler pSampler)
@@ -130451,7 +130745,7 @@ namespace XenoAtom.Interop
         /// <param name="sampler">The sampler to destroy. This parameter is optional.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkDestroySampler")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130472,7 +130766,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateDescriptorSetLayout")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130493,7 +130787,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkCreateDescriptorSetLayout(vulkan.VkDevice device, in vulkan.VkDescriptorSetLayoutCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkDescriptorSetLayout pSetLayout)
@@ -130510,7 +130804,7 @@ namespace XenoAtom.Interop
         /// <param name="descriptorSetLayout">The descriptor set layout to destroy. This parameter is optional.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkDestroyDescriptorSetLayout")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130531,7 +130825,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FRAGMENTATION_EXT</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateDescriptorPool")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130552,7 +130846,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FRAGMENTATION_EXT</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkCreateDescriptorPool(vulkan.VkDevice device, in vulkan.VkDescriptorPoolCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkDescriptorPool pDescriptorPool)
@@ -130569,7 +130863,7 @@ namespace XenoAtom.Interop
         /// <param name="descriptorPool">The descriptor pool to destroy. This parameter is optional.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkDestroyDescriptorPool")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130589,7 +130883,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkResetDescriptorPool")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130609,7 +130903,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FRAGMENTED_POOL</c></description></item><item><description><c>VK_ERROR_OUT_OF_POOL_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkAllocateDescriptorSets")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130629,7 +130923,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_FRAGMENTED_POOL</c></description></item><item><description><c>VK_ERROR_OUT_OF_POOL_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkAllocateDescriptorSets(vulkan.VkDevice device, in vulkan.VkDescriptorSetAllocateInfo pAllocateInfo, vulkan.VkDescriptorSet* pDescriptorSets)
@@ -130652,7 +130946,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkFreeDescriptorSets")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130673,7 +130967,7 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkFreeDescriptorSets(vulkan.VkDevice device, vulkan.VkDescriptorPool descriptorPool, ReadOnlySpan<vulkan.VkDescriptorSet> pDescriptorSets)
@@ -130692,7 +130986,7 @@ namespace XenoAtom.Interop
         /// <param name="descriptorCopyCount">The number of elements in the <paramref name="pDescriptorCopies"/> array. This parameter is optional.</param>
         /// <param name="pDescriptorCopies">A pointer to an array of <see cref="T:VkCopyDescriptorSet"/> structures describing the descriptor sets to copy between.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkUpdateDescriptorSets")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130708,7 +131002,7 @@ namespace XenoAtom.Interop
         /// <param name="descriptorCopyCount">The number of elements in the <paramref name="pDescriptorCopies"/> array. This parameter is optional.</param>
         /// <param name="pDescriptorCopies">A pointer to an array of <see cref="T:VkCopyDescriptorSet"/> structures describing the descriptor sets to copy between.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static void vkUpdateDescriptorSets(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkWriteDescriptorSet> pDescriptorWrites, ReadOnlySpan<vulkan.VkCopyDescriptorSet> pDescriptorCopies)
@@ -130746,7 +131040,7 @@ namespace XenoAtom.Interop
         /// <param name="dynamicOffsetCount">The number of dynamic offsets in the <paramref name="pDynamicOffsets"/> array. This parameter is optional.</param>
         /// <param name="pDynamicOffsets">A pointer to an array of <c>uint32_t</c> values specifying dynamic offsets.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdBindDescriptorSets")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130765,7 +131059,7 @@ namespace XenoAtom.Interop
         /// <param name="dynamicOffsetCount">The number of dynamic offsets in the <paramref name="pDynamicOffsets"/> array. This parameter is optional.</param>
         /// <param name="pDynamicOffsets">A pointer to an array of <c>uint32_t</c> values specifying dynamic offsets.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public static void vkCmdBindDescriptorSets(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPipelineBindPoint pipelineBindPoint, vulkan.VkPipelineLayout layout, uint firstSet, ReadOnlySpan<vulkan.VkDescriptorSet> pDescriptorSets, ReadOnlySpan<uint> pDynamicOffsets)
@@ -130837,7 +131131,7 @@ namespace XenoAtom.Interop
         /// <param name="buffer">The buffer containing dispatch parameters.</param>
         /// <param name="offset">The byte offset into <paramref name="buffer"/> where parameters begin.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdDispatchIndirect")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130851,11 +131145,11 @@ namespace XenoAtom.Interop
         /// <param name="event">The event that will be signaled.</param>
         /// <param name="stageMask">Specifies the source stage mask used to determine the first synchronization scope. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetEvent")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdSetEvent(vulkan.VkCommandBuffer commandBuffer, vulkan.VkEvent @event, vulkan.VkPipelineStageFlags stageMask = default);
         
         /// <summary>
@@ -130865,11 +131159,11 @@ namespace XenoAtom.Interop
         /// <param name="event">The event that will be unsignaled.</param>
         /// <param name="stageMask">A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the source stage mask used to determine when the <paramref name="event"/> is unsignaled. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdResetEvent")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdResetEvent(vulkan.VkCommandBuffer commandBuffer, vulkan.VkEvent @event, vulkan.VkPipelineStageFlags stageMask = default);
         
         /// <summary>
@@ -130887,11 +131181,11 @@ namespace XenoAtom.Interop
         /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdWaitEvents")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdWaitEvents(vulkan.VkCommandBuffer commandBuffer, uint eventCount, vulkan.VkEvent* pEvents, vulkan.VkPipelineStageFlags srcStageMask, vulkan.VkPipelineStageFlags dstStageMask, uint memoryBarrierCount, vulkan.VkMemoryBarrier* pMemoryBarriers, uint bufferMemoryBarrierCount, vulkan.VkBufferMemoryBarrier* pBufferMemoryBarriers, uint imageMemoryBarrierCount, vulkan.VkImageMemoryBarrier* pImageMemoryBarriers);
         
         /// <summary>
@@ -130909,9 +131203,9 @@ namespace XenoAtom.Interop
         /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkCmdWaitEvents(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkEvent> pEvents, vulkan.VkPipelineStageFlags srcStageMask, vulkan.VkPipelineStageFlags dstStageMask, ReadOnlySpan<vulkan.VkMemoryBarrier> pMemoryBarriers, ReadOnlySpan<vulkan.VkBufferMemoryBarrier> pBufferMemoryBarriers, ReadOnlySpan<vulkan.VkImageMemoryBarrier> pImageMemoryBarriers)
         {
             uint __eventCount_local = checked((uint)pEvents.Length);
@@ -130935,7 +131229,7 @@ namespace XenoAtom.Interop
         /// <param name="size">The size of the push constant range to update, in units of bytes.</param>
         /// <param name="pValues">A pointer to an array of <paramref name="size"/> bytes containing the new push constant values.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdPushConstants")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -130946,18 +131240,55 @@ namespace XenoAtom.Interop
         /// Create graphics pipelines
         /// </summary>
         /// <param name="device">The logical device that creates the graphics pipelines.</param>
-        /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command.</param>
+        /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
         /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
         /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkGraphicsPipelineCreateInfo"/> structures.</param>
-        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting graphics pipeline objects are returned.</param>
         /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
         /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateGraphicsPipelines")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
         [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkCreateGraphicsPipelines(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, uint createInfoCount, vulkan.VkGraphicsPipelineCreateInfo* pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkPipeline* pPipelines);
+        
+        /// <summary>
+        /// Create graphics pipelines
+        /// </summary>
+        /// <param name="device">The logical device that creates the graphics pipelines.</param>
+        /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
+        /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
+        /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkGraphicsPipelineCreateInfo"/> structures.</param>
+        /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
+        /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting graphics pipeline objects are returned.</param>
+        /// <remarks>
+        /// <list type="bullet">
+        /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+        /// </list>
+        /// <list type="bullet">
+        /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_SHADER_NV</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
+        /// </list>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
+        [VkVersion(VK_API_VERSION_1_0)]
+        public static vulkan.VkResult vkCreateGraphicsPipelines(vulkan.VkDevice device, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkGraphicsPipelineCreateInfo> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
+        {
+            uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
+            if (pPipelines.Length != (int)__createInfoCount_local)
+            {
+                throw new ArgumentException($"The length of 'pPipelines' ({pPipelines.Length}) must match the expected count ({__createInfoCount_local}).", nameof(pPipelines));
+            }
+            fixed (vulkan.VkGraphicsPipelineCreateInfo* __pCreateInfos_local = pCreateInfos)
+            fixed (vulkan.VkPipeline* __pPipelines_local = pPipelines)
+            return vkCreateGraphicsPipelines(device, pipelineCache, __createInfoCount_local, __pCreateInfos_local, pAllocator, __pPipelines_local);
+        }
         
         /// <summary>
         /// Create a new framebuffer object
@@ -130973,11 +131304,11 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateFramebuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkCreateFramebuffer(vulkan.VkDevice device, vulkan.VkFramebufferCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkFramebuffer* pFramebuffer);
         
         /// <summary>
@@ -130994,9 +131325,9 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkCreateFramebuffer(vulkan.VkDevice device, in vulkan.VkFramebufferCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkFramebuffer pFramebuffer)
         {
             fixed (vulkan.VkFramebufferCreateInfo* __pCreateInfo_local = &pCreateInfo)
@@ -131011,11 +131342,11 @@ namespace XenoAtom.Interop
         /// <param name="framebuffer">The handle of the framebuffer to destroy. This parameter is optional.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkDestroyFramebuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkDestroyFramebuffer(vulkan.VkDevice device, vulkan.VkFramebuffer framebuffer, vulkan.VkAllocationCallbacks* pAllocator);
         
         /// <summary>
@@ -131032,11 +131363,11 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateRenderPass")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial vulkan.VkResult vkCreateRenderPass(vulkan.VkDevice device, vulkan.VkRenderPassCreateInfo* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkRenderPass* pRenderPass);
         
         /// <summary>
@@ -131053,9 +131384,9 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static vulkan.VkResult vkCreateRenderPass(vulkan.VkDevice device, in vulkan.VkRenderPassCreateInfo pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkRenderPass pRenderPass)
         {
             fixed (vulkan.VkRenderPassCreateInfo* __pCreateInfo_local = &pCreateInfo)
@@ -131070,11 +131401,11 @@ namespace XenoAtom.Interop
         /// <param name="renderPass">The handle of the render pass to destroy. This parameter is optional.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkDestroyRenderPass")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkDestroyRenderPass(vulkan.VkDevice device, vulkan.VkRenderPass renderPass, vulkan.VkAllocationCallbacks* pAllocator);
         
         /// <summary>
@@ -131084,11 +131415,11 @@ namespace XenoAtom.Interop
         /// <param name="renderPass">A handle to a render pass.</param>
         /// <param name="pGranularity">A pointer to a <see cref="T:VkExtent2D"/> structure in which the granularity is returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetRenderAreaGranularity")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkGetRenderAreaGranularity(vulkan.VkDevice device, vulkan.VkRenderPass renderPass, vulkan.VkExtent2D* pGranularity);
         
         /// <summary>
@@ -131098,9 +131429,9 @@ namespace XenoAtom.Interop
         /// <param name="renderPass">A handle to a render pass.</param>
         /// <param name="pGranularity">A pointer to a <see cref="T:VkExtent2D"/> structure in which the granularity is returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkGetRenderAreaGranularity(vulkan.VkDevice device, vulkan.VkRenderPass renderPass, out vulkan.VkExtent2D pGranularity)
         {
             fixed (vulkan.VkExtent2D* __pGranularity_local = &pGranularity)
@@ -131367,7 +131698,7 @@ namespace XenoAtom.Interop
         /// <param name="drawCount">The number of draws to execute, and can: be zero.</param>
         /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdDrawIndirect")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -131383,7 +131714,7 @@ namespace XenoAtom.Interop
         /// <param name="drawCount">The number of draws to execute, and can: be zero.</param>
         /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.0</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdDrawIndexedIndirect")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -131552,11 +131883,11 @@ namespace XenoAtom.Interop
         /// <param name="pRenderPassBegin">A pointer to a <see cref="T:VkRenderPassBeginInfo"/> structure specifying the render pass to begin an instance of, and the framebuffer the instance uses.</param>
         /// <param name="contents">A <see cref="T:VkSubpassContents"/> value specifying how the commands in the first subpass will be provided.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdBeginRenderPass")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdBeginRenderPass(vulkan.VkCommandBuffer commandBuffer, vulkan.VkRenderPassBeginInfo* pRenderPassBegin, vulkan.VkSubpassContents contents);
         
         /// <summary>
@@ -131566,9 +131897,9 @@ namespace XenoAtom.Interop
         /// <param name="pRenderPassBegin">A pointer to a <see cref="T:VkRenderPassBeginInfo"/> structure specifying the render pass to begin an instance of, and the framebuffer the instance uses.</param>
         /// <param name="contents">A <see cref="T:VkSubpassContents"/> value specifying how the commands in the first subpass will be provided.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static void vkCmdBeginRenderPass(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkRenderPassBeginInfo pRenderPassBegin, vulkan.VkSubpassContents contents)
         {
             fixed (vulkan.VkRenderPassBeginInfo* __pRenderPassBegin_local = &pRenderPassBegin)
@@ -131581,11 +131912,11 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer in which to record the command.</param>
         /// <param name="contents">Specifies how the commands in the next subpass will be provided, in the same fashion as the corresponding parameter of <see cref="M:vkCmdBeginRenderPass"/>.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdNextSubpass")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdNextSubpass(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSubpassContents contents);
         
         /// <summary>
@@ -131593,11 +131924,11 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="commandBuffer">The command buffer in which to end the current render pass instance.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
+        /// <para>API Version: 1.0</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdEndRenderPass")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_2)]
+        [VkVersion(VK_API_VERSION_1_0)]
         public static partial void vkCmdEndRenderPass(vulkan.VkCommandBuffer commandBuffer);
         
         /// <summary>
@@ -132764,7 +133095,7 @@ namespace XenoAtom.Interop
         /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
         /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdDrawIndirectCount")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -132782,7 +133113,7 @@ namespace XenoAtom.Interop
         /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
         /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdDrawIndexedIndirectCount")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -132803,11 +133134,11 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCreateRenderPass2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static partial vulkan.VkResult vkCreateRenderPass2(vulkan.VkDevice device, vulkan.VkRenderPassCreateInfo2* pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, vulkan.VkRenderPass* pRenderPass);
         
         /// <summary>
@@ -132824,9 +133155,9 @@ namespace XenoAtom.Interop
         /// <list type="bullet">
         /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
         /// </list>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static vulkan.VkResult vkCreateRenderPass2(vulkan.VkDevice device, in vulkan.VkRenderPassCreateInfo2 pCreateInfo, vulkan.VkAllocationCallbacks* pAllocator, out vulkan.VkRenderPass pRenderPass)
         {
             fixed (vulkan.VkRenderPassCreateInfo2* __pCreateInfo_local = &pCreateInfo)
@@ -132841,11 +133172,11 @@ namespace XenoAtom.Interop
         /// <param name="pRenderPassBegin">A pointer to a <see cref="T:VkRenderPassBeginInfo"/> structure specifying the render pass to begin an instance of, and the framebuffer the instance uses. After recording this command, the render pass and framebuffer may: be accessed at any point that <paramref name="commandBuffer"/> is in the recording or pending state until it is reset.</param>
         /// <param name="pSubpassBeginInfo">A pointer to a <see cref="T:VkSubpassBeginInfo"/> structure containing information about the subpass which is about to begin rendering.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdBeginRenderPass2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static partial void vkCmdBeginRenderPass2(vulkan.VkCommandBuffer commandBuffer, vulkan.VkRenderPassBeginInfo* pRenderPassBegin, vulkan.VkSubpassBeginInfo* pSubpassBeginInfo);
         
         /// <summary>
@@ -132855,9 +133186,9 @@ namespace XenoAtom.Interop
         /// <param name="pRenderPassBegin">A pointer to a <see cref="T:VkRenderPassBeginInfo"/> structure specifying the render pass to begin an instance of, and the framebuffer the instance uses. After recording this command, the render pass and framebuffer may: be accessed at any point that <paramref name="commandBuffer"/> is in the recording or pending state until it is reset.</param>
         /// <param name="pSubpassBeginInfo">A pointer to a <see cref="T:VkSubpassBeginInfo"/> structure containing information about the subpass which is about to begin rendering.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static void vkCmdBeginRenderPass2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkRenderPassBeginInfo pRenderPassBegin, in vulkan.VkSubpassBeginInfo pSubpassBeginInfo)
         {
             fixed (vulkan.VkRenderPassBeginInfo* __pRenderPassBegin_local = &pRenderPassBegin)
@@ -132872,11 +133203,11 @@ namespace XenoAtom.Interop
         /// <param name="pSubpassBeginInfo">A pointer to a <see cref="T:VkSubpassBeginInfo"/> structure containing information about the subpass which is about to begin rendering.</param>
         /// <param name="pSubpassEndInfo">A pointer to a <see cref="T:VkSubpassEndInfo"/> structure containing information about how the previous subpass will be ended.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdNextSubpass2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static partial void vkCmdNextSubpass2(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSubpassBeginInfo* pSubpassBeginInfo, vulkan.VkSubpassEndInfo* pSubpassEndInfo);
         
         /// <summary>
@@ -132886,9 +133217,9 @@ namespace XenoAtom.Interop
         /// <param name="pSubpassBeginInfo">A pointer to a <see cref="T:VkSubpassBeginInfo"/> structure containing information about the subpass which is about to begin rendering.</param>
         /// <param name="pSubpassEndInfo">A pointer to a <see cref="T:VkSubpassEndInfo"/> structure containing information about how the previous subpass will be ended.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static void vkCmdNextSubpass2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkSubpassBeginInfo pSubpassBeginInfo, in vulkan.VkSubpassEndInfo pSubpassEndInfo)
         {
             fixed (vulkan.VkSubpassBeginInfo* __pSubpassBeginInfo_local = &pSubpassBeginInfo)
@@ -132902,11 +133233,11 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer in which to end the current render pass instance.</param>
         /// <param name="pSubpassEndInfo">A pointer to a <see cref="T:VkSubpassEndInfo"/> structure containing information about how the last subpass will be ended.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdEndRenderPass2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static partial void vkCmdEndRenderPass2(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSubpassEndInfo* pSubpassEndInfo);
         
         /// <summary>
@@ -132915,9 +133246,9 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer in which to end the current render pass instance.</param>
         /// <param name="pSubpassEndInfo">A pointer to a <see cref="T:VkSubpassEndInfo"/> structure containing information about how the last subpass will be ended.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_dynamic_rendering_local_read</para>
+        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
+        [VkVersion(VK_API_VERSION_1_2)]
         public static void vkCmdEndRenderPass2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkSubpassEndInfo pSubpassEndInfo)
         {
             fixed (vulkan.VkSubpassEndInfo* __pSubpassEndInfo_local = &pSubpassEndInfo)
@@ -133199,7 +133530,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pCopyBufferInfo">A pointer to a <see cref="T:VkCopyBufferInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdCopyBuffer2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -133212,7 +133543,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pCopyBufferInfo">A pointer to a <see cref="T:VkCopyBufferInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public static void vkCmdCopyBuffer2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkCopyBufferInfo2 pCopyBufferInfo)
@@ -133257,7 +133588,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pCopyBufferToImageInfo">A pointer to a <see cref="T:VkCopyBufferToImageInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdCopyBufferToImage2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -133272,7 +133603,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pCopyBufferToImageInfo">A pointer to a <see cref="T:VkCopyBufferToImageInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public static void vkCmdCopyBufferToImage2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkCopyBufferToImageInfo2 pCopyBufferToImageInfo)
@@ -133287,7 +133618,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pCopyImageToBufferInfo">A pointer to a <see cref="T:VkCopyImageToBufferInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdCopyImageToBuffer2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -133300,7 +133631,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pCopyImageToBufferInfo">A pointer to a <see cref="T:VkCopyImageToBufferInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public static void vkCmdCopyImageToBuffer2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkCopyImageToBufferInfo2 pCopyImageToBufferInfo)
@@ -134246,7 +134577,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer that the descriptor sets will be bound to.</param>
         /// <param name="pBindDescriptorSetsInfo">A pointer to a <see cref="T:VkBindDescriptorSetsInfo"/> structure.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdBindDescriptorSets2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -134259,7 +134590,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer that the descriptor sets will be bound to.</param>
         /// <param name="pBindDescriptorSetsInfo">A pointer to a <see cref="T:VkBindDescriptorSetsInfo"/> structure.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         public static void vkCmdBindDescriptorSets2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkBindDescriptorSetsInfo pBindDescriptorSetsInfo)
@@ -134274,7 +134605,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer in which the push constant update will be recorded.</param>
         /// <param name="pPushConstantsInfo">A pointer to a <see cref="T:VkPushConstantsInfo"/> structure.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdPushConstants2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -134287,7 +134618,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer in which the push constant update will be recorded.</param>
         /// <param name="pPushConstantsInfo">A pointer to a <see cref="T:VkPushConstantsInfo"/> structure.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_EXT_descriptor_heap</para>
+        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         public static void vkCmdPushConstants2(vulkan.VkCommandBuffer commandBuffer, in vulkan.VkPushConstantsInfo pPushConstantsInfo)
@@ -134375,7 +134706,7 @@ namespace XenoAtom.Interop
         /// <param name="size">The size in bytes of index data bound from <paramref name="buffer"/>.</param>
         /// <param name="indexType">A <see cref="T:VkIndexType"/> value specifying the size of the indices.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_device_address_commands</para>
+        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance5</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdBindIndexBuffer2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
