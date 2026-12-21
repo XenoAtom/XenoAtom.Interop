@@ -31550,6 +31550,3155 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkShaderGroupShaderKHR VK_SHADER_GROUP_SHADER_MAX_ENUM_KHR = VkShaderGroupShaderKHR.VK_SHADER_GROUP_SHADER_MAX_ENUM_KHR;
         
+        /// <summary>
+        /// Pipeline stage flags for VkPipelineStageFlags2
+        /// </summary>
+        [VkVersion(VK_API_VERSION_1_3)]
+        [Flags]
+        public enum VkPipelineStageFlags2 : ulong
+        {
+            /// <summary>
+            /// Specifies no stages of execution.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_NONE = unchecked((ulong)0),
+            
+            /// <summary>
+            /// Equivalent to <see cref="T:VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT"/> with tlink:VkAccessFlags2 set to `0` when specified in the second synchronization scope, but equivalent to <see cref="T:VK_PIPELINE_STAGE_2_NONE"/> in the first scope.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where indirect command parameters are consumed. This stage also includes reading commands written by <see cref="M:vkCmdPreprocessGeneratedCommandsNV"/>. This stage also includes reading commands written by <see cref="M:vkCmdPreprocessGeneratedCommandsEXT"/>.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Equivalent to the logical OR of: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT.adoc[]
+            /// </summary>
+            VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies the vertex shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies the tessellation control shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT = unchecked((ulong)16),
+            
+            /// <summary>
+            /// Specifies the tessellation evaluation shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT = unchecked((ulong)32),
+            
+            /// <summary>
+            /// Specifies the geometry shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT = unchecked((ulong)64),
+            
+            /// <summary>
+            /// Specifies the fragment shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT = unchecked((ulong)128),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where early fragment tests (depth and stencil tests before fragment shading) are performed. This stage also includes render pass load operations for framebuffer attachments with a depth/stencil format.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT = unchecked((ulong)256),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where late fragment tests (depth and stencil tests after fragment shading) are performed. This stage also includes render pass store operations for framebuffer attachments with a depth/stencil format.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where final color values are output from the pipeline. This stage includes blending, logic operations, render pass load and store operations for color attachments, render pass multisample resolve operations, and <see cref="M:vkCmdClearAttachments"/>.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT = unchecked((ulong)1024),
+            
+            /// <summary>
+            /// Specifies the compute shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT = unchecked((ulong)2048),
+            
+            /// <summary>
+            /// Equivalent to specifying all of: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT.adoc[]
+            /// </summary>
+            VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT = unchecked((ulong)4096),
+            
+            VK_PIPELINE_STAGE_2_TRANSFER_BIT = unchecked((ulong)4096),
+            
+            /// <summary>
+            /// Equivalent to <see cref="T:VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT"/> with tlink:VkAccessFlags2 set to `0` when specified in the first synchronization scope, but equivalent to <see cref="T:VK_PIPELINE_STAGE_2_NONE"/> in the second scope.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT = unchecked((ulong)8192),
+            
+            /// <summary>
+            /// Specifies a pseudo-stage indicating execution on the host of reads/writes of device memory. This stage is not invoked by any commands recorded in a command buffer.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_HOST_BIT = unchecked((ulong)16384),
+            
+            /// <summary>
+            /// Specifies the execution of all graphics pipeline stages, and is equivalent to the logical OR of: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT.adoc[]
+            /// </summary>
+            VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT = unchecked((ulong)32768),
+            
+            /// <summary>
+            /// Specifies all operations performed by all commands supported on the queue it is used with.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT = unchecked((ulong)65536),
+            
+            /// <summary>
+            /// Specifies the execution of all copy commands, including <see cref="M:vkCmdCopyQueryPoolResults"/>.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_COPY_BIT = unchecked((ulong)4294967296),
+            
+            /// <summary>
+            /// Specifies the execution of <see cref="M:vkCmdResolveImage"/>.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_RESOLVE_BIT = unchecked((ulong)8589934592),
+            
+            /// <summary>
+            /// Specifies the execution of <see cref="M:vkCmdBlitImage"/>.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_BLIT_BIT = unchecked((ulong)17179869184),
+            
+            /// <summary>
+            /// Specifies the execution of clear commands, with the exception of <see cref="M:vkCmdClearAttachments"/>.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_CLEAR_BIT = unchecked((ulong)34359738368),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where index buffers are consumed.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT = unchecked((ulong)68719476736),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where vertex buffers are consumed.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT = unchecked((ulong)137438953472),
+            
+            /// <summary>
+            /// Equivalent to specifying all supported pre-rasterization shader stages: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT.adoc[]
+            /// </summary>
+            VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT = unchecked((ulong)274877906944),
+            
+            /// <summary>
+            /// Specifies the execution of video decode operations.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR = unchecked((ulong)67108864),
+            
+            /// <summary>
+            /// Specifies the execution of video encode operations.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR = unchecked((ulong)134217728),
+            
+            VK_PIPELINE_STAGE_2_NONE_KHR = unchecked((ulong)0),
+            
+            VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT_KHR = unchecked((ulong)1),
+            
+            VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT_KHR = unchecked((ulong)2),
+            
+            VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT_KHR = unchecked((ulong)4),
+            
+            VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT_KHR = unchecked((ulong)8),
+            
+            VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT_KHR = unchecked((ulong)16),
+            
+            VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT_KHR = unchecked((ulong)32),
+            
+            VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT_KHR = unchecked((ulong)64),
+            
+            VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT_KHR = unchecked((ulong)128),
+            
+            VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT_KHR = unchecked((ulong)256),
+            
+            VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT_KHR = unchecked((ulong)512),
+            
+            VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT_KHR = unchecked((ulong)1024),
+            
+            VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT_KHR = unchecked((ulong)2048),
+            
+            VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT_KHR = unchecked((ulong)4096),
+            
+            VK_PIPELINE_STAGE_2_TRANSFER_BIT_KHR = unchecked((ulong)4096),
+            
+            VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT_KHR = unchecked((ulong)8192),
+            
+            VK_PIPELINE_STAGE_2_HOST_BIT_KHR = unchecked((ulong)16384),
+            
+            VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT_KHR = unchecked((ulong)32768),
+            
+            VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR = unchecked((ulong)65536),
+            
+            VK_PIPELINE_STAGE_2_COPY_BIT_KHR = unchecked((ulong)4294967296),
+            
+            VK_PIPELINE_STAGE_2_RESOLVE_BIT_KHR = unchecked((ulong)8589934592),
+            
+            VK_PIPELINE_STAGE_2_BLIT_BIT_KHR = unchecked((ulong)17179869184),
+            
+            VK_PIPELINE_STAGE_2_CLEAR_BIT_KHR = unchecked((ulong)34359738368),
+            
+            VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT_KHR = unchecked((ulong)68719476736),
+            
+            VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT_KHR = unchecked((ulong)137438953472),
+            
+            VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT_KHR = unchecked((ulong)274877906944),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where vertex attribute output values are written to the transform feedback buffers.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT = unchecked((ulong)16777216),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where the predicate of conditional rendering is consumed.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT = unchecked((ulong)262144),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where device-side generation of commands via <see cref="M:vkCmdPreprocessGeneratedCommandsNV"/> is handled.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV = unchecked((ulong)131072),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where device-side generation of commands via <see cref="M:vkCmdPreprocessGeneratedCommandsEXT"/> is handled. * <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies the stage of the pipeline where the fragment shading rate attachment shading rate image is read to determine the fragment shading rate for portions of a rasterized primitive.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT = unchecked((ulong)131072),
+            
+            VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = unchecked((ulong)4194304),
+            
+            VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV = unchecked((ulong)4194304),
+            
+            /// <summary>
+            /// Specifies the execution of acceleration structure commands or acceleration structure copy commands.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR = unchecked((ulong)33554432),
+            
+            /// <summary>
+            /// Specifies the execution of the ray tracing shader stages.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR = unchecked((ulong)2097152),
+            
+            VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_NV = unchecked((ulong)2097152),
+            
+            VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_NV = unchecked((ulong)33554432),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where the fragment density map is read to generate the fragment areas.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT = unchecked((ulong)8388608),
+            
+            VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_NV = unchecked((ulong)524288),
+            
+            VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_NV = unchecked((ulong)1048576),
+            
+            /// <summary>
+            /// Specifies the task shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT = unchecked((ulong)524288),
+            
+            /// <summary>
+            /// Specifies the mesh shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT = unchecked((ulong)1048576),
+            
+            /// <summary>
+            /// Specifies the subpass shading shader stage.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI = unchecked((ulong)549755813888),
+            
+            VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI = unchecked((ulong)549755813888),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where the invocation mask image is read by the implementation to optimize the ray dispatch.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI = unchecked((ulong)1099511627776),
+            
+            /// <summary>
+            /// Specifies the execution of acceleration structure copy commands.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR = unchecked((ulong)268435456),
+            
+            /// <summary>
+            /// Specifies the execution of micromap commands for <see cref="T:VkMicromapEXT"/> objects.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT = unchecked((ulong)1073741824),
+            
+            /// <summary>
+            /// Specifies the cluster culling shader stage. * <see cref="T:VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV"/> specifies the execution of <see cref="M:vkCmdConvertCooperativeVectorMatrixNV"/>.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI = unchecked((ulong)2199023255552),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where optical flow operation are performed.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV = unchecked((ulong)536870912),
+            
+            VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV = unchecked((ulong)17592186044416),
+            
+            VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM = unchecked((ulong)4398046511104),
+            
+            /// <summary>
+            /// Specifies the stage of the pipeline where indirect copy commands (vkCmdCopyMemoryIndirect* and vkCmdCopyMemoryToImageIndirect*) parameters are consumed.
+            /// </summary>
+            VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR = unchecked((ulong)70368744177664),
+            
+            VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = unchecked((ulong)35184372088832),
+        }
+        
+        /// <summary>
+        /// Specifies no stages of execution.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_NONE = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_NONE;
+        
+        /// <summary>
+        /// Equivalent to <see cref="T:VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT"/> with tlink:VkAccessFlags2 set to `0` when specified in the second synchronization scope, but equivalent to <see cref="T:VK_PIPELINE_STAGE_2_NONE"/> in the first scope.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where indirect command parameters are consumed. This stage also includes reading commands written by <see cref="M:vkCmdPreprocessGeneratedCommandsNV"/>. This stage also includes reading commands written by <see cref="M:vkCmdPreprocessGeneratedCommandsEXT"/>.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT;
+        
+        /// <summary>
+        /// Equivalent to the logical OR of: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT.adoc[]
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT;
+        
+        /// <summary>
+        /// Specifies the vertex shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT;
+        
+        /// <summary>
+        /// Specifies the tessellation control shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT;
+        
+        /// <summary>
+        /// Specifies the tessellation evaluation shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT;
+        
+        /// <summary>
+        /// Specifies the geometry shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT;
+        
+        /// <summary>
+        /// Specifies the fragment shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where early fragment tests (depth and stencil tests before fragment shading) are performed. This stage also includes render pass load operations for framebuffer attachments with a depth/stencil format.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where late fragment tests (depth and stencil tests after fragment shading) are performed. This stage also includes render pass store operations for framebuffer attachments with a depth/stencil format.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where final color values are output from the pipeline. This stage includes blending, logic operations, render pass load and store operations for color attachments, render pass multisample resolve operations, and <see cref="M:vkCmdClearAttachments"/>.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT;
+        
+        /// <summary>
+        /// Specifies the compute shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT;
+        
+        /// <summary>
+        /// Equivalent to specifying all of: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT.adoc[]
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TRANSFER_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TRANSFER_BIT;
+        
+        /// <summary>
+        /// Equivalent to <see cref="T:VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT"/> with tlink:VkAccessFlags2 set to `0` when specified in the first synchronization scope, but equivalent to <see cref="T:VK_PIPELINE_STAGE_2_NONE"/> in the second scope.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT;
+        
+        /// <summary>
+        /// Specifies a pseudo-stage indicating execution on the host of reads/writes of device memory. This stage is not invoked by any commands recorded in a command buffer.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_HOST_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_HOST_BIT;
+        
+        /// <summary>
+        /// Specifies the execution of all graphics pipeline stages, and is equivalent to the logical OR of: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT.adoc[]
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT;
+        
+        /// <summary>
+        /// Specifies all operations performed by all commands supported on the queue it is used with.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT;
+        
+        /// <summary>
+        /// Specifies the execution of all copy commands, including <see cref="M:vkCmdCopyQueryPoolResults"/>.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COPY_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COPY_BIT;
+        
+        /// <summary>
+        /// Specifies the execution of <see cref="M:vkCmdResolveImage"/>.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_RESOLVE_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_RESOLVE_BIT;
+        
+        /// <summary>
+        /// Specifies the execution of <see cref="M:vkCmdBlitImage"/>.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_BLIT_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_BLIT_BIT;
+        
+        /// <summary>
+        /// Specifies the execution of clear commands, with the exception of <see cref="M:vkCmdClearAttachments"/>.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_CLEAR_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_CLEAR_BIT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where index buffers are consumed.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where vertex buffers are consumed.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT;
+        
+        /// <summary>
+        /// Equivalent to specifying all supported pre-rasterization shader stages: include::{generated}/sync/flagDefinitions/VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT.adoc[]
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT;
+        
+        /// <summary>
+        /// Specifies the execution of video decode operations.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies the execution of video encode operations.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_NONE_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_NONE_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TOP_OF_PIPE_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VERTEX_INPUT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VERTEX_SHADER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TESSELLATION_CONTROL_SHADER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TESSELLATION_EVALUATION_SHADER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_GEOMETRY_SHADER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TRANSFER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TRANSFER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_BOTTOM_OF_PIPE_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_HOST_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_HOST_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ALL_GRAPHICS_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ALL_COMMANDS_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COPY_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COPY_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_RESOLVE_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_RESOLVE_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_BLIT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_BLIT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_CLEAR_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_CLEAR_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where vertex attribute output values are written to the transform feedback buffers.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where the predicate of conditional rendering is consumed.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where device-side generation of commands via <see cref="M:vkCmdPreprocessGeneratedCommandsNV"/> is handled.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where device-side generation of commands via <see cref="M:vkCmdPreprocessGeneratedCommandsEXT"/> is handled. * <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies the stage of the pipeline where the fragment shading rate attachment shading rate image is read to determine the fragment shading rate for portions of a rasterized primitive.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV;
+        
+        /// <summary>
+        /// Specifies the execution of acceleration structure commands or acceleration structure copy commands.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies the execution of the ray tracing shader stages.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_NV;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_NV;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where the fragment density map is read to generate the fragment areas.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_NV;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_NV;
+        
+        /// <summary>
+        /// Specifies the task shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies the mesh shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies the subpass shading shader stage.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_SUBPASS_SHADING_BIT_HUAWEI;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where the invocation mask image is read by the implementation to optimize the ray dispatch.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI;
+        
+        /// <summary>
+        /// Specifies the execution of acceleration structure copy commands.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies the execution of micromap commands for <see cref="T:VkMicromapEXT"/> objects.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies the cluster culling shader stage. * <see cref="T:VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV"/> specifies the execution of <see cref="M:vkCmdConvertCooperativeVectorMatrixNV"/>.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where optical flow operation are performed.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies the stage of the pipeline where indirect copy commands (vkCmdCopyMemoryIndirect* and vkCmdCopyMemoryToImageIndirect*) parameters are consumed.
+        /// </summary>
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR;
+        
+        public const vulkan.VkPipelineStageFlags2 VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT;
+        
+        /// <summary>
+        /// Access flags for VkAccessFlags2
+        /// </summary>
+        [VkVersion(VK_API_VERSION_1_3)]
+        [Flags]
+        public enum VkAccessFlags2 : ulong
+        {
+            /// <summary>
+            /// Specifies no accesses.
+            /// </summary>
+            VK_ACCESS_2_NONE = unchecked((ulong)0),
+            
+            /// <summary>
+            /// Specifies read access to command data read from indirect buffers as part of an indirect drawing or dispatch command. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT"/> pipeline stage. It also specifies read access to command data read from indirect buffers as part of a copy command with access occurring in the <see cref="T:VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies read access to an index buffer as part of an indexed drawing command, bound by <see cref="M:vkCmdBindIndexBuffer"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_INDEX_READ_BIT = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Specifies read access to a vertex buffer as part of a drawing command, bound by <see cref="M:vkCmdBindVertexBuffers"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies read access to a uniform buffer in any shader pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_UNIFORM_READ_BIT = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies read access to an input attachment within a render pass during subpass shading or fragment shading. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI"/> or <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT = unchecked((ulong)16),
+            
+            VK_ACCESS_2_SHADER_READ_BIT = unchecked((ulong)32),
+            
+            /// <summary>
+            /// Equivalent to <see cref="T:VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT"/>.
+            /// </summary>
+            VK_ACCESS_2_SHADER_WRITE_BIT = unchecked((ulong)64),
+            
+            /// <summary>
+            /// Specifies read access to a color attachment, such as via ifndef::VK_EXT_blend_operation_advanced[blending,] blending (other than advanced blend operations), logic operations or certain ifndef::VK_EXT_shader_tile_image[] render pass load operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage. render pass load operations in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage or via fragment shader tile image reads in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT = unchecked((ulong)128),
+            
+            /// <summary>
+            /// Specifies write access to a color attachment during a render pass or via certain render pass load, store, and multisample resolve operations. This includes multisample resolve operations for depth/stencil resolve attachments. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT = unchecked((ulong)256),
+            
+            /// <summary>
+            /// Specifies read access to a depth/stencil attachment, via depth or stencil operations or certain ifndef::VK_EXT_shader_tile_image[] render pass load operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT"/> pipeline stages. render pass load operations in the <see cref="T:VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT"/> pipeline stages or via fragment shader tile image reads in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies write access to a depth/stencil attachment, via depth or stencil operations or certain render pass load and store operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT"/> pipeline stages.
+            /// </summary>
+            VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT = unchecked((ulong)1024),
+            
+            /// <summary>
+            /// Specifies read access to an image or buffer in a copy operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COPY_BIT"/>, <see cref="T:VK_PIPELINE_STAGE_2_BLIT_BIT"/>, or <see cref="T:VK_PIPELINE_STAGE_2_RESOLVE_BIT"/> pipeline stages.
+            /// </summary>
+            VK_ACCESS_2_TRANSFER_READ_BIT = unchecked((ulong)2048),
+            
+            /// <summary>
+            /// Specifies write access to an image or buffer in a clear or copy operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COPY_BIT"/>, <see cref="T:VK_PIPELINE_STAGE_2_BLIT_BIT"/>, <see cref="T:VK_PIPELINE_STAGE_2_CLEAR_BIT"/>, or <see cref="T:VK_PIPELINE_STAGE_2_RESOLVE_BIT"/> pipeline stages.
+            /// </summary>
+            VK_ACCESS_2_TRANSFER_WRITE_BIT = unchecked((ulong)4096),
+            
+            /// <summary>
+            /// Specifies read access by a host operation. Accesses of this type are not performed through a resource, but directly on memory. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_HOST_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_HOST_READ_BIT = unchecked((ulong)8192),
+            
+            /// <summary>
+            /// Specifies write access by a host operation. Accesses of this type are not performed through a resource, but directly on memory. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_HOST_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_HOST_WRITE_BIT = unchecked((ulong)16384),
+            
+            /// <summary>
+            /// Specifies all read accesses. It is always valid in any access mask, and is treated as equivalent to setting all etext:READ access flags that are valid where it is used.
+            /// </summary>
+            VK_ACCESS_2_MEMORY_READ_BIT = unchecked((ulong)32768),
+            
+            /// <summary>
+            /// Specifies all write accesses. It is always valid in any access mask, and is treated as equivalent to setting all etext:WRITE access flags that are valid where it is used.
+            /// </summary>
+            VK_ACCESS_2_MEMORY_WRITE_BIT = unchecked((ulong)65536),
+            
+            /// <summary>
+            /// Specifies read access to a uniform texel buffer or sampled image in any shader pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_SHADER_SAMPLED_READ_BIT = unchecked((ulong)4294967296),
+            
+            /// <summary>
+            /// Specifies read access to a storage buffer, physical storage buffer, storage texel buffer, or storage image in any shader pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_SHADER_STORAGE_READ_BIT = unchecked((ulong)8589934592),
+            
+            /// <summary>
+            /// Specifies write access to a storage buffer, physical storage buffer, storage texel buffer, or storage image in any shader pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT = unchecked((ulong)17179869184),
+            
+            /// <summary>
+            /// Specifies read access to an image or buffer resource in a video decode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR = unchecked((ulong)34359738368),
+            
+            /// <summary>
+            /// Specifies write access to an image or buffer resource in a video decode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR = unchecked((ulong)68719476736),
+            
+            /// <summary>
+            /// Specifies read access to a sampler heap in any shader pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT = unchecked((ulong)144115188075855872),
+            
+            /// <summary>
+            /// Specifies read access to a resource heap in any shader pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT = unchecked((ulong)288230376151711744),
+            
+            /// <summary>
+            /// Specifies read access to an image or buffer resource in a video encode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR = unchecked((ulong)137438953472),
+            
+            /// <summary>
+            /// Specifies write access to an image or buffer resource in a video encode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR = unchecked((ulong)274877906944),
+            
+            /// <summary>
+            /// Specifies read access to a tile attachment. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT"/> pipeline stages.
+            /// </summary>
+            VK_ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM = unchecked((ulong)2251799813685248),
+            
+            /// <summary>
+            /// Specifies write access to a tile attachment. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT"/> pipeline stages.
+            /// </summary>
+            VK_ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM = unchecked((ulong)4503599627370496),
+            
+            VK_ACCESS_2_NONE_KHR = unchecked((ulong)0),
+            
+            VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT_KHR = unchecked((ulong)1),
+            
+            VK_ACCESS_2_INDEX_READ_BIT_KHR = unchecked((ulong)2),
+            
+            VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT_KHR = unchecked((ulong)4),
+            
+            VK_ACCESS_2_UNIFORM_READ_BIT_KHR = unchecked((ulong)8),
+            
+            VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT_KHR = unchecked((ulong)16),
+            
+            VK_ACCESS_2_SHADER_READ_BIT_KHR = unchecked((ulong)32),
+            
+            VK_ACCESS_2_SHADER_WRITE_BIT_KHR = unchecked((ulong)64),
+            
+            VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT_KHR = unchecked((ulong)128),
+            
+            VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT_KHR = unchecked((ulong)256),
+            
+            VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT_KHR = unchecked((ulong)512),
+            
+            VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT_KHR = unchecked((ulong)1024),
+            
+            VK_ACCESS_2_TRANSFER_READ_BIT_KHR = unchecked((ulong)2048),
+            
+            VK_ACCESS_2_TRANSFER_WRITE_BIT_KHR = unchecked((ulong)4096),
+            
+            VK_ACCESS_2_HOST_READ_BIT_KHR = unchecked((ulong)8192),
+            
+            VK_ACCESS_2_HOST_WRITE_BIT_KHR = unchecked((ulong)16384),
+            
+            VK_ACCESS_2_MEMORY_READ_BIT_KHR = unchecked((ulong)32768),
+            
+            VK_ACCESS_2_MEMORY_WRITE_BIT_KHR = unchecked((ulong)65536),
+            
+            VK_ACCESS_2_SHADER_SAMPLED_READ_BIT_KHR = unchecked((ulong)4294967296),
+            
+            VK_ACCESS_2_SHADER_STORAGE_READ_BIT_KHR = unchecked((ulong)8589934592),
+            
+            VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT_KHR = unchecked((ulong)17179869184),
+            
+            /// <summary>
+            /// Specifies write access to a transform feedback buffer made when transform feedback is active. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT = unchecked((ulong)33554432),
+            
+            /// <summary>
+            /// Specifies read access to a transform feedback counter buffer which is read when <see cref="M:vkCmdBeginTransformFeedbackEXT"/> executes. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT = unchecked((ulong)67108864),
+            
+            /// <summary>
+            /// Specifies write access to a transform feedback counter buffer which is written when <see cref="M:vkCmdEndTransformFeedbackEXT"/> executes. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT = unchecked((ulong)134217728),
+            
+            /// <summary>
+            /// Specifies read access to a predicate as part of conditional rendering. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_CONDITIONAL_RENDERING_READ_BIT_EXT = unchecked((ulong)1048576),
+            
+            /// <summary>
+            /// Specifies reads from buffer inputs to <see cref="M:vkCmdPreprocessGeneratedCommandsNV"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_NV = unchecked((ulong)131072),
+            
+            /// <summary>
+            /// Specifies writes to the target command buffer preprocess outputs. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_NV = unchecked((ulong)262144),
+            
+            /// <summary>
+            /// Specifies reads from buffer inputs to <see cref="M:vkCmdPreprocessGeneratedCommandsEXT"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_EXT = unchecked((ulong)131072),
+            
+            /// <summary>
+            /// Specifies writes to the target command buffer preprocess outputs. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_EXT = unchecked((ulong)262144),
+            
+            VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR = unchecked((ulong)8388608),
+            
+            /// <summary>
+            /// Specifies read access to a shading rate image during rasterization. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV"/> pipeline stage. It is equivalent to <see cref="T:VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR"/>.
+            /// </summary>
+            VK_ACCESS_2_SHADING_RATE_IMAGE_READ_BIT_NV = unchecked((ulong)8388608),
+            
+            /// <summary>
+            /// Specifies read access to an acceleration structure as part of a trace, build, or copy command, or to an acceleration structure scratch buffer as part of a build command. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR"/> pipeline stage or <see cref="T:VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_KHR = unchecked((ulong)2097152),
+            
+            /// <summary>
+            /// Specifies write access to an acceleration structure or acceleration structure scratch buffer as part of a build or copy command. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_KHR = unchecked((ulong)4194304),
+            
+            VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_NV = unchecked((ulong)2097152),
+            
+            VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_NV = unchecked((ulong)4194304),
+            
+            /// <summary>
+            /// Specifies read access to a fragment density map attachment during dynamic fragment density map operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT"/> pipeline stage. * <see cref="T:VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR"/> specifies read access to a fragment shading rate attachment during rasterization. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_FRAGMENT_DENSITY_MAP_READ_BIT_EXT = unchecked((ulong)16777216),
+            
+            /// <summary>
+            /// Specifies read access to color attachments, including advanced blend operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT = unchecked((ulong)524288),
+            
+            /// <summary>
+            /// Specifies read access to a descriptor buffer in any shader pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT = unchecked((ulong)2199023255552),
+            
+            /// <summary>
+            /// Specifies read access to an invocation mask image in the <see cref="T:VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI = unchecked((ulong)549755813888),
+            
+            /// <summary>
+            /// Specifies read access to a shader binding table in any shader pipeline stage. * <see cref="T:VK_ACCESS_2_SHADER_READ_BIT"/> ifndef::VK_KHR_ray_tracing_maintenance1[] specifies read access to a shader binding table in any shader pipeline. In addition, it is equivalent to the logical OR of: include::{generated}/sync/flagDefinitions/VK_ACCESS_2_SHADER_READ_BIT.adoc[]
+            /// </summary>
+            VK_ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR = unchecked((ulong)1099511627776),
+            
+            /// <summary>
+            /// Specifies read access to a micromap object. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT"/> and <see cref="T:VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR"/> pipeline stages.
+            /// </summary>
+            VK_ACCESS_2_MICROMAP_READ_BIT_EXT = unchecked((ulong)17592186044416),
+            
+            /// <summary>
+            /// Specifies write access to a micromap object. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_MICROMAP_WRITE_BIT_EXT = unchecked((ulong)35184372088832),
+            
+            /// <summary>
+            /// Specifies read access to an image or buffer resource as part of a optical flow operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_OPTICAL_FLOW_READ_BIT_NV = unchecked((ulong)4398046511104),
+            
+            /// <summary>
+            /// Specifies write access to an image or buffer resource as part of a optical flow operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV = unchecked((ulong)8796093022208),
+            
+            /// <summary>
+            /// Specifies read access to resources in the <see cref="T:VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_DATA_GRAPH_READ_BIT_ARM = unchecked((ulong)140737488355328),
+            
+            /// <summary>
+            /// Specifies write access to resources in the <see cref="T:VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM = unchecked((ulong)281474976710656),
+            
+            /// <summary>
+            /// Specifies read access to memory in decompression commands <see cref="M:vkCmdDecompressMemoryEXT"/> and <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/>. Such access occurs in <see cref="T:VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT = unchecked((ulong)36028797018963968),
+            
+            /// <summary>
+            /// Specifies write access to memory in decompression commands <see cref="M:vkCmdDecompressMemoryEXT"/> and <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/>. Such access occurs in <see cref="T:VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"/> pipeline stage.
+            /// </summary>
+            VK_ACCESS_2_MEMORY_DECOMPRESSION_WRITE_BIT_EXT = unchecked((ulong)72057594037927936),
+        }
+        
+        /// <summary>
+        /// Specifies no accesses.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_NONE = VkAccessFlags2.VK_ACCESS_2_NONE;
+        
+        /// <summary>
+        /// Specifies read access to command data read from indirect buffers as part of an indirect drawing or dispatch command. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_DRAW_INDIRECT_BIT"/> pipeline stage. It also specifies read access to command data read from indirect buffers as part of a copy command with access occurring in the <see cref="T:VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT = VkAccessFlags2.VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT;
+        
+        /// <summary>
+        /// Specifies read access to an index buffer as part of an indexed drawing command, bound by <see cref="M:vkCmdBindIndexBuffer"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_INDEX_INPUT_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_INDEX_READ_BIT = VkAccessFlags2.VK_ACCESS_2_INDEX_READ_BIT;
+        
+        /// <summary>
+        /// Specifies read access to a vertex buffer as part of a drawing command, bound by <see cref="M:vkCmdBindVertexBuffers"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VERTEX_ATTRIBUTE_INPUT_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT = VkAccessFlags2.VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT;
+        
+        /// <summary>
+        /// Specifies read access to a uniform buffer in any shader pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_UNIFORM_READ_BIT = VkAccessFlags2.VK_ACCESS_2_UNIFORM_READ_BIT;
+        
+        /// <summary>
+        /// Specifies read access to an input attachment within a render pass during subpass shading or fragment shading. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI"/> or <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT = VkAccessFlags2.VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_READ_BIT = VkAccessFlags2.VK_ACCESS_2_SHADER_READ_BIT;
+        
+        /// <summary>
+        /// Equivalent to <see cref="T:VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT"/>.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_WRITE_BIT = VkAccessFlags2.VK_ACCESS_2_SHADER_WRITE_BIT;
+        
+        /// <summary>
+        /// Specifies read access to a color attachment, such as via ifndef::VK_EXT_blend_operation_advanced[blending,] blending (other than advanced blend operations), logic operations or certain ifndef::VK_EXT_shader_tile_image[] render pass load operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage. render pass load operations in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage or via fragment shader tile image reads in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT = VkAccessFlags2.VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT;
+        
+        /// <summary>
+        /// Specifies write access to a color attachment during a render pass or via certain render pass load, store, and multisample resolve operations. This includes multisample resolve operations for depth/stencil resolve attachments. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT = VkAccessFlags2.VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT;
+        
+        /// <summary>
+        /// Specifies read access to a depth/stencil attachment, via depth or stencil operations or certain ifndef::VK_EXT_shader_tile_image[] render pass load operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT"/> pipeline stages. render pass load operations in the <see cref="T:VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT"/> pipeline stages or via fragment shader tile image reads in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT = VkAccessFlags2.VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT;
+        
+        /// <summary>
+        /// Specifies write access to a depth/stencil attachment, via depth or stencil operations or certain render pass load and store operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT"/> pipeline stages.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT = VkAccessFlags2.VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
+        
+        /// <summary>
+        /// Specifies read access to an image or buffer in a copy operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COPY_BIT"/>, <see cref="T:VK_PIPELINE_STAGE_2_BLIT_BIT"/>, or <see cref="T:VK_PIPELINE_STAGE_2_RESOLVE_BIT"/> pipeline stages.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_TRANSFER_READ_BIT = VkAccessFlags2.VK_ACCESS_2_TRANSFER_READ_BIT;
+        
+        /// <summary>
+        /// Specifies write access to an image or buffer in a clear or copy operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COPY_BIT"/>, <see cref="T:VK_PIPELINE_STAGE_2_BLIT_BIT"/>, <see cref="T:VK_PIPELINE_STAGE_2_CLEAR_BIT"/>, or <see cref="T:VK_PIPELINE_STAGE_2_RESOLVE_BIT"/> pipeline stages.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_TRANSFER_WRITE_BIT = VkAccessFlags2.VK_ACCESS_2_TRANSFER_WRITE_BIT;
+        
+        /// <summary>
+        /// Specifies read access by a host operation. Accesses of this type are not performed through a resource, but directly on memory. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_HOST_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_HOST_READ_BIT = VkAccessFlags2.VK_ACCESS_2_HOST_READ_BIT;
+        
+        /// <summary>
+        /// Specifies write access by a host operation. Accesses of this type are not performed through a resource, but directly on memory. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_HOST_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_HOST_WRITE_BIT = VkAccessFlags2.VK_ACCESS_2_HOST_WRITE_BIT;
+        
+        /// <summary>
+        /// Specifies all read accesses. It is always valid in any access mask, and is treated as equivalent to setting all etext:READ access flags that are valid where it is used.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MEMORY_READ_BIT = VkAccessFlags2.VK_ACCESS_2_MEMORY_READ_BIT;
+        
+        /// <summary>
+        /// Specifies all write accesses. It is always valid in any access mask, and is treated as equivalent to setting all etext:WRITE access flags that are valid where it is used.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MEMORY_WRITE_BIT = VkAccessFlags2.VK_ACCESS_2_MEMORY_WRITE_BIT;
+        
+        /// <summary>
+        /// Specifies read access to a uniform texel buffer or sampled image in any shader pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_SAMPLED_READ_BIT = VkAccessFlags2.VK_ACCESS_2_SHADER_SAMPLED_READ_BIT;
+        
+        /// <summary>
+        /// Specifies read access to a storage buffer, physical storage buffer, storage texel buffer, or storage image in any shader pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_STORAGE_READ_BIT = VkAccessFlags2.VK_ACCESS_2_SHADER_STORAGE_READ_BIT;
+        
+        /// <summary>
+        /// Specifies write access to a storage buffer, physical storage buffer, storage texel buffer, or storage image in any shader pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT = VkAccessFlags2.VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT;
+        
+        /// <summary>
+        /// Specifies read access to an image or buffer resource in a video decode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies write access to an image or buffer resource in a video decode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies read access to a sampler heap in any shader pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to a resource heap in any shader pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to an image or buffer resource in a video encode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies write access to an image or buffer resource in a video encode operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies read access to a tile attachment. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT"/> pipeline stages.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM = VkAccessFlags2.VK_ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM;
+        
+        /// <summary>
+        /// Specifies write access to a tile attachment. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT"/> or <see cref="T:VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT"/> pipeline stages.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM = VkAccessFlags2.VK_ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_NONE_KHR = VkAccessFlags2.VK_ACCESS_2_NONE_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_INDIRECT_COMMAND_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_INDEX_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_INDEX_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_VERTEX_ATTRIBUTE_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_UNIFORM_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_UNIFORM_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_SHADER_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_SHADER_WRITE_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_TRANSFER_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_TRANSFER_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_TRANSFER_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_TRANSFER_WRITE_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_HOST_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_HOST_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_HOST_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_HOST_WRITE_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MEMORY_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_MEMORY_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MEMORY_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_MEMORY_WRITE_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_SAMPLED_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_SHADER_SAMPLED_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_STORAGE_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_SHADER_STORAGE_READ_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies write access to a transform feedback buffer made when transform feedback is active. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to a transform feedback counter buffer which is read when <see cref="M:vkCmdBeginTransformFeedbackEXT"/> executes. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies write access to a transform feedback counter buffer which is written when <see cref="M:vkCmdEndTransformFeedbackEXT"/> executes. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to a predicate as part of conditional rendering. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_CONDITIONAL_RENDERING_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_CONDITIONAL_RENDERING_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies reads from buffer inputs to <see cref="M:vkCmdPreprocessGeneratedCommandsNV"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_NV = VkAccessFlags2.VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_NV;
+        
+        /// <summary>
+        /// Specifies writes to the target command buffer preprocess outputs. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_NV = VkAccessFlags2.VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_NV;
+        
+        /// <summary>
+        /// Specifies reads from buffer inputs to <see cref="M:vkCmdPreprocessGeneratedCommandsEXT"/>. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies writes to the target command buffer preprocess outputs. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_EXT;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies read access to a shading rate image during rasterization. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV"/> pipeline stage. It is equivalent to <see cref="T:VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR"/>.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADING_RATE_IMAGE_READ_BIT_NV = VkAccessFlags2.VK_ACCESS_2_SHADING_RATE_IMAGE_READ_BIT_NV;
+        
+        /// <summary>
+        /// Specifies read access to an acceleration structure as part of a trace, build, or copy command, or to an acceleration structure scratch buffer as part of a build command. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_RAY_TRACING_SHADER_BIT_KHR"/> pipeline stage or <see cref="T:VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies write access to an acceleration structure or acceleration structure scratch buffer as part of a build or copy command. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_KHR;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_NV = VkAccessFlags2.VK_ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_NV;
+        
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_NV = VkAccessFlags2.VK_ACCESS_2_ACCELERATION_STRUCTURE_WRITE_BIT_NV;
+        
+        /// <summary>
+        /// Specifies read access to a fragment density map attachment during dynamic fragment density map operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT"/> pipeline stage. * <see cref="T:VK_ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR"/> specifies read access to a fragment shading rate attachment during rasterization. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_FRAGMENT_DENSITY_MAP_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_FRAGMENT_DENSITY_MAP_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to color attachments, including advanced blend operations. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to a descriptor buffer in any shader pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to an invocation mask image in the <see cref="T:VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI = VkAccessFlags2.VK_ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI;
+        
+        /// <summary>
+        /// Specifies read access to a shader binding table in any shader pipeline stage. * <see cref="T:VK_ACCESS_2_SHADER_READ_BIT"/> ifndef::VK_KHR_ray_tracing_maintenance1[] specifies read access to a shader binding table in any shader pipeline. In addition, it is equivalent to the logical OR of: include::{generated}/sync/flagDefinitions/VK_ACCESS_2_SHADER_READ_BIT.adoc[]
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR = VkAccessFlags2.VK_ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies read access to a micromap object. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT"/> and <see cref="T:VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR"/> pipeline stages.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MICROMAP_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_MICROMAP_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies write access to a micromap object. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MICROMAP_WRITE_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_MICROMAP_WRITE_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies read access to an image or buffer resource as part of a optical flow operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_OPTICAL_FLOW_READ_BIT_NV = VkAccessFlags2.VK_ACCESS_2_OPTICAL_FLOW_READ_BIT_NV;
+        
+        /// <summary>
+        /// Specifies write access to an image or buffer resource as part of a optical flow operation. Such access occurs in the <see cref="T:VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV = VkAccessFlags2.VK_ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV;
+        
+        /// <summary>
+        /// Specifies read access to resources in the <see cref="T:VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_DATA_GRAPH_READ_BIT_ARM = VkAccessFlags2.VK_ACCESS_2_DATA_GRAPH_READ_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies write access to resources in the <see cref="T:VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM = VkAccessFlags2.VK_ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies read access to memory in decompression commands <see cref="M:vkCmdDecompressMemoryEXT"/> and <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/>. Such access occurs in <see cref="T:VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies write access to memory in decompression commands <see cref="M:vkCmdDecompressMemoryEXT"/> and <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/>. Such access occurs in <see cref="T:VK_PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"/> pipeline stage.
+        /// </summary>
+        public const vulkan.VkAccessFlags2 VK_ACCESS_2_MEMORY_DECOMPRESSION_WRITE_BIT_EXT = VkAccessFlags2.VK_ACCESS_2_MEMORY_DECOMPRESSION_WRITE_BIT_EXT;
+        
+        /// <summary>
+        /// Bitmask specifying features supported by a buffer
+        /// </summary>
+        [VkVersion(VK_API_VERSION_1_3)]
+        [Flags]
+        public enum VkFormatFeatureFlags2 : ulong
+        {
+            /// <summary>
+            /// Specifies that an image view can: be sampled from.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies that an image view can: be used as a storage image.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Specifies that an image view can: be used as storage image that supports atomic operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies that the format can: be used to create a buffer view that can: be bound to a <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/> descriptor.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies that the format can: be used to create a buffer view that can: be bound to a <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> descriptor.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT = unchecked((ulong)16),
+            
+            /// <summary>
+            /// Specifies that atomic operations are supported on <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> with this format.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT = unchecked((ulong)32),
+            
+            /// <summary>
+            /// Specifies that the format can: be used as a vertex attribute format (<see cref="T:VkVertexInputAttributeDescription.format"/>). * <see cref="T:VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR"/> specifies that the format can: be used as the vertex format when creating an acceleration structure (<see cref="T:VkAccelerationStructureGeometryTrianglesDataKHR.vertexFormat"/>). This format can: also be used as the vertex format in host memory when doing host acceleration structure builds. * <see cref="T:VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV"/> specifies that the format can: be used as the radius format when creating an acceleration structure (<see cref="T:VkAccelerationStructureGeometryLinearSweptSpheresDataNV.radiusFormat"/> or <see cref="T:VkAccelerationStructureGeometrySpheresDataNV.radiusFormat"/>). This format can: also be used as the radius format in host memory when doing host acceleration structure builds.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT = unchecked((ulong)64),
+            
+            /// <summary>
+            /// Specifies that an image view can: be used as a framebuffer color attachment and as an input attachment.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT = unchecked((ulong)128),
+            
+            /// <summary>
+            /// Specifies that an image view can: be used as a framebuffer color attachment that supports blending.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT = unchecked((ulong)256),
+            
+            /// <summary>
+            /// Specifies that an image view can: be used as a framebuffer depth/stencil attachment and as an input attachment.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies that an image can: be used as the <see cref="M:srcImage"/> for <see cref="M:vkCmdBlitImage"/>.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_BLIT_SRC_BIT = unchecked((ulong)1024),
+            
+            /// <summary>
+            /// Specifies that an image can: be used as the <see cref="M:dstImage"/> for <see cref="M:vkCmdBlitImage"/>.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_BLIT_DST_BIT = unchecked((ulong)2048),
+            
+            /// <summary>
+            /// Specifies that if <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/> is also set, an image view can: be used with a sampler that has either of <see cref="M:magFilter"/> or <see cref="M:minFilter"/> set to <see cref="T:VK_FILTER_LINEAR"/>, or <see cref="M:mipmapMode"/> set to <see cref="T:VK_SAMPLER_MIPMAP_MODE_LINEAR"/>. If <see cref="T:VK_FORMAT_FEATURE_2_BLIT_SRC_BIT"/> is also set, an image can be used as the <see cref="M:srcImage"/> for <see cref="M:vkCmdBlitImage"/> with a <see cref="M:filter"/> of <see cref="T:VK_FILTER_LINEAR"/>. This bit must: only be exposed for formats that also support the <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/> or <see cref="T:VK_FORMAT_FEATURE_2_BLIT_SRC_BIT"/>. + If the format being queried is a depth/stencil format, this bit only specifies that the depth aspect (not the stencil aspect) of an image of this format supports linear filtering. Where depth comparison is supported it may: be linear filtered whether this bit is present or not, but where this bit is not present the filtered value may: be computed in an implementation-dependent manner which differs from the normal rules of linear filtering. The resulting value must: be in the range [eq]#[0,1]# and should: be proportional to, or a weighted average of, the number of comparison passes or failures.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT = unchecked((ulong)4096),
+            
+            /// <summary>
+            /// Specifies that an image can: be used as a source image for copy commands.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT = unchecked((ulong)16384),
+            
+            /// <summary>
+            /// Specifies that an image can: be used as a destination image for copy commands and clear commands.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT = unchecked((ulong)32768),
+            
+            /// <summary>
+            /// Specifies <see cref="T:VkImage"/> can: be used as a sampled image with a min or max <see cref="T:VkSamplerReductionMode"/>. This bit must: only be exposed for formats that also support the <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/>.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT = unchecked((ulong)65536),
+            
+            /// <summary>
+            /// Specifies that an application can: define a sampler {YCbCr} conversion using this format as a source, and that an image of this format can: be used with a <see cref="T:VkSamplerYcbcrConversionCreateInfo"/> <see cref="M:xChromaOffset"/> and/or <see cref="M:yChromaOffset"/> of <see cref="T:VK_CHROMA_LOCATION_MIDPOINT"/>. Otherwise both <see cref="M:xChromaOffset"/> and <see cref="M:yChromaOffset"/> must: be <see cref="T:VK_CHROMA_LOCATION_COSITED_EVEN"/>. If a format does not incorporate chroma downsampling (it is not a "`422`" or "`420`" format) but the implementation supports sampler {YCbCr} conversion for this format, the implementation must: set <see cref="T:VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT"/>.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT = unchecked((ulong)131072),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT = unchecked((ulong)262144),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT = unchecked((ulong)524288),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT = unchecked((ulong)1048576),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT = unchecked((ulong)2097152),
+            
+            /// <summary>
+            /// Specifies that a multi-planar image can: have the <see cref="T:VK_IMAGE_CREATE_DISJOINT_BIT"/> set during image creation. An implementation must: not set <see cref="T:VK_FORMAT_FEATURE_2_DISJOINT_BIT"/> for _single-plane formats_.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_DISJOINT_BIT = unchecked((ulong)4194304),
+            
+            /// <summary>
+            /// Specifies that an application can: define a sampler {YCbCr} conversion using this format as a source, and that an image of this format can: be used with a <see cref="T:VkSamplerYcbcrConversionCreateInfo"/> <see cref="M:xChromaOffset"/> and/or <see cref="M:yChromaOffset"/> of <see cref="T:VK_CHROMA_LOCATION_COSITED_EVEN"/>. Otherwise both <see cref="M:xChromaOffset"/> and <see cref="M:yChromaOffset"/> must: be <see cref="T:VK_CHROMA_LOCATION_MIDPOINT"/>. If neither <see cref="T:VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT"/> nor <see cref="T:VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT"/> is set, the application must: not define a sampler {YCbCr} conversion using this format as a source. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT"/> specifies that an application can: define a sampler {YCbCr} conversion using this format as a source with <see cref="M:chromaFilter"/> set to <see cref="T:VK_FILTER_LINEAR"/>. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT"/> specifies that the format can have different chroma, min, and mag filters. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT"/> specifies that reconstruction is explicit, as described in &lt;&lt;textures-chroma-reconstruction&gt;&gt;. If this bit is not present, reconstruction is implicit by default. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT"/> specifies that reconstruction can: be forcibly made explicit by setting <see cref="T:VkSamplerYcbcrConversionCreateInfo.forceExplicitReconstruction"/> to <see cref="T:VK_TRUE"/>. If the format being queried supports <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT"/> it must: also support <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT"/>.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT = unchecked((ulong)8388608),
+            
+            /// <summary>
+            /// Specifies that buffer views created with this format can: be used as storage texel buffers for read operations without specifying a format.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT = unchecked((ulong)2147483648),
+            
+            /// <summary>
+            /// Specifies that buffer views created with this format can: be used as storage texel buffers for write operations without specifying a format.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT = unchecked((ulong)4294967296),
+            
+            /// <summary>
+            /// Specifies that image views created with this format can: be used for depth comparison performed by <c>OpImage</c>*Dref* instructions.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT = unchecked((ulong)8589934592),
+            
+            /// <summary>
+            /// Specifies that <see cref="T:VkImage"/> can: be used with a sampler that has either of <see cref="M:magFilter"/> or <see cref="M:minFilter"/> set to <see cref="T:VK_FILTER_CUBIC_EXT"/>, or be the source image for a blit with <see cref="M:filter"/> set to <see cref="T:VK_FILTER_CUBIC_EXT"/>. This bit must: only be exposed for formats that also support the <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/>. If the format being queried is a depth/stencil format, this only specifies that the depth aspect is cubic filterable.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT = unchecked((ulong)8192),
+            
+            /// <summary>
+            /// Specifies that an image can: be created with the <see cref="T:VK_IMAGE_USAGE_HOST_TRANSFER_BIT"/> usage flag set.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT = unchecked((ulong)70368744177664),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as a decode output picture in video decode operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR = unchecked((ulong)33554432),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as an output reconstructed picture or an input reference picture in video decode operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR = unchecked((ulong)67108864),
+            
+            VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR = unchecked((ulong)536870912),
+            
+            /// <summary>
+            /// Specifies that an image view can: be used as a fragment density map attachment. * <see cref="T:VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies that an image view can: be used as a fragment shading rate attachment. An implementation must: not set this feature for formats with a numeric format other than etext:UINT, or set it as a buffer feature.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT = unchecked((ulong)16777216),
+            
+            VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = unchecked((ulong)1073741824),
+            
+            VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT_EXT = unchecked((ulong)70368744177664),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as an encode input picture in video encode operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR = unchecked((ulong)134217728),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as an output reconstructed picture or an input reference picture in video encode operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR = unchecked((ulong)268435456),
+            
+            /// <summary>
+            /// Specifies that image views created with this format can: be used in <c>OpImageBlockMatchSSDQCOM</c> and <c>OpImageBlockMatchSADQCOM</c> block matching operations. Implementations must: set this flag for all formats which it sets the <see cref="T:VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM"/> flag. * <see cref="T:VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM"/> specifies that an image view with this format can: be used as an input or reference to optical flow operations * <see cref="T:VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM"/> specifies that an image view with this format can: be used as a flow vector map (either as hint, output or global flow) for optical flow operations
+            /// </summary>
+            VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM = unchecked((ulong)17592186044416),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT_KHR = unchecked((ulong)1),
+            
+            VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT_KHR = unchecked((ulong)2),
+            
+            VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT_KHR = unchecked((ulong)4),
+            
+            VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR = unchecked((ulong)8),
+            
+            VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT_KHR = unchecked((ulong)16),
+            
+            VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT_KHR = unchecked((ulong)32),
+            
+            VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT_KHR = unchecked((ulong)64),
+            
+            VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT_KHR = unchecked((ulong)128),
+            
+            VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT_KHR = unchecked((ulong)256),
+            
+            VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR = unchecked((ulong)512),
+            
+            VK_FORMAT_FEATURE_2_BLIT_SRC_BIT_KHR = unchecked((ulong)1024),
+            
+            VK_FORMAT_FEATURE_2_BLIT_DST_BIT_KHR = unchecked((ulong)2048),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT_KHR = unchecked((ulong)4096),
+            
+            VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT_KHR = unchecked((ulong)16384),
+            
+            VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT_KHR = unchecked((ulong)32768),
+            
+            VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT_KHR = unchecked((ulong)131072),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT_KHR = unchecked((ulong)262144),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT_KHR = unchecked((ulong)524288),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT_KHR = unchecked((ulong)1048576),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT_KHR = unchecked((ulong)2097152),
+            
+            VK_FORMAT_FEATURE_2_DISJOINT_BIT_KHR = unchecked((ulong)4194304),
+            
+            VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT_KHR = unchecked((ulong)8388608),
+            
+            VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT_KHR = unchecked((ulong)2147483648),
+            
+            VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT_KHR = unchecked((ulong)4294967296),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT_KHR = unchecked((ulong)8589934592),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT_KHR = unchecked((ulong)65536),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT = unchecked((ulong)8192),
+            
+            VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV = unchecked((ulong)2251799813685248),
+            
+            /// <summary>
+            /// Specifies that the format is supported as a renderable Linear Color Attachment. This bit will be set for renderable color formats in the <see cref="M:linearTilingFeatures"/>. This must: not be set in the <see cref="M:optimalTilingFeatures"/> or <see cref="M:bufferFeatures"/> members.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV = unchecked((ulong)274877906944),
+            
+            /// <summary>
+            /// Specifies that image views created with this format can: be used as the weight image input to weight image sampling operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM = unchecked((ulong)17179869184),
+            
+            /// <summary>
+            /// Specifies that image views created with this format can: be sampled in weight image sampling operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM = unchecked((ulong)34359738368),
+            
+            /// <summary>
+            /// Specifies that image views created with this format can: be used in block matching operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM = unchecked((ulong)68719476736),
+            
+            /// <summary>
+            /// Specifies that image views created with this format can: be sampled in box filter sampling operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM = unchecked((ulong)137438953472),
+            
+            VK_FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM = unchecked((ulong)549755813888),
+            
+            VK_FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM = unchecked((ulong)8796093022208),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as an input or reference to optical flow operations
+            /// </summary>
+            VK_FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV = unchecked((ulong)1099511627776),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as a flow vector map (either as hint, output or global flow) for optical flow operations
+            /// </summary>
+            VK_FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV = unchecked((ulong)2199023255552),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as an output cost map for optical flow operations
+            /// </summary>
+            VK_FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV = unchecked((ulong)4398046511104),
+            
+            VK_FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM = unchecked((ulong)281474976710656),
+            
+            /// <summary>
+            /// Specifies that a <see cref="T:VkImage"/> can: be used as destination for indirect copies. * <see cref="T:VK_FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"/> specifies that an image view with this format can: be used as a quantization delta map in video encode operations.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR = unchecked((ulong)576460752303423488),
+            
+            VK_FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR = unchecked((ulong)562949953421312),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as an emphasis map in video encode operations. + [NOTE] ==== Video encode quantization maps have additional restrictions specific to the video profile they are used with that can: be enumerated using the <see cref="M:vkGetPhysicalDeviceVideoFormatPropertiesKHR"/> command. ==== * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG"/> specifies that a format supports the behavior required by <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT"/> but only for <see cref="T:VkImageType"/> <see cref="T:VK_IMAGE_TYPE_2D"/> and <see cref="T:VK_IMAGE_TYPE_1D"/>
+            /// </summary>
+            VK_FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR = unchecked((ulong)1125899906842624),
+            
+            VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG = unchecked((ulong)35184372088832),
+            
+            /// <summary>
+            /// Specifies that the depth aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_COMPUTE_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/>.
+            /// </summary>
+            VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR = unchecked((ulong)4503599627370496),
+            
+            /// <summary>
+            /// Specifies that the depth aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_TRANSFER_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>. * <see cref="T:VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR"/> specifies that the stencil aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_COMPUTE_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/>. * <see cref="T:VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR"/> specifies that the stencil aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_TRANSFER_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>. + [NOTE] ==== Specific video profiles may: have additional restrictions on the format and other image creation parameters corresponding to image views used by video coding operations that can: be enumerated using the <see cref="M:vkGetPhysicalDeviceVideoFormatPropertiesKHR"/> command. ====
+            /// </summary>
+            VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR = unchecked((ulong)9007199254740992),
+            
+            VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR = unchecked((ulong)18014398509481984),
+            
+            VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR = unchecked((ulong)36028797018963968),
+            
+            VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM = unchecked((ulong)72057594037927936),
+            
+            VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM = unchecked((ulong)144115188075855872),
+            
+            /// <summary>
+            /// Specifies that an image view with this format can: be used as an output cost map for optical flow operations
+            /// </summary>
+            VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM = unchecked((ulong)288230376151711744),
+        }
+        
+        /// <summary>
+        /// Specifies that an image view can: be sampled from.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT;
+        
+        /// <summary>
+        /// Specifies that an image view can: be used as a storage image.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT;
+        
+        /// <summary>
+        /// Specifies that an image view can: be used as storage image that supports atomic operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT;
+        
+        /// <summary>
+        /// Specifies that the format can: be used to create a buffer view that can: be bound to a <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/> descriptor.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the format can: be used to create a buffer view that can: be bound to a <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> descriptor.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that atomic operations are supported on <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> with this format.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT;
+        
+        /// <summary>
+        /// Specifies that the format can: be used as a vertex attribute format (<see cref="T:VkVertexInputAttributeDescription.format"/>). * <see cref="T:VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR"/> specifies that the format can: be used as the vertex format when creating an acceleration structure (<see cref="T:VkAccelerationStructureGeometryTrianglesDataKHR.vertexFormat"/>). This format can: also be used as the vertex format in host memory when doing host acceleration structure builds. * <see cref="T:VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV"/> specifies that the format can: be used as the radius format when creating an acceleration structure (<see cref="T:VkAccelerationStructureGeometryLinearSweptSpheresDataNV.radiusFormat"/> or <see cref="T:VkAccelerationStructureGeometrySpheresDataNV.radiusFormat"/>). This format can: also be used as the radius format in host memory when doing host acceleration structure builds.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that an image view can: be used as a framebuffer color attachment and as an input attachment.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT;
+        
+        /// <summary>
+        /// Specifies that an image view can: be used as a framebuffer color attachment that supports blending.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT;
+        
+        /// <summary>
+        /// Specifies that an image view can: be used as a framebuffer depth/stencil attachment and as an input attachment.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT;
+        
+        /// <summary>
+        /// Specifies that an image can: be used as the <see cref="M:srcImage"/> for <see cref="M:vkCmdBlitImage"/>.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_BLIT_SRC_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_BLIT_SRC_BIT;
+        
+        /// <summary>
+        /// Specifies that an image can: be used as the <see cref="M:dstImage"/> for <see cref="M:vkCmdBlitImage"/>.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_BLIT_DST_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_BLIT_DST_BIT;
+        
+        /// <summary>
+        /// Specifies that if <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/> is also set, an image view can: be used with a sampler that has either of <see cref="M:magFilter"/> or <see cref="M:minFilter"/> set to <see cref="T:VK_FILTER_LINEAR"/>, or <see cref="M:mipmapMode"/> set to <see cref="T:VK_SAMPLER_MIPMAP_MODE_LINEAR"/>. If <see cref="T:VK_FORMAT_FEATURE_2_BLIT_SRC_BIT"/> is also set, an image can be used as the <see cref="M:srcImage"/> for <see cref="M:vkCmdBlitImage"/> with a <see cref="M:filter"/> of <see cref="T:VK_FILTER_LINEAR"/>. This bit must: only be exposed for formats that also support the <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/> or <see cref="T:VK_FORMAT_FEATURE_2_BLIT_SRC_BIT"/>. + If the format being queried is a depth/stencil format, this bit only specifies that the depth aspect (not the stencil aspect) of an image of this format supports linear filtering. Where depth comparison is supported it may: be linear filtered whether this bit is present or not, but where this bit is not present the filtered value may: be computed in an implementation-dependent manner which differs from the normal rules of linear filtering. The resulting value must: be in the range [eq]#[0,1]# and should: be proportional to, or a weighted average of, the number of comparison passes or failures.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT;
+        
+        /// <summary>
+        /// Specifies that an image can: be used as a source image for copy commands.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT;
+        
+        /// <summary>
+        /// Specifies that an image can: be used as a destination image for copy commands and clear commands.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT;
+        
+        /// <summary>
+        /// Specifies <see cref="T:VkImage"/> can: be used as a sampled image with a min or max <see cref="T:VkSamplerReductionMode"/>. This bit must: only be exposed for formats that also support the <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/>.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT;
+        
+        /// <summary>
+        /// Specifies that an application can: define a sampler {YCbCr} conversion using this format as a source, and that an image of this format can: be used with a <see cref="T:VkSamplerYcbcrConversionCreateInfo"/> <see cref="M:xChromaOffset"/> and/or <see cref="M:yChromaOffset"/> of <see cref="T:VK_CHROMA_LOCATION_MIDPOINT"/>. Otherwise both <see cref="M:xChromaOffset"/> and <see cref="M:yChromaOffset"/> must: be <see cref="T:VK_CHROMA_LOCATION_COSITED_EVEN"/>. If a format does not incorporate chroma downsampling (it is not a "`422`" or "`420`" format) but the implementation supports sampler {YCbCr} conversion for this format, the implementation must: set <see cref="T:VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT"/>.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT;
+        
+        /// <summary>
+        /// Specifies that a multi-planar image can: have the <see cref="T:VK_IMAGE_CREATE_DISJOINT_BIT"/> set during image creation. An implementation must: not set <see cref="T:VK_FORMAT_FEATURE_2_DISJOINT_BIT"/> for _single-plane formats_.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DISJOINT_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DISJOINT_BIT;
+        
+        /// <summary>
+        /// Specifies that an application can: define a sampler {YCbCr} conversion using this format as a source, and that an image of this format can: be used with a <see cref="T:VkSamplerYcbcrConversionCreateInfo"/> <see cref="M:xChromaOffset"/> and/or <see cref="M:yChromaOffset"/> of <see cref="T:VK_CHROMA_LOCATION_COSITED_EVEN"/>. Otherwise both <see cref="M:xChromaOffset"/> and <see cref="M:yChromaOffset"/> must: be <see cref="T:VK_CHROMA_LOCATION_MIDPOINT"/>. If neither <see cref="T:VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT"/> nor <see cref="T:VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT"/> is set, the application must: not define a sampler {YCbCr} conversion using this format as a source. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT"/> specifies that an application can: define a sampler {YCbCr} conversion using this format as a source with <see cref="M:chromaFilter"/> set to <see cref="T:VK_FILTER_LINEAR"/>. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT"/> specifies that the format can have different chroma, min, and mag filters. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT"/> specifies that reconstruction is explicit, as described in &lt;&lt;textures-chroma-reconstruction&gt;&gt;. If this bit is not present, reconstruction is implicit by default. * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT"/> specifies that reconstruction can: be forcibly made explicit by setting <see cref="T:VkSamplerYcbcrConversionCreateInfo.forceExplicitReconstruction"/> to <see cref="T:VK_TRUE"/>. If the format being queried supports <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT"/> it must: also support <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT"/>.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT;
+        
+        /// <summary>
+        /// Specifies that buffer views created with this format can: be used as storage texel buffers for read operations without specifying a format.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT;
+        
+        /// <summary>
+        /// Specifies that buffer views created with this format can: be used as storage texel buffers for write operations without specifying a format.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT;
+        
+        /// <summary>
+        /// Specifies that image views created with this format can: be used for depth comparison performed by <c>OpImage</c>*Dref* instructions.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT;
+        
+        /// <summary>
+        /// Specifies that <see cref="T:VkImage"/> can: be used with a sampler that has either of <see cref="M:magFilter"/> or <see cref="M:minFilter"/> set to <see cref="T:VK_FILTER_CUBIC_EXT"/>, or be the source image for a blit with <see cref="M:filter"/> set to <see cref="T:VK_FILTER_CUBIC_EXT"/>. This bit must: only be exposed for formats that also support the <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT"/>. If the format being queried is a depth/stencil format, this only specifies that the depth aspect is cubic filterable.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT;
+        
+        /// <summary>
+        /// Specifies that an image can: be created with the <see cref="T:VK_IMAGE_USAGE_HOST_TRANSFER_BIT"/> usage flag set.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as a decode output picture in video decode operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as an output reconstructed picture or an input reference picture in video decode operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that an image view can: be used as a fragment density map attachment. * <see cref="T:VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies that an image view can: be used as a fragment shading rate attachment. An implementation must: not set this feature for formats with a numeric format other than etext:UINT, or set it as a buffer feature.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT_EXT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as an encode input picture in video encode operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as an output reconstructed picture or an input reference picture in video encode operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that image views created with this format can: be used in <c>OpImageBlockMatchSSDQCOM</c> and <c>OpImageBlockMatchSADQCOM</c> block matching operations. Implementations must: set this flag for all formats which it sets the <see cref="T:VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM"/> flag. * <see cref="T:VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM"/> specifies that an image view with this format can: be used as an input or reference to optical flow operations * <see cref="T:VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM"/> specifies that an image view with this format can: be used as a flow vector map (either as hint, output or global flow) for optical flow operations
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_IMAGE_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_IMAGE_ATOMIC_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_TEXEL_BUFFER_ATOMIC_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VERTEX_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_COLOR_ATTACHMENT_BLEND_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_BLIT_SRC_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_BLIT_SRC_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_BLIT_DST_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_BLIT_DST_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_TRANSFER_SRC_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_TRANSFER_DST_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_MIDPOINT_CHROMA_SAMPLES_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_LINEAR_FILTER_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_SEPARATE_RECONSTRUCTION_FILTER_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_YCBCR_CONVERSION_CHROMA_RECONSTRUCTION_EXPLICIT_FORCEABLE_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DISJOINT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DISJOINT_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_COSITED_CHROMA_SAMPLES_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_MINMAX_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that the format is supported as a renderable Linear Color Attachment. This bit will be set for renderable color formats in the <see cref="M:linearTilingFeatures"/>. This must: not be set in the <see cref="M:optimalTilingFeatures"/> or <see cref="M:bufferFeatures"/> members.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that image views created with this format can: be used as the weight image input to weight image sampling operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM;
+        
+        /// <summary>
+        /// Specifies that image views created with this format can: be sampled in weight image sampling operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM;
+        
+        /// <summary>
+        /// Specifies that image views created with this format can: be used in block matching operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM;
+        
+        /// <summary>
+        /// Specifies that image views created with this format can: be sampled in box filter sampling operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as an input or reference to optical flow operations
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as a flow vector map (either as hint, output or global flow) for optical flow operations
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as an output cost map for optical flow operations
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that a <see cref="T:VkImage"/> can: be used as destination for indirect copies. * <see cref="T:VK_FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"/> specifies that an image view with this format can: be used as a quantization delta map in video encode operations.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as an emphasis map in video encode operations. + [NOTE] ==== Video encode quantization maps have additional restrictions specific to the video profile they are used with that can: be enumerated using the <see cref="M:vkGetPhysicalDeviceVideoFormatPropertiesKHR"/> command. ==== * <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG"/> specifies that a format supports the behavior required by <see cref="T:VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT"/> but only for <see cref="T:VkImageType"/> <see cref="T:VK_IMAGE_TYPE_2D"/> and <see cref="T:VK_IMAGE_TYPE_1D"/>
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG;
+        
+        /// <summary>
+        /// Specifies that the depth aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_COMPUTE_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/>.
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the depth aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_TRANSFER_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>. * <see cref="T:VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR"/> specifies that the stencil aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_COMPUTE_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/>. * <see cref="T:VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR"/> specifies that the stencil aspect of this format can be copied using a queue family that supports <see cref="T:VK_QUEUE_TRANSFER_BIT"/> but does not support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>. + [NOTE] ==== Specific video profiles may: have additional restrictions on the format and other image creation parameters corresponding to image views used by video coding operations that can: be enumerated using the <see cref="M:vkGetPhysicalDeviceVideoFormatPropertiesKHR"/> command. ====
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM;
+        
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that an image view with this format can: be used as an output cost map for optical flow operations
+        /// </summary>
+        public const vulkan.VkFormatFeatureFlags2 VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM = VkFormatFeatureFlags2.VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM;
+        
+        /// <summary>
+        /// Bitmask controlling how a pipeline is created
+        /// </summary>
+        [VkVersion(VK_API_VERSION_1_4)]
+        [Flags]
+        public enum VkBufferUsageFlags2 : ulong
+        {
+            /// <summary>
+            /// Specifies that the buffer can: be used as the source of a _transfer command_ (see the definition of <see cref="T:VK_PIPELINE_STAGE_TRANSFER_BIT"/>).
+            /// </summary>
+            VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used as the destination of a transfer command.
+            /// </summary>
+            VK_BUFFER_USAGE_2_TRANSFER_DST_BIT = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used to create a <see cref="T:VkBufferView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used to create a <see cref="T:VkBufferView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used in a <see cref="T:VkDescriptorBufferInfo"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot either of type <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER"/> or <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT = unchecked((ulong)16),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used in a <see cref="T:VkDescriptorBufferInfo"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot either of type <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER"/> or <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT = unchecked((ulong)32),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for passing as the <see cref="M:buffer"/> parameter to <see cref="M:vkCmdBindIndexBuffer"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT = unchecked((ulong)64),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for passing as an element of the <see cref="M:pBuffers"/> array to <see cref="M:vkCmdBindVertexBuffers"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT = unchecked((ulong)128),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for passing as the <see cref="M:buffer"/> parameter to <see cref="M:vkCmdDrawIndirect"/>, <see cref="M:vkCmdDrawIndexedIndirect"/>, <see cref="M:vkCmdDrawMeshTasksIndirectNV"/>, <see cref="M:vkCmdDrawMeshTasksIndirectCountNV"/>, <see cref="M:vkCmdDrawMeshTasksIndirectEXT"/>, <see cref="M:vkCmdDrawMeshTasksIndirectCountEXT"/>, <see cref="M:vkCmdDrawClusterIndirectHUAWEI"/>, or <see cref="M:vkCmdDispatchIndirect"/>. It is also suitable for passing as the <see cref="M:buffer"/> member of <see cref="T:VkIndirectCommandsStreamNV"/>, or <see cref="M:sequencesCountBuffer"/> or <see cref="M:sequencesIndexBuffer"/> or <see cref="M:preprocessedBuffer"/> member of <see cref="T:VkGeneratedCommandsInfoNV"/>. It is also suitable for passing as the underlying buffer of either the <see cref="M:preprocessAddress"/> or <see cref="M:sequenceCountAddress"/> members of <see cref="T:VkGeneratedCommandsInfoEXT"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT = unchecked((ulong)256),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used to retrieve a buffer device address via <see cref="M:vkGetBufferDeviceAddress"/> and use that address to access the buffer's memory from a shader.
+            /// </summary>
+            VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT = unchecked((ulong)131072),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used for as scratch memory for execution graph dispatch.
+            /// </summary>
+            VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX = unchecked((ulong)33554432),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used as a descriptor heap.
+            /// </summary>
+            VK_BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT = unchecked((ulong)268435456),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used as a read-only <see cref="T:VkMicromapEXT"/> build input, which includes the <see cref="M:data"/> and <see cref="M:triangleArray"/> parameters
+            /// </summary>
+            VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = unchecked((ulong)8388608),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used to create <see cref="T:VkMicromapEXT"/> objects.
+            /// </summary>
+            VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT = unchecked((ulong)16777216),
+            
+            VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT_KHR = unchecked((ulong)1),
+            
+            VK_BUFFER_USAGE_2_TRANSFER_DST_BIT_KHR = unchecked((ulong)2),
+            
+            VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR = unchecked((ulong)4),
+            
+            VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR = unchecked((ulong)8),
+            
+            VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT_KHR = unchecked((ulong)16),
+            
+            VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT_KHR = unchecked((ulong)32),
+            
+            VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT_KHR = unchecked((ulong)64),
+            
+            VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT_KHR = unchecked((ulong)128),
+            
+            VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT_KHR = unchecked((ulong)256),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for passing as the <see cref="M:buffer"/> parameter to <see cref="M:vkCmdBeginConditionalRenderingEXT"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for use as a Shader Binding Table. * <see cref="T:VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR"/> specifies that the buffer is suitable for use as a read-only input to an acceleration structure build.
+            /// </summary>
+            VK_BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR = unchecked((ulong)1024),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for use in <see cref="M:vkCmdTraceRaysNV"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV = unchecked((ulong)1024),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for using for binding as a transform feedback buffer with <see cref="M:vkCmdBindTransformFeedbackBuffers2EXT"/> or <see cref="M:vkCmdBindTransformFeedbackBuffersEXT"/>. * <see cref="T:VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT"/> specifies that the buffer is suitable for using as a counter buffer with <see cref="M:vkCmdBeginTransformFeedback2EXT"/>, <see cref="M:vkCmdEndTransformFeedback2EXT"/>, <see cref="M:vkCmdBeginTransformFeedbackEXT"/>, and <see cref="M:vkCmdEndTransformFeedbackEXT"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT = unchecked((ulong)2048),
+            
+            VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT = unchecked((ulong)4096),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used as the source video bitstream buffer in a video decode operation.
+            /// </summary>
+            VK_BUFFER_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR = unchecked((ulong)8192),
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            VK_BUFFER_USAGE_2_VIDEO_DECODE_DST_BIT_KHR = unchecked((ulong)16384),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used as the destination video bitstream buffer in a video encode operation.
+            /// </summary>
+            VK_BUFFER_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR = unchecked((ulong)32768),
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            VK_BUFFER_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR = unchecked((ulong)65536),
+            
+            VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR = unchecked((ulong)131072),
+            
+            VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR = unchecked((ulong)524288),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable for storage space for a <see cref="T:VkAccelerationStructureKHR"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR = unchecked((ulong)1048576),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable to contain sampler and combined image sampler descriptors when bound as a descriptor buffer. Buffers containing combined image sampler descriptors must: also specify <see cref="T:VK_BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT"/>.
+            /// </summary>
+            VK_BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT = unchecked((ulong)2097152),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable to contain resource descriptors when bound as a descriptor buffer. * <see cref="T:VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT"/> specifies that the buffer, when bound, can: be used by the implementation to support push descriptors when using descriptor buffers.
+            /// </summary>
+            VK_BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT = unchecked((ulong)4194304),
+            
+            VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT = unchecked((ulong)67108864),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable as storage space for Dense Geometry Format data.
+            /// </summary>
+            VK_BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX = unchecked((ulong)8589934592),
+            
+            /// <summary>
+            /// Specifies that the buffer is suitable to contain resource descriptors when bound as a descriptor buffer in command buffers allocated from a command pool that can: target foreign data graph processing engines.
+            /// </summary>
+            VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM = unchecked((ulong)536870912),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be bound to <see cref="T:VkDeviceMemory"/> allocated from a <see cref="T:VkMemoryHeap"/> with the <see cref="T:VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM"/> property.
+            /// </summary>
+            VK_BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM = unchecked((ulong)134217728),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used as a destination buffer in memory decompression.
+            /// </summary>
+            VK_BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = unchecked((ulong)4294967296),
+            
+            /// <summary>
+            /// Specifies that the buffer can: be used as a preprocess buffer for Device-Generated Commands.
+            /// </summary>
+            VK_BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT = unchecked((ulong)2147483648),
+        }
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as the source of a _transfer command_ (see the definition of <see cref="T:VK_PIPELINE_STAGE_TRANSFER_BIT"/>).
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as the destination of a transfer command.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_TRANSFER_DST_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_TRANSFER_DST_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used to create a <see cref="T:VkBufferView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used to create a <see cref="T:VkBufferView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used in a <see cref="T:VkDescriptorBufferInfo"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot either of type <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER"/> or <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used in a <see cref="T:VkDescriptorBufferInfo"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot either of type <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER"/> or <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for passing as the <see cref="M:buffer"/> parameter to <see cref="M:vkCmdBindIndexBuffer"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for passing as an element of the <see cref="M:pBuffers"/> array to <see cref="M:vkCmdBindVertexBuffers"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for passing as the <see cref="M:buffer"/> parameter to <see cref="M:vkCmdDrawIndirect"/>, <see cref="M:vkCmdDrawIndexedIndirect"/>, <see cref="M:vkCmdDrawMeshTasksIndirectNV"/>, <see cref="M:vkCmdDrawMeshTasksIndirectCountNV"/>, <see cref="M:vkCmdDrawMeshTasksIndirectEXT"/>, <see cref="M:vkCmdDrawMeshTasksIndirectCountEXT"/>, <see cref="M:vkCmdDrawClusterIndirectHUAWEI"/>, or <see cref="M:vkCmdDispatchIndirect"/>. It is also suitable for passing as the <see cref="M:buffer"/> member of <see cref="T:VkIndirectCommandsStreamNV"/>, or <see cref="M:sequencesCountBuffer"/> or <see cref="M:sequencesIndexBuffer"/> or <see cref="M:preprocessedBuffer"/> member of <see cref="T:VkGeneratedCommandsInfoNV"/>. It is also suitable for passing as the underlying buffer of either the <see cref="M:preprocessAddress"/> or <see cref="M:sequenceCountAddress"/> members of <see cref="T:VkGeneratedCommandsInfoEXT"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used to retrieve a buffer device address via <see cref="M:vkGetBufferDeviceAddress"/> and use that address to access the buffer's memory from a shader.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used for as scratch memory for execution graph dispatch.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as a descriptor heap.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as a read-only <see cref="T:VkMicromapEXT"/> build input, which includes the <see cref="M:data"/> and <see cref="M:triangleArray"/> parameters
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used to create <see cref="T:VkMicromapEXT"/> objects.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_TRANSFER_SRC_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_TRANSFER_DST_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_TRANSFER_DST_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_UNIFORM_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_STORAGE_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_INDEX_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_VERTEX_BUFFER_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for passing as the <see cref="M:buffer"/> parameter to <see cref="M:vkCmdBeginConditionalRenderingEXT"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for use as a Shader Binding Table. * <see cref="T:VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR"/> specifies that the buffer is suitable for use as a read-only input to an acceleration structure build.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for use in <see cref="M:vkCmdTraceRaysNV"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for using for binding as a transform feedback buffer with <see cref="M:vkCmdBindTransformFeedbackBuffers2EXT"/> or <see cref="M:vkCmdBindTransformFeedbackBuffersEXT"/>. * <see cref="T:VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT"/> specifies that the buffer is suitable for using as a counter buffer with <see cref="M:vkCmdBeginTransformFeedback2EXT"/>, <see cref="M:vkCmdEndTransformFeedback2EXT"/>, <see cref="M:vkCmdBeginTransformFeedbackEXT"/>, and <see cref="M:vkCmdEndTransformFeedbackEXT"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as the source video bitstream buffer in a video decode operation.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR;
+        
+        /// <summary>
+        /// Reserved for future use.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_VIDEO_DECODE_DST_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_VIDEO_DECODE_DST_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as the destination video bitstream buffer in a video encode operation.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR;
+        
+        /// <summary>
+        /// Reserved for future use.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable for storage space for a <see cref="T:VkAccelerationStructureKHR"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable to contain sampler and combined image sampler descriptors when bound as a descriptor buffer. Buffers containing combined image sampler descriptors must: also specify <see cref="T:VK_BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT"/>.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable to contain resource descriptors when bound as a descriptor buffer. * <see cref="T:VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT"/> specifies that the buffer, when bound, can: be used by the implementation to support push descriptors when using descriptor buffers.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT;
+        
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable as storage space for Dense Geometry Format data.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX;
+        
+        /// <summary>
+        /// Specifies that the buffer is suitable to contain resource descriptors when bound as a descriptor buffer in command buffers allocated from a command pool that can: target foreign data graph processing engines.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be bound to <see cref="T:VkDeviceMemory"/> allocated from a <see cref="T:VkMemoryHeap"/> with the <see cref="T:VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM"/> property.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as a destination buffer in memory decompression.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the buffer can: be used as a preprocess buffer for Device-Generated Commands.
+        /// </summary>
+        public const vulkan.VkBufferUsageFlags2 VK_BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT = VkBufferUsageFlags2.VK_BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT;
+        
+        /// <summary>
+        /// Bitmask controlling how a pipeline is created
+        /// </summary>
+        [VkVersion(VK_API_VERSION_1_4)]
+        [Flags]
+        public enum VkPipelineCreateFlags2 : ulong
+        {
+            /// <summary>
+            /// Specifies that the created pipeline will not be optimized. Using this flag may: reduce the time taken to create the pipeline.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies that the pipeline to be created is allowed to be the parent of a pipeline that will be created in a subsequent pipeline creation call.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Specifies that the pipeline to be created will be a child of a previously created parent pipeline.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_DERIVATIVE_BIT = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies that any shader input variables decorated as <c>ViewIndex</c> will be assigned values as if they were decorated as <c>DeviceIndex</c>.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies that a compute pipeline can: be used with <see cref="M:vkCmdDispatchBase"/> with a non-zero base workgroup.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT = unchecked((ulong)16),
+            
+            VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT = unchecked((ulong)256),
+            
+            VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies that the pipeline must: not be bound to a protected command buffer.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT = unchecked((ulong)134217728),
+            
+            /// <summary>
+            /// Specifies that the pipeline must: not be bound to an unprotected command buffer.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT = unchecked((ulong)1073741824),
+            
+            /// <summary>
+            /// Specifies that the pipeline will be used in an execution graph
+            /// </summary>
+            VK_PIPELINE_CREATE_2_EXECUTION_GRAPH_BIT_AMDX = unchecked((ulong)4294967296),
+            
+            /// <summary>
+            /// Specifies that the pipeline will use descriptor heap mappings instead of descriptor set layouts.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_DESCRIPTOR_HEAP_BIT_EXT = unchecked((ulong)68719476736),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_BIT_KHR = unchecked((ulong)4096),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT = unchecked((ulong)16777216),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV = unchecked((ulong)8589934592),
+            
+            /// <summary>
+            /// Specifies that the pipeline will be used in a render pass that is begun with <see cref="T:VK_RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT"/>.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT = unchecked((ulong)17179869184),
+            
+            VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT_KHR = unchecked((ulong)1),
+            
+            VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT_KHR = unchecked((ulong)2),
+            
+            VK_PIPELINE_CREATE_2_DERIVATIVE_BIT_KHR = unchecked((ulong)4),
+            
+            VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR = unchecked((ulong)8),
+            
+            VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT_KHR = unchecked((ulong)16),
+            
+            /// <summary>
+            /// Specifies that a pipeline is created with all shaders in the deferred state. Before using the pipeline the application must: call <see cref="M:vkCompileDeferredNV"/> exactly once on each shader in the pipeline before using the pipeline.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV = unchecked((ulong)32),
+            
+            /// <summary>
+            /// Specifies that the shader compiler should capture statistics for the pipeline executables produced by the compile process which can: later be retrieved by calling <see cref="M:vkGetPipelineExecutableStatisticsKHR"/>. Enabling this flag must: not affect the final compiled pipeline but may: disable pipeline caching or otherwise affect pipeline creation time. * <see cref="T:VK_PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR"/> specifies that the shader compiler should capture the internal representations of pipeline executables produced by the compile process which can: later be retrieved by calling <see cref="M:vkGetPipelineExecutableInternalRepresentationsKHR"/>. Enabling this flag must: not affect the final compiled pipeline but may: disable pipeline caching or otherwise affect pipeline creation time. When capturing IR from pipelines created with pipeline libraries, there is no guarantee that IR from libraries can: be retrieved from the linked pipeline. Applications should: retrieve IR from each library, and any linked pipelines, separately.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR = unchecked((ulong)64),
+            
+            VK_PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR = unchecked((ulong)128),
+            
+            VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR = unchecked((ulong)256),
+            
+            VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT_KHR = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies that pipeline libraries being linked into this library should: have link time optimizations applied. If this bit is omitted, implementations should: instead perform linking as rapidly as possible. * <see cref="T:VK_PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT"/> specifies that pipeline libraries should retain any information necessary to later perform an optimal link with <see cref="T:VK_PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT"/>.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT = unchecked((ulong)1024),
+            
+            VK_PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT = unchecked((ulong)8388608),
+            
+            /// <summary>
+            /// Specifies that the pipeline cannot: be used directly, and instead defines a _pipeline library_ that can: be combined with other pipelines using the <see cref="T:VkPipelineLibraryCreateInfoKHR"/> structure. This is available in pipelines. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR"/> specifies that an any-hit shader will always be present when an any-hit shader would be executed. A NULL any-hit shader is an any-hit shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR"/> specifies that a closest hit shader will always be present when a closest hit shader would be executed. A NULL closest hit shader is a closest hit shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR"/> specifies that a miss shader will always be present when a miss shader would be executed. A NULL miss shader is a miss shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR"/> specifies that an intersection shader will always be present when an intersection shader would be executed. A NULL intersection shader is an intersection shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_LIBRARY_BIT_KHR = unchecked((ulong)2048),
+            
+            /// <summary>
+            /// Specifies that all built-in primitives including triangles, spheres, and LSS primitives will be skipped during traversal using pipeline trace ray instructions. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_BIT_KHR"/> is an alias for <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR"/>.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR = unchecked((ulong)4096),
+            
+            /// <summary>
+            /// Specifies that AABB primitives will be skipped during traversal using pipeline trace ray instructions. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR"/> specifies that the shader group handles can: be saved and reused on a subsequent run (e.g. for trace capture and replay). * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV"/> specifies that the pipeline is allowed to use spheres or linear swept spheres as a geometry type in the acceleration structures. Using this flag may: affect performance.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_AABBS_BIT_KHR = unchecked((ulong)8192),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR = unchecked((ulong)16384),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR = unchecked((ulong)32768),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR = unchecked((ulong)65536),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR = unchecked((ulong)131072),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR = unchecked((ulong)524288),
+            
+            /// <summary>
+            /// Specifies that the pipeline can be used in combination with &lt;&lt;device-generated-commands&gt;&gt;.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV = unchecked((ulong)262144),
+            
+            /// <summary>
+            /// Specifies that the pipeline is allowed to use <c>OpTraceRayMotionNV</c>. * <see cref="T:VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies that the pipeline will be used with a fragment shading rate attachment. * <see cref="T:VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT"/> specifies that the pipeline will be used with a fragment density map attachment. * <see cref="T:VK_PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"/> specifies that the pipeline can: be used with layered fragment density maps.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV = unchecked((ulong)1048576),
+            
+            VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = unchecked((ulong)2097152),
+            
+            VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT = unchecked((ulong)4194304),
+            
+            VK_PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = unchecked((ulong)33554432),
+            
+            VK_PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = unchecked((ulong)67108864),
+            
+            VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT_EXT = unchecked((ulong)134217728),
+            
+            VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT = unchecked((ulong)1073741824),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV = unchecked((ulong)268435456),
+            
+            /// <summary>
+            /// Specifies that a pipeline will be used with descriptor buffers, rather than descriptor sets. * <see cref="T:VK_PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"/> specifies that the pipeline may: be used with an attachment feedback loop including color attachments. * <see cref="T:VK_PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"/> specifies that the pipeline may: be used with an attachment feedback loop including depth-stencil attachments. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference an opacity micromap array. This flag has no effect on using opacity micromaps with ray queries. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference a displacement micromap array.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT = unchecked((ulong)536870912),
+            
+            /// <summary>
+            /// Specifies that the pipeline must: not be used with acceleration structures which reference an opacity micromap. * <see cref="T:VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR"/> specifies that the pipeline cannot: be used with acceleration structures which are built with geometry that have an index buffer including both special indices and indices pointing to an associated micromap array. Geometry which has an index buffer using only special indices without an associated micromap array can: be used with this flag.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM = unchecked((ulong)137438953472),
+            
+            /// <summary>
+            /// Specifies that the shaders in the pipeline will be instrumented.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM = unchecked((ulong)549755813888),
+            
+            /// <summary>
+            /// Specifies that <see cref="T:VkPipelineBinaryKHR"/> objects can: be created from the pipeline. If <see cref="T:VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR"/> is used, implementations should: not store pipeline data to an internal cache, if such a cache exists as stated by <see cref="M:pipelineBinaryInternalCache"/>. If <see cref="M:pipelineBinaryPrefersInternalCache"/> is <see cref="T:VK_TRUE"/>, applications should: not use <see cref="T:VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR"/>.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR = unchecked((ulong)2147483648),
+            
+            /// <summary>
+            /// Specifies that the pipeline can: be used in a <see cref="T:VkIndirectExecutionSetEXT"/>. * <see cref="T:VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT"/> specifies that pipeline creation will fail if a compile is required for creation of a valid <see cref="T:VkPipeline"/> object; <see cref="T:VK_PIPELINE_COMPILE_REQUIRED"/> will be returned by pipeline creation, and the <see cref="T:VkPipeline"/> will be dlink:VK_NULL_HANDLE. * When creating multiple pipelines, <see cref="T:VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT"/> specifies that control will be returned to the application if any individual pipeline returns a result which is not <see cref="T:VK_SUCCESS"/> rather than continuing to create additional pipelines.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT = unchecked((ulong)274877906944),
+            
+            VK_PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE = unchecked((ulong)1099511627776),
+            
+            VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR = unchecked((ulong)16777216),
+            
+            VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR = unchecked((ulong)2199023255552),
+            
+            /// <summary>
+            /// Specifies that the pipeline enables 64-bit indexing.
+            /// </summary>
+            VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT = unchecked((ulong)8796093022208),
+        }
+        
+        /// <summary>
+        /// Specifies that the created pipeline will not be optimized. Using this flag may: reduce the time taken to create the pipeline.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT;
+        
+        /// <summary>
+        /// Specifies that the pipeline to be created is allowed to be the parent of a pipeline that will be created in a subsequent pipeline creation call.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT;
+        
+        /// <summary>
+        /// Specifies that the pipeline to be created will be a child of a previously created parent pipeline.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DERIVATIVE_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DERIVATIVE_BIT;
+        
+        /// <summary>
+        /// Specifies that any shader input variables decorated as <c>ViewIndex</c> will be assigned values as if they were decorated as <c>DeviceIndex</c>.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT;
+        
+        /// <summary>
+        /// Specifies that a compute pipeline can: be used with <see cref="M:vkCmdDispatchBase"/> with a non-zero base workgroup.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT;
+        
+        /// <summary>
+        /// Specifies that the pipeline must: not be bound to a protected command buffer.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT;
+        
+        /// <summary>
+        /// Specifies that the pipeline must: not be bound to an unprotected command buffer.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT;
+        
+        /// <summary>
+        /// Specifies that the pipeline will be used in an execution graph
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_EXECUTION_GRAPH_BIT_AMDX = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_EXECUTION_GRAPH_BIT_AMDX;
+        
+        /// <summary>
+        /// Specifies that the pipeline will use descriptor heap mappings instead of descriptor set layouts.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DESCRIPTOR_HEAP_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DESCRIPTOR_HEAP_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that the pipeline will be used in a render pass that is begun with <see cref="T:VK_RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT"/>.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DERIVATIVE_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DERIVATIVE_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DISPATCH_BASE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that a pipeline is created with all shaders in the deferred state. Before using the pipeline the application must: call <see cref="M:vkCompileDeferredNV"/> exactly once on each shader in the pipeline before using the pipeline.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that the shader compiler should capture statistics for the pipeline executables produced by the compile process which can: later be retrieved by calling <see cref="M:vkGetPipelineExecutableStatisticsKHR"/>. Enabling this flag must: not affect the final compiled pipeline but may: disable pipeline caching or otherwise affect pipeline creation time. * <see cref="T:VK_PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR"/> specifies that the shader compiler should capture the internal representations of pipeline executables produced by the compile process which can: later be retrieved by calling <see cref="M:vkGetPipelineExecutableInternalRepresentationsKHR"/>. Enabling this flag must: not affect the final compiled pipeline but may: disable pipeline caching or otherwise affect pipeline creation time. When capturing IR from pipelines created with pipeline libraries, there is no guarantee that IR from libraries can: be retrieved from the linked pipeline. Applications should: retrieve IR from each library, and any linked pipelines, separately.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that pipeline libraries being linked into this library should: have link time optimizations applied. If this bit is omitted, implementations should: instead perform linking as rapidly as possible. * <see cref="T:VK_PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT"/> specifies that pipeline libraries should retain any information necessary to later perform an optimal link with <see cref="T:VK_PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT"/>.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the pipeline cannot: be used directly, and instead defines a _pipeline library_ that can: be combined with other pipelines using the <see cref="T:VkPipelineLibraryCreateInfoKHR"/> structure. This is available in pipelines. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR"/> specifies that an any-hit shader will always be present when an any-hit shader would be executed. A NULL any-hit shader is an any-hit shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR"/> specifies that a closest hit shader will always be present when a closest hit shader would be executed. A NULL closest hit shader is a closest hit shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR"/> specifies that a miss shader will always be present when a miss shader would be executed. A NULL miss shader is a miss shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR"/> specifies that an intersection shader will always be present when an intersection shader would be executed. A NULL intersection shader is an intersection shader which is effectively <see cref="T:VK_SHADER_UNUSED_KHR"/>, such as from a shader group consisting entirely of zeros.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_LIBRARY_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_LIBRARY_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that all built-in primitives including triangles, spheres, and LSS primitives will be skipped during traversal using pipeline trace ray instructions. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_BUILT_IN_PRIMITIVES_BIT_KHR"/> is an alias for <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR"/>.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that AABB primitives will be skipped during traversal using pipeline trace ray instructions. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR"/> specifies that the shader group handles can: be saved and reused on a subsequent run (e.g. for trace capture and replay). * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV"/> specifies that the pipeline is allowed to use spheres or linear swept spheres as a geometry type in the acceleration structures. Using this flag may: affect performance.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_AABBS_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_SKIP_AABBS_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the pipeline can be used in combination with &lt;&lt;device-generated-commands&gt;&gt;.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that the pipeline is allowed to use <c>OpTraceRayMotionNV</c>. * <see cref="T:VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies that the pipeline will be used with a fragment shading rate attachment. * <see cref="T:VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT"/> specifies that the pipeline will be used with a fragment density map attachment. * <see cref="T:VK_PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"/> specifies that the pipeline can: be used with layered fragment density maps.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that a pipeline will be used with descriptor buffers, rather than descriptor sets. * <see cref="T:VK_PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"/> specifies that the pipeline may: be used with an attachment feedback loop including color attachments. * <see cref="T:VK_PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"/> specifies that the pipeline may: be used with an attachment feedback loop including depth-stencil attachments. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference an opacity micromap array. This flag has no effect on using opacity micromaps with ray queries. * <see cref="T:VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"/> specifies that the ray tracing pipeline can: be used with acceleration structures which reference a displacement micromap array.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the pipeline must: not be used with acceleration structures which reference an opacity micromap. * <see cref="T:VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR"/> specifies that the pipeline cannot: be used with acceleration structures which are built with geometry that have an index buffer including both special indices and indices pointing to an associated micromap array. Geometry which has an index buffer using only special indices without an associated micromap array can: be used with this flag.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the shaders in the pipeline will be instrumented.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that <see cref="T:VkPipelineBinaryKHR"/> objects can: be created from the pipeline. If <see cref="T:VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR"/> is used, implementations should: not store pipeline data to an internal cache, if such a cache exists as stated by <see cref="M:pipelineBinaryInternalCache"/>. If <see cref="M:pipelineBinaryPrefersInternalCache"/> is <see cref="T:VK_TRUE"/>, applications should: not use <see cref="T:VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR"/>.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the pipeline can: be used in a <see cref="T:VkIndirectExecutionSetEXT"/>. * <see cref="T:VK_PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT"/> specifies that pipeline creation will fail if a compile is required for creation of a valid <see cref="T:VkPipeline"/> object; <see cref="T:VK_PIPELINE_COMPILE_REQUIRED"/> will be returned by pipeline creation, and the <see cref="T:VkPipeline"/> will be dlink:VK_NULL_HANDLE. * When creating multiple pipelines, <see cref="T:VK_PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT"/> specifies that control will be returned to the application if any individual pipeline returns a result which is not <see cref="T:VK_SUCCESS"/> rather than continuing to create additional pipelines.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR;
+        
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the pipeline enables 64-bit indexing.
+        /// </summary>
+        public const vulkan.VkPipelineCreateFlags2 VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT = VkPipelineCreateFlags2.VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT;
+        
+        /// <summary>
+        /// Access flags for VkAccessFlags3KHR
+        /// </summary>
+        [Flags]
+        public enum VkAccessFlags3KHR : ulong
+        {
+            /// <summary>
+            /// Specifies no additional accesses.
+            /// </summary>
+            VK_ACCESS_3_NONE_KHR = unchecked((ulong)0),
+        }
+        
+        /// <summary>
+        /// Specifies no additional accesses.
+        /// </summary>
+        public const vulkan.VkAccessFlags3KHR VK_ACCESS_3_NONE_KHR = VkAccessFlags3KHR.VK_ACCESS_3_NONE_KHR;
+        
+        /// <summary>
+        /// Bitmask specifying intended use of an image
+        /// </summary>
+        [Flags]
+        public enum VkImageUsageFlags2KHR : ulong
+        {
+            /// <summary>
+            /// Specifies that the image can: be used as the source of a transfer command.
+            /// </summary>
+            VK_IMAGE_USAGE_2_TRANSFER_SRC_BIT_KHR = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as the destination of a transfer command.
+            /// </summary>
+            VK_IMAGE_USAGE_2_TRANSFER_DST_BIT_KHR = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot either of type <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE"/> or <see cref="T:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER"/>, and be sampled by a shader.
+            /// </summary>
+            VK_IMAGE_USAGE_2_SAMPLED_BIT_KHR = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE"/>.
+            /// </summary>
+            VK_IMAGE_USAGE_2_STORAGE_BIT_KHR = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a color or resolve attachment in a <see cref="T:VkFramebuffer"/>.
+            /// </summary>
+            VK_IMAGE_USAGE_2_COLOR_ATTACHMENT_BIT_KHR = unchecked((ulong)16),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a depth/stencil or depth/stencil resolve attachment in a <see cref="T:VkFramebuffer"/>.
+            /// </summary>
+            VK_IMAGE_USAGE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR = unchecked((ulong)32),
+            
+            /// <summary>
+            /// Specifies that implementations may: support using memory allocations with the <see cref="T:VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT"/> to back an image with this usage. This bit can: be set for any image that can: be used to create a <see cref="T:VkImageView"/> suitable for use as a color, resolve, depth/stencil, or input attachment.
+            /// </summary>
+            VK_IMAGE_USAGE_2_TRANSIENT_ATTACHMENT_BIT_KHR = unchecked((ulong)64),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for occupying <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT"/>; be read from a shader as an input attachment; and be used as an input attachment in a framebuffer.
+            /// </summary>
+            VK_IMAGE_USAGE_2_INPUT_ATTACHMENT_BIT_KHR = unchecked((ulong)128),
+            
+            VK_IMAGE_USAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = unchecked((ulong)256),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a fragment density map image. * <see cref="T:VK_IMAGE_USAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a fragment shading rate attachment shading rate image
+            /// </summary>
+            VK_IMAGE_USAGE_2_FRAGMENT_DENSITY_MAP_BIT_EXT = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as a decode output picture in a video decode operation.
+            /// </summary>
+            VK_IMAGE_USAGE_2_VIDEO_DECODE_DST_BIT_KHR = unchecked((ulong)1024),
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            VK_IMAGE_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR = unchecked((ulong)2048),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as an output reconstructed picture or an input reference picture in a video decode operation.
+            /// </summary>
+            VK_IMAGE_USAGE_2_VIDEO_DECODE_DPB_BIT_KHR = unchecked((ulong)4096),
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            VK_IMAGE_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR = unchecked((ulong)8192),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as an encode input picture in a video encode operation.
+            /// </summary>
+            VK_IMAGE_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR = unchecked((ulong)16384),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as an output reconstructed picture or an input reference picture in a video encode operation.
+            /// </summary>
+            VK_IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR = unchecked((ulong)32768),
+            
+            VK_IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI = unchecked((ulong)262144),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as a color or depth/stencil attachment with feedback loop enabled.
+            /// </summary>
+            VK_IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = unchecked((ulong)524288),
+            
+            VK_IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM = unchecked((ulong)1048576),
+            
+            VK_IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM = unchecked((ulong)2097152),
+            
+            /// <summary>
+            /// Specifies that the image can: be used with host copy commands and host layout transitions. * <see cref="T:VK_IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"/> specifies that the image can: be used as a quantization delta map in a video encode operation.
+            /// </summary>
+            VK_IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR = unchecked((ulong)4194304),
+            
+            /// <summary>
+            /// Specifies that the image can: be transitioned to the <see cref="T:VK_IMAGE_LAYOUT_TENSOR_ALIASING_ARM"/> layout. See &lt;&lt;resources-memory-aliasing&gt;&gt; for a complete set of rules for tensor/image aliasing.
+            /// </summary>
+            VK_IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM = unchecked((ulong)8388608),
+            
+            VK_IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR = unchecked((ulong)33554432),
+            
+            /// <summary>
+            /// Specifies that the image can: be used as an emphasis map in a video encode operation.
+            /// </summary>
+            VK_IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR = unchecked((ulong)67108864),
+            
+            /// <summary>
+            /// Specifies that the image can: be bound to <see cref="T:VkDeviceMemory"/> allocated from a <see cref="T:VkMemoryHeap"/> with the <see cref="T:VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM"/> property.
+            /// </summary>
+            VK_IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM = unchecked((ulong)134217728),
+        }
+        
+        /// <summary>
+        /// Specifies that the image can: be used as the source of a transfer command.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_TRANSFER_SRC_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_TRANSFER_SRC_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as the destination of a transfer command.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_TRANSFER_DST_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_TRANSFER_DST_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot either of type <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE"/> or <see cref="T:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER"/>, and be sampled by a shader.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_SAMPLED_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_SAMPLED_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE"/>.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_STORAGE_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_STORAGE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a color or resolve attachment in a <see cref="T:VkFramebuffer"/>.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_COLOR_ATTACHMENT_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_COLOR_ATTACHMENT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a depth/stencil or depth/stencil resolve attachment in a <see cref="T:VkFramebuffer"/>.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that implementations may: support using memory allocations with the <see cref="T:VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT"/> to back an image with this usage. This bit can: be set for any image that can: be used to create a <see cref="T:VkImageView"/> suitable for use as a color, resolve, depth/stencil, or input attachment.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_TRANSIENT_ATTACHMENT_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_TRANSIENT_ATTACHMENT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for occupying <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT"/>; be read from a shader as an input attachment; and be used as an input attachment in a framebuffer.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_INPUT_ATTACHMENT_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_INPUT_ATTACHMENT_BIT_KHR;
+        
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a fragment density map image. * <see cref="T:VK_IMAGE_USAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"/> specifies that the image can: be used to create a <see cref="T:VkImageView"/> suitable for use as a fragment shading rate attachment shading rate image
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_FRAGMENT_DENSITY_MAP_BIT_EXT = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_FRAGMENT_DENSITY_MAP_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as a decode output picture in a video decode operation.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_DECODE_DST_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_DECODE_DST_BIT_KHR;
+        
+        /// <summary>
+        /// Reserved for future use.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as an output reconstructed picture or an input reference picture in a video decode operation.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_DECODE_DPB_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_DECODE_DPB_BIT_KHR;
+        
+        /// <summary>
+        /// Reserved for future use.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as an encode input picture in a video encode operation.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as an output reconstructed picture or an input reference picture in a video encode operation.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR;
+        
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as a color or depth/stencil attachment with feedback loop enabled.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT;
+        
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM;
+        
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM;
+        
+        /// <summary>
+        /// Specifies that the image can: be used with host copy commands and host layout transitions. * <see cref="T:VK_IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"/> specifies that the image can: be used as a quantization delta map in a video encode operation.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be transitioned to the <see cref="T:VK_IMAGE_LAYOUT_TENSOR_ALIASING_ARM"/> layout. See &lt;&lt;resources-memory-aliasing&gt;&gt; for a complete set of rules for tensor/image aliasing.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM;
+        
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used as an emphasis map in a video encode operation.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be bound to <see cref="T:VkDeviceMemory"/> allocated from a <see cref="T:VkMemoryHeap"/> with the <see cref="T:VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM"/> property.
+        /// </summary>
+        public const vulkan.VkImageUsageFlags2KHR VK_IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM = VkImageUsageFlags2KHR.VK_IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM;
+        
+        /// <summary>
+        /// Bitmask specifying additional parameters of an image
+        /// </summary>
+        [Flags]
+        public enum VkImageCreateFlags2KHR : ulong
+        {
+            /// <summary>
+            /// Specifies that the image will be backed using sparse memory binding. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+            /// </summary>
+            VK_IMAGE_CREATE_2_SPARSE_BINDING_BIT_KHR = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies that the image can: be partially backed using sparse memory binding. Images created with this flag must: also be created with the <see cref="T:VK_IMAGE_CREATE_2_SPARSE_BINDING_BIT_KHR"/> flag. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+            /// </summary>
+            VK_IMAGE_CREATE_2_SPARSE_RESIDENCY_BIT_KHR = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Specifies that the image will be backed using sparse memory binding with memory ranges that might also simultaneously be backing another image (or another portion of the same image). Images created with this flag must: also be created with the <see cref="T:VK_IMAGE_CREATE_2_SPARSE_BINDING_BIT_KHR"/> flag. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+            /// </summary>
+            VK_IMAGE_CREATE_2_SPARSE_ALIASED_BIT_KHR = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> with a different format from the image. For multi-planar formats, <see cref="T:VK_IMAGE_CREATE_2_MUTABLE_FORMAT_BIT_KHR"/> specifies that a <see cref="T:VkImageView"/> can be created of a _plane_ of the image.
+            /// </summary>
+            VK_IMAGE_CREATE_2_MUTABLE_FORMAT_BIT_KHR = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> of type <see cref="T:VK_IMAGE_VIEW_TYPE_CUBE"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_CUBE_ARRAY"/>.
+            /// </summary>
+            VK_IMAGE_CREATE_2_CUBE_COMPATIBLE_BIT_KHR = unchecked((ulong)16),
+            
+            VK_IMAGE_CREATE_2_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR = unchecked((ulong)4194304),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> of type <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D_ARRAY"/>.
+            /// </summary>
+            VK_IMAGE_CREATE_2_2D_ARRAY_COMPATIBLE_BIT_KHR = unchecked((ulong)32),
+            
+            /// <summary>
+            /// Specifies that the image can: be used with a non-zero value of the <see cref="M:splitInstanceBindRegionCount"/> member of a <see cref="T:VkBindImageMemoryDeviceGroupInfo"/> structure passed into <see cref="M:vkBindImageMemory2"/>. This flag also has the effect of making the image use the standard sparse image block dimensions. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+            /// </summary>
+            VK_IMAGE_CREATE_2_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR = unchecked((ulong)64),
+            
+            /// <summary>
+            /// Specifies that the image having a compressed format can: be used to create a <see cref="T:VkImageView"/> with an uncompressed format where each texel in the image view corresponds to a compressed texel block of the image.
+            /// </summary>
+            VK_IMAGE_CREATE_2_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT_KHR = unchecked((ulong)128),
+            
+            /// <summary>
+            /// Specifies that the image can: be created with usage flags that are not supported for the format the image is created with but are supported for at least one format a <see cref="T:VkImageView"/> created from the image can: have.
+            /// </summary>
+            VK_IMAGE_CREATE_2_EXTENDED_USAGE_BIT_KHR = unchecked((ulong)256),
+            
+            /// <summary>
+            /// Specifies that an image with a multi-planar format must: have each plane separately bound to memory, rather than having a single memory binding for the whole image; the presence of this bit distinguishes a _disjoint image_ from an image without this bit set.
+            /// </summary>
+            VK_IMAGE_CREATE_2_DISJOINT_BIT_KHR = unchecked((ulong)512),
+            
+            /// <summary>
+            /// Specifies that two images created with the same creation parameters and aliased to the same memory can: interpret the contents of the memory consistently with each other, subject to the rules described in the Memory Aliasing section. This flag further specifies that each plane of a _disjoint_ image can: share an in-memory non-linear representation with single-plane images, and that a single-plane image can: share an in-memory non-linear representation with a plane of a multi-planar disjoint image, according to the rules in &lt;&lt;formats-compatible-planes&gt;&gt;. If the <see cref="M:pNext"/> chain includes a structure whose <see cref="M:handleTypes"/> member is not `0`, it is as if <see cref="T:VK_IMAGE_CREATE_2_ALIAS_BIT_KHR"/> is set. * <see cref="T:VK_IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"/> specifies that an image with a depth or depth/stencil format can: be used with custom sample locations when used as a depth/stencil attachment.
+            /// </summary>
+            VK_IMAGE_CREATE_2_ALIAS_BIT_KHR = unchecked((ulong)1024),
+            
+            /// <summary>
+            /// Specifies that the image is a protected image.
+            /// </summary>
+            VK_IMAGE_CREATE_2_PROTECTED_BIT_KHR = unchecked((ulong)2048),
+            
+            VK_IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT = unchecked((ulong)4096),
+            
+            /// <summary>
+            /// Specifies that the image is a corner-sampled image.
+            /// </summary>
+            VK_IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV = unchecked((ulong)8192),
+            
+            /// <summary>
+            /// Specifies that an image can: be in a subsampled format which may: be more optimal when written as an attachment by a render pass that has a fragment density map attachment. Accessing a subsampled image has additional considerations: ** Image data read as an image sampler will have undefined: values if the sampler was not created with <see cref="M:flags"/> containing <see cref="T:VK_SAMPLER_CREATE_SUBSAMPLED_BIT_EXT"/> or was not sampled through the use of a combined image sampler with an immutable sampler in <see cref="T:VkDescriptorSetLayoutBinding"/>. ** Image data read with an input attachment will have undefined: values if the contents were not written as an attachment in an earlier subpass of the same render pass. ** Image data read as an image sampler in the fragment shader will be additionally be read by the device during <see cref="T:VK_PIPELINE_STAGE_VERTEX_SHADER_BIT"/> if <see cref="T:VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.subsampledCoarseReconstructionEarlyAccess"/> is <see cref="T:VK_TRUE"/> and the sampler was created with <see cref="M:flags"/> containing <see cref="T:VK_SAMPLER_CREATE_SUBSAMPLED_COARSE_RECONSTRUCTION_BIT_EXT"/>. ** Image data read with load operations are resampled to the fragment density of the render pass if <see cref="T:VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.subsampledLoads"/> is <see cref="T:VK_TRUE"/>. Otherwise, values of image data are undefined:. ifndef::VK_EXT_fragment_density_map2[] ** Image data read with load operations may: be resampled to the fragment density of the render pass. ** Image contents outside of the render area take on undefined: values if the image is stored as a render pass attachment.
+            /// </summary>
+            VK_IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT = unchecked((ulong)16384),
+            
+            /// <summary>
+            /// Specifies that an image can: be used in a render pass with non-zero fragment density map offsets. In a render pass with non-zero offsets, fragment density map attachments, input attachments, color attachments, depth/stencil attachment, resolve attachments, and preserve attachments must: be created with <see cref="T:VK_IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT"/>. * <see cref="T:VK_IMAGE_CREATE_2_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT"/> specifies that the image can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail. * <see cref="T:VK_IMAGE_CREATE_2_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled framebuffer attachment
+            /// </summary>
+            VK_IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT = unchecked((ulong)32768),
+            
+            VK_IMAGE_CREATE_2_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT = unchecked((ulong)65536),
+            
+            /// <summary>
+            /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> of type <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/>.
+            /// </summary>
+            VK_IMAGE_CREATE_2_2D_VIEW_COMPATIBLE_BIT_EXT = unchecked((ulong)131072),
+            
+            VK_IMAGE_CREATE_2_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT = unchecked((ulong)262144),
+            
+            /// <summary>
+            /// Specifies that the image can: be used in video coding operations without having to specify at image creation time the set of video profiles the image will be used with, except for images used only as DPB pictures, as long as the image is otherwise compatible with the video profile in question. + [NOTE] ==== This enables exchanging video picture data without additional copies or conversions when used as:
+            /// </summary>
+            VK_IMAGE_CREATE_2_VIDEO_PROFILE_INDEPENDENT_BIT_KHR = unchecked((ulong)1048576),
+        }
+        
+        /// <summary>
+        /// Specifies that the image will be backed using sparse memory binding. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_SPARSE_BINDING_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_SPARSE_BINDING_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be partially backed using sparse memory binding. Images created with this flag must: also be created with the <see cref="T:VK_IMAGE_CREATE_2_SPARSE_BINDING_BIT_KHR"/> flag. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_SPARSE_RESIDENCY_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_SPARSE_RESIDENCY_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image will be backed using sparse memory binding with memory ranges that might also simultaneously be backing another image (or another portion of the same image). Images created with this flag must: also be created with the <see cref="T:VK_IMAGE_CREATE_2_SPARSE_BINDING_BIT_KHR"/> flag. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_SPARSE_ALIASED_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_SPARSE_ALIASED_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> with a different format from the image. For multi-planar formats, <see cref="T:VK_IMAGE_CREATE_2_MUTABLE_FORMAT_BIT_KHR"/> specifies that a <see cref="T:VkImageView"/> can be created of a _plane_ of the image.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_MUTABLE_FORMAT_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_MUTABLE_FORMAT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> of type <see cref="T:VK_IMAGE_VIEW_TYPE_CUBE"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_CUBE_ARRAY"/>.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_CUBE_COMPATIBLE_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_CUBE_COMPATIBLE_BIT_KHR;
+        
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> of type <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/> or <see cref="T:VK_IMAGE_VIEW_TYPE_2D_ARRAY"/>.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_2D_ARRAY_COMPATIBLE_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_2D_ARRAY_COMPATIBLE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be used with a non-zero value of the <see cref="M:splitInstanceBindRegionCount"/> member of a <see cref="T:VkBindImageMemoryDeviceGroupInfo"/> structure passed into <see cref="M:vkBindImageMemory2"/>. This flag also has the effect of making the image use the standard sparse image block dimensions. This flag is not supported in Vulkan SC &lt;&lt;SCID-8&gt;&gt;.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image having a compressed format can: be used to create a <see cref="T:VkImageView"/> with an uncompressed format where each texel in the image view corresponds to a compressed texel block of the image.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image can: be created with usage flags that are not supported for the format the image is created with but are supported for at least one format a <see cref="T:VkImageView"/> created from the image can: have.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_EXTENDED_USAGE_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_EXTENDED_USAGE_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that an image with a multi-planar format must: have each plane separately bound to memory, rather than having a single memory binding for the whole image; the presence of this bit distinguishes a _disjoint image_ from an image without this bit set.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_DISJOINT_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_DISJOINT_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that two images created with the same creation parameters and aliased to the same memory can: interpret the contents of the memory consistently with each other, subject to the rules described in the Memory Aliasing section. This flag further specifies that each plane of a _disjoint_ image can: share an in-memory non-linear representation with single-plane images, and that a single-plane image can: share an in-memory non-linear representation with a plane of a multi-planar disjoint image, according to the rules in &lt;&lt;formats-compatible-planes&gt;&gt;. If the <see cref="M:pNext"/> chain includes a structure whose <see cref="M:handleTypes"/> member is not `0`, it is as if <see cref="T:VK_IMAGE_CREATE_2_ALIAS_BIT_KHR"/> is set. * <see cref="T:VK_IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"/> specifies that an image with a depth or depth/stencil format can: be used with custom sample locations when used as a depth/stencil attachment.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_ALIAS_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_ALIAS_BIT_KHR;
+        
+        /// <summary>
+        /// Specifies that the image is a protected image.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_PROTECTED_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_PROTECTED_BIT_KHR;
+        
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the image is a corner-sampled image.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV;
+        
+        /// <summary>
+        /// Specifies that an image can: be in a subsampled format which may: be more optimal when written as an attachment by a render pass that has a fragment density map attachment. Accessing a subsampled image has additional considerations: ** Image data read as an image sampler will have undefined: values if the sampler was not created with <see cref="M:flags"/> containing <see cref="T:VK_SAMPLER_CREATE_SUBSAMPLED_BIT_EXT"/> or was not sampled through the use of a combined image sampler with an immutable sampler in <see cref="T:VkDescriptorSetLayoutBinding"/>. ** Image data read with an input attachment will have undefined: values if the contents were not written as an attachment in an earlier subpass of the same render pass. ** Image data read as an image sampler in the fragment shader will be additionally be read by the device during <see cref="T:VK_PIPELINE_STAGE_VERTEX_SHADER_BIT"/> if <see cref="T:VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.subsampledCoarseReconstructionEarlyAccess"/> is <see cref="T:VK_TRUE"/> and the sampler was created with <see cref="M:flags"/> containing <see cref="T:VK_SAMPLER_CREATE_SUBSAMPLED_COARSE_RECONSTRUCTION_BIT_EXT"/>. ** Image data read with load operations are resampled to the fragment density of the render pass if <see cref="T:VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.subsampledLoads"/> is <see cref="T:VK_TRUE"/>. Otherwise, values of image data are undefined:. ifndef::VK_EXT_fragment_density_map2[] ** Image data read with load operations may: be resampled to the fragment density of the render pass. ** Image contents outside of the render area take on undefined: values if the image is stored as a render pass attachment.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that an image can: be used in a render pass with non-zero fragment density map offsets. In a render pass with non-zero offsets, fragment density map attachments, input attachments, color attachments, depth/stencil attachment, resolve attachments, and preserve attachments must: be created with <see cref="T:VK_IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT"/>. * <see cref="T:VK_IMAGE_CREATE_2_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT"/> specifies that the image can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail. * <see cref="T:VK_IMAGE_CREATE_2_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"/> specifies that an image can: be used with multisampled rendering as a single-sampled framebuffer attachment
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT;
+        
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the image can: be used to create a <see cref="T:VkImageView"/> of type <see cref="T:VK_IMAGE_VIEW_TYPE_2D"/>.
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_2D_VIEW_COMPATIBLE_BIT_EXT = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_2D_VIEW_COMPATIBLE_BIT_EXT;
+        
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT;
+        
+        /// <summary>
+        /// Specifies that the image can: be used in video coding operations without having to specify at image creation time the set of video profiles the image will be used with, except for images used only as DPB pictures, as long as the image is otherwise compatible with the video profile in question. + [NOTE] ==== This enables exchanging video picture data without additional copies or conversions when used as:
+        /// </summary>
+        public const vulkan.VkImageCreateFlags2KHR VK_IMAGE_CREATE_2_VIDEO_PROFILE_INDEPENDENT_BIT_KHR = VkImageCreateFlags2KHR.VK_IMAGE_CREATE_2_VIDEO_PROFILE_INDEPENDENT_BIT_KHR;
+        
+        /// <summary>
+        /// Bitmask specifying additional parameters of an tensor view
+        /// </summary>
+        [Flags]
+        public enum VkTensorViewCreateFlagsARM : ulong
+        {
+            VK_TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM = unchecked((ulong)1),
+        }
+        
+        public const vulkan.VkTensorViewCreateFlagsARM VK_TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM = VkTensorViewCreateFlagsARM.VK_TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM;
+        
+        /// <summary>
+        /// Bitmask specifying scheduling controls supported by a physical device
+        /// </summary>
+        [Flags]
+        public enum VkPhysicalDeviceSchedulingControlsFlagsARM : ulong
+        {
+            VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_SHADER_CORE_COUNT_ARM = unchecked((ulong)1),
+            
+            VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_ARM = unchecked((ulong)2),
+        }
+        
+        public const vulkan.VkPhysicalDeviceSchedulingControlsFlagsARM VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_SHADER_CORE_COUNT_ARM = VkPhysicalDeviceSchedulingControlsFlagsARM.VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_SHADER_CORE_COUNT_ARM;
+        
+        public const vulkan.VkPhysicalDeviceSchedulingControlsFlagsARM VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_ARM = VkPhysicalDeviceSchedulingControlsFlagsARM.VK_PHYSICAL_DEVICE_SCHEDULING_CONTROLS_DISPATCH_PARAMETERS_ARM;
+        
+        /// <summary>
+        /// List the supported memory decompression methods
+        /// </summary>
+        [Flags]
+        public enum VkMemoryDecompressionMethodFlagsEXT : ulong
+        {
+            /// <summary>
+            /// Specifies that the GDeflate 1.0 algorithm is used to decompress data.
+            /// </summary>
+            VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_EXT = unchecked((ulong)1),
+            
+            VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_NV = unchecked((ulong)1),
+        }
+        
+        /// <summary>
+        /// Specifies that the GDeflate 1.0 algorithm is used to decompress data.
+        /// </summary>
+        public const vulkan.VkMemoryDecompressionMethodFlagsEXT VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_EXT = VkMemoryDecompressionMethodFlagsEXT.VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_EXT;
+        
+        public const vulkan.VkMemoryDecompressionMethodFlagsEXT VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_NV = VkMemoryDecompressionMethodFlagsEXT.VK_MEMORY_DECOMPRESSION_METHOD_GDEFLATE_1_0_BIT_NV;
+        
+        /// <summary>
+        /// Bitmask specifying additional parameters of a tensor
+        /// </summary>
+        [Flags]
+        public enum VkTensorCreateFlagsARM : ulong
+        {
+            /// <summary>
+            /// Specifies that the tensor can: be used to create a <see cref="T:VkTensorViewARM"/> with a different format from the tensor.
+            /// </summary>
+            VK_TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM = unchecked((ulong)1),
+            
+            /// <summary>
+            /// Specifies that the tensor is a protected tensor. * <see cref="T:VK_TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM"/> specifies that the tensor can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail.
+            /// </summary>
+            VK_TENSOR_CREATE_PROTECTED_BIT_ARM = unchecked((ulong)2),
+            
+            VK_TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM = unchecked((ulong)8),
+            
+            VK_TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM = unchecked((ulong)4),
+        }
+        
+        /// <summary>
+        /// Specifies that the tensor can: be used to create a <see cref="T:VkTensorViewARM"/> with a different format from the tensor.
+        /// </summary>
+        public const vulkan.VkTensorCreateFlagsARM VK_TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM = VkTensorCreateFlagsARM.VK_TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the tensor is a protected tensor. * <see cref="T:VK_TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM"/> specifies that the tensor can: be used with descriptor buffers when capturing and replaying (e.g. for trace capture and replay), see <see cref="T:VkOpaqueCaptureDescriptorDataCreateInfoEXT"/> for more detail.
+        /// </summary>
+        public const vulkan.VkTensorCreateFlagsARM VK_TENSOR_CREATE_PROTECTED_BIT_ARM = VkTensorCreateFlagsARM.VK_TENSOR_CREATE_PROTECTED_BIT_ARM;
+        
+        public const vulkan.VkTensorCreateFlagsARM VK_TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM = VkTensorCreateFlagsARM.VK_TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM;
+        
+        public const vulkan.VkTensorCreateFlagsARM VK_TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM = VkTensorCreateFlagsARM.VK_TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM;
+        
+        /// <summary>
+        /// Bitmask specifying allowed usage of a tensor
+        /// </summary>
+        [Flags]
+        public enum VkTensorUsageFlagsARM : ulong
+        {
+            /// <summary>
+            /// Specifies that the tensor can: be used to create a <see cref="T:VkTensorViewARM"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_TENSOR_ARM"/> accessed by shader stages.
+            /// </summary>
+            VK_TENSOR_USAGE_SHADER_BIT_ARM = unchecked((ulong)2),
+            
+            /// <summary>
+            /// Specifies that the tensor can: be used as the source of a _transfer command_ (see the definition of <see cref="T:VK_PIPELINE_STAGE_TRANSFER_BIT"/>).
+            /// </summary>
+            VK_TENSOR_USAGE_TRANSFER_SRC_BIT_ARM = unchecked((ulong)4),
+            
+            /// <summary>
+            /// Specifies that the tensor can: be used as the destination of a transfer command.
+            /// </summary>
+            VK_TENSOR_USAGE_TRANSFER_DST_BIT_ARM = unchecked((ulong)8),
+            
+            /// <summary>
+            /// Specifies that the tensor can: be bound to a range of memory aliased with an image created with <see cref="T:VK_IMAGE_TILING_OPTIMAL"/>. See &lt;&lt;resources-memory-aliasing&gt;&gt; for a complete set of rules for tensor/image aliasing.
+            /// </summary>
+            VK_TENSOR_USAGE_IMAGE_ALIASING_BIT_ARM = unchecked((ulong)16),
+            
+            /// <summary>
+            /// Specifies that the tensor can: be used to create a <see cref="T:VkTensorViewARM"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_TENSOR_ARM"/> accessed by data graph pipelines.
+            /// </summary>
+            VK_TENSOR_USAGE_DATA_GRAPH_BIT_ARM = unchecked((ulong)32),
+        }
+        
+        /// <summary>
+        /// Specifies that the tensor can: be used to create a <see cref="T:VkTensorViewARM"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_TENSOR_ARM"/> accessed by shader stages.
+        /// </summary>
+        public const vulkan.VkTensorUsageFlagsARM VK_TENSOR_USAGE_SHADER_BIT_ARM = VkTensorUsageFlagsARM.VK_TENSOR_USAGE_SHADER_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the tensor can: be used as the source of a _transfer command_ (see the definition of <see cref="T:VK_PIPELINE_STAGE_TRANSFER_BIT"/>).
+        /// </summary>
+        public const vulkan.VkTensorUsageFlagsARM VK_TENSOR_USAGE_TRANSFER_SRC_BIT_ARM = VkTensorUsageFlagsARM.VK_TENSOR_USAGE_TRANSFER_SRC_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the tensor can: be used as the destination of a transfer command.
+        /// </summary>
+        public const vulkan.VkTensorUsageFlagsARM VK_TENSOR_USAGE_TRANSFER_DST_BIT_ARM = VkTensorUsageFlagsARM.VK_TENSOR_USAGE_TRANSFER_DST_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the tensor can: be bound to a range of memory aliased with an image created with <see cref="T:VK_IMAGE_TILING_OPTIMAL"/>. See &lt;&lt;resources-memory-aliasing&gt;&gt; for a complete set of rules for tensor/image aliasing.
+        /// </summary>
+        public const vulkan.VkTensorUsageFlagsARM VK_TENSOR_USAGE_IMAGE_ALIASING_BIT_ARM = VkTensorUsageFlagsARM.VK_TENSOR_USAGE_IMAGE_ALIASING_BIT_ARM;
+        
+        /// <summary>
+        /// Specifies that the tensor can: be used to create a <see cref="T:VkTensorViewARM"/> suitable for occupying a <see cref="T:VkDescriptorSet"/> slot of type <see cref="T:VK_DESCRIPTOR_TYPE_TENSOR_ARM"/> accessed by data graph pipelines.
+        /// </summary>
+        public const vulkan.VkTensorUsageFlagsARM VK_TENSOR_USAGE_DATA_GRAPH_BIT_ARM = VkTensorUsageFlagsARM.VK_TENSOR_USAGE_DATA_GRAPH_BIT_ARM;
+        
+        /// <summary>
+        /// Bitmask specifying additional parameters of a data graph pipeline session
+        /// </summary>
+        [Flags]
+        public enum VkDataGraphPipelineSessionCreateFlagsARM : ulong
+        {
+            /// <summary>
+            /// Specifies that the data graph pipeline session is backed by protected memory. * <see cref="T:VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_OPTICAL_FLOW_CACHE_BIT_ARM"/> specifies that the data graph pipeline session has a cache for optical flow operations. Enabling the cache is required for the implementation to use temporal hints.
+            /// </summary>
+            VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_PROTECTED_BIT_ARM = unchecked((ulong)1),
+            
+            VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_OPTICAL_FLOW_CACHE_BIT_ARM = unchecked((ulong)2),
+        }
+        
+        /// <summary>
+        /// Specifies that the data graph pipeline session is backed by protected memory. * <see cref="T:VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_OPTICAL_FLOW_CACHE_BIT_ARM"/> specifies that the data graph pipeline session has a cache for optical flow operations. Enabling the cache is required for the implementation to use temporal hints.
+        /// </summary>
+        public const vulkan.VkDataGraphPipelineSessionCreateFlagsARM VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_PROTECTED_BIT_ARM = VkDataGraphPipelineSessionCreateFlagsARM.VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_PROTECTED_BIT_ARM;
+        
+        public const vulkan.VkDataGraphPipelineSessionCreateFlagsARM VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_OPTICAL_FLOW_CACHE_BIT_ARM = VkDataGraphPipelineSessionCreateFlagsARM.VK_DATA_GRAPH_PIPELINE_SESSION_CREATE_OPTICAL_FLOW_CACHE_BIT_ARM;
+        
         public readonly partial record struct VkInstance_T(nint Handle)
         {
             public override string ToString() => "0x" + (nint.Size == 8 ? Handle.ToString("X16") : Handle.ToString("X8"));
@@ -41087,39 +44236,6 @@ namespace XenoAtom.Interop
             public vulkan.VkAccessFlags2 dstAccessMask;
         }
         
-        /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkFlags64(ulong Value)
-        {
-            public static implicit operator ulong (VkFlags64 from) => from.Value;
-            
-            public static implicit operator VkFlags64 (ulong from) => new (from);
-        }
-        
-        /// <remarks>
-        /// <para>API Version: 1.3</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkPipelineStageFlags2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkPipelineStageFlags2 from) => from.Value;
-            
-            public static implicit operator VkPipelineStageFlags2 (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <remarks>
-        /// <para>API Version: 1.3</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkAccessFlags2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkAccessFlags2 from) => from.Value;
-            
-            public static implicit operator VkAccessFlags2 (vulkan.VkFlags64 from) => new (from);
-        }
-        
         /// <summary>
         /// Structure specifying a buffer memory barrier
         /// </summary>
@@ -41807,17 +44923,6 @@ namespace XenoAtom.Interop
             /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by buffers.
             /// </summary>
             public vulkan.VkFormatFeatureFlags2 bufferFeatures;
-        }
-        
-        /// <remarks>
-        /// <para>API Version: 1.3</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkFormatFeatureFlags2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkFormatFeatureFlags2 from) => from.Value;
-            
-            public static implicit operator VkFormatFeatureFlags2 (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <summary>
@@ -43373,17 +46478,6 @@ namespace XenoAtom.Interop
             public vulkan.VkBufferUsageFlags2 usage;
         }
         
-        /// <remarks>
-        /// <para>API Version: 1.4</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
-        public readonly partial record struct VkBufferUsageFlags2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkBufferUsageFlags2 from) => from.Value;
-            
-            public static implicit operator VkBufferUsageFlags2 (vulkan.VkFlags64 from) => new (from);
-        }
-        
         /// <summary>
         /// Structure describing whether the implementation supports maintenance6 functionality
         /// </summary>
@@ -43963,17 +47057,6 @@ namespace XenoAtom.Interop
             /// A bitmask of <see cref="T:VkPipelineCreateFlagBits2"/> specifying how a pipeline will be generated.
             /// </summary>
             public vulkan.VkPipelineCreateFlags2 flags;
-        }
-        
-        /// <remarks>
-        /// <para>API Version: 1.4</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
-        public readonly partial record struct VkPipelineCreateFlags2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkPipelineCreateFlags2 from) => from.Value;
-            
-            public static implicit operator VkPipelineCreateFlags2 (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <summary>
@@ -53762,16 +56845,6 @@ namespace XenoAtom.Interop
             public vulkan.VkAccessFlags3KHR dstAccessMask3;
         }
         
-        /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance8</para>
-        /// </remarks>
-        public readonly partial record struct VkAccessFlags3KHR(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkAccessFlags3KHR from) => from.Value;
-            
-            public static implicit operator VkAccessFlags3KHR (vulkan.VkFlags64 from) => new (from);
-        }
-        
         /// <summary>
         /// Structure describing whether the implementation supports maintenance8 functionality
         /// </summary>
@@ -54581,6 +57654,17 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
+        /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
+        /// </remarks>
+        [VkVersion(VK_API_VERSION_1_3)]
+        public readonly partial record struct VkFlags64(ulong Value)
+        {
+            public static implicit operator ulong (VkFlags64 from) => from.Value;
+            
+            public static implicit operator VkFlags64 (ulong from) => new (from);
+        }
+        
+        /// <remarks>
         /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkFormatFeatureFlags4KHR(vulkan.VkFlags64 Value)
@@ -54614,16 +57698,6 @@ namespace XenoAtom.Interop
             public vulkan.VkImageUsageFlags2KHR usage;
         }
         
-        /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
-        /// </remarks>
-        public readonly partial record struct VkImageUsageFlags2KHR(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkImageUsageFlags2KHR from) => from.Value;
-            
-            public static implicit operator VkImageUsageFlags2KHR (vulkan.VkFlags64 from) => new (from);
-        }
-        
         /// <summary>
         /// Extended image usage flags
         /// </summary>
@@ -54646,16 +57720,6 @@ namespace XenoAtom.Interop
             /// A bitmask of <see cref="T:VkImageCreateFlagBits2KHR"/> specifying creation flags of the image.
             /// </summary>
             public vulkan.VkImageCreateFlags2KHR flags;
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
-        /// </remarks>
-        public readonly partial record struct VkImageCreateFlags2KHR(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkImageCreateFlags2KHR from) => from.Value;
-            
-            public static implicit operator VkImageCreateFlags2KHR (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <summary>
@@ -57223,16 +60287,6 @@ namespace XenoAtom.Interop
             /// A <see cref="T:VkFormat"/> describing the format and type used to interpret elements in the tensor.
             /// </summary>
             public vulkan.VkFormat format;
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
-        /// </remarks>
-        public readonly partial record struct VkTensorViewCreateFlagsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkTensorViewCreateFlagsARM from) => from.Value;
-            
-            public static implicit operator VkTensorViewCreateFlagsARM (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <remarks>
@@ -66670,16 +69724,6 @@ namespace XenoAtom.Interop
             public vulkan.VkPhysicalDeviceSchedulingControlsFlagsARM schedulingControlsFlags;
         }
         
-        /// <remarks>
-        /// <para>Extension: VK_ARM_scheduling_controls</para>
-        /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSchedulingControlsFlagsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkPhysicalDeviceSchedulingControlsFlagsARM from) => from.Value;
-            
-            public static implicit operator VkPhysicalDeviceSchedulingControlsFlagsARM (vulkan.VkFlags64 from) => new (from);
-        }
-        
         /// <summary>
         /// Structure specifying parameters that affect dispatch commands
         /// </summary>
@@ -67073,16 +70117,6 @@ namespace XenoAtom.Interop
             /// A bitmask of <see cref="T:VkMemoryDecompressionMethodFlagBitsNV"/> with a single bit set specifying the method used to decompress data.
             /// </summary>
             public vulkan.VkMemoryDecompressionMethodFlagsEXT decompressionMethod;
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_EXT_memory_decompression</para>
-        /// </remarks>
-        public readonly partial record struct VkMemoryDecompressionMethodFlagsEXT(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkMemoryDecompressionMethodFlagsEXT from) => from.Value;
-            
-            public static implicit operator VkMemoryDecompressionMethodFlagsEXT (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <summary>
@@ -68091,16 +71125,6 @@ namespace XenoAtom.Interop
             public vulkan.VkTensorUsageFlagsARM usage;
         }
         
-        /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
-        /// </remarks>
-        public readonly partial record struct VkTensorUsageFlagsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkTensorUsageFlagsARM from) => from.Value;
-            
-            public static implicit operator VkTensorUsageFlagsARM (vulkan.VkFlags64 from) => new (from);
-        }
-        
         /// <summary>
         /// Structure specifying the parameters of a newly created tensor object
         /// </summary>
@@ -68143,16 +71167,6 @@ namespace XenoAtom.Interop
             /// A list of queue families that will access this tensor (ignored if <see cref="M:sharingMode"/> is not <see cref="T:VK_SHARING_MODE_CONCURRENT"/>).
             /// </summary>
             public uint* pQueueFamilyIndices;
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
-        /// </remarks>
-        public readonly partial record struct VkTensorCreateFlagsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkTensorCreateFlagsARM from) => from.Value;
-            
-            public static implicit operator VkTensorCreateFlagsARM (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <summary>
@@ -70480,16 +73494,6 @@ namespace XenoAtom.Interop
             /// The <see cref="T:VkPipeline"/> handle of the data graph pipeline for which a session is being created.
             /// </summary>
             public vulkan.VkPipeline dataGraphPipeline;
-        }
-        
-        /// <remarks>
-        /// <para>Extension: VK_ARM_data_graph</para>
-        /// </remarks>
-        public readonly partial record struct VkDataGraphPipelineSessionCreateFlagsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkDataGraphPipelineSessionCreateFlagsARM from) => from.Value;
-            
-            public static implicit operator VkDataGraphPipelineSessionCreateFlagsARM (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <summary>
@@ -85613,48 +88617,6 @@ namespace XenoAtom.Interop
             public static implicit operator VkPrivateDataSlot (vulkan.VkPrivateDataSlot_T from) => new (from);
         }
         
-        /// <summary>
-        /// Flag bits for VkPipelineStageFlagBits2
-        /// </summary>
-        /// <remarks>
-        /// <para>API Version: 1.3</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkPipelineStageFlagBits2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkPipelineStageFlagBits2 from) => from.Value;
-            
-            public static implicit operator VkPipelineStageFlagBits2 (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <summary>
-        /// Flag bits for VkAccessFlagBits2
-        /// </summary>
-        /// <remarks>
-        /// <para>API Version: 1.3</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkAccessFlagBits2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkAccessFlagBits2 from) => from.Value;
-            
-            public static implicit operator VkAccessFlagBits2 (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <summary>
-        /// Flag bits for VkFormatFeatureFlagBits2
-        /// </summary>
-        /// <remarks>
-        /// <para>API Version: 1.3</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_3)]
-        public readonly partial record struct VkFormatFeatureFlagBits2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkFormatFeatureFlagBits2 from) => from.Value;
-            
-            public static implicit operator VkFormatFeatureFlagBits2 (vulkan.VkFlags64 from) => new (from);
-        }
-        
         public readonly partial struct PFN_vkGetPhysicalDeviceToolProperties : IEquatable<PFN_vkGetPhysicalDeviceToolProperties>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceToolProperties>
         {
             public PFN_vkGetPhysicalDeviceToolProperties(delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint*, vulkan.VkPhysicalDeviceToolProperties*, vulkan.VkResult> value) => this.Value = value;
@@ -87376,34 +90338,6 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
-        }
-        
-        /// <summary>
-        /// Flag bits for VkBufferUsageFlagBits2
-        /// </summary>
-        /// <remarks>
-        /// <para>API Version: 1.4</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
-        public readonly partial record struct VkBufferUsageFlagBits2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkBufferUsageFlagBits2 from) => from.Value;
-            
-            public static implicit operator VkBufferUsageFlagBits2 (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <summary>
-        /// Flag bits for VkPipelineCreateFlagBits2
-        /// </summary>
-        /// <remarks>
-        /// <para>API Version: 1.4</para>
-        /// </remarks>
-        [VkVersion(VK_API_VERSION_1_4)]
-        public readonly partial record struct VkPipelineCreateFlagBits2(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkPipelineCreateFlagBits2 from) => from.Value;
-            
-            public static implicit operator VkPipelineCreateFlagBits2 (vulkan.VkFlags64 from) => new (from);
         }
         
         public readonly partial struct PFN_vkMapMemory2 : IEquatable<PFN_vkMapMemory2>, IvkDeviceFunctionPointer<vulkan.PFN_vkMapMemory2>
@@ -100615,11 +103549,11 @@ namespace XenoAtom.Interop
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineStageFlagBits2KHR(vulkan.VkPipelineStageFlagBits2 Value)
+        public readonly partial record struct VkPipelineStageFlagBits2KHR(vulkan.VkPipelineStageFlags2 Value)
         {
-            public static implicit operator vulkan.VkPipelineStageFlagBits2 (VkPipelineStageFlagBits2KHR from) => from.Value;
+            public static implicit operator vulkan.VkPipelineStageFlags2 (VkPipelineStageFlagBits2KHR from) => from.Value;
             
-            public static implicit operator VkPipelineStageFlagBits2KHR (vulkan.VkPipelineStageFlagBits2 from) => new (from);
+            public static implicit operator VkPipelineStageFlagBits2KHR (vulkan.VkPipelineStageFlags2 from) => new (from);
         }
         
         /// <remarks>
@@ -100635,11 +103569,11 @@ namespace XenoAtom.Interop
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkAccessFlagBits2KHR(vulkan.VkAccessFlagBits2 Value)
+        public readonly partial record struct VkAccessFlagBits2KHR(vulkan.VkAccessFlags2 Value)
         {
-            public static implicit operator vulkan.VkAccessFlagBits2 (VkAccessFlagBits2KHR from) => from.Value;
+            public static implicit operator vulkan.VkAccessFlags2 (VkAccessFlagBits2KHR from) => from.Value;
             
-            public static implicit operator VkAccessFlagBits2KHR (vulkan.VkAccessFlagBits2 from) => new (from);
+            public static implicit operator VkAccessFlagBits2KHR (vulkan.VkAccessFlags2 from) => new (from);
         }
         
         /// <remarks>
@@ -103597,11 +106531,11 @@ namespace XenoAtom.Interop
         /// <remarks>
         /// <para>Extension: VK_KHR_format_feature_flags2</para>
         /// </remarks>
-        public readonly partial record struct VkFormatFeatureFlagBits2KHR(vulkan.VkFormatFeatureFlagBits2 Value)
+        public readonly partial record struct VkFormatFeatureFlagBits2KHR(vulkan.VkFormatFeatureFlags2 Value)
         {
-            public static implicit operator vulkan.VkFormatFeatureFlagBits2 (VkFormatFeatureFlagBits2KHR from) => from.Value;
+            public static implicit operator vulkan.VkFormatFeatureFlags2 (VkFormatFeatureFlagBits2KHR from) => from.Value;
             
-            public static implicit operator VkFormatFeatureFlagBits2KHR (vulkan.VkFormatFeatureFlagBits2 from) => new (from);
+            public static implicit operator VkFormatFeatureFlagBits2KHR (vulkan.VkFormatFeatureFlags2 from) => new (from);
         }
         
         /// <summary>
@@ -104018,11 +106952,11 @@ namespace XenoAtom.Interop
         /// <remarks>
         /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineCreateFlagBits2KHR(vulkan.VkPipelineCreateFlagBits2 Value)
+        public readonly partial record struct VkPipelineCreateFlagBits2KHR(vulkan.VkPipelineCreateFlags2 Value)
         {
-            public static implicit operator vulkan.VkPipelineCreateFlagBits2 (VkPipelineCreateFlagBits2KHR from) => from.Value;
+            public static implicit operator vulkan.VkPipelineCreateFlags2 (VkPipelineCreateFlagBits2KHR from) => from.Value;
             
-            public static implicit operator VkPipelineCreateFlagBits2KHR (vulkan.VkPipelineCreateFlagBits2 from) => new (from);
+            public static implicit operator VkPipelineCreateFlagBits2KHR (vulkan.VkPipelineCreateFlags2 from) => new (from);
         }
         
         /// <remarks>
@@ -104038,11 +106972,11 @@ namespace XenoAtom.Interop
         /// <remarks>
         /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
-        public readonly partial record struct VkBufferUsageFlagBits2KHR(vulkan.VkBufferUsageFlagBits2 Value)
+        public readonly partial record struct VkBufferUsageFlagBits2KHR(vulkan.VkBufferUsageFlags2 Value)
         {
-            public static implicit operator vulkan.VkBufferUsageFlagBits2 (VkBufferUsageFlagBits2KHR from) => from.Value;
+            public static implicit operator vulkan.VkBufferUsageFlags2 (VkBufferUsageFlagBits2KHR from) => from.Value;
             
-            public static implicit operator VkBufferUsageFlagBits2KHR (vulkan.VkBufferUsageFlagBits2 from) => new (from);
+            public static implicit operator VkBufferUsageFlagBits2KHR (vulkan.VkBufferUsageFlags2 from) => new (from);
         }
         
         /// <summary>
@@ -106601,19 +109535,6 @@ namespace XenoAtom.Interop
             }
         }
         
-        /// <summary>
-        /// Flag bits for VkAccessFlagBits3KHR
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_KHR_maintenance8</para>
-        /// </remarks>
-        public readonly partial record struct VkAccessFlagBits3KHR(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkAccessFlagBits3KHR from) => from.Value;
-            
-            public static implicit operator VkAccessFlagBits3KHR (vulkan.VkFlags64 from) => new (from);
-        }
-        
         public readonly partial struct PFN_vkCmdEndRendering2KHR : IEquatable<PFN_vkCmdEndRendering2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdEndRendering2KHR>
         {
             public PFN_vkCmdEndRendering2KHR(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkRenderingEndInfoKHR*, void> value) => this.Value = value;
@@ -106670,32 +109591,6 @@ namespace XenoAtom.Interop
             public static implicit operator vulkan.VkFlags64 (VkFormatFeatureFlagBits4KHR from) => from.Value;
             
             public static implicit operator VkFormatFeatureFlagBits4KHR (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <summary>
-        /// Flag bits for VkImageUsageFlagBits2KHR
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
-        /// </remarks>
-        public readonly partial record struct VkImageUsageFlagBits2KHR(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkImageUsageFlagBits2KHR from) => from.Value;
-            
-            public static implicit operator VkImageUsageFlagBits2KHR (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <summary>
-        /// Flag bits for VkImageCreateFlagBits2KHR
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
-        /// </remarks>
-        public readonly partial record struct VkImageCreateFlagBits2KHR(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkImageCreateFlagBits2KHR from) => from.Value;
-            
-            public static implicit operator VkImageCreateFlagBits2KHR (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <remarks>
@@ -110882,19 +113777,6 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
-        }
-        
-        /// <summary>
-        /// Flag bits for VkTensorViewCreateFlagBitsARM
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
-        /// </remarks>
-        public readonly partial record struct VkTensorViewCreateFlagBitsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkTensorViewCreateFlagBitsARM from) => from.Value;
-            
-            public static implicit operator VkTensorViewCreateFlagBitsARM (vulkan.VkFlags64 from) => new (from);
         }
         
         public readonly partial struct PFN_vkWriteSamplerDescriptorsEXT : IEquatable<PFN_vkWriteSamplerDescriptorsEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkWriteSamplerDescriptorsEXT>
@@ -123165,19 +126047,6 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
-        /// <summary>
-        /// Flag bits for VkPhysicalDeviceSchedulingControlsFlagBitsARM
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_ARM_scheduling_controls</para>
-        /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSchedulingControlsFlagBitsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkPhysicalDeviceSchedulingControlsFlagBitsARM from) => from.Value;
-            
-            public static implicit operator VkPhysicalDeviceSchedulingControlsFlagBitsARM (vulkan.VkFlags64 from) => new (from);
-        }
-        
         public readonly partial struct PFN_vkCmdSetDispatchParametersARM : IEquatable<PFN_vkCmdSetDispatchParametersARM>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetDispatchParametersARM>
         {
             public PFN_vkCmdSetDispatchParametersARM(delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDispatchParametersARM*, void> value) => this.Value = value;
@@ -123685,27 +126554,14 @@ namespace XenoAtom.Interop
             }
         }
         
-        /// <summary>
-        /// Flag bits for VkMemoryDecompressionMethodFlagBitsEXT
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_EXT_memory_decompression</para>
-        /// </remarks>
-        public readonly partial record struct VkMemoryDecompressionMethodFlagBitsEXT(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkMemoryDecompressionMethodFlagBitsEXT from) => from.Value;
-            
-            public static implicit operator VkMemoryDecompressionMethodFlagBitsEXT (vulkan.VkFlags64 from) => new (from);
-        }
-        
         /// <remarks>
         /// <para>Extension: VK_NV_memory_decompression</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryDecompressionMethodFlagBitsNV(vulkan.VkMemoryDecompressionMethodFlagBitsEXT Value)
+        public readonly partial record struct VkMemoryDecompressionMethodFlagBitsNV(vulkan.VkMemoryDecompressionMethodFlagsEXT Value)
         {
-            public static implicit operator vulkan.VkMemoryDecompressionMethodFlagBitsEXT (VkMemoryDecompressionMethodFlagBitsNV from) => from.Value;
+            public static implicit operator vulkan.VkMemoryDecompressionMethodFlagsEXT (VkMemoryDecompressionMethodFlagBitsNV from) => from.Value;
             
-            public static implicit operator VkMemoryDecompressionMethodFlagBitsNV (vulkan.VkMemoryDecompressionMethodFlagBitsEXT from) => new (from);
+            public static implicit operator VkMemoryDecompressionMethodFlagBitsNV (vulkan.VkMemoryDecompressionMethodFlagsEXT from) => new (from);
         }
         
         /// <remarks>
@@ -125566,32 +128422,6 @@ namespace XenoAtom.Interop
             public nint Pointer => (nint)Value;
             
             public bool IsNull => (nint)Value == 0;
-        }
-        
-        /// <summary>
-        /// Flag bits for VkTensorCreateFlagBitsARM
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
-        /// </remarks>
-        public readonly partial record struct VkTensorCreateFlagBitsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkTensorCreateFlagBitsARM from) => from.Value;
-            
-            public static implicit operator VkTensorCreateFlagBitsARM (vulkan.VkFlags64 from) => new (from);
-        }
-        
-        /// <summary>
-        /// Flag bits for VkTensorUsageFlagBitsARM
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
-        /// </remarks>
-        public readonly partial record struct VkTensorUsageFlagBitsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkTensorUsageFlagBitsARM from) => from.Value;
-            
-            public static implicit operator VkTensorUsageFlagBitsARM (vulkan.VkFlags64 from) => new (from);
         }
         
         public readonly partial struct PFN_vkCreateTensorARM : IEquatable<PFN_vkCreateTensorARM>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateTensorARM>
@@ -127935,19 +130765,6 @@ namespace XenoAtom.Interop
                 fixed (vulkan.VkOutOfBandQueueTypeInfoNV* __pQueueTypeInfo_local = &pQueueTypeInfo)
                 this.Invoke(queue, __pQueueTypeInfo_local);
             }
-        }
-        
-        /// <summary>
-        /// Flag bits for VkDataGraphPipelineSessionCreateFlagBitsARM
-        /// </summary>
-        /// <remarks>
-        /// <para>Extension: VK_ARM_data_graph</para>
-        /// </remarks>
-        public readonly partial record struct VkDataGraphPipelineSessionCreateFlagBitsARM(vulkan.VkFlags64 Value)
-        {
-            public static implicit operator vulkan.VkFlags64 (VkDataGraphPipelineSessionCreateFlagBitsARM from) => from.Value;
-            
-            public static implicit operator VkDataGraphPipelineSessionCreateFlagBitsARM (vulkan.VkFlags64 from) => new (from);
         }
         
         /// <summary>

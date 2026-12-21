@@ -3,6 +3,11 @@
   <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props"/>
 
   <ItemGroup>
+    <!-- Written by the code generator from vulkan_core.h -->
+    <EmbeddedResource Include="vulkan_core_flags64.txt" LogicalName="vulkan_core_flags64.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\XenoAtom.Interop.vulkan\XenoAtom.Interop.vulkan.csproj" />
   </ItemGroup>
 

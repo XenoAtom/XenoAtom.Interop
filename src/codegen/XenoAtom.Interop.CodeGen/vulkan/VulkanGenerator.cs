@@ -154,6 +154,10 @@ typedef unsigned long uint64_t;
 
         csOptions.Plugins.Add(new CSharpConverterVulkanTypedefFlags());
 
+        // Copy the declarations of the 64-bit flags for the tests, which are comparing them with the generated constants
+        var flags64Declarations = File.ReadLines(Path.Combine(vulkanInclude, "vulkan/vulkan_core.h")).Where(x => x.StartsWith("static const Vk", StringComparison.Ordinal));
+        File.WriteAllLines(Path.Combine(RepositoryRootFolder, "src", "vulkan", "XenoAtom.Interop.vulkan.Tests", "vulkan_core_flags64.txt"), flags64Declarations);
+
         var csCompilation = CSharpConverter.Convert(files, csOptions);
 
         {
@@ -2181,8 +2185,52 @@ typedef unsigned long uint64_t;
 
         public void Register(CSharpConverter converter, CSharpConverterPipeline pipeline)
         {
+            pipeline.Converting.Add(ProcessConverting);
             pipeline.Converted.Add(ProcessConverted);
             pipeline.TypedefConverters.Add(ProcessTypeDef);
+        }
+
+        /// <summary>
+        /// Declares the 64-bit flags as enums, so that they are converted like the 32-bit flags.
+        /// </summary>
+        /// <remarks>
+        /// An enum is 32-bit in C, so the headers are declaring them with a typedef of VkFlags64 and constants instead:
+        /// `typedef VkFlags64 VkAccessFlagBits2; static const VkAccessFlagBits2 VK_ACCESS_2_SHADER_READ_BIT = 0x00000020ULL;`
+        /// </remarks>
+        private static void ProcessConverting(CSharpConverter converter, CppElement element, CSharpElement context)
+        {
+            if (element is not CppCompilation cppCompilation)
+            {
+                return;
+            }
+
+            var enums = new Dictionary<string, CppEnum>();
+            foreach (var cppField in cppCompilation.Fields)
+            {
+                if (cppField is not { StorageQualifier: CppStorageQualifier.Static, Type: CppQualifiedType { ElementType: CppTypedef { ElementType: CppTypedef { Name: "VkFlags64" } } cppFlagBits } })
+                {
+                    continue;
+                }
+
+                if (!enums.TryGetValue(cppFlagBits.Name, out var cppEnum))
+                {
+                    cppEnum = new CppEnum(cppFlagBits.Name)
+                    {
+                        IntegerType = CppPrimitiveType.UnsignedLongLong,
+                        Span = cppFlagBits.Span,
+                    };
+                    enums.Add(cppEnum.Name, cppEnum);
+                    cppCompilation.Enums.Add(cppEnum);
+                }
+
+                var value = cppField.InitValue?.Value switch
+                {
+                    long signedValue => signedValue,
+                    ulong unsignedValue => unchecked((long)unsignedValue),
+                    _ => throw new InvalidOperationException($"Unexpected value for the constant {cppField}")
+                };
+                cppEnum.Items.Add(new CppEnumItem(cppField.Name, value) { Span = cppField.Span });
+            }
         }
 
         private void ProcessConverted(CSharpConverter converter, CSharpElement element, CSharpElement context)
@@ -2197,14 +2245,8 @@ typedef unsigned long uint64_t;
 
         private CSharpElement? ProcessTypeDef(CSharpConverter converter, CppTypedef cpptypedef, CSharpElement context)
         {
-            if (cpptypedef.Name.Contains("Flags"))
-            {
-                if (_flags.TryGetValue(cpptypedef.Name, out var csEnum))
-                {
-                    return csEnum;
-                }
-            }
-            return null;
+            // The FlagBits are typedefs only for the 64-bit flags
+            return _flags.GetValueOrDefault(cpptypedef.Name.Replace("FlagBits", "Flags", StringComparison.Ordinal));
         }
     }
 

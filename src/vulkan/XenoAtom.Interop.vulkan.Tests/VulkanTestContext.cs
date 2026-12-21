@@ -367,6 +367,7 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
     public VkPhysicalDeviceMemoryProperties MemoryProperties { get; }
     public VkCommandPool CommandPool { get; }
     public bool TimelineSemaphoreEnabled { get; }
+    public bool Synchronization2Enabled { get; }
     public VkVersion RequestedApiVersion { get; }
     public VkVersion DeviceApiVersion => new(Properties.apiVersion);
     public VkVersion EffectiveApiVersion => new(VulkanTestHelper.MinApiVersion(RequestedApiVersion, Properties.apiVersion));
@@ -384,7 +385,8 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
         VkQueueFamilyProperties queueFamilyProperties,
         VkPhysicalDeviceMemoryProperties memoryProperties,
         VkCommandPool commandPool,
-        bool timelineSemaphoreEnabled)
+        bool timelineSemaphoreEnabled,
+        bool synchronization2Enabled)
     {
         Instance = instance;
         RequestedApiVersion = new VkVersion(requestedApiVersion);
@@ -397,11 +399,13 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
         MemoryProperties = memoryProperties;
         CommandPool = commandPool;
         TimelineSemaphoreEnabled = timelineSemaphoreEnabled;
+        Synchronization2Enabled = synchronization2Enabled;
     }
 
     public static VulkanDeviceContext Create(
         VkQueueFlags requiredQueueFlags = VK_QUEUE_COMPUTE_BIT | VK_QUEUE_TRANSFER_BIT,
-        bool enableTimelineSemaphoreIfSupported = false)
+        bool enableTimelineSemaphoreIfSupported = false,
+        bool enableSynchronization2IfSupported = false)
     {
         var instance = VulkanTestHelper.CreateInstance(out var requestedApiVersion);
         try
@@ -441,6 +445,18 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
                 }
             }
 
+            var synchronization2Enabled = false;
+            if (enableSynchronization2IfSupported && effectiveVersion >= VK_API_VERSION_1_3)
+            {
+                var synchronization2Features = new VkPhysicalDeviceSynchronization2Features();
+                var features2 = new VkPhysicalDeviceFeatures2
+                {
+                    pNext = &synchronization2Features,
+                };
+                vkGetPhysicalDeviceFeatures2(physicalDevice, ref features2);
+                synchronization2Enabled = synchronization2Features.synchronization2;
+            }
+
             float queuePriority = 1.0f;
             var queueCreateInfo = new VkDeviceQueueCreateInfo
             {
@@ -454,9 +470,15 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
                 timelineSemaphore = true,
             };
 
-            var deviceCreateInfo = new VkDeviceCreateInfo
+            var enableSynchronization2Struct = new VkPhysicalDeviceSynchronization2Features
             {
                 pNext = timelineEnabled ? &enableTimelineStruct : null,
+                synchronization2 = true,
+            };
+
+            var deviceCreateInfo = new VkDeviceCreateInfo
+            {
+                pNext = synchronization2Enabled ? &enableSynchronization2Struct : enableSynchronization2Struct.pNext,
                 queueCreateInfoCount = 1,
                 pQueueCreateInfos = &queueCreateInfo,
             };
@@ -486,7 +508,8 @@ internal sealed unsafe class VulkanDeviceContext : IDisposable
                     queueProps,
                     memProps,
                     commandPool,
-                    timelineEnabled);
+                    timelineEnabled,
+                    synchronization2Enabled);
             }
             catch
             {
