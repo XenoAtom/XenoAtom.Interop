@@ -692,7 +692,18 @@ typedef unsigned long uint64_t;
                     // Previously `&& vkParameter.Optional != VulkanCommandOptional.None` but not relevant I think
                     if (makeLengthOut && paramToProcess.RefKind == CSharpRefKind.Ref)
                     {
-                        writer.WriteLine($"{csParameter.Name} = default;");
+                        // If the overload keeps the span of this length, the native code expects its capacity as an input
+                        var csArrayParameter = newMethod.Parameters.FirstOrDefault(x => x.ParameterType is CSharpGenericTypeReference && paramToProcess.SupportedArrayParameters?.Any(i => csFunction.Parameters[i].Name == x.Name) == true);
+                        if (csArrayParameter is null)
+                        {
+                            writer.WriteLine($"{csParameter.Name} = default;");
+                        }
+                        else
+                        {
+                            writer.Write($"{csParameter.Name} = checked((");
+                            paramToProcess.ElementType.DumpReferenceTo(writer);
+                            writer.WriteLine($"){csArrayParameter.Name}.Length);");
+                        }
                     }
                     else
                     {

@@ -101337,7 +101337,7 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ulong timeout, out uint pFaultCounts, Span<vulkan.VkDeviceFaultInfoKHR> pFaultInfo)
             {
-                pFaultCounts = default;
+                pFaultCounts = checked((uint)pFaultInfo.Length);
                 fixed (uint* __pFaultCounts_local = &pFaultCounts)
                 fixed (vulkan.VkDeviceFaultInfoKHR* __pFaultInfo_local = pFaultInfo)
                 return this.Invoke(device, timeout, __pFaultCounts_local, __pFaultInfo_local);
