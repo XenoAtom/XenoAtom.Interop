@@ -57135,14 +57135,31 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceAddressRangeEXT addressRange;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceAddressRangeKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_descriptor_heap</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceAddressRangeEXT(vulkan.VkDeviceAddressRangeKHR Value)
+        public partial struct VkDeviceAddressRangeEXT
         {
-            public static implicit operator vulkan.VkDeviceAddressRangeKHR (VkDeviceAddressRangeEXT from) => from.Value;
+            /// <summary>
+            /// 0 or a basetype:VkDeviceAddress specifying the start of the range.
+            /// </summary>
+            public vulkan.VkDeviceAddress address;
             
-            public static implicit operator VkDeviceAddressRangeEXT (vulkan.VkDeviceAddressRangeKHR from) => new (from);
+            /// <summary>
+            /// A basetype:VkDeviceSize specifying the size of the range.
+            /// </summary>
+            public vulkan.VkDeviceSize size;
+            
+            public VkDeviceAddressRangeEXT(vulkan.VkDeviceAddressRangeKHR value) : this() => this = value;
+            
+            public vulkan.VkDeviceAddressRangeKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceAddressRangeKHR(VkDeviceAddressRangeEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceAddressRangeEXT, vulkan.VkDeviceAddressRangeKHR>(from);
+            
+            public static implicit operator VkDeviceAddressRangeEXT(vulkan.VkDeviceAddressRangeKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceAddressRangeKHR, VkDeviceAddressRangeEXT>(from);
         }
         
         /// <summary>
@@ -83545,26 +83562,66 @@ namespace XenoAtom.Interop
             public static implicit operator VkCommandPoolTrimFlags (vulkan.VkFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceVariablePointersFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>API Version: 1.1</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
-        public readonly partial record struct VkPhysicalDeviceVariablePointerFeatures(vulkan.VkPhysicalDeviceVariablePointersFeatures Value)
+        public partial struct VkPhysicalDeviceVariablePointerFeatures()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceVariablePointersFeatures (VkPhysicalDeviceVariablePointerFeatures from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceVariablePointerFeatures (vulkan.VkPhysicalDeviceVariablePointersFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 variablePointersStorageBuffer;
+            
+            public vulkan.VkBool32 variablePointers;
+            
+            public VkPhysicalDeviceVariablePointerFeatures(vulkan.VkPhysicalDeviceVariablePointersFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceVariablePointersFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceVariablePointersFeatures(VkPhysicalDeviceVariablePointerFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceVariablePointerFeatures, vulkan.VkPhysicalDeviceVariablePointersFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceVariablePointerFeatures(vulkan.VkPhysicalDeviceVariablePointersFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceVariablePointersFeatures, VkPhysicalDeviceVariablePointerFeatures>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderDrawParametersFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>API Version: 1.1</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
-        public readonly partial record struct VkPhysicalDeviceShaderDrawParameterFeatures(vulkan.VkPhysicalDeviceShaderDrawParametersFeatures Value)
+        public partial struct VkPhysicalDeviceShaderDrawParameterFeatures()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderDrawParametersFeatures (VkPhysicalDeviceShaderDrawParameterFeatures from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DRAW_PARAMETERS_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderDrawParameterFeatures (vulkan.VkPhysicalDeviceShaderDrawParametersFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderDrawParameters;
+            
+            public VkPhysicalDeviceShaderDrawParameterFeatures(vulkan.VkPhysicalDeviceShaderDrawParametersFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderDrawParametersFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderDrawParametersFeatures(VkPhysicalDeviceShaderDrawParameterFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderDrawParameterFeatures, vulkan.VkPhysicalDeviceShaderDrawParametersFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderDrawParameterFeatures(vulkan.VkPhysicalDeviceShaderDrawParametersFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderDrawParametersFeatures, VkPhysicalDeviceShaderDrawParameterFeatures>(from);
         }
         
         public readonly partial struct PFN_vkEnumerateInstanceVersion : IEquatable<PFN_vkEnumerateInstanceVersion>, IvkGlobalFunctionPointer<vulkan.PFN_vkEnumerateInstanceVersion>
@@ -90941,54 +90998,281 @@ namespace XenoAtom.Interop
             public static implicit operator VkRenderingFlagBitsKHR (vulkan.VkRenderingFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderingInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_QCOM_tile_properties</para>
         /// </remarks>
-        public readonly partial record struct VkRenderingInfoKHR(vulkan.VkRenderingInfo Value)
+        public partial struct VkRenderingInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderingInfo (VkRenderingInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDERING_INFO;
             
-            public static implicit operator VkRenderingInfoKHR (vulkan.VkRenderingInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkRenderingFlagBits"/>.
+            /// </summary>
+            public vulkan.VkRenderingFlags flags;
+            
+            /// <summary>
+            /// The render area that is affected by the render pass instance.
+            /// </summary>
+            public vulkan.VkRect2D renderArea;
+            
+            /// <summary>
+            /// The number of layers rendered to in each attachment when <see cref="M:viewMask"/> is `0`.
+            /// </summary>
+            public uint layerCount;
+            
+            /// <summary>
+            /// A bitfield of view indices describing which views are active during rendering, when it is not `0`.
+            /// </summary>
+            public uint viewMask;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pColorAttachments"/>.
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:colorAttachmentCount"/> <see cref="T:VkRenderingAttachmentInfo"/> structures describing any color attachments used.
+            /// </summary>
+            public vulkan.VkRenderingAttachmentInfo* pColorAttachments;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkRenderingAttachmentInfo"/> structure describing a depth attachment.
+            /// </summary>
+            public vulkan.VkRenderingAttachmentInfo* pDepthAttachment;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkRenderingAttachmentInfo"/> structure describing a stencil attachment.
+            /// </summary>
+            public vulkan.VkRenderingAttachmentInfo* pStencilAttachment;
+            
+            public VkRenderingInfoKHR(vulkan.VkRenderingInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderingInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderingInfo(VkRenderingInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderingInfoKHR, vulkan.VkRenderingInfo>(from);
+            
+            public static implicit operator VkRenderingInfoKHR(vulkan.VkRenderingInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderingInfo, VkRenderingInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderingAttachmentInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dynamic_rendering</para>
         /// </remarks>
-        public readonly partial record struct VkRenderingAttachmentInfoKHR(vulkan.VkRenderingAttachmentInfo Value)
+        public partial struct VkRenderingAttachmentInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderingAttachmentInfo (VkRenderingAttachmentInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO;
             
-            public static implicit operator VkRenderingAttachmentInfoKHR (vulkan.VkRenderingAttachmentInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The image view that will be used for rendering.
+            /// </summary>
+            public vulkan.VkImageView imageView;
+            
+            /// <summary>
+            /// The layout that <see cref="M:imageView"/> will be in during rendering.
+            /// </summary>
+            public vulkan.VkImageLayout imageLayout;
+            
+            /// <summary>
+            /// A <see cref="T:VkResolveModeFlagBits"/> value defining how data written to <see cref="M:imageView"/> will be resolved into <see cref="M:resolveImageView"/>.
+            /// </summary>
+            public vulkan.VkResolveModeFlags resolveMode;
+            
+            /// <summary>
+            /// An image view used to write resolved data at the end of rendering.
+            /// </summary>
+            public vulkan.VkImageView resolveImageView;
+            
+            /// <summary>
+            /// The layout that <see cref="M:resolveImageView"/> will be in during rendering.
+            /// </summary>
+            public vulkan.VkImageLayout resolveImageLayout;
+            
+            /// <summary>
+            /// A <see cref="T:VkAttachmentLoadOp"/> value defining the load operation for the attachment.
+            /// </summary>
+            public vulkan.VkAttachmentLoadOp loadOp;
+            
+            /// <summary>
+            /// A <see cref="T:VkAttachmentStoreOp"/> value defining the store operation for the attachment.
+            /// </summary>
+            public vulkan.VkAttachmentStoreOp storeOp;
+            
+            /// <summary>
+            /// A <see cref="T:VkClearValue"/> structure defining values used to clear <see cref="M:imageView"/> when <see cref="M:loadOp"/> is <see cref="T:VK_ATTACHMENT_LOAD_OP_CLEAR"/>.
+            /// </summary>
+            public vulkan.VkClearValue clearValue;
+            
+            public VkRenderingAttachmentInfoKHR(vulkan.VkRenderingAttachmentInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderingAttachmentInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderingAttachmentInfo(VkRenderingAttachmentInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderingAttachmentInfoKHR, vulkan.VkRenderingAttachmentInfo>(from);
+            
+            public static implicit operator VkRenderingAttachmentInfoKHR(vulkan.VkRenderingAttachmentInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderingAttachmentInfo, VkRenderingAttachmentInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineRenderingCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dynamic_rendering</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineRenderingCreateInfoKHR(vulkan.VkPipelineRenderingCreateInfo Value)
+        public partial struct VkPipelineRenderingCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkPipelineRenderingCreateInfo (VkPipelineRenderingCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO;
             
-            public static implicit operator VkPipelineRenderingCreateInfoKHR (vulkan.VkPipelineRenderingCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitfield of view indices describing which views are active during rendering. It must: match <see cref="T:VkRenderingInfo.viewMask"/> when rendering.
+            /// </summary>
+            public uint viewMask;
+            
+            /// <summary>
+            /// The number of entries in <see cref="M:pColorAttachmentFormats"/>
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkFormat"/> values defining the format of color attachments used in this pipeline.
+            /// </summary>
+            public vulkan.VkFormat* pColorAttachmentFormats;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value defining the format of the depth attachment used in this pipeline.
+            /// </summary>
+            public vulkan.VkFormat depthAttachmentFormat;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value defining the format of the stencil attachment used in this pipeline.
+            /// </summary>
+            public vulkan.VkFormat stencilAttachmentFormat;
+            
+            public VkPipelineRenderingCreateInfoKHR(vulkan.VkPipelineRenderingCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineRenderingCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineRenderingCreateInfo(VkPipelineRenderingCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineRenderingCreateInfoKHR, vulkan.VkPipelineRenderingCreateInfo>(from);
+            
+            public static implicit operator VkPipelineRenderingCreateInfoKHR(vulkan.VkPipelineRenderingCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineRenderingCreateInfo, VkPipelineRenderingCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceDynamicRenderingFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dynamic_rendering</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceDynamicRenderingFeaturesKHR(vulkan.VkPhysicalDeviceDynamicRenderingFeatures Value)
+        public partial struct VkPhysicalDeviceDynamicRenderingFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceDynamicRenderingFeatures (VkPhysicalDeviceDynamicRenderingFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceDynamicRenderingFeaturesKHR (vulkan.VkPhysicalDeviceDynamicRenderingFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 dynamicRendering;
+            
+            public VkPhysicalDeviceDynamicRenderingFeaturesKHR(vulkan.VkPhysicalDeviceDynamicRenderingFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceDynamicRenderingFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceDynamicRenderingFeatures(VkPhysicalDeviceDynamicRenderingFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceDynamicRenderingFeaturesKHR, vulkan.VkPhysicalDeviceDynamicRenderingFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceDynamicRenderingFeaturesKHR(vulkan.VkPhysicalDeviceDynamicRenderingFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceDynamicRenderingFeatures, VkPhysicalDeviceDynamicRenderingFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCommandBufferInheritanceRenderingInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dynamic_rendering</para>
         /// </remarks>
-        public readonly partial record struct VkCommandBufferInheritanceRenderingInfoKHR(vulkan.VkCommandBufferInheritanceRenderingInfo Value)
+        public partial struct VkCommandBufferInheritanceRenderingInfoKHR()
         {
-            public static implicit operator vulkan.VkCommandBufferInheritanceRenderingInfo (VkCommandBufferInheritanceRenderingInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_RENDERING_INFO;
             
-            public static implicit operator VkCommandBufferInheritanceRenderingInfoKHR (vulkan.VkCommandBufferInheritanceRenderingInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkRenderingFlagBits"/> used by the render pass instance.
+            /// </summary>
+            public vulkan.VkRenderingFlags flags;
+            
+            /// <summary>
+            /// The view mask used for rendering.
+            /// </summary>
+            public uint viewMask;
+            
+            /// <summary>
+            /// The number of color attachments specified in the render pass instance.
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkFormat"/> values defining the format of color attachments.
+            /// </summary>
+            public vulkan.VkFormat* pColorAttachmentFormats;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value defining the format of the depth attachment.
+            /// </summary>
+            public vulkan.VkFormat depthAttachmentFormat;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value defining the format of the stencil attachment.
+            /// </summary>
+            public vulkan.VkFormat stencilAttachmentFormat;
+            
+            /// <summary>
+            /// A <see cref="T:VkSampleCountFlagBits"/> specifying the number of samples used in rasterization.
+            /// </summary>
+            public vulkan.VkSampleCountFlags rasterizationSamples;
+            
+            public VkCommandBufferInheritanceRenderingInfoKHR(vulkan.VkCommandBufferInheritanceRenderingInfo value) : this() => this = value;
+            
+            public vulkan.VkCommandBufferInheritanceRenderingInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCommandBufferInheritanceRenderingInfo(VkCommandBufferInheritanceRenderingInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCommandBufferInheritanceRenderingInfoKHR, vulkan.VkCommandBufferInheritanceRenderingInfo>(from);
+            
+            public static implicit operator VkCommandBufferInheritanceRenderingInfoKHR(vulkan.VkCommandBufferInheritanceRenderingInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCommandBufferInheritanceRenderingInfo, VkCommandBufferInheritanceRenderingInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdBeginRenderingKHR : IEquatable<PFN_vkCmdBeginRenderingKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdBeginRenderingKHR>
@@ -91080,124 +91364,453 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderPassMultiviewCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_multiview</para>
         /// </remarks>
-        public readonly partial record struct VkRenderPassMultiviewCreateInfoKHR(vulkan.VkRenderPassMultiviewCreateInfo Value)
+        public partial struct VkRenderPassMultiviewCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderPassMultiviewCreateInfo (VkRenderPassMultiviewCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDER_PASS_MULTIVIEW_CREATE_INFO;
             
-            public static implicit operator VkRenderPassMultiviewCreateInfoKHR (vulkan.VkRenderPassMultiviewCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Zero or the number of subpasses in the render pass.
+            /// </summary>
+            public uint subpassCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:subpassCount"/> view masks, where each mask is a bitfield of view indices describing which views rendering is broadcast to in each subpass, when multiview is enabled. If <see cref="M:subpassCount"/> is zero, each view mask is treated as zero.
+            /// </summary>
+            public uint* pViewMasks;
+            
+            /// <summary>
+            /// Zero or the number of dependencies in the render pass.
+            /// </summary>
+            public uint dependencyCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:dependencyCount"/> view offsets, one for each dependency. If <see cref="M:dependencyCount"/> is zero, each dependency's view offset is treated as zero. Each view offset controls which views in the source subpass the views in the destination subpass depend on.
+            /// </summary>
+            public int* pViewOffsets;
+            
+            /// <summary>
+            /// Zero or the number of correlation masks.
+            /// </summary>
+            public uint correlationMaskCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:correlationMaskCount"/> view masks indicating sets of views that may: be more efficient to render concurrently.
+            /// </summary>
+            public uint* pCorrelationMasks;
+            
+            public VkRenderPassMultiviewCreateInfoKHR(vulkan.VkRenderPassMultiviewCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderPassMultiviewCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderPassMultiviewCreateInfo(VkRenderPassMultiviewCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderPassMultiviewCreateInfoKHR, vulkan.VkRenderPassMultiviewCreateInfo>(from);
+            
+            public static implicit operator VkRenderPassMultiviewCreateInfoKHR(vulkan.VkRenderPassMultiviewCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderPassMultiviewCreateInfo, VkRenderPassMultiviewCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMultiviewFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_multiview</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMultiviewFeaturesKHR(vulkan.VkPhysicalDeviceMultiviewFeatures Value)
+        public partial struct VkPhysicalDeviceMultiviewFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMultiviewFeatures (VkPhysicalDeviceMultiviewFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceMultiviewFeaturesKHR (vulkan.VkPhysicalDeviceMultiviewFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 multiview;
+            
+            public vulkan.VkBool32 multiviewGeometryShader;
+            
+            public vulkan.VkBool32 multiviewTessellationShader;
+            
+            public VkPhysicalDeviceMultiviewFeaturesKHR(vulkan.VkPhysicalDeviceMultiviewFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMultiviewFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMultiviewFeatures(VkPhysicalDeviceMultiviewFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMultiviewFeaturesKHR, vulkan.VkPhysicalDeviceMultiviewFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceMultiviewFeaturesKHR(vulkan.VkPhysicalDeviceMultiviewFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMultiviewFeatures, VkPhysicalDeviceMultiviewFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMultiviewProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_multiview</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMultiviewPropertiesKHR(vulkan.VkPhysicalDeviceMultiviewProperties Value)
+        public partial struct VkPhysicalDeviceMultiviewPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMultiviewProperties (VkPhysicalDeviceMultiviewPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTIVIEW_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceMultiviewPropertiesKHR (vulkan.VkPhysicalDeviceMultiviewProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxMultiviewViewCount;
+            
+            public uint maxMultiviewInstanceIndex;
+            
+            public VkPhysicalDeviceMultiviewPropertiesKHR(vulkan.VkPhysicalDeviceMultiviewProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMultiviewProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMultiviewProperties(VkPhysicalDeviceMultiviewPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMultiviewPropertiesKHR, vulkan.VkPhysicalDeviceMultiviewProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceMultiviewPropertiesKHR(vulkan.VkPhysicalDeviceMultiviewProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMultiviewProperties, VkPhysicalDeviceMultiviewPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceFeatures2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceFeatures2KHR(vulkan.VkPhysicalDeviceFeatures2 Value)
+        public partial struct VkPhysicalDeviceFeatures2KHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceFeatures2 (VkPhysicalDeviceFeatures2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
             
-            public static implicit operator VkPhysicalDeviceFeatures2KHR (vulkan.VkPhysicalDeviceFeatures2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkPhysicalDeviceFeatures"/> structure describing the fine-grained features of the Vulkan 1.0 API.
+            /// </summary>
+            public vulkan.VkPhysicalDeviceFeatures features;
+            
+            public VkPhysicalDeviceFeatures2KHR(vulkan.VkPhysicalDeviceFeatures2 value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceFeatures2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceFeatures2(VkPhysicalDeviceFeatures2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceFeatures2KHR, vulkan.VkPhysicalDeviceFeatures2>(from);
+            
+            public static implicit operator VkPhysicalDeviceFeatures2KHR(vulkan.VkPhysicalDeviceFeatures2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceFeatures2, VkPhysicalDeviceFeatures2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceProperties2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceProperties2KHR(vulkan.VkPhysicalDeviceProperties2 Value)
+        public partial struct VkPhysicalDeviceProperties2KHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceProperties2 (VkPhysicalDeviceProperties2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2;
             
-            public static implicit operator VkPhysicalDeviceProperties2KHR (vulkan.VkPhysicalDeviceProperties2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkPhysicalDeviceProperties"/> structure describing properties of the physical device. This structure is written with the same values as if it were written by <see cref="M:vkGetPhysicalDeviceProperties"/>.
+            /// </summary>
+            public vulkan.VkPhysicalDeviceProperties properties;
+            
+            public VkPhysicalDeviceProperties2KHR(vulkan.VkPhysicalDeviceProperties2 value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceProperties2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceProperties2(VkPhysicalDeviceProperties2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceProperties2KHR, vulkan.VkPhysicalDeviceProperties2>(from);
+            
+            public static implicit operator VkPhysicalDeviceProperties2KHR(vulkan.VkPhysicalDeviceProperties2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceProperties2, VkPhysicalDeviceProperties2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkFormatProperties2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkFormatProperties2KHR(vulkan.VkFormatProperties2 Value)
+        public partial struct VkFormatProperties2KHR()
         {
-            public static implicit operator vulkan.VkFormatProperties2 (VkFormatProperties2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_2;
             
-            public static implicit operator VkFormatProperties2KHR (vulkan.VkFormatProperties2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormatProperties"/> structure describing features supported by the requested format.
+            /// </summary>
+            public vulkan.VkFormatProperties formatProperties;
+            
+            public VkFormatProperties2KHR(vulkan.VkFormatProperties2 value) : this() => this = value;
+            
+            public vulkan.VkFormatProperties2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkFormatProperties2(VkFormatProperties2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkFormatProperties2KHR, vulkan.VkFormatProperties2>(from);
+            
+            public static implicit operator VkFormatProperties2KHR(vulkan.VkFormatProperties2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkFormatProperties2, VkFormatProperties2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageFormatProperties2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkImageFormatProperties2KHR(vulkan.VkImageFormatProperties2 Value)
+        public partial struct VkImageFormatProperties2KHR()
         {
-            public static implicit operator vulkan.VkImageFormatProperties2 (VkImageFormatProperties2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_FORMAT_PROPERTIES_2;
             
-            public static implicit operator VkImageFormatProperties2KHR (vulkan.VkImageFormatProperties2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. The <see cref="M:pNext"/> chain of <see cref="T:VkImageFormatProperties2"/> is used to allow the specification of additional capabilities to be returned from <see cref="M:vkGetPhysicalDeviceImageFormatProperties2"/>.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageFormatProperties"/> structure in which capabilities are returned.
+            /// </summary>
+            public vulkan.VkImageFormatProperties imageFormatProperties;
+            
+            public VkImageFormatProperties2KHR(vulkan.VkImageFormatProperties2 value) : this() => this = value;
+            
+            public vulkan.VkImageFormatProperties2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageFormatProperties2(VkImageFormatProperties2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageFormatProperties2KHR, vulkan.VkImageFormatProperties2>(from);
+            
+            public static implicit operator VkImageFormatProperties2KHR(vulkan.VkImageFormatProperties2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageFormatProperties2, VkImageFormatProperties2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceImageFormatInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceImageFormatInfo2KHR(vulkan.VkPhysicalDeviceImageFormatInfo2 Value)
+        public partial struct VkPhysicalDeviceImageFormatInfo2KHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceImageFormatInfo2 (VkPhysicalDeviceImageFormatInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_FORMAT_INFO_2;
             
-            public static implicit operator VkPhysicalDeviceImageFormatInfo2KHR (vulkan.VkPhysicalDeviceImageFormatInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. The <see cref="M:pNext"/> chain of <see cref="T:VkPhysicalDeviceImageFormatInfo2"/> is used to provide additional image parameters to <see cref="M:vkGetPhysicalDeviceImageFormatProperties2"/>.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value indicating the image format, corresponding to <see cref="T:VkImageCreateInfo.format"/>.
+            /// </summary>
+            public vulkan.VkFormat format;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageType"/> value indicating the image type, corresponding to <see cref="T:VkImageCreateInfo.imageType"/>.
+            /// </summary>
+            public vulkan.VkImageType type;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageTiling"/> value indicating the image tiling, corresponding to <see cref="T:VkImageCreateInfo.tiling"/>.
+            /// </summary>
+            public vulkan.VkImageTiling tiling;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits"/> indicating the intended usage of the image, corresponding to <see cref="T:VkImageCreateInfo.usage"/>.
+            /// </summary>
+            public vulkan.VkImageUsageFlags usage;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageCreateFlagBits"/> indicating additional parameters of the image, corresponding to <see cref="T:VkImageCreateInfo.flags"/>.
+            /// </summary>
+            public vulkan.VkImageCreateFlags flags;
+            
+            public VkPhysicalDeviceImageFormatInfo2KHR(vulkan.VkPhysicalDeviceImageFormatInfo2 value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceImageFormatInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceImageFormatInfo2(VkPhysicalDeviceImageFormatInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceImageFormatInfo2KHR, vulkan.VkPhysicalDeviceImageFormatInfo2>(from);
+            
+            public static implicit operator VkPhysicalDeviceImageFormatInfo2KHR(vulkan.VkPhysicalDeviceImageFormatInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceImageFormatInfo2, VkPhysicalDeviceImageFormatInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkQueueFamilyProperties2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkQueueFamilyProperties2KHR(vulkan.VkQueueFamilyProperties2 Value)
+        public partial struct VkQueueFamilyProperties2KHR()
         {
-            public static implicit operator vulkan.VkQueueFamilyProperties2 (VkQueueFamilyProperties2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_PROPERTIES_2;
             
-            public static implicit operator VkQueueFamilyProperties2KHR (vulkan.VkQueueFamilyProperties2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkQueueFamilyProperties"/> structure which is populated with the same values as in <see cref="M:vkGetPhysicalDeviceQueueFamilyProperties"/>.
+            /// </summary>
+            public vulkan.VkQueueFamilyProperties queueFamilyProperties;
+            
+            public VkQueueFamilyProperties2KHR(vulkan.VkQueueFamilyProperties2 value) : this() => this = value;
+            
+            public vulkan.VkQueueFamilyProperties2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkQueueFamilyProperties2(VkQueueFamilyProperties2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkQueueFamilyProperties2KHR, vulkan.VkQueueFamilyProperties2>(from);
+            
+            public static implicit operator VkQueueFamilyProperties2KHR(vulkan.VkQueueFamilyProperties2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkQueueFamilyProperties2, VkQueueFamilyProperties2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMemoryProperties2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMemoryProperties2KHR(vulkan.VkPhysicalDeviceMemoryProperties2 Value)
+        public partial struct VkPhysicalDeviceMemoryProperties2KHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMemoryProperties2 (VkPhysicalDeviceMemoryProperties2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_PROPERTIES_2;
             
-            public static implicit operator VkPhysicalDeviceMemoryProperties2KHR (vulkan.VkPhysicalDeviceMemoryProperties2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkPhysicalDeviceMemoryProperties"/> structure which is populated with the same values as in <see cref="M:vkGetPhysicalDeviceMemoryProperties"/>.
+            /// </summary>
+            public vulkan.VkPhysicalDeviceMemoryProperties memoryProperties;
+            
+            public VkPhysicalDeviceMemoryProperties2KHR(vulkan.VkPhysicalDeviceMemoryProperties2 value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMemoryProperties2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMemoryProperties2(VkPhysicalDeviceMemoryProperties2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMemoryProperties2KHR, vulkan.VkPhysicalDeviceMemoryProperties2>(from);
+            
+            public static implicit operator VkPhysicalDeviceMemoryProperties2KHR(vulkan.VkPhysicalDeviceMemoryProperties2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMemoryProperties2, VkPhysicalDeviceMemoryProperties2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSparseImageFormatProperties2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkSparseImageFormatProperties2KHR(vulkan.VkSparseImageFormatProperties2 Value)
+        public partial struct VkSparseImageFormatProperties2KHR()
         {
-            public static implicit operator vulkan.VkSparseImageFormatProperties2 (VkSparseImageFormatProperties2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SPARSE_IMAGE_FORMAT_PROPERTIES_2;
             
-            public static implicit operator VkSparseImageFormatProperties2KHR (vulkan.VkSparseImageFormatProperties2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSparseImageFormatProperties"/> structure which is populated with the same values as in <see cref="M:vkGetPhysicalDeviceSparseImageFormatProperties"/>.
+            /// </summary>
+            public vulkan.VkSparseImageFormatProperties properties;
+            
+            public VkSparseImageFormatProperties2KHR(vulkan.VkSparseImageFormatProperties2 value) : this() => this = value;
+            
+            public vulkan.VkSparseImageFormatProperties2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSparseImageFormatProperties2(VkSparseImageFormatProperties2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSparseImageFormatProperties2KHR, vulkan.VkSparseImageFormatProperties2>(from);
+            
+            public static implicit operator VkSparseImageFormatProperties2KHR(vulkan.VkSparseImageFormatProperties2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSparseImageFormatProperties2, VkSparseImageFormatProperties2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSparseImageFormatInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSparseImageFormatInfo2KHR(vulkan.VkPhysicalDeviceSparseImageFormatInfo2 Value)
+        public partial struct VkPhysicalDeviceSparseImageFormatInfo2KHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSparseImageFormatInfo2 (VkPhysicalDeviceSparseImageFormatInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2;
             
-            public static implicit operator VkPhysicalDeviceSparseImageFormatInfo2KHR (vulkan.VkPhysicalDeviceSparseImageFormatInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The image format.
+            /// </summary>
+            public vulkan.VkFormat format;
+            
+            /// <summary>
+            /// The dimensionality of the image.
+            /// </summary>
+            public vulkan.VkImageType type;
+            
+            /// <summary>
+            /// A <see cref="T:VkSampleCountFlagBits"/> value specifying the number of samples per texel.
+            /// </summary>
+            public vulkan.VkSampleCountFlags samples;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits"/> describing the intended usage of the image.
+            /// </summary>
+            public vulkan.VkImageUsageFlags usage;
+            
+            /// <summary>
+            /// The tiling arrangement of the texel blocks in memory.
+            /// </summary>
+            public vulkan.VkImageTiling tiling;
+            
+            public VkPhysicalDeviceSparseImageFormatInfo2KHR(vulkan.VkPhysicalDeviceSparseImageFormatInfo2 value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSparseImageFormatInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSparseImageFormatInfo2(VkPhysicalDeviceSparseImageFormatInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSparseImageFormatInfo2KHR, vulkan.VkPhysicalDeviceSparseImageFormatInfo2>(from);
+            
+            public static implicit operator VkPhysicalDeviceSparseImageFormatInfo2KHR(vulkan.VkPhysicalDeviceSparseImageFormatInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSparseImageFormatInfo2, VkPhysicalDeviceSparseImageFormatInfo2KHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceFeatures2KHR : IEquatable<PFN_vkGetPhysicalDeviceFeatures2KHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceFeatures2KHR>
@@ -91608,74 +92221,293 @@ namespace XenoAtom.Interop
             public static implicit operator VkMemoryAllocateFlagBitsKHR (vulkan.VkMemoryAllocateFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryAllocateFlagsInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryAllocateFlagsInfoKHR(vulkan.VkMemoryAllocateFlagsInfo Value)
+        public partial struct VkMemoryAllocateFlagsInfoKHR()
         {
-            public static implicit operator vulkan.VkMemoryAllocateFlagsInfo (VkMemoryAllocateFlagsInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_FLAGS_INFO;
             
-            public static implicit operator VkMemoryAllocateFlagsInfoKHR (vulkan.VkMemoryAllocateFlagsInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkMemoryAllocateFlagBits"/> controlling the allocation.
+            /// </summary>
+            public vulkan.VkMemoryAllocateFlags flags;
+            
+            /// <summary>
+            /// A mask of physical devices in the logical device, indicating that memory must: be allocated on each device in the mask, if <see cref="T:VK_MEMORY_ALLOCATE_DEVICE_MASK_BIT"/> is set in <see cref="M:flags"/>.
+            /// </summary>
+            public uint deviceMask;
+            
+            public VkMemoryAllocateFlagsInfoKHR(vulkan.VkMemoryAllocateFlagsInfo value) : this() => this = value;
+            
+            public vulkan.VkMemoryAllocateFlagsInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryAllocateFlagsInfo(VkMemoryAllocateFlagsInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryAllocateFlagsInfoKHR, vulkan.VkMemoryAllocateFlagsInfo>(from);
+            
+            public static implicit operator VkMemoryAllocateFlagsInfoKHR(vulkan.VkMemoryAllocateFlagsInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryAllocateFlagsInfo, VkMemoryAllocateFlagsInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceGroupRenderPassBeginInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceGroupRenderPassBeginInfoKHR(vulkan.VkDeviceGroupRenderPassBeginInfo Value)
+        public partial struct VkDeviceGroupRenderPassBeginInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceGroupRenderPassBeginInfo (VkDeviceGroupRenderPassBeginInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_GROUP_RENDER_PASS_BEGIN_INFO;
             
-            public static implicit operator VkDeviceGroupRenderPassBeginInfoKHR (vulkan.VkDeviceGroupRenderPassBeginInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The device mask for the render pass instance.
+            /// </summary>
+            public uint deviceMask;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pDeviceRenderAreas"/> array.
+            /// </summary>
+            public uint deviceRenderAreaCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkRect2D"/> structures defining the render area for each physical device.
+            /// </summary>
+            public vulkan.VkRect2D* pDeviceRenderAreas;
+            
+            public VkDeviceGroupRenderPassBeginInfoKHR(vulkan.VkDeviceGroupRenderPassBeginInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceGroupRenderPassBeginInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceGroupRenderPassBeginInfo(VkDeviceGroupRenderPassBeginInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceGroupRenderPassBeginInfoKHR, vulkan.VkDeviceGroupRenderPassBeginInfo>(from);
+            
+            public static implicit operator VkDeviceGroupRenderPassBeginInfoKHR(vulkan.VkDeviceGroupRenderPassBeginInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceGroupRenderPassBeginInfo, VkDeviceGroupRenderPassBeginInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceGroupCommandBufferBeginInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceGroupCommandBufferBeginInfoKHR(vulkan.VkDeviceGroupCommandBufferBeginInfo Value)
+        public partial struct VkDeviceGroupCommandBufferBeginInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceGroupCommandBufferBeginInfo (VkDeviceGroupCommandBufferBeginInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_GROUP_COMMAND_BUFFER_BEGIN_INFO;
             
-            public static implicit operator VkDeviceGroupCommandBufferBeginInfoKHR (vulkan.VkDeviceGroupCommandBufferBeginInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The initial value of the command buffer's device mask.
+            /// </summary>
+            public uint deviceMask;
+            
+            public VkDeviceGroupCommandBufferBeginInfoKHR(vulkan.VkDeviceGroupCommandBufferBeginInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceGroupCommandBufferBeginInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceGroupCommandBufferBeginInfo(VkDeviceGroupCommandBufferBeginInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceGroupCommandBufferBeginInfoKHR, vulkan.VkDeviceGroupCommandBufferBeginInfo>(from);
+            
+            public static implicit operator VkDeviceGroupCommandBufferBeginInfoKHR(vulkan.VkDeviceGroupCommandBufferBeginInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceGroupCommandBufferBeginInfo, VkDeviceGroupCommandBufferBeginInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceGroupSubmitInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceGroupSubmitInfoKHR(vulkan.VkDeviceGroupSubmitInfo Value)
+        public partial struct VkDeviceGroupSubmitInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceGroupSubmitInfo (VkDeviceGroupSubmitInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_GROUP_SUBMIT_INFO;
             
-            public static implicit operator VkDeviceGroupSubmitInfoKHR (vulkan.VkDeviceGroupSubmitInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pWaitSemaphoreDeviceIndices"/> array.
+            /// </summary>
+            public uint waitSemaphoreCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:waitSemaphoreCount"/> device indices indicating which physical device executes the semaphore wait operation in the corresponding element of <see cref="T:VkSubmitInfo.pWaitSemaphores"/>.
+            /// </summary>
+            public uint* pWaitSemaphoreDeviceIndices;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pCommandBufferDeviceMasks"/> array.
+            /// </summary>
+            public uint commandBufferCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:commandBufferCount"/> device masks indicating which physical devices execute the command buffer in the corresponding element of <see cref="T:VkSubmitInfo.pCommandBuffers"/>. A physical device executes the command buffer if the corresponding bit is set in the mask.
+            /// </summary>
+            public uint* pCommandBufferDeviceMasks;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pSignalSemaphoreDeviceIndices"/> array.
+            /// </summary>
+            public uint signalSemaphoreCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:signalSemaphoreCount"/> device indices indicating which physical device executes the semaphore signal operation in the corresponding element of <see cref="T:VkSubmitInfo.pSignalSemaphores"/>.
+            /// </summary>
+            public uint* pSignalSemaphoreDeviceIndices;
+            
+            public VkDeviceGroupSubmitInfoKHR(vulkan.VkDeviceGroupSubmitInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceGroupSubmitInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceGroupSubmitInfo(VkDeviceGroupSubmitInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceGroupSubmitInfoKHR, vulkan.VkDeviceGroupSubmitInfo>(from);
+            
+            public static implicit operator VkDeviceGroupSubmitInfoKHR(vulkan.VkDeviceGroupSubmitInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceGroupSubmitInfo, VkDeviceGroupSubmitInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceGroupBindSparseInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceGroupBindSparseInfoKHR(vulkan.VkDeviceGroupBindSparseInfo Value)
+        public partial struct VkDeviceGroupBindSparseInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceGroupBindSparseInfo (VkDeviceGroupBindSparseInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_GROUP_BIND_SPARSE_INFO;
             
-            public static implicit operator VkDeviceGroupBindSparseInfoKHR (vulkan.VkDeviceGroupBindSparseInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A device index indicating which instance of the resource is bound.
+            /// </summary>
+            public uint resourceDeviceIndex;
+            
+            /// <summary>
+            /// A device index indicating which instance of the memory the resource instance is bound to.
+            /// </summary>
+            public uint memoryDeviceIndex;
+            
+            public VkDeviceGroupBindSparseInfoKHR(vulkan.VkDeviceGroupBindSparseInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceGroupBindSparseInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceGroupBindSparseInfo(VkDeviceGroupBindSparseInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceGroupBindSparseInfoKHR, vulkan.VkDeviceGroupBindSparseInfo>(from);
+            
+            public static implicit operator VkDeviceGroupBindSparseInfoKHR(vulkan.VkDeviceGroupBindSparseInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceGroupBindSparseInfo, VkDeviceGroupBindSparseInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBindBufferMemoryDeviceGroupInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group</para>
         /// </remarks>
-        public readonly partial record struct VkBindBufferMemoryDeviceGroupInfoKHR(vulkan.VkBindBufferMemoryDeviceGroupInfo Value)
+        public partial struct VkBindBufferMemoryDeviceGroupInfoKHR()
         {
-            public static implicit operator vulkan.VkBindBufferMemoryDeviceGroupInfo (VkBindBufferMemoryDeviceGroupInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BIND_BUFFER_MEMORY_DEVICE_GROUP_INFO;
             
-            public static implicit operator VkBindBufferMemoryDeviceGroupInfoKHR (vulkan.VkBindBufferMemoryDeviceGroupInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pDeviceIndices"/>.
+            /// </summary>
+            public uint deviceIndexCount;
+            
+            /// <summary>
+            /// A pointer to an array of device indices.
+            /// </summary>
+            public uint* pDeviceIndices;
+            
+            public VkBindBufferMemoryDeviceGroupInfoKHR(vulkan.VkBindBufferMemoryDeviceGroupInfo value) : this() => this = value;
+            
+            public vulkan.VkBindBufferMemoryDeviceGroupInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBindBufferMemoryDeviceGroupInfo(VkBindBufferMemoryDeviceGroupInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBindBufferMemoryDeviceGroupInfoKHR, vulkan.VkBindBufferMemoryDeviceGroupInfo>(from);
+            
+            public static implicit operator VkBindBufferMemoryDeviceGroupInfoKHR(vulkan.VkBindBufferMemoryDeviceGroupInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBindBufferMemoryDeviceGroupInfo, VkBindBufferMemoryDeviceGroupInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBindImageMemoryDeviceGroupInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group</para>
         /// </remarks>
-        public readonly partial record struct VkBindImageMemoryDeviceGroupInfoKHR(vulkan.VkBindImageMemoryDeviceGroupInfo Value)
+        public partial struct VkBindImageMemoryDeviceGroupInfoKHR()
         {
-            public static implicit operator vulkan.VkBindImageMemoryDeviceGroupInfo (VkBindImageMemoryDeviceGroupInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_DEVICE_GROUP_INFO;
             
-            public static implicit operator VkBindImageMemoryDeviceGroupInfoKHR (vulkan.VkBindImageMemoryDeviceGroupInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pDeviceIndices"/>.
+            /// </summary>
+            public uint deviceIndexCount;
+            
+            /// <summary>
+            /// A pointer to an array of device indices.
+            /// </summary>
+            public uint* pDeviceIndices;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pSplitInstanceBindRegions"/>.
+            /// </summary>
+            public uint splitInstanceBindRegionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkRect2D"/> structures describing which regions of the image are attached to each instance of memory.
+            /// </summary>
+            public vulkan.VkRect2D* pSplitInstanceBindRegions;
+            
+            public VkBindImageMemoryDeviceGroupInfoKHR(vulkan.VkBindImageMemoryDeviceGroupInfo value) : this() => this = value;
+            
+            public vulkan.VkBindImageMemoryDeviceGroupInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBindImageMemoryDeviceGroupInfo(VkBindImageMemoryDeviceGroupInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBindImageMemoryDeviceGroupInfoKHR, vulkan.VkBindImageMemoryDeviceGroupInfo>(from);
+            
+            public static implicit operator VkBindImageMemoryDeviceGroupInfoKHR(vulkan.VkBindImageMemoryDeviceGroupInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBindImageMemoryDeviceGroupInfo, VkBindImageMemoryDeviceGroupInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetDeviceGroupPeerMemoryFeaturesKHR : IEquatable<PFN_vkGetDeviceGroupPeerMemoryFeaturesKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceGroupPeerMemoryFeaturesKHR>
@@ -91857,24 +92689,83 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceGroupProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group_creation</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceGroupPropertiesKHR(vulkan.VkPhysicalDeviceGroupProperties Value)
+        public partial struct VkPhysicalDeviceGroupPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceGroupProperties (VkPhysicalDeviceGroupPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceGroupPropertiesKHR (vulkan.VkPhysicalDeviceGroupProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of physical devices in the group.
+            /// </summary>
+            public uint physicalDeviceCount;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_DEVICE_GROUP_SIZE"/> <see cref="T:VkPhysicalDevice"/> handles representing all physical devices in the group. The first <see cref="M:physicalDeviceCount"/> elements of the array will be valid.
+            /// </summary>
+            public FixedArray32<nint> physicalDevices;
+            
+            /// <summary>
+            /// Specifies whether logical devices created from the group support allocating device memory on a subset of devices, via the <see cref="M:deviceMask"/> member of the <see cref="T:VkMemoryAllocateFlagsInfo"/>. If this is <see cref="T:VK_FALSE"/>, then all device memory allocations are made across all physical devices in the group. If <see cref="M:physicalDeviceCount"/> is `1`, then <see cref="M:subsetAllocation"/> must: be <see cref="T:VK_FALSE"/>.
+            /// </summary>
+            public vulkan.VkBool32 subsetAllocation;
+            
+            public VkPhysicalDeviceGroupPropertiesKHR(vulkan.VkPhysicalDeviceGroupProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceGroupProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceGroupProperties(VkPhysicalDeviceGroupPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceGroupPropertiesKHR, vulkan.VkPhysicalDeviceGroupProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceGroupPropertiesKHR(vulkan.VkPhysicalDeviceGroupProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceGroupProperties, VkPhysicalDeviceGroupPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceGroupDeviceCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_device_group_creation</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceGroupDeviceCreateInfoKHR(vulkan.VkDeviceGroupDeviceCreateInfo Value)
+        public partial struct VkDeviceGroupDeviceCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceGroupDeviceCreateInfo (VkDeviceGroupDeviceCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO;
             
-            public static implicit operator VkDeviceGroupDeviceCreateInfoKHR (vulkan.VkDeviceGroupDeviceCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pPhysicalDevices"/> array.
+            /// </summary>
+            public uint physicalDeviceCount;
+            
+            /// <summary>
+            /// A pointer to an array of physical device handles belonging to the same device group.
+            /// </summary>
+            public vulkan.VkPhysicalDevice* pPhysicalDevices;
+            
+            public VkDeviceGroupDeviceCreateInfoKHR(vulkan.VkDeviceGroupDeviceCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceGroupDeviceCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceGroupDeviceCreateInfo(VkDeviceGroupDeviceCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceGroupDeviceCreateInfoKHR, vulkan.VkDeviceGroupDeviceCreateInfo>(from);
+            
+            public static implicit operator VkDeviceGroupDeviceCreateInfoKHR(vulkan.VkDeviceGroupDeviceCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceGroupDeviceCreateInfo, VkDeviceGroupDeviceCreateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkEnumeratePhysicalDeviceGroupsKHR : IEquatable<PFN_vkEnumeratePhysicalDeviceGroupsKHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkEnumeratePhysicalDeviceGroupsKHR>
@@ -91977,64 +92868,226 @@ namespace XenoAtom.Interop
             public static implicit operator VkExternalMemoryFeatureFlagBitsKHR (vulkan.VkExternalMemoryFeatureFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExternalMemoryProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkExternalMemoryPropertiesKHR(vulkan.VkExternalMemoryProperties Value)
+        public partial struct VkExternalMemoryPropertiesKHR
         {
-            public static implicit operator vulkan.VkExternalMemoryProperties (VkExternalMemoryPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalMemoryFeatureFlagBits"/> specifying the features of <see cref="M:handleType"/>.
+            /// </summary>
+            public vulkan.VkExternalMemoryFeatureFlags externalMemoryFeatures;
             
-            public static implicit operator VkExternalMemoryPropertiesKHR (vulkan.VkExternalMemoryProperties from) => new (from);
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalMemoryHandleTypeFlagBits"/> specifying which types of imported handle <see cref="M:handleType"/> can: be exported from.
+            /// </summary>
+            public vulkan.VkExternalMemoryHandleTypeFlags exportFromImportedHandleTypes;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalMemoryHandleTypeFlagBits"/> specifying handle types which can: be specified at the same time as <see cref="M:handleType"/> when creating an image compatible with external memory.
+            /// </summary>
+            public vulkan.VkExternalMemoryHandleTypeFlags compatibleHandleTypes;
+            
+            public VkExternalMemoryPropertiesKHR(vulkan.VkExternalMemoryProperties value) : this() => this = value;
+            
+            public vulkan.VkExternalMemoryProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExternalMemoryProperties(VkExternalMemoryPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExternalMemoryPropertiesKHR, vulkan.VkExternalMemoryProperties>(from);
+            
+            public static implicit operator VkExternalMemoryPropertiesKHR(vulkan.VkExternalMemoryProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExternalMemoryProperties, VkExternalMemoryPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceExternalImageFormatInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceExternalImageFormatInfoKHR(vulkan.VkPhysicalDeviceExternalImageFormatInfo Value)
+        public partial struct VkPhysicalDeviceExternalImageFormatInfoKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceExternalImageFormatInfo (VkPhysicalDeviceExternalImageFormatInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_IMAGE_FORMAT_INFO;
             
-            public static implicit operator VkPhysicalDeviceExternalImageFormatInfoKHR (vulkan.VkPhysicalDeviceExternalImageFormatInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkExternalMemoryHandleTypeFlagBits"/> value specifying the memory handle type that will be used with the memory associated with the image.
+            /// </summary>
+            public vulkan.VkExternalMemoryHandleTypeFlags handleType;
+            
+            public VkPhysicalDeviceExternalImageFormatInfoKHR(vulkan.VkPhysicalDeviceExternalImageFormatInfo value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceExternalImageFormatInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceExternalImageFormatInfo(VkPhysicalDeviceExternalImageFormatInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceExternalImageFormatInfoKHR, vulkan.VkPhysicalDeviceExternalImageFormatInfo>(from);
+            
+            public static implicit operator VkPhysicalDeviceExternalImageFormatInfoKHR(vulkan.VkPhysicalDeviceExternalImageFormatInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceExternalImageFormatInfo, VkPhysicalDeviceExternalImageFormatInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExternalImageFormatProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkExternalImageFormatPropertiesKHR(vulkan.VkExternalImageFormatProperties Value)
+        public partial struct VkExternalImageFormatPropertiesKHR()
         {
-            public static implicit operator vulkan.VkExternalImageFormatProperties (VkExternalImageFormatPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_IMAGE_FORMAT_PROPERTIES;
             
-            public static implicit operator VkExternalImageFormatPropertiesKHR (vulkan.VkExternalImageFormatProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkExternalMemoryProperties"/> structure specifying various capabilities of the external handle type when used with the specified image creation parameters.
+            /// </summary>
+            public vulkan.VkExternalMemoryProperties externalMemoryProperties;
+            
+            public VkExternalImageFormatPropertiesKHR(vulkan.VkExternalImageFormatProperties value) : this() => this = value;
+            
+            public vulkan.VkExternalImageFormatProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExternalImageFormatProperties(VkExternalImageFormatPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExternalImageFormatPropertiesKHR, vulkan.VkExternalImageFormatProperties>(from);
+            
+            public static implicit operator VkExternalImageFormatPropertiesKHR(vulkan.VkExternalImageFormatProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExternalImageFormatProperties, VkExternalImageFormatPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceExternalBufferInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceExternalBufferInfoKHR(vulkan.VkPhysicalDeviceExternalBufferInfo Value)
+        public partial struct VkPhysicalDeviceExternalBufferInfoKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceExternalBufferInfo (VkPhysicalDeviceExternalBufferInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_BUFFER_INFO;
             
-            public static implicit operator VkPhysicalDeviceExternalBufferInfoKHR (vulkan.VkPhysicalDeviceExternalBufferInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkBufferCreateFlagBits"/> describing additional parameters of the buffer, corresponding to <see cref="T:VkBufferCreateInfo.flags"/>.
+            /// </summary>
+            public vulkan.VkBufferCreateFlags flags;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkBufferUsageFlagBits"/> describing the intended usage of the buffer, corresponding to <see cref="T:VkBufferCreateInfo.usage"/>.
+            /// </summary>
+            public vulkan.VkBufferUsageFlags usage;
+            
+            /// <summary>
+            /// A <see cref="T:VkExternalMemoryHandleTypeFlagBits"/> value specifying the memory handle type that will be used with the memory associated with the buffer.
+            /// </summary>
+            public vulkan.VkExternalMemoryHandleTypeFlags handleType;
+            
+            public VkPhysicalDeviceExternalBufferInfoKHR(vulkan.VkPhysicalDeviceExternalBufferInfo value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceExternalBufferInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceExternalBufferInfo(VkPhysicalDeviceExternalBufferInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceExternalBufferInfoKHR, vulkan.VkPhysicalDeviceExternalBufferInfo>(from);
+            
+            public static implicit operator VkPhysicalDeviceExternalBufferInfoKHR(vulkan.VkPhysicalDeviceExternalBufferInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceExternalBufferInfo, VkPhysicalDeviceExternalBufferInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExternalBufferProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkExternalBufferPropertiesKHR(vulkan.VkExternalBufferProperties Value)
+        public partial struct VkExternalBufferPropertiesKHR()
         {
-            public static implicit operator vulkan.VkExternalBufferProperties (VkExternalBufferPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_BUFFER_PROPERTIES;
             
-            public static implicit operator VkExternalBufferPropertiesKHR (vulkan.VkExternalBufferProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkExternalMemoryProperties"/> structure specifying various capabilities of the external handle type when used with the specified buffer creation parameters.
+            /// </summary>
+            public vulkan.VkExternalMemoryProperties externalMemoryProperties;
+            
+            public VkExternalBufferPropertiesKHR(vulkan.VkExternalBufferProperties value) : this() => this = value;
+            
+            public vulkan.VkExternalBufferProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExternalBufferProperties(VkExternalBufferPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExternalBufferPropertiesKHR, vulkan.VkExternalBufferProperties>(from);
+            
+            public static implicit operator VkExternalBufferPropertiesKHR(vulkan.VkExternalBufferProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExternalBufferProperties, VkExternalBufferPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceIDProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_fence_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceIDPropertiesKHR(vulkan.VkPhysicalDeviceIDProperties Value)
+        public unsafe partial struct VkPhysicalDeviceIDPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceIDProperties (VkPhysicalDeviceIDPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ID_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceIDPropertiesKHR (vulkan.VkPhysicalDeviceIDProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_UUID_SIZE"/> <c>uint8_t</c> values representing a universally unique identifier for the device.
+            /// </summary>
+            public fixed byte deviceUUID[16];
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_UUID_SIZE"/> <c>uint8_t</c> values representing a universally unique identifier for the driver build in use by the device.
+            /// </summary>
+            public fixed byte driverUUID[16];
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_LUID_SIZE"/> <c>uint8_t</c> values representing a locally unique identifier for the device.
+            /// </summary>
+            public fixed byte deviceLUID[8];
+            
+            /// <summary>
+            /// A <c>uint32_t</c> bitfield identifying the node within a linked device adapter corresponding to the device.
+            /// </summary>
+            public uint deviceNodeMask;
+            
+            /// <summary>
+            /// A boolean value that will be <see cref="T:VK_TRUE"/> if <see cref="M:deviceLUID"/> contains a valid LUID and <see cref="M:deviceNodeMask"/> contains a valid node mask, and <see cref="T:VK_FALSE"/> if they do not. // end::VK_KHR_external_memory_capabilities-properties[]
+            /// </summary>
+            public vulkan.VkBool32 deviceLUIDValid;
+            
+            public VkPhysicalDeviceIDPropertiesKHR(vulkan.VkPhysicalDeviceIDProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceIDProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceIDProperties(VkPhysicalDeviceIDPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceIDPropertiesKHR, vulkan.VkPhysicalDeviceIDProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceIDPropertiesKHR(vulkan.VkPhysicalDeviceIDProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceIDProperties, VkPhysicalDeviceIDPropertiesKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceExternalBufferPropertiesKHR : IEquatable<PFN_vkGetPhysicalDeviceExternalBufferPropertiesKHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceExternalBufferPropertiesKHR>
@@ -92087,34 +93140,100 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExternalMemoryImageCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory</para>
         /// </remarks>
-        public readonly partial record struct VkExternalMemoryImageCreateInfoKHR(vulkan.VkExternalMemoryImageCreateInfo Value)
+        public partial struct VkExternalMemoryImageCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkExternalMemoryImageCreateInfo (VkExternalMemoryImageCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO;
             
-            public static implicit operator VkExternalMemoryImageCreateInfoKHR (vulkan.VkExternalMemoryImageCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Zero or a bitmask of <see cref="T:VkExternalMemoryHandleTypeFlagBits"/> specifying one or more external memory handle types.
+            /// </summary>
+            public vulkan.VkExternalMemoryHandleTypeFlags handleTypes;
+            
+            public VkExternalMemoryImageCreateInfoKHR(vulkan.VkExternalMemoryImageCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkExternalMemoryImageCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExternalMemoryImageCreateInfo(VkExternalMemoryImageCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExternalMemoryImageCreateInfoKHR, vulkan.VkExternalMemoryImageCreateInfo>(from);
+            
+            public static implicit operator VkExternalMemoryImageCreateInfoKHR(vulkan.VkExternalMemoryImageCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExternalMemoryImageCreateInfo, VkExternalMemoryImageCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExternalMemoryBufferCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory</para>
         /// </remarks>
-        public readonly partial record struct VkExternalMemoryBufferCreateInfoKHR(vulkan.VkExternalMemoryBufferCreateInfo Value)
+        public partial struct VkExternalMemoryBufferCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkExternalMemoryBufferCreateInfo (VkExternalMemoryBufferCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO;
             
-            public static implicit operator VkExternalMemoryBufferCreateInfoKHR (vulkan.VkExternalMemoryBufferCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Zero or a bitmask of <see cref="T:VkExternalMemoryHandleTypeFlagBits"/> specifying one or more external memory handle types.
+            /// </summary>
+            public vulkan.VkExternalMemoryHandleTypeFlags handleTypes;
+            
+            public VkExternalMemoryBufferCreateInfoKHR(vulkan.VkExternalMemoryBufferCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkExternalMemoryBufferCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExternalMemoryBufferCreateInfo(VkExternalMemoryBufferCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExternalMemoryBufferCreateInfoKHR, vulkan.VkExternalMemoryBufferCreateInfo>(from);
+            
+            public static implicit operator VkExternalMemoryBufferCreateInfoKHR(vulkan.VkExternalMemoryBufferCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExternalMemoryBufferCreateInfo, VkExternalMemoryBufferCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExportMemoryAllocateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_memory</para>
         /// </remarks>
-        public readonly partial record struct VkExportMemoryAllocateInfoKHR(vulkan.VkExportMemoryAllocateInfo Value)
+        public partial struct VkExportMemoryAllocateInfoKHR()
         {
-            public static implicit operator vulkan.VkExportMemoryAllocateInfo (VkExportMemoryAllocateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO;
             
-            public static implicit operator VkExportMemoryAllocateInfoKHR (vulkan.VkExportMemoryAllocateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Zero or a bitmask of <see cref="T:VkExternalMemoryHandleTypeFlagBits"/> specifying one or more memory handle types the application can: export from the resulting allocation. The application can: request multiple handle types for the same allocation.
+            /// </summary>
+            public vulkan.VkExternalMemoryHandleTypeFlags handleTypes;
+            
+            public VkExportMemoryAllocateInfoKHR(vulkan.VkExportMemoryAllocateInfo value) : this() => this = value;
+            
+            public vulkan.VkExportMemoryAllocateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExportMemoryAllocateInfo(VkExportMemoryAllocateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExportMemoryAllocateInfoKHR, vulkan.VkExportMemoryAllocateInfo>(from);
+            
+            public static implicit operator VkExportMemoryAllocateInfoKHR(vulkan.VkExportMemoryAllocateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExportMemoryAllocateInfo, VkExportMemoryAllocateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetMemoryFdKHR : IEquatable<PFN_vkGetMemoryFdKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetMemoryFdKHR>
@@ -92306,24 +93425,78 @@ namespace XenoAtom.Interop
             public static implicit operator VkExternalSemaphoreFeatureFlagBitsKHR (vulkan.VkExternalSemaphoreFeatureFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceExternalSemaphoreInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_semaphore_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceExternalSemaphoreInfoKHR(vulkan.VkPhysicalDeviceExternalSemaphoreInfo Value)
+        public partial struct VkPhysicalDeviceExternalSemaphoreInfoKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceExternalSemaphoreInfo (VkPhysicalDeviceExternalSemaphoreInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_SEMAPHORE_INFO;
             
-            public static implicit operator VkPhysicalDeviceExternalSemaphoreInfoKHR (vulkan.VkPhysicalDeviceExternalSemaphoreInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkExternalSemaphoreHandleTypeFlagBits"/> value specifying the external semaphore handle type for which capabilities will be returned.
+            /// </summary>
+            public vulkan.VkExternalSemaphoreHandleTypeFlags handleType;
+            
+            public VkPhysicalDeviceExternalSemaphoreInfoKHR(vulkan.VkPhysicalDeviceExternalSemaphoreInfo value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceExternalSemaphoreInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceExternalSemaphoreInfo(VkPhysicalDeviceExternalSemaphoreInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceExternalSemaphoreInfoKHR, vulkan.VkPhysicalDeviceExternalSemaphoreInfo>(from);
+            
+            public static implicit operator VkPhysicalDeviceExternalSemaphoreInfoKHR(vulkan.VkPhysicalDeviceExternalSemaphoreInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceExternalSemaphoreInfo, VkPhysicalDeviceExternalSemaphoreInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExternalSemaphoreProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_semaphore_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkExternalSemaphorePropertiesKHR(vulkan.VkExternalSemaphoreProperties Value)
+        public partial struct VkExternalSemaphorePropertiesKHR()
         {
-            public static implicit operator vulkan.VkExternalSemaphoreProperties (VkExternalSemaphorePropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_SEMAPHORE_PROPERTIES;
             
-            public static implicit operator VkExternalSemaphorePropertiesKHR (vulkan.VkExternalSemaphoreProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalSemaphoreHandleTypeFlagBits"/> specifying which types of imported handle <see cref="M:handleType"/> can: be exported from.
+            /// </summary>
+            public vulkan.VkExternalSemaphoreHandleTypeFlags exportFromImportedHandleTypes;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalSemaphoreHandleTypeFlagBits"/> specifying handle types which can: be specified at the same time as <see cref="M:handleType"/> when creating a semaphore.
+            /// </summary>
+            public vulkan.VkExternalSemaphoreHandleTypeFlags compatibleHandleTypes;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalSemaphoreFeatureFlagBits"/> describing the features of <see cref="M:handleType"/>.
+            /// </summary>
+            public vulkan.VkExternalSemaphoreFeatureFlags externalSemaphoreFeatures;
+            
+            public VkExternalSemaphorePropertiesKHR(vulkan.VkExternalSemaphoreProperties value) : this() => this = value;
+            
+            public vulkan.VkExternalSemaphoreProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExternalSemaphoreProperties(VkExternalSemaphorePropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExternalSemaphorePropertiesKHR, vulkan.VkExternalSemaphoreProperties>(from);
+            
+            public static implicit operator VkExternalSemaphorePropertiesKHR(vulkan.VkExternalSemaphoreProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExternalSemaphoreProperties, VkExternalSemaphorePropertiesKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR : IEquatable<PFN_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR>
@@ -92396,14 +93569,36 @@ namespace XenoAtom.Interop
             public static implicit operator VkSemaphoreImportFlagBitsKHR (vulkan.VkSemaphoreImportFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExportSemaphoreCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_semaphore</para>
         /// </remarks>
-        public readonly partial record struct VkExportSemaphoreCreateInfoKHR(vulkan.VkExportSemaphoreCreateInfo Value)
+        public partial struct VkExportSemaphoreCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkExportSemaphoreCreateInfo (VkExportSemaphoreCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_CREATE_INFO;
             
-            public static implicit operator VkExportSemaphoreCreateInfoKHR (vulkan.VkExportSemaphoreCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalSemaphoreHandleTypeFlagBits"/> specifying one or more semaphore handle types the application can: export from the resulting semaphore. The application can: request multiple handle types for the same semaphore.
+            /// </summary>
+            public vulkan.VkExternalSemaphoreHandleTypeFlags handleTypes;
+            
+            public VkExportSemaphoreCreateInfoKHR(vulkan.VkExportSemaphoreCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkExportSemaphoreCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExportSemaphoreCreateInfo(VkExportSemaphoreCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExportSemaphoreCreateInfoKHR, vulkan.VkExportSemaphoreCreateInfo>(from);
+            
+            public static implicit operator VkExportSemaphoreCreateInfoKHR(vulkan.VkExportSemaphoreCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExportSemaphoreCreateInfo, VkExportSemaphoreCreateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkImportSemaphoreFdKHR : IEquatable<PFN_vkImportSemaphoreFdKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkImportSemaphoreFdKHR>
@@ -92551,14 +93746,33 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePushDescriptorProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_push_descriptor</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePushDescriptorPropertiesKHR(vulkan.VkPhysicalDevicePushDescriptorProperties Value)
+        public partial struct VkPhysicalDevicePushDescriptorPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePushDescriptorProperties (VkPhysicalDevicePushDescriptorPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PUSH_DESCRIPTOR_PROPERTIES;
             
-            public static implicit operator VkPhysicalDevicePushDescriptorPropertiesKHR (vulkan.VkPhysicalDevicePushDescriptorProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxPushDescriptors;
+            
+            public VkPhysicalDevicePushDescriptorPropertiesKHR(vulkan.VkPhysicalDevicePushDescriptorProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePushDescriptorProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePushDescriptorProperties(VkPhysicalDevicePushDescriptorPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePushDescriptorPropertiesKHR, vulkan.VkPhysicalDevicePushDescriptorProperties>(from);
+            
+            public static implicit operator VkPhysicalDevicePushDescriptorPropertiesKHR(vulkan.VkPhysicalDevicePushDescriptorProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePushDescriptorProperties, VkPhysicalDevicePushDescriptorPropertiesKHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdPushDescriptorSetKHR : IEquatable<PFN_vkCmdPushDescriptorSetKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdPushDescriptorSetKHR>
@@ -92651,34 +93865,101 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderFloat16Int8Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_float16_int8</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderFloat16Int8FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloat16Int8Features Value)
+        public partial struct VkPhysicalDeviceShaderFloat16Int8FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderFloat16Int8Features (VkPhysicalDeviceShaderFloat16Int8FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderFloat16Int8FeaturesKHR (vulkan.VkPhysicalDeviceShaderFloat16Int8Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderFloat16;
+            
+            public vulkan.VkBool32 shaderInt8;
+            
+            public VkPhysicalDeviceShaderFloat16Int8FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloat16Int8Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderFloat16Int8Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderFloat16Int8Features(VkPhysicalDeviceShaderFloat16Int8FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderFloat16Int8FeaturesKHR, vulkan.VkPhysicalDeviceShaderFloat16Int8Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderFloat16Int8FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloat16Int8Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderFloat16Int8Features, VkPhysicalDeviceShaderFloat16Int8FeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderFloat16Int8Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_float16_int8</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceFloat16Int8FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloat16Int8Features Value)
+        public partial struct VkPhysicalDeviceFloat16Int8FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderFloat16Int8Features (VkPhysicalDeviceFloat16Int8FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT16_INT8_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceFloat16Int8FeaturesKHR (vulkan.VkPhysicalDeviceShaderFloat16Int8Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderFloat16;
+            
+            public vulkan.VkBool32 shaderInt8;
+            
+            public VkPhysicalDeviceFloat16Int8FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloat16Int8Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderFloat16Int8Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderFloat16Int8Features(VkPhysicalDeviceFloat16Int8FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceFloat16Int8FeaturesKHR, vulkan.VkPhysicalDeviceShaderFloat16Int8Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceFloat16Int8FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloat16Int8Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderFloat16Int8Features, VkPhysicalDeviceFloat16Int8FeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevice16BitStorageFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_16bit_storage</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevice16BitStorageFeaturesKHR(vulkan.VkPhysicalDevice16BitStorageFeatures Value)
+        public partial struct VkPhysicalDevice16BitStorageFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDevice16BitStorageFeatures (VkPhysicalDevice16BitStorageFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES;
             
-            public static implicit operator VkPhysicalDevice16BitStorageFeaturesKHR (vulkan.VkPhysicalDevice16BitStorageFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 storageBuffer16BitAccess;
+            
+            public vulkan.VkBool32 uniformAndStorageBuffer16BitAccess;
+            
+            public vulkan.VkBool32 storagePushConstant16;
+            
+            public vulkan.VkBool32 storageInputOutput16;
+            
+            public VkPhysicalDevice16BitStorageFeaturesKHR(vulkan.VkPhysicalDevice16BitStorageFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevice16BitStorageFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevice16BitStorageFeatures(VkPhysicalDevice16BitStorageFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevice16BitStorageFeaturesKHR, vulkan.VkPhysicalDevice16BitStorageFeatures>(from);
+            
+            public static implicit operator VkPhysicalDevice16BitStorageFeaturesKHR(vulkan.VkPhysicalDevice16BitStorageFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevice16BitStorageFeatures, VkPhysicalDevice16BitStorageFeaturesKHR>(from);
         }
         
         /// <remarks>
@@ -92711,24 +93992,118 @@ namespace XenoAtom.Interop
             public static implicit operator VkDescriptorUpdateTemplateCreateFlagsKHR (vulkan.VkDescriptorUpdateTemplateCreateFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDescriptorUpdateTemplateEntry"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_descriptor_update_template</para>
         /// </remarks>
-        public readonly partial record struct VkDescriptorUpdateTemplateEntryKHR(vulkan.VkDescriptorUpdateTemplateEntry Value)
+        public partial struct VkDescriptorUpdateTemplateEntryKHR
         {
-            public static implicit operator vulkan.VkDescriptorUpdateTemplateEntry (VkDescriptorUpdateTemplateEntryKHR from) => from.Value;
+            /// <summary>
+            /// The descriptor binding to update when using this descriptor update template.
+            /// </summary>
+            public uint dstBinding;
             
-            public static implicit operator VkDescriptorUpdateTemplateEntryKHR (vulkan.VkDescriptorUpdateTemplateEntry from) => new (from);
+            /// <summary>
+            /// The starting element in the array belonging to <see cref="M:dstBinding"/>. If the descriptor binding identified by <see cref="M:dstBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:dstArrayElement"/> specifies the starting byte offset to update.
+            /// </summary>
+            public uint dstArrayElement;
+            
+            /// <summary>
+            /// The number of descriptors to update. If <see cref="M:descriptorCount"/> is greater than the number of remaining array elements in the destination binding, those affect consecutive bindings in a manner similar to <see cref="T:VkWriteDescriptorSet"/> above. If the descriptor binding identified by <see cref="M:dstBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:descriptorCount"/> specifies the number of bytes to update and the remaining array elements in the destination binding refer to the remaining number of bytes in it.
+            /// </summary>
+            public uint descriptorCount;
+            
+            /// <summary>
+            /// A <see cref="T:VkDescriptorType"/> specifying the type of the descriptor.
+            /// </summary>
+            public vulkan.VkDescriptorType descriptorType;
+            
+            /// <summary>
+            /// The offset in bytes of the first binding in the raw data structure.
+            /// </summary>
+            public nuint offset;
+            
+            /// <summary>
+            /// The stride in bytes between two consecutive array elements of the descriptor update information in the raw data structure. The actual pointer ptr for each array element j of update entry i is computed using the following formula: + [source,c++]
+            /// </summary>
+            public nuint stride;
+            
+            public VkDescriptorUpdateTemplateEntryKHR(vulkan.VkDescriptorUpdateTemplateEntry value) : this() => this = value;
+            
+            public vulkan.VkDescriptorUpdateTemplateEntry Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDescriptorUpdateTemplateEntry(VkDescriptorUpdateTemplateEntryKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDescriptorUpdateTemplateEntryKHR, vulkan.VkDescriptorUpdateTemplateEntry>(from);
+            
+            public static implicit operator VkDescriptorUpdateTemplateEntryKHR(vulkan.VkDescriptorUpdateTemplateEntry from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDescriptorUpdateTemplateEntry, VkDescriptorUpdateTemplateEntryKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDescriptorUpdateTemplateCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_descriptor_update_template</para>
         /// </remarks>
-        public readonly partial record struct VkDescriptorUpdateTemplateCreateInfoKHR(vulkan.VkDescriptorUpdateTemplateCreateInfo Value)
+        public partial struct VkDescriptorUpdateTemplateCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkDescriptorUpdateTemplateCreateInfo (VkDescriptorUpdateTemplateCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DESCRIPTOR_UPDATE_TEMPLATE_CREATE_INFO;
             
-            public static implicit operator VkDescriptorUpdateTemplateCreateInfoKHR (vulkan.VkDescriptorUpdateTemplateCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            public vulkan.VkDescriptorUpdateTemplateCreateFlags flags;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pDescriptorUpdateEntries"/> array.
+            /// </summary>
+            public uint descriptorUpdateEntryCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkDescriptorUpdateTemplateEntry"/> structures describing the descriptors to be updated by the descriptor update template.
+            /// </summary>
+            public vulkan.VkDescriptorUpdateTemplateEntry* pDescriptorUpdateEntries;
+            
+            /// <summary>
+            /// Specifies the type of the descriptor update template. If set to <see cref="T:VK_DESCRIPTOR_UPDATE_TEMPLATE_TYPE_DESCRIPTOR_SET"/> it can: only be used to update descriptor sets with a fixed <see cref="M:descriptorSetLayout"/>. If set to <see cref="T:VK_DESCRIPTOR_UPDATE_TEMPLATE_TYPE_PUSH_DESCRIPTORS"/> it can: only be used to push descriptor sets using the provided <see cref="M:pipelineBindPoint"/>, <see cref="M:pipelineLayout"/>, and <see cref="M:set"/> number.
+            /// </summary>
+            public vulkan.VkDescriptorUpdateTemplateType templateType;
+            
+            /// <summary>
+            /// The descriptor set layout used to build the descriptor update template. All descriptor sets which are going to be updated through the newly created descriptor update template must: be created with a layout that matches (is the same as, or defined identically to) this layout. This parameter is ignored if <see cref="M:templateType"/> is not <see cref="T:VK_DESCRIPTOR_UPDATE_TEMPLATE_TYPE_DESCRIPTOR_SET"/>. The implementation must: not access this object outside of the duration of the command this structure is passed to.
+            /// </summary>
+            public vulkan.VkDescriptorSetLayout descriptorSetLayout;
+            
+            /// <summary>
+            /// Reserved for future use and is ignored
+            /// </summary>
+            public vulkan.VkPipelineBindPoint pipelineBindPoint;
+            
+            /// <summary>
+            /// Reserved for future use and is ignored
+            /// </summary>
+            public vulkan.VkPipelineLayout pipelineLayout;
+            
+            /// <summary>
+            /// Reserved for future use and is ignored
+            /// </summary>
+            public uint set;
+            
+            public VkDescriptorUpdateTemplateCreateInfoKHR(vulkan.VkDescriptorUpdateTemplateCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkDescriptorUpdateTemplateCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDescriptorUpdateTemplateCreateInfo(VkDescriptorUpdateTemplateCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDescriptorUpdateTemplateCreateInfoKHR, vulkan.VkDescriptorUpdateTemplateCreateInfo>(from);
+            
+            public static implicit operator VkDescriptorUpdateTemplateCreateInfoKHR(vulkan.VkDescriptorUpdateTemplateCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDescriptorUpdateTemplateCreateInfo, VkDescriptorUpdateTemplateCreateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkCreateDescriptorUpdateTemplateKHR : IEquatable<PFN_vkCreateDescriptorUpdateTemplateKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateDescriptorUpdateTemplateKHR>
@@ -92861,114 +94236,563 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceImagelessFramebufferFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_imageless_framebuffer</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceImagelessFramebufferFeaturesKHR(vulkan.VkPhysicalDeviceImagelessFramebufferFeatures Value)
+        public partial struct VkPhysicalDeviceImagelessFramebufferFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceImagelessFramebufferFeatures (VkPhysicalDeviceImagelessFramebufferFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGELESS_FRAMEBUFFER_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceImagelessFramebufferFeaturesKHR (vulkan.VkPhysicalDeviceImagelessFramebufferFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 imagelessFramebuffer;
+            
+            public VkPhysicalDeviceImagelessFramebufferFeaturesKHR(vulkan.VkPhysicalDeviceImagelessFramebufferFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceImagelessFramebufferFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceImagelessFramebufferFeatures(VkPhysicalDeviceImagelessFramebufferFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceImagelessFramebufferFeaturesKHR, vulkan.VkPhysicalDeviceImagelessFramebufferFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceImagelessFramebufferFeaturesKHR(vulkan.VkPhysicalDeviceImagelessFramebufferFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceImagelessFramebufferFeatures, VkPhysicalDeviceImagelessFramebufferFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkFramebufferAttachmentsCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_imageless_framebuffer</para>
         /// </remarks>
-        public readonly partial record struct VkFramebufferAttachmentsCreateInfoKHR(vulkan.VkFramebufferAttachmentsCreateInfo Value)
+        public partial struct VkFramebufferAttachmentsCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkFramebufferAttachmentsCreateInfo (VkFramebufferAttachmentsCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO;
             
-            public static implicit operator VkFramebufferAttachmentsCreateInfoKHR (vulkan.VkFramebufferAttachmentsCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of attachments being described.
+            /// </summary>
+            public uint attachmentImageInfoCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkFramebufferAttachmentImageInfo"/> structures, each structure describing a number of parameters of the corresponding attachment in a render pass instance.
+            /// </summary>
+            public vulkan.VkFramebufferAttachmentImageInfo* pAttachmentImageInfos;
+            
+            public VkFramebufferAttachmentsCreateInfoKHR(vulkan.VkFramebufferAttachmentsCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkFramebufferAttachmentsCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkFramebufferAttachmentsCreateInfo(VkFramebufferAttachmentsCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkFramebufferAttachmentsCreateInfoKHR, vulkan.VkFramebufferAttachmentsCreateInfo>(from);
+            
+            public static implicit operator VkFramebufferAttachmentsCreateInfoKHR(vulkan.VkFramebufferAttachmentsCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkFramebufferAttachmentsCreateInfo, VkFramebufferAttachmentsCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkFramebufferAttachmentImageInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_imageless_framebuffer</para>
         /// </remarks>
-        public readonly partial record struct VkFramebufferAttachmentImageInfoKHR(vulkan.VkFramebufferAttachmentImageInfo Value)
+        public partial struct VkFramebufferAttachmentImageInfoKHR()
         {
-            public static implicit operator vulkan.VkFramebufferAttachmentImageInfo (VkFramebufferAttachmentImageInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO;
             
-            public static implicit operator VkFramebufferAttachmentImageInfoKHR (vulkan.VkFramebufferAttachmentImageInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageCreateFlagBits"/>, matching the value of <see cref="T:VkImageCreateInfo.flags"/> used to create an image that will be used with this framebuffer.
+            /// </summary>
+            public vulkan.VkImageCreateFlags flags;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits"/>, matching the value of <see cref="T:VkImageCreateInfo.usage"/> used to create an image used with this framebuffer.
+            /// </summary>
+            public vulkan.VkImageUsageFlags usage;
+            
+            /// <summary>
+            /// The width of the image view used for rendering.
+            /// </summary>
+            public uint width;
+            
+            /// <summary>
+            /// The height of the image view used for rendering.
+            /// </summary>
+            public uint height;
+            
+            /// <summary>
+            /// The number of array layers of the image view used for rendering.
+            /// </summary>
+            public uint layerCount;
+            
+            /// <summary>
+            /// The number of entries in the <see cref="M:pViewFormats"/> array, matching the value of <see cref="T:VkImageFormatListCreateInfo.viewFormatCount"/> used to create an image used with this framebuffer.
+            /// </summary>
+            public uint viewFormatCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkFormat"/> values specifying all of the formats which can: be used when creating views of the image, matching the value of <see cref="T:VkImageFormatListCreateInfo.pViewFormats"/> used to create an image used with this framebuffer.
+            /// </summary>
+            public vulkan.VkFormat* pViewFormats;
+            
+            public VkFramebufferAttachmentImageInfoKHR(vulkan.VkFramebufferAttachmentImageInfo value) : this() => this = value;
+            
+            public vulkan.VkFramebufferAttachmentImageInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkFramebufferAttachmentImageInfo(VkFramebufferAttachmentImageInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkFramebufferAttachmentImageInfoKHR, vulkan.VkFramebufferAttachmentImageInfo>(from);
+            
+            public static implicit operator VkFramebufferAttachmentImageInfoKHR(vulkan.VkFramebufferAttachmentImageInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkFramebufferAttachmentImageInfo, VkFramebufferAttachmentImageInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderPassAttachmentBeginInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_imageless_framebuffer</para>
         /// </remarks>
-        public readonly partial record struct VkRenderPassAttachmentBeginInfoKHR(vulkan.VkRenderPassAttachmentBeginInfo Value)
+        public partial struct VkRenderPassAttachmentBeginInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderPassAttachmentBeginInfo (VkRenderPassAttachmentBeginInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDER_PASS_ATTACHMENT_BEGIN_INFO;
             
-            public static implicit operator VkRenderPassAttachmentBeginInfoKHR (vulkan.VkRenderPassAttachmentBeginInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of attachments.
+            /// </summary>
+            public uint attachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageView"/> handles, each of which will be used as the corresponding attachment in the render pass instance.
+            /// </summary>
+            public vulkan.VkImageView* pAttachments;
+            
+            public VkRenderPassAttachmentBeginInfoKHR(vulkan.VkRenderPassAttachmentBeginInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderPassAttachmentBeginInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderPassAttachmentBeginInfo(VkRenderPassAttachmentBeginInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderPassAttachmentBeginInfoKHR, vulkan.VkRenderPassAttachmentBeginInfo>(from);
+            
+            public static implicit operator VkRenderPassAttachmentBeginInfoKHR(vulkan.VkRenderPassAttachmentBeginInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderPassAttachmentBeginInfo, VkRenderPassAttachmentBeginInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderPassCreateInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        public readonly partial record struct VkRenderPassCreateInfo2KHR(vulkan.VkRenderPassCreateInfo2 Value)
+        public partial struct VkRenderPassCreateInfo2KHR()
         {
-            public static implicit operator vulkan.VkRenderPassCreateInfo2 (VkRenderPassCreateInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO_2;
             
-            public static implicit operator VkRenderPassCreateInfo2KHR (vulkan.VkRenderPassCreateInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. ifndef::VK_QCOM_render_pass_transform,VK_VALVE_fragment_density_map_layered[]
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkRenderPassCreateFlagBits"/>
+            /// </summary>
+            public vulkan.VkRenderPassCreateFlags flags;
+            
+            /// <summary>
+            /// The number of attachments used by this render pass.
+            /// </summary>
+            public uint attachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:attachmentCount"/> <see cref="T:VkAttachmentDescription2"/> structures describing the attachments used by the render pass.
+            /// </summary>
+            public vulkan.VkAttachmentDescription2* pAttachments;
+            
+            /// <summary>
+            /// The number of subpasses to create.
+            /// </summary>
+            public uint subpassCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:subpassCount"/> <see cref="T:VkSubpassDescription2"/> structures describing each subpass.
+            /// </summary>
+            public vulkan.VkSubpassDescription2* pSubpasses;
+            
+            /// <summary>
+            /// The number of dependencies between pairs of subpasses.
+            /// </summary>
+            public uint dependencyCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:dependencyCount"/> <see cref="T:VkSubpassDependency2"/> structures describing dependencies between pairs of subpasses.
+            /// </summary>
+            public vulkan.VkSubpassDependency2* pDependencies;
+            
+            /// <summary>
+            /// The number of correlation masks.
+            /// </summary>
+            public uint correlatedViewMaskCount;
+            
+            /// <summary>
+            /// A pointer to an array of view masks indicating sets of views that may: be more efficient to render concurrently.
+            /// </summary>
+            public uint* pCorrelatedViewMasks;
+            
+            public VkRenderPassCreateInfo2KHR(vulkan.VkRenderPassCreateInfo2 value) : this() => this = value;
+            
+            public vulkan.VkRenderPassCreateInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderPassCreateInfo2(VkRenderPassCreateInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderPassCreateInfo2KHR, vulkan.VkRenderPassCreateInfo2>(from);
+            
+            public static implicit operator VkRenderPassCreateInfo2KHR(vulkan.VkRenderPassCreateInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderPassCreateInfo2, VkRenderPassCreateInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkAttachmentDescription2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        public readonly partial record struct VkAttachmentDescription2KHR(vulkan.VkAttachmentDescription2 Value)
+        public partial struct VkAttachmentDescription2KHR()
         {
-            public static implicit operator vulkan.VkAttachmentDescription2 (VkAttachmentDescription2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_2;
             
-            public static implicit operator VkAttachmentDescription2KHR (vulkan.VkAttachmentDescription2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkAttachmentDescriptionFlagBits"/> specifying additional properties of the attachment.
+            /// </summary>
+            public vulkan.VkAttachmentDescriptionFlags flags;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value specifying the format of the image that will be used for the attachment.
+            /// </summary>
+            public vulkan.VkFormat format;
+            
+            /// <summary>
+            /// A <see cref="T:VkSampleCountFlagBits"/> value specifying the number of samples of the image.
+            /// </summary>
+            public vulkan.VkSampleCountFlags samples;
+            
+            /// <summary>
+            /// A <see cref="T:VkAttachmentLoadOp"/> value specifying how the contents of color and depth components of the attachment are treated at the beginning of the subpass where it is first used.
+            /// </summary>
+            public vulkan.VkAttachmentLoadOp loadOp;
+            
+            /// <summary>
+            /// A <see cref="T:VkAttachmentStoreOp"/> value specifying how the contents of color and depth components of the attachment are treated at the end of the subpass where it is last used.
+            /// </summary>
+            public vulkan.VkAttachmentStoreOp storeOp;
+            
+            /// <summary>
+            /// A <see cref="T:VkAttachmentLoadOp"/> value specifying how the contents of stencil components of the attachment are treated at the beginning of the subpass where it is first used.
+            /// </summary>
+            public vulkan.VkAttachmentLoadOp stencilLoadOp;
+            
+            /// <summary>
+            /// A <see cref="T:VkAttachmentStoreOp"/> value specifying how the contents of stencil components of the attachment are treated at the end of the last subpass where it is used.
+            /// </summary>
+            public vulkan.VkAttachmentStoreOp stencilStoreOp;
+            
+            /// <summary>
+            /// The layout the attachment image subresource will be in when a render pass instance begins.
+            /// </summary>
+            public vulkan.VkImageLayout initialLayout;
+            
+            /// <summary>
+            /// The layout the attachment image subresource will be transitioned to when a render pass instance ends.
+            /// </summary>
+            public vulkan.VkImageLayout finalLayout;
+            
+            public VkAttachmentDescription2KHR(vulkan.VkAttachmentDescription2 value) : this() => this = value;
+            
+            public vulkan.VkAttachmentDescription2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkAttachmentDescription2(VkAttachmentDescription2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkAttachmentDescription2KHR, vulkan.VkAttachmentDescription2>(from);
+            
+            public static implicit operator VkAttachmentDescription2KHR(vulkan.VkAttachmentDescription2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkAttachmentDescription2, VkAttachmentDescription2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkAttachmentReference2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        public readonly partial record struct VkAttachmentReference2KHR(vulkan.VkAttachmentReference2 Value)
+        public partial struct VkAttachmentReference2KHR()
         {
-            public static implicit operator vulkan.VkAttachmentReference2 (VkAttachmentReference2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2;
             
-            public static implicit operator VkAttachmentReference2KHR (vulkan.VkAttachmentReference2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Either an integer value identifying an attachment at the corresponding index in <see cref="T:VkRenderPassCreateInfo2.pAttachments"/>, or <see cref="T:VK_ATTACHMENT_UNUSED"/> to signify that this attachment is not used.
+            /// </summary>
+            public uint attachment;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageLayout"/> value specifying the layout the attachment uses during the subpass.
+            /// </summary>
+            public vulkan.VkImageLayout layout;
+            
+            /// <summary>
+            /// A mask of which aspect(s) can: be accessed within the specified subpass as an input attachment.
+            /// </summary>
+            public vulkan.VkImageAspectFlags aspectMask;
+            
+            public VkAttachmentReference2KHR(vulkan.VkAttachmentReference2 value) : this() => this = value;
+            
+            public vulkan.VkAttachmentReference2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkAttachmentReference2(VkAttachmentReference2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkAttachmentReference2KHR, vulkan.VkAttachmentReference2>(from);
+            
+            public static implicit operator VkAttachmentReference2KHR(vulkan.VkAttachmentReference2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkAttachmentReference2, VkAttachmentReference2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubpassDescription2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        public readonly partial record struct VkSubpassDescription2KHR(vulkan.VkSubpassDescription2 Value)
+        public partial struct VkSubpassDescription2KHR()
         {
-            public static implicit operator vulkan.VkSubpassDescription2 (VkSubpassDescription2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_2;
             
-            public static implicit operator VkSubpassDescription2KHR (vulkan.VkSubpassDescription2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkSubpassDescriptionFlagBits"/> specifying usage of the subpass.
+            /// </summary>
+            public vulkan.VkSubpassDescriptionFlags flags;
+            
+            /// <summary>
+            /// A <see cref="T:VkPipelineBindPoint"/> value specifying the pipeline type supported for this subpass.
+            /// </summary>
+            public vulkan.VkPipelineBindPoint pipelineBindPoint;
+            
+            /// <summary>
+            /// A bitfield of view indices describing which views rendering is broadcast to in this subpass, when multiview is enabled.
+            /// </summary>
+            public uint viewMask;
+            
+            /// <summary>
+            /// The number of input attachments.
+            /// </summary>
+            public uint inputAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkAttachmentReference2"/> structures defining the input attachments for this subpass and their layouts.
+            /// </summary>
+            public vulkan.VkAttachmentReference2* pInputAttachments;
+            
+            /// <summary>
+            /// The number of color attachments.
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:colorAttachmentCount"/> <see cref="T:VkAttachmentReference2"/> structures defining the color attachments for this subpass and their layouts.
+            /// </summary>
+            public vulkan.VkAttachmentReference2* pColorAttachments;
+            
+            /// <summary>
+            /// `NULL` or a pointer to an array of <see cref="M:colorAttachmentCount"/> <see cref="T:VkAttachmentReference2"/> structures defining the resolve attachments for this subpass and their layouts.
+            /// </summary>
+            public vulkan.VkAttachmentReference2* pResolveAttachments;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkAttachmentReference2"/> structure specifying the depth/stencil attachment for this subpass and its layout.
+            /// </summary>
+            public vulkan.VkAttachmentReference2* pDepthStencilAttachment;
+            
+            /// <summary>
+            /// The number of preserved attachments.
+            /// </summary>
+            public uint preserveAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:preserveAttachmentCount"/> render pass attachment indices identifying attachments that are not used by this subpass, but whose contents must: be preserved throughout the subpass.
+            /// </summary>
+            public uint* pPreserveAttachments;
+            
+            public VkSubpassDescription2KHR(vulkan.VkSubpassDescription2 value) : this() => this = value;
+            
+            public vulkan.VkSubpassDescription2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubpassDescription2(VkSubpassDescription2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubpassDescription2KHR, vulkan.VkSubpassDescription2>(from);
+            
+            public static implicit operator VkSubpassDescription2KHR(vulkan.VkSubpassDescription2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubpassDescription2, VkSubpassDescription2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubpassDependency2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        public readonly partial record struct VkSubpassDependency2KHR(vulkan.VkSubpassDependency2 Value)
+        public partial struct VkSubpassDependency2KHR()
         {
-            public static implicit operator vulkan.VkSubpassDependency2 (VkSubpassDependency2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBPASS_DEPENDENCY_2;
             
-            public static implicit operator VkSubpassDependency2KHR (vulkan.VkSubpassDependency2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The subpass index of the first subpass in the dependency, or <see cref="T:VK_SUBPASS_EXTERNAL"/>.
+            /// </summary>
+            public uint srcSubpass;
+            
+            /// <summary>
+            /// The subpass index of the second subpass in the dependency, or <see cref="T:VK_SUBPASS_EXTERNAL"/>.
+            /// </summary>
+            public uint dstSubpass;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the source stage mask. If set to <see cref="T:VK_PIPELINE_STAGE_ALL_COMMANDS_BIT"/>, it is equivalent to setting it to <see cref="T:VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT"/>.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags srcStageMask;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the destination stage mask If set to <see cref="T:VK_PIPELINE_STAGE_ALL_COMMANDS_BIT"/>, it is equivalent to setting it to <see cref="T:VK_PIPELINE_STAGE_ALL_GRAPHICS_BIT"/>.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags dstStageMask;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkAccessFlagBits"/> specifying a source access mask.
+            /// </summary>
+            public vulkan.VkAccessFlags srcAccessMask;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkAccessFlagBits"/> specifying a destination access mask.
+            /// </summary>
+            public vulkan.VkAccessFlags dstAccessMask;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkDependencyFlagBits"/>.
+            /// </summary>
+            public vulkan.VkDependencyFlags dependencyFlags;
+            
+            /// <summary>
+            /// Controls which views in the source subpass the views in the destination subpass depend on.
+            /// </summary>
+            public int viewOffset;
+            
+            public VkSubpassDependency2KHR(vulkan.VkSubpassDependency2 value) : this() => this = value;
+            
+            public vulkan.VkSubpassDependency2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubpassDependency2(VkSubpassDependency2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubpassDependency2KHR, vulkan.VkSubpassDependency2>(from);
+            
+            public static implicit operator VkSubpassDependency2KHR(vulkan.VkSubpassDependency2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubpassDependency2, VkSubpassDependency2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubpassBeginInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        public readonly partial record struct VkSubpassBeginInfoKHR(vulkan.VkSubpassBeginInfo Value)
+        public partial struct VkSubpassBeginInfoKHR()
         {
-            public static implicit operator vulkan.VkSubpassBeginInfo (VkSubpassBeginInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBPASS_BEGIN_INFO;
             
-            public static implicit operator VkSubpassBeginInfoKHR (vulkan.VkSubpassBeginInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSubpassContents"/> value specifying how the commands in the next subpass will be provided.
+            /// </summary>
+            public vulkan.VkSubpassContents contents;
+            
+            public VkSubpassBeginInfoKHR(vulkan.VkSubpassBeginInfo value) : this() => this = value;
+            
+            public vulkan.VkSubpassBeginInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubpassBeginInfo(VkSubpassBeginInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubpassBeginInfoKHR, vulkan.VkSubpassBeginInfo>(from);
+            
+            public static implicit operator VkSubpassBeginInfoKHR(vulkan.VkSubpassBeginInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubpassBeginInfo, VkSubpassBeginInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubpassEndInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_create_renderpass2</para>
         /// </remarks>
-        public readonly partial record struct VkSubpassEndInfoKHR(vulkan.VkSubpassEndInfo Value)
+        public partial struct VkSubpassEndInfoKHR()
         {
-            public static implicit operator vulkan.VkSubpassEndInfo (VkSubpassEndInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBPASS_END_INFO;
             
-            public static implicit operator VkSubpassEndInfoKHR (vulkan.VkSubpassEndInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public VkSubpassEndInfoKHR(vulkan.VkSubpassEndInfo value) : this() => this = value;
+            
+            public vulkan.VkSubpassEndInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubpassEndInfo(VkSubpassEndInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubpassEndInfoKHR, vulkan.VkSubpassEndInfo>(from);
+            
+            public static implicit operator VkSubpassEndInfoKHR(vulkan.VkSubpassEndInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubpassEndInfo, VkSubpassEndInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkCreateRenderPass2KHR : IEquatable<PFN_vkCreateRenderPass2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateRenderPass2KHR>
@@ -93261,24 +95085,72 @@ namespace XenoAtom.Interop
             public static implicit operator VkExternalFenceFeatureFlagBitsKHR (vulkan.VkExternalFenceFeatureFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceExternalFenceInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_fence_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceExternalFenceInfoKHR(vulkan.VkPhysicalDeviceExternalFenceInfo Value)
+        public partial struct VkPhysicalDeviceExternalFenceInfoKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceExternalFenceInfo (VkPhysicalDeviceExternalFenceInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_FENCE_INFO;
             
-            public static implicit operator VkPhysicalDeviceExternalFenceInfoKHR (vulkan.VkPhysicalDeviceExternalFenceInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkExternalFenceHandleTypeFlagBits"/> value specifying an external fence handle type for which capabilities will be returned.
+            /// </summary>
+            public vulkan.VkExternalFenceHandleTypeFlags handleType;
+            
+            public VkPhysicalDeviceExternalFenceInfoKHR(vulkan.VkPhysicalDeviceExternalFenceInfo value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceExternalFenceInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceExternalFenceInfo(VkPhysicalDeviceExternalFenceInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceExternalFenceInfoKHR, vulkan.VkPhysicalDeviceExternalFenceInfo>(from);
+            
+            public static implicit operator VkPhysicalDeviceExternalFenceInfoKHR(vulkan.VkPhysicalDeviceExternalFenceInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceExternalFenceInfo, VkPhysicalDeviceExternalFenceInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExternalFenceProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_fence_capabilities</para>
         /// </remarks>
-        public readonly partial record struct VkExternalFencePropertiesKHR(vulkan.VkExternalFenceProperties Value)
+        public partial struct VkExternalFencePropertiesKHR()
         {
-            public static implicit operator vulkan.VkExternalFenceProperties (VkExternalFencePropertiesKHR from) => from.Value;
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_FENCE_PROPERTIES;
             
-            public static implicit operator VkExternalFencePropertiesKHR (vulkan.VkExternalFenceProperties from) => new (from);
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalFenceHandleTypeFlagBits"/> indicating which types of imported handle <see cref="M:handleType"/> can: be exported from.
+            /// </summary>
+            public vulkan.VkExternalFenceHandleTypeFlags exportFromImportedHandleTypes;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalFenceHandleTypeFlagBits"/> specifying handle types which can: be specified at the same time as <see cref="M:handleType"/> when creating a fence.
+            /// </summary>
+            public vulkan.VkExternalFenceHandleTypeFlags compatibleHandleTypes;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalFenceFeatureFlagBits"/> indicating the features of <see cref="M:handleType"/>.
+            /// </summary>
+            public vulkan.VkExternalFenceFeatureFlags externalFenceFeatures;
+            
+            public VkExternalFencePropertiesKHR(vulkan.VkExternalFenceProperties value) : this() => this = value;
+            
+            public vulkan.VkExternalFenceProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExternalFenceProperties(VkExternalFencePropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExternalFencePropertiesKHR, vulkan.VkExternalFenceProperties>(from);
+            
+            public static implicit operator VkExternalFencePropertiesKHR(vulkan.VkExternalFenceProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExternalFenceProperties, VkExternalFencePropertiesKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceExternalFencePropertiesKHR : IEquatable<PFN_vkGetPhysicalDeviceExternalFencePropertiesKHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceExternalFencePropertiesKHR>
@@ -93351,14 +95223,36 @@ namespace XenoAtom.Interop
             public static implicit operator VkFenceImportFlagBitsKHR (vulkan.VkFenceImportFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkExportFenceCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_external_fence</para>
         /// </remarks>
-        public readonly partial record struct VkExportFenceCreateInfoKHR(vulkan.VkExportFenceCreateInfo Value)
+        public partial struct VkExportFenceCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkExportFenceCreateInfo (VkExportFenceCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_FENCE_CREATE_INFO;
             
-            public static implicit operator VkExportFenceCreateInfoKHR (vulkan.VkExportFenceCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkExternalFenceHandleTypeFlagBits"/> specifying one or more fence handle types the application can: export from the resulting fence. The application can: request multiple handle types for the same fence.
+            /// </summary>
+            public vulkan.VkExternalFenceHandleTypeFlags handleTypes;
+            
+            public VkExportFenceCreateInfoKHR(vulkan.VkExportFenceCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkExportFenceCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkExportFenceCreateInfo(VkExportFenceCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkExportFenceCreateInfoKHR, vulkan.VkExportFenceCreateInfo>(from);
+            
+            public static implicit operator VkExportFenceCreateInfoKHR(vulkan.VkExportFenceCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkExportFenceCreateInfo, VkExportFenceCreateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkImportFenceFdKHR : IEquatable<PFN_vkImportFenceFdKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkImportFenceFdKHR>
@@ -93814,54 +95708,166 @@ namespace XenoAtom.Interop
             public static implicit operator VkTessellationDomainOriginKHR (vulkan.VkTessellationDomainOrigin from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePointClippingProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePointClippingPropertiesKHR(vulkan.VkPhysicalDevicePointClippingProperties Value)
+        public partial struct VkPhysicalDevicePointClippingPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePointClippingProperties (VkPhysicalDevicePointClippingPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_POINT_CLIPPING_PROPERTIES;
             
-            public static implicit operator VkPhysicalDevicePointClippingPropertiesKHR (vulkan.VkPhysicalDevicePointClippingProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkPointClippingBehavior pointClippingBehavior;
+            
+            public VkPhysicalDevicePointClippingPropertiesKHR(vulkan.VkPhysicalDevicePointClippingProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePointClippingProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePointClippingProperties(VkPhysicalDevicePointClippingPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePointClippingPropertiesKHR, vulkan.VkPhysicalDevicePointClippingProperties>(from);
+            
+            public static implicit operator VkPhysicalDevicePointClippingPropertiesKHR(vulkan.VkPhysicalDevicePointClippingProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePointClippingProperties, VkPhysicalDevicePointClippingPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderPassInputAttachmentAspectCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance2</para>
         /// </remarks>
-        public readonly partial record struct VkRenderPassInputAttachmentAspectCreateInfoKHR(vulkan.VkRenderPassInputAttachmentAspectCreateInfo Value)
+        public partial struct VkRenderPassInputAttachmentAspectCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderPassInputAttachmentAspectCreateInfo (VkRenderPassInputAttachmentAspectCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDER_PASS_INPUT_ATTACHMENT_ASPECT_CREATE_INFO;
             
-            public static implicit operator VkRenderPassInputAttachmentAspectCreateInfoKHR (vulkan.VkRenderPassInputAttachmentAspectCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pAspectReferences"/> array.
+            /// </summary>
+            public uint aspectReferenceCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:aspectReferenceCount"/> <see cref="T:VkInputAttachmentAspectReference"/> structures containing a mask describing which aspect(s) can: be accessed for a given input attachment within a given subpass.
+            /// </summary>
+            public vulkan.VkInputAttachmentAspectReference* pAspectReferences;
+            
+            public VkRenderPassInputAttachmentAspectCreateInfoKHR(vulkan.VkRenderPassInputAttachmentAspectCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderPassInputAttachmentAspectCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderPassInputAttachmentAspectCreateInfo(VkRenderPassInputAttachmentAspectCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderPassInputAttachmentAspectCreateInfoKHR, vulkan.VkRenderPassInputAttachmentAspectCreateInfo>(from);
+            
+            public static implicit operator VkRenderPassInputAttachmentAspectCreateInfoKHR(vulkan.VkRenderPassInputAttachmentAspectCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderPassInputAttachmentAspectCreateInfo, VkRenderPassInputAttachmentAspectCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkInputAttachmentAspectReference"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance2</para>
         /// </remarks>
-        public readonly partial record struct VkInputAttachmentAspectReferenceKHR(vulkan.VkInputAttachmentAspectReference Value)
+        public partial struct VkInputAttachmentAspectReferenceKHR
         {
-            public static implicit operator vulkan.VkInputAttachmentAspectReference (VkInputAttachmentAspectReferenceKHR from) => from.Value;
+            /// <summary>
+            /// An index into the <see cref="M:pSubpasses"/> array of the parent <see cref="T:VkRenderPassCreateInfo"/> structure.
+            /// </summary>
+            public uint subpass;
             
-            public static implicit operator VkInputAttachmentAspectReferenceKHR (vulkan.VkInputAttachmentAspectReference from) => new (from);
+            /// <summary>
+            /// An index into the <see cref="M:pInputAttachments"/> of the specified subpass.
+            /// </summary>
+            public uint inputAttachmentIndex;
+            
+            /// <summary>
+            /// A mask of which aspect(s) can: be accessed within the specified subpass.
+            /// </summary>
+            public vulkan.VkImageAspectFlags aspectMask;
+            
+            public VkInputAttachmentAspectReferenceKHR(vulkan.VkInputAttachmentAspectReference value) : this() => this = value;
+            
+            public vulkan.VkInputAttachmentAspectReference Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkInputAttachmentAspectReference(VkInputAttachmentAspectReferenceKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkInputAttachmentAspectReferenceKHR, vulkan.VkInputAttachmentAspectReference>(from);
+            
+            public static implicit operator VkInputAttachmentAspectReferenceKHR(vulkan.VkInputAttachmentAspectReference from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkInputAttachmentAspectReference, VkInputAttachmentAspectReferenceKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageViewUsageCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance2</para>
         /// </remarks>
-        public readonly partial record struct VkImageViewUsageCreateInfoKHR(vulkan.VkImageViewUsageCreateInfo Value)
+        public partial struct VkImageViewUsageCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkImageViewUsageCreateInfo (VkImageViewUsageCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_USAGE_CREATE_INFO;
             
-            public static implicit operator VkImageViewUsageCreateInfoKHR (vulkan.VkImageViewUsageCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits"/> specifying allowed usages of the image view.
+            /// </summary>
+            public vulkan.VkImageUsageFlags usage;
+            
+            public VkImageViewUsageCreateInfoKHR(vulkan.VkImageViewUsageCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkImageViewUsageCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageViewUsageCreateInfo(VkImageViewUsageCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageViewUsageCreateInfoKHR, vulkan.VkImageViewUsageCreateInfo>(from);
+            
+            public static implicit operator VkImageViewUsageCreateInfoKHR(vulkan.VkImageViewUsageCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageViewUsageCreateInfo, VkImageViewUsageCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineTessellationDomainOriginStateCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance2</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineTessellationDomainOriginStateCreateInfoKHR(vulkan.VkPipelineTessellationDomainOriginStateCreateInfo Value)
+        public partial struct VkPipelineTessellationDomainOriginStateCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkPipelineTessellationDomainOriginStateCreateInfo (VkPipelineTessellationDomainOriginStateCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_TESSELLATION_DOMAIN_ORIGIN_STATE_CREATE_INFO;
             
-            public static implicit operator VkPipelineTessellationDomainOriginStateCreateInfoKHR (vulkan.VkPipelineTessellationDomainOriginStateCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkTessellationDomainOrigin"/> value controlling the origin of the tessellation domain space.
+            /// </summary>
+            public vulkan.VkTessellationDomainOrigin domainOrigin;
+            
+            public VkPipelineTessellationDomainOriginStateCreateInfoKHR(vulkan.VkPipelineTessellationDomainOriginStateCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineTessellationDomainOriginStateCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineTessellationDomainOriginStateCreateInfo(VkPipelineTessellationDomainOriginStateCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineTessellationDomainOriginStateCreateInfoKHR, vulkan.VkPipelineTessellationDomainOriginStateCreateInfo>(from);
+            
+            public static implicit operator VkPipelineTessellationDomainOriginStateCreateInfoKHR(vulkan.VkPipelineTessellationDomainOriginStateCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineTessellationDomainOriginStateCreateInfo, VkPipelineTessellationDomainOriginStateCreateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR : IEquatable<PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceSurfaceCapabilities2KHR>
@@ -94039,24 +96045,66 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceVariablePointersFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_variable_pointers</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceVariablePointerFeaturesKHR(vulkan.VkPhysicalDeviceVariablePointersFeatures Value)
+        public partial struct VkPhysicalDeviceVariablePointerFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceVariablePointersFeatures (VkPhysicalDeviceVariablePointerFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceVariablePointerFeaturesKHR (vulkan.VkPhysicalDeviceVariablePointersFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 variablePointersStorageBuffer;
+            
+            public vulkan.VkBool32 variablePointers;
+            
+            public VkPhysicalDeviceVariablePointerFeaturesKHR(vulkan.VkPhysicalDeviceVariablePointersFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceVariablePointersFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceVariablePointersFeatures(VkPhysicalDeviceVariablePointerFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceVariablePointerFeaturesKHR, vulkan.VkPhysicalDeviceVariablePointersFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceVariablePointerFeaturesKHR(vulkan.VkPhysicalDeviceVariablePointersFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceVariablePointersFeatures, VkPhysicalDeviceVariablePointerFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceVariablePointersFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_variable_pointers</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceVariablePointersFeaturesKHR(vulkan.VkPhysicalDeviceVariablePointersFeatures Value)
+        public partial struct VkPhysicalDeviceVariablePointersFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceVariablePointersFeatures (VkPhysicalDeviceVariablePointersFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VARIABLE_POINTERS_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceVariablePointersFeaturesKHR (vulkan.VkPhysicalDeviceVariablePointersFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 variablePointersStorageBuffer;
+            
+            public vulkan.VkBool32 variablePointers;
+            
+            public VkPhysicalDeviceVariablePointersFeaturesKHR(vulkan.VkPhysicalDeviceVariablePointersFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceVariablePointersFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceVariablePointersFeatures(VkPhysicalDeviceVariablePointersFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceVariablePointersFeaturesKHR, vulkan.VkPhysicalDeviceVariablePointersFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceVariablePointersFeaturesKHR(vulkan.VkPhysicalDeviceVariablePointersFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceVariablePointersFeatures, VkPhysicalDeviceVariablePointersFeaturesKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceDisplayProperties2KHR : IEquatable<PFN_vkGetPhysicalDeviceDisplayProperties2KHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceDisplayProperties2KHR>
@@ -94424,74 +96472,238 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryDedicatedRequirements"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dedicated_allocation</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryDedicatedRequirementsKHR(vulkan.VkMemoryDedicatedRequirements Value)
+        public partial struct VkMemoryDedicatedRequirementsKHR()
         {
-            public static implicit operator vulkan.VkMemoryDedicatedRequirements (VkMemoryDedicatedRequirementsKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_DEDICATED_REQUIREMENTS;
             
-            public static implicit operator VkMemoryDedicatedRequirementsKHR (vulkan.VkMemoryDedicatedRequirements from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies that the implementation would prefer a dedicated allocation for this resource. The application is still free to suballocate the resource but it may: get better performance if a dedicated allocation is used.
+            /// </summary>
+            public vulkan.VkBool32 prefersDedicatedAllocation;
+            
+            /// <summary>
+            /// Will otherwise be <see cref="T:VK_FALSE"/>. * When the implementation sets <see cref="M:requiresDedicatedAllocation"/> to <see cref="T:VK_TRUE"/>, it must: also set <see cref="M:prefersDedicatedAllocation"/> to <see cref="T:VK_TRUE"/>.
+            /// </summary>
+            public vulkan.VkBool32 requiresDedicatedAllocation;
+            
+            public VkMemoryDedicatedRequirementsKHR(vulkan.VkMemoryDedicatedRequirements value) : this() => this = value;
+            
+            public vulkan.VkMemoryDedicatedRequirements Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryDedicatedRequirements(VkMemoryDedicatedRequirementsKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryDedicatedRequirementsKHR, vulkan.VkMemoryDedicatedRequirements>(from);
+            
+            public static implicit operator VkMemoryDedicatedRequirementsKHR(vulkan.VkMemoryDedicatedRequirements from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryDedicatedRequirements, VkMemoryDedicatedRequirementsKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryDedicatedAllocateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dedicated_allocation</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryDedicatedAllocateInfoKHR(vulkan.VkMemoryDedicatedAllocateInfo Value)
+        public partial struct VkMemoryDedicatedAllocateInfoKHR()
         {
-            public static implicit operator vulkan.VkMemoryDedicatedAllocateInfo (VkMemoryDedicatedAllocateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_DEDICATED_ALLOCATE_INFO;
             
-            public static implicit operator VkMemoryDedicatedAllocateInfoKHR (vulkan.VkMemoryDedicatedAllocateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Dlink:VK_NULL_HANDLE or a handle of an image which this memory will be bound to.
+            /// </summary>
+            public vulkan.VkImage image;
+            
+            /// <summary>
+            /// Dlink:VK_NULL_HANDLE or a handle of a buffer which this memory will be bound to.
+            /// </summary>
+            public vulkan.VkBuffer buffer;
+            
+            public VkMemoryDedicatedAllocateInfoKHR(vulkan.VkMemoryDedicatedAllocateInfo value) : this() => this = value;
+            
+            public vulkan.VkMemoryDedicatedAllocateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryDedicatedAllocateInfo(VkMemoryDedicatedAllocateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryDedicatedAllocateInfoKHR, vulkan.VkMemoryDedicatedAllocateInfo>(from);
+            
+            public static implicit operator VkMemoryDedicatedAllocateInfoKHR(vulkan.VkMemoryDedicatedAllocateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryDedicatedAllocateInfo, VkMemoryDedicatedAllocateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferMemoryRequirementsInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_memory_requirements2</para>
         /// </remarks>
-        public readonly partial record struct VkBufferMemoryRequirementsInfo2KHR(vulkan.VkBufferMemoryRequirementsInfo2 Value)
+        public partial struct VkBufferMemoryRequirementsInfo2KHR()
         {
-            public static implicit operator vulkan.VkBufferMemoryRequirementsInfo2 (VkBufferMemoryRequirementsInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_REQUIREMENTS_INFO_2;
             
-            public static implicit operator VkBufferMemoryRequirementsInfo2KHR (vulkan.VkBufferMemoryRequirementsInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The buffer to query.
+            /// </summary>
+            public vulkan.VkBuffer buffer;
+            
+            public VkBufferMemoryRequirementsInfo2KHR(vulkan.VkBufferMemoryRequirementsInfo2 value) : this() => this = value;
+            
+            public vulkan.VkBufferMemoryRequirementsInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferMemoryRequirementsInfo2(VkBufferMemoryRequirementsInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferMemoryRequirementsInfo2KHR, vulkan.VkBufferMemoryRequirementsInfo2>(from);
+            
+            public static implicit operator VkBufferMemoryRequirementsInfo2KHR(vulkan.VkBufferMemoryRequirementsInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferMemoryRequirementsInfo2, VkBufferMemoryRequirementsInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageMemoryRequirementsInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_memory_requirements2</para>
         /// </remarks>
-        public readonly partial record struct VkImageMemoryRequirementsInfo2KHR(vulkan.VkImageMemoryRequirementsInfo2 Value)
+        public partial struct VkImageMemoryRequirementsInfo2KHR()
         {
-            public static implicit operator vulkan.VkImageMemoryRequirementsInfo2 (VkImageMemoryRequirementsInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_REQUIREMENTS_INFO_2;
             
-            public static implicit operator VkImageMemoryRequirementsInfo2KHR (vulkan.VkImageMemoryRequirementsInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The image to query.
+            /// </summary>
+            public vulkan.VkImage image;
+            
+            public VkImageMemoryRequirementsInfo2KHR(vulkan.VkImageMemoryRequirementsInfo2 value) : this() => this = value;
+            
+            public vulkan.VkImageMemoryRequirementsInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageMemoryRequirementsInfo2(VkImageMemoryRequirementsInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageMemoryRequirementsInfo2KHR, vulkan.VkImageMemoryRequirementsInfo2>(from);
+            
+            public static implicit operator VkImageMemoryRequirementsInfo2KHR(vulkan.VkImageMemoryRequirementsInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageMemoryRequirementsInfo2, VkImageMemoryRequirementsInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageSparseMemoryRequirementsInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_memory_requirements2</para>
         /// </remarks>
-        public readonly partial record struct VkImageSparseMemoryRequirementsInfo2KHR(vulkan.VkImageSparseMemoryRequirementsInfo2 Value)
+        public partial struct VkImageSparseMemoryRequirementsInfo2KHR()
         {
-            public static implicit operator vulkan.VkImageSparseMemoryRequirementsInfo2 (VkImageSparseMemoryRequirementsInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_SPARSE_MEMORY_REQUIREMENTS_INFO_2;
             
-            public static implicit operator VkImageSparseMemoryRequirementsInfo2KHR (vulkan.VkImageSparseMemoryRequirementsInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The image to query.
+            /// </summary>
+            public vulkan.VkImage image;
+            
+            public VkImageSparseMemoryRequirementsInfo2KHR(vulkan.VkImageSparseMemoryRequirementsInfo2 value) : this() => this = value;
+            
+            public vulkan.VkImageSparseMemoryRequirementsInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageSparseMemoryRequirementsInfo2(VkImageSparseMemoryRequirementsInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageSparseMemoryRequirementsInfo2KHR, vulkan.VkImageSparseMemoryRequirementsInfo2>(from);
+            
+            public static implicit operator VkImageSparseMemoryRequirementsInfo2KHR(vulkan.VkImageSparseMemoryRequirementsInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageSparseMemoryRequirementsInfo2, VkImageSparseMemoryRequirementsInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryRequirements2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_ray_tracing</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryRequirements2KHR(vulkan.VkMemoryRequirements2 Value)
+        public partial struct VkMemoryRequirements2KHR()
         {
-            public static implicit operator vulkan.VkMemoryRequirements2 (VkMemoryRequirements2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_REQUIREMENTS_2;
             
-            public static implicit operator VkMemoryRequirements2KHR (vulkan.VkMemoryRequirements2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkMemoryRequirements"/> structure describing the memory requirements of the resource.
+            /// </summary>
+            public vulkan.VkMemoryRequirements memoryRequirements;
+            
+            public VkMemoryRequirements2KHR(vulkan.VkMemoryRequirements2 value) : this() => this = value;
+            
+            public vulkan.VkMemoryRequirements2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryRequirements2(VkMemoryRequirements2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryRequirements2KHR, vulkan.VkMemoryRequirements2>(from);
+            
+            public static implicit operator VkMemoryRequirements2KHR(vulkan.VkMemoryRequirements2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryRequirements2, VkMemoryRequirements2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSparseImageMemoryRequirements2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_get_memory_requirements2</para>
         /// </remarks>
-        public readonly partial record struct VkSparseImageMemoryRequirements2KHR(vulkan.VkSparseImageMemoryRequirements2 Value)
+        public partial struct VkSparseImageMemoryRequirements2KHR()
         {
-            public static implicit operator vulkan.VkSparseImageMemoryRequirements2 (VkSparseImageMemoryRequirements2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SPARSE_IMAGE_MEMORY_REQUIREMENTS_2;
             
-            public static implicit operator VkSparseImageMemoryRequirements2KHR (vulkan.VkSparseImageMemoryRequirements2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSparseImageMemoryRequirements"/> structure describing the memory requirements of the sparse image.
+            /// </summary>
+            public vulkan.VkSparseImageMemoryRequirements memoryRequirements;
+            
+            public VkSparseImageMemoryRequirements2KHR(vulkan.VkSparseImageMemoryRequirements2 value) : this() => this = value;
+            
+            public vulkan.VkSparseImageMemoryRequirements2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSparseImageMemoryRequirements2(VkSparseImageMemoryRequirements2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSparseImageMemoryRequirements2KHR, vulkan.VkSparseImageMemoryRequirements2>(from);
+            
+            public static implicit operator VkSparseImageMemoryRequirements2KHR(vulkan.VkSparseImageMemoryRequirements2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSparseImageMemoryRequirements2, VkSparseImageMemoryRequirements2KHR>(from);
         }
         
         public readonly partial struct PFN_vkGetImageMemoryRequirements2KHR : IEquatable<PFN_vkGetImageMemoryRequirements2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetImageMemoryRequirements2KHR>
@@ -94656,14 +96868,41 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageFormatListCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_image_format_list</para>
         /// </remarks>
-        public readonly partial record struct VkImageFormatListCreateInfoKHR(vulkan.VkImageFormatListCreateInfo Value)
+        public partial struct VkImageFormatListCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkImageFormatListCreateInfo (VkImageFormatListCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO;
             
-            public static implicit operator VkImageFormatListCreateInfoKHR (vulkan.VkImageFormatListCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of entries in the <see cref="M:pViewFormats"/> array.
+            /// </summary>
+            public uint viewFormatCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkFormat"/> values specifying all formats which can: be used when creating views of this image.
+            /// </summary>
+            public vulkan.VkFormat* pViewFormats;
+            
+            public VkImageFormatListCreateInfoKHR(vulkan.VkImageFormatListCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkImageFormatListCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageFormatListCreateInfo(VkImageFormatListCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageFormatListCreateInfoKHR, vulkan.VkImageFormatListCreateInfo>(from);
+            
+            public static implicit operator VkImageFormatListCreateInfoKHR(vulkan.VkImageFormatListCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageFormatListCreateInfo, VkImageFormatListCreateInfoKHR>(from);
         }
         
         /// <remarks>
@@ -94706,64 +96945,228 @@ namespace XenoAtom.Interop
             public static implicit operator VkChromaLocationKHR (vulkan.VkChromaLocation from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSamplerYcbcrConversionCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_sampler_ycbcr_conversion</para>
         /// </remarks>
-        public readonly partial record struct VkSamplerYcbcrConversionCreateInfoKHR(vulkan.VkSamplerYcbcrConversionCreateInfo Value)
+        public partial struct VkSamplerYcbcrConversionCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkSamplerYcbcrConversionCreateInfo (VkSamplerYcbcrConversionCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_CREATE_INFO;
             
-            public static implicit operator VkSamplerYcbcrConversionCreateInfoKHR (vulkan.VkSamplerYcbcrConversionCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The format of the image from which color information will be retrieved.
+            /// </summary>
+            public vulkan.VkFormat format;
+            
+            /// <summary>
+            /// Describes the color matrix for conversion between color models.
+            /// </summary>
+            public vulkan.VkSamplerYcbcrModelConversion ycbcrModel;
+            
+            /// <summary>
+            /// Describes whether the encoded values have headroom and foot room, or whether the encoding uses the full numerical range.
+            /// </summary>
+            public vulkan.VkSamplerYcbcrRange ycbcrRange;
+            
+            /// <summary>
+            /// Applies a _swizzle_ based on <see cref="T:VkComponentSwizzle"/> enums prior to range expansion and color model conversion.
+            /// </summary>
+            public vulkan.VkComponentMapping components;
+            
+            /// <summary>
+            /// Describes the sample location associated with downsampled chroma components in the x dimension. <see cref="M:xChromaOffset"/> has no effect for formats in which chroma components are not downsampled horizontally.
+            /// </summary>
+            public vulkan.VkChromaLocation xChromaOffset;
+            
+            /// <summary>
+            /// Describes the sample location associated with downsampled chroma components in the y dimension. <see cref="M:yChromaOffset"/> has no effect for formats in which the chroma components are not downsampled vertically.
+            /// </summary>
+            public vulkan.VkChromaLocation yChromaOffset;
+            
+            /// <summary>
+            /// The filter for chroma reconstruction.
+            /// </summary>
+            public vulkan.VkFilter chromaFilter;
+            
+            /// <summary>
+            /// Can: be used to ensure that reconstruction is done explicitly, if supported.
+            /// </summary>
+            public vulkan.VkBool32 forceExplicitReconstruction;
+            
+            public VkSamplerYcbcrConversionCreateInfoKHR(vulkan.VkSamplerYcbcrConversionCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkSamplerYcbcrConversionCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSamplerYcbcrConversionCreateInfo(VkSamplerYcbcrConversionCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSamplerYcbcrConversionCreateInfoKHR, vulkan.VkSamplerYcbcrConversionCreateInfo>(from);
+            
+            public static implicit operator VkSamplerYcbcrConversionCreateInfoKHR(vulkan.VkSamplerYcbcrConversionCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSamplerYcbcrConversionCreateInfo, VkSamplerYcbcrConversionCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSamplerYcbcrConversionInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_sampler_ycbcr_conversion</para>
         /// </remarks>
-        public readonly partial record struct VkSamplerYcbcrConversionInfoKHR(vulkan.VkSamplerYcbcrConversionInfo Value)
+        public partial struct VkSamplerYcbcrConversionInfoKHR()
         {
-            public static implicit operator vulkan.VkSamplerYcbcrConversionInfo (VkSamplerYcbcrConversionInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_INFO;
             
-            public static implicit operator VkSamplerYcbcrConversionInfoKHR (vulkan.VkSamplerYcbcrConversionInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSamplerYcbcrConversion"/> handle created with <see cref="M:vkCreateSamplerYcbcrConversion"/>.
+            /// </summary>
+            public vulkan.VkSamplerYcbcrConversion conversion;
+            
+            public VkSamplerYcbcrConversionInfoKHR(vulkan.VkSamplerYcbcrConversionInfo value) : this() => this = value;
+            
+            public vulkan.VkSamplerYcbcrConversionInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSamplerYcbcrConversionInfo(VkSamplerYcbcrConversionInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSamplerYcbcrConversionInfoKHR, vulkan.VkSamplerYcbcrConversionInfo>(from);
+            
+            public static implicit operator VkSamplerYcbcrConversionInfoKHR(vulkan.VkSamplerYcbcrConversionInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSamplerYcbcrConversionInfo, VkSamplerYcbcrConversionInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBindImagePlaneMemoryInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_sampler_ycbcr_conversion</para>
         /// </remarks>
-        public readonly partial record struct VkBindImagePlaneMemoryInfoKHR(vulkan.VkBindImagePlaneMemoryInfo Value)
+        public partial struct VkBindImagePlaneMemoryInfoKHR()
         {
-            public static implicit operator vulkan.VkBindImagePlaneMemoryInfo (VkBindImagePlaneMemoryInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BIND_IMAGE_PLANE_MEMORY_INFO;
             
-            public static implicit operator VkBindImagePlaneMemoryInfoKHR (vulkan.VkBindImagePlaneMemoryInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageAspectFlagBits"/> value specifying the aspect of the disjoint image plane to bind.
+            /// </summary>
+            public vulkan.VkImageAspectFlags planeAspect;
+            
+            public VkBindImagePlaneMemoryInfoKHR(vulkan.VkBindImagePlaneMemoryInfo value) : this() => this = value;
+            
+            public vulkan.VkBindImagePlaneMemoryInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBindImagePlaneMemoryInfo(VkBindImagePlaneMemoryInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBindImagePlaneMemoryInfoKHR, vulkan.VkBindImagePlaneMemoryInfo>(from);
+            
+            public static implicit operator VkBindImagePlaneMemoryInfoKHR(vulkan.VkBindImagePlaneMemoryInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBindImagePlaneMemoryInfo, VkBindImagePlaneMemoryInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImagePlaneMemoryRequirementsInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_sampler_ycbcr_conversion</para>
         /// </remarks>
-        public readonly partial record struct VkImagePlaneMemoryRequirementsInfoKHR(vulkan.VkImagePlaneMemoryRequirementsInfo Value)
+        public partial struct VkImagePlaneMemoryRequirementsInfoKHR()
         {
-            public static implicit operator vulkan.VkImagePlaneMemoryRequirementsInfo (VkImagePlaneMemoryRequirementsInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_PLANE_MEMORY_REQUIREMENTS_INFO;
             
-            public static implicit operator VkImagePlaneMemoryRequirementsInfoKHR (vulkan.VkImagePlaneMemoryRequirementsInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageAspectFlagBits"/> value specifying the aspect corresponding to the image plane to query.
+            /// </summary>
+            public vulkan.VkImageAspectFlags planeAspect;
+            
+            public VkImagePlaneMemoryRequirementsInfoKHR(vulkan.VkImagePlaneMemoryRequirementsInfo value) : this() => this = value;
+            
+            public vulkan.VkImagePlaneMemoryRequirementsInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImagePlaneMemoryRequirementsInfo(VkImagePlaneMemoryRequirementsInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImagePlaneMemoryRequirementsInfoKHR, vulkan.VkImagePlaneMemoryRequirementsInfo>(from);
+            
+            public static implicit operator VkImagePlaneMemoryRequirementsInfoKHR(vulkan.VkImagePlaneMemoryRequirementsInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImagePlaneMemoryRequirementsInfo, VkImagePlaneMemoryRequirementsInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSamplerYcbcrConversionFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_sampler_ycbcr_conversion</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR(vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures Value)
+        public partial struct VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures (VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR (vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 samplerYcbcrConversion;
+            
+            public VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR(vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures(VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR, vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR(vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSamplerYcbcrConversionFeatures, VkPhysicalDeviceSamplerYcbcrConversionFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSamplerYcbcrConversionImageFormatProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_sampler_ycbcr_conversion</para>
         /// </remarks>
-        public readonly partial record struct VkSamplerYcbcrConversionImageFormatPropertiesKHR(vulkan.VkSamplerYcbcrConversionImageFormatProperties Value)
+        public partial struct VkSamplerYcbcrConversionImageFormatPropertiesKHR()
         {
-            public static implicit operator vulkan.VkSamplerYcbcrConversionImageFormatProperties (VkSamplerYcbcrConversionImageFormatPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SAMPLER_YCBCR_CONVERSION_IMAGE_FORMAT_PROPERTIES;
             
-            public static implicit operator VkSamplerYcbcrConversionImageFormatPropertiesKHR (vulkan.VkSamplerYcbcrConversionImageFormatProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of combined image sampler descriptors that the implementation uses to access the format.
+            /// </summary>
+            public uint combinedImageSamplerDescriptorCount;
+            
+            public VkSamplerYcbcrConversionImageFormatPropertiesKHR(vulkan.VkSamplerYcbcrConversionImageFormatProperties value) : this() => this = value;
+            
+            public vulkan.VkSamplerYcbcrConversionImageFormatProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSamplerYcbcrConversionImageFormatProperties(VkSamplerYcbcrConversionImageFormatPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSamplerYcbcrConversionImageFormatPropertiesKHR, vulkan.VkSamplerYcbcrConversionImageFormatProperties>(from);
+            
+            public static implicit operator VkSamplerYcbcrConversionImageFormatPropertiesKHR(vulkan.VkSamplerYcbcrConversionImageFormatProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSamplerYcbcrConversionImageFormatProperties, VkSamplerYcbcrConversionImageFormatPropertiesKHR>(from);
         }
         
         public readonly partial struct PFN_vkCreateSamplerYcbcrConversionKHR : IEquatable<PFN_vkCreateSamplerYcbcrConversionKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateSamplerYcbcrConversionKHR>
@@ -94856,24 +97259,88 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBindBufferMemoryInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_bind_memory2</para>
         /// </remarks>
-        public readonly partial record struct VkBindBufferMemoryInfoKHR(vulkan.VkBindBufferMemoryInfo Value)
+        public partial struct VkBindBufferMemoryInfoKHR()
         {
-            public static implicit operator vulkan.VkBindBufferMemoryInfo (VkBindBufferMemoryInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO;
             
-            public static implicit operator VkBindBufferMemoryInfoKHR (vulkan.VkBindBufferMemoryInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The buffer to be attached to memory.
+            /// </summary>
+            public vulkan.VkBuffer buffer;
+            
+            /// <summary>
+            /// A <see cref="T:VkDeviceMemory"/> object describing the device memory to attach.
+            /// </summary>
+            public vulkan.VkDeviceMemory memory;
+            
+            /// <summary>
+            /// The start offset of the region of <see cref="M:memory"/> which is to be bound to the buffer. The number of bytes returned in the <see cref="T:VkMemoryRequirements.size"/> member in <see cref="M:memory"/>, starting from <see cref="M:memoryOffset"/> bytes, will be bound to the specified buffer.
+            /// </summary>
+            public vulkan.VkDeviceSize memoryOffset;
+            
+            public VkBindBufferMemoryInfoKHR(vulkan.VkBindBufferMemoryInfo value) : this() => this = value;
+            
+            public vulkan.VkBindBufferMemoryInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBindBufferMemoryInfo(VkBindBufferMemoryInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBindBufferMemoryInfoKHR, vulkan.VkBindBufferMemoryInfo>(from);
+            
+            public static implicit operator VkBindBufferMemoryInfoKHR(vulkan.VkBindBufferMemoryInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBindBufferMemoryInfo, VkBindBufferMemoryInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBindImageMemoryInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_bind_memory2</para>
         /// </remarks>
-        public readonly partial record struct VkBindImageMemoryInfoKHR(vulkan.VkBindImageMemoryInfo Value)
+        public partial struct VkBindImageMemoryInfoKHR()
         {
-            public static implicit operator vulkan.VkBindImageMemoryInfo (VkBindImageMemoryInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BIND_IMAGE_MEMORY_INFO;
             
-            public static implicit operator VkBindImageMemoryInfoKHR (vulkan.VkBindImageMemoryInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The image to be attached to memory.
+            /// </summary>
+            public vulkan.VkImage image;
+            
+            /// <summary>
+            /// A <see cref="T:VkDeviceMemory"/> object describing the device memory to attach.
+            /// </summary>
+            public vulkan.VkDeviceMemory memory;
+            
+            /// <summary>
+            /// The start offset of the region of <see cref="M:memory"/> which is to be bound to the image. The number of bytes returned in the <see cref="T:VkMemoryRequirements.size"/> member in <see cref="M:memory"/>, starting from <see cref="M:memoryOffset"/> bytes, will be bound to the specified image.
+            /// </summary>
+            public vulkan.VkDeviceSize memoryOffset;
+            
+            public VkBindImageMemoryInfoKHR(vulkan.VkBindImageMemoryInfo value) : this() => this = value;
+            
+            public vulkan.VkBindImageMemoryInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBindImageMemoryInfo(VkBindImageMemoryInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBindImageMemoryInfoKHR, vulkan.VkBindImageMemoryInfo>(from);
+            
+            public static implicit operator VkBindImageMemoryInfoKHR(vulkan.VkBindImageMemoryInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBindImageMemoryInfo, VkBindImageMemoryInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkBindBufferMemory2KHR : IEquatable<PFN_vkBindBufferMemory2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkBindBufferMemory2KHR>
@@ -94976,24 +97443,67 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMaintenance3Properties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance3</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMaintenance3PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance3Properties Value)
+        public partial struct VkPhysicalDeviceMaintenance3PropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMaintenance3Properties (VkPhysicalDeviceMaintenance3PropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_3_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceMaintenance3PropertiesKHR (vulkan.VkPhysicalDeviceMaintenance3Properties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxPerSetDescriptors;
+            
+            public vulkan.VkDeviceSize maxMemoryAllocationSize;
+            
+            public VkPhysicalDeviceMaintenance3PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance3Properties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMaintenance3Properties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMaintenance3Properties(VkPhysicalDeviceMaintenance3PropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMaintenance3PropertiesKHR, vulkan.VkPhysicalDeviceMaintenance3Properties>(from);
+            
+            public static implicit operator VkPhysicalDeviceMaintenance3PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance3Properties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMaintenance3Properties, VkPhysicalDeviceMaintenance3PropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDescriptorSetLayoutSupport"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance3</para>
         /// </remarks>
-        public readonly partial record struct VkDescriptorSetLayoutSupportKHR(vulkan.VkDescriptorSetLayoutSupport Value)
+        public partial struct VkDescriptorSetLayoutSupportKHR()
         {
-            public static implicit operator vulkan.VkDescriptorSetLayoutSupport (VkDescriptorSetLayoutSupportKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_SUPPORT;
             
-            public static implicit operator VkDescriptorSetLayoutSupportKHR (vulkan.VkDescriptorSetLayoutSupport from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies whether the descriptor set layout can: be created.
+            /// </summary>
+            public vulkan.VkBool32 supported;
+            
+            public VkDescriptorSetLayoutSupportKHR(vulkan.VkDescriptorSetLayoutSupport value) : this() => this = value;
+            
+            public vulkan.VkDescriptorSetLayoutSupport Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDescriptorSetLayoutSupport(VkDescriptorSetLayoutSupportKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDescriptorSetLayoutSupportKHR, vulkan.VkDescriptorSetLayoutSupport>(from);
+            
+            public static implicit operator VkDescriptorSetLayoutSupportKHR(vulkan.VkDescriptorSetLayoutSupport from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDescriptorSetLayoutSupport, VkDescriptorSetLayoutSupportKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetDescriptorSetLayoutSupportKHR : IEquatable<PFN_vkGetDescriptorSetLayoutSupportKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDescriptorSetLayoutSupportKHR>
@@ -95126,34 +97636,97 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_subgroup_extended_types</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR(vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures Value)
+        public partial struct VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures (VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_EXTENDED_TYPES_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR (vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderSubgroupExtendedTypes;
+            
+            public VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR(vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures(VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR, vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR(vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderSubgroupExtendedTypesFeatures, VkPhysicalDeviceShaderSubgroupExtendedTypesFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevice8BitStorageFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_8bit_storage</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevice8BitStorageFeaturesKHR(vulkan.VkPhysicalDevice8BitStorageFeatures Value)
+        public partial struct VkPhysicalDevice8BitStorageFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDevice8BitStorageFeatures (VkPhysicalDevice8BitStorageFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES;
             
-            public static implicit operator VkPhysicalDevice8BitStorageFeaturesKHR (vulkan.VkPhysicalDevice8BitStorageFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 storageBuffer8BitAccess;
+            
+            public vulkan.VkBool32 uniformAndStorageBuffer8BitAccess;
+            
+            public vulkan.VkBool32 storagePushConstant8;
+            
+            public VkPhysicalDevice8BitStorageFeaturesKHR(vulkan.VkPhysicalDevice8BitStorageFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevice8BitStorageFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevice8BitStorageFeatures(VkPhysicalDevice8BitStorageFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevice8BitStorageFeaturesKHR, vulkan.VkPhysicalDevice8BitStorageFeatures>(from);
+            
+            public static implicit operator VkPhysicalDevice8BitStorageFeaturesKHR(vulkan.VkPhysicalDevice8BitStorageFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevice8BitStorageFeatures, VkPhysicalDevice8BitStorageFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderAtomicInt64Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_atomic_int64</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderAtomicInt64FeaturesKHR(vulkan.VkPhysicalDeviceShaderAtomicInt64Features Value)
+        public partial struct VkPhysicalDeviceShaderAtomicInt64FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderAtomicInt64Features (VkPhysicalDeviceShaderAtomicInt64FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ATOMIC_INT64_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderAtomicInt64FeaturesKHR (vulkan.VkPhysicalDeviceShaderAtomicInt64Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderBufferInt64Atomics;
+            
+            public vulkan.VkBool32 shaderSharedInt64Atomics;
+            
+            public VkPhysicalDeviceShaderAtomicInt64FeaturesKHR(vulkan.VkPhysicalDeviceShaderAtomicInt64Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderAtomicInt64Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderAtomicInt64Features(VkPhysicalDeviceShaderAtomicInt64FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderAtomicInt64FeaturesKHR, vulkan.VkPhysicalDeviceShaderAtomicInt64Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderAtomicInt64FeaturesKHR(vulkan.VkPhysicalDeviceShaderAtomicInt64Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderAtomicInt64Features, VkPhysicalDeviceShaderAtomicInt64FeaturesKHR>(from);
         }
         
         /// <remarks>
@@ -95166,34 +97739,102 @@ namespace XenoAtom.Interop
             public static implicit operator VkQueueGlobalPriorityKHR (vulkan.VkQueueGlobalPriority from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceQueueGlobalPriorityCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_global_priority</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceQueueGlobalPriorityCreateInfoKHR(vulkan.VkDeviceQueueGlobalPriorityCreateInfo Value)
+        public partial struct VkDeviceQueueGlobalPriorityCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceQueueGlobalPriorityCreateInfo (VkDeviceQueueGlobalPriorityCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
             
-            public static implicit operator VkDeviceQueueGlobalPriorityCreateInfoKHR (vulkan.VkDeviceQueueGlobalPriorityCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The system-wide priority associated to these queues as specified by <see cref="T:VkQueueGlobalPriority"/>
+            /// </summary>
+            public vulkan.VkQueueGlobalPriority globalPriority;
+            
+            public VkDeviceQueueGlobalPriorityCreateInfoKHR(vulkan.VkDeviceQueueGlobalPriorityCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceQueueGlobalPriorityCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceQueueGlobalPriorityCreateInfo(VkDeviceQueueGlobalPriorityCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceQueueGlobalPriorityCreateInfoKHR, vulkan.VkDeviceQueueGlobalPriorityCreateInfo>(from);
+            
+            public static implicit operator VkDeviceQueueGlobalPriorityCreateInfoKHR(vulkan.VkDeviceQueueGlobalPriorityCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceQueueGlobalPriorityCreateInfo, VkDeviceQueueGlobalPriorityCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceGlobalPriorityQueryFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_global_priority</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR(vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures Value)
+        public partial struct VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures (VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR (vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 globalPriorityQuery;
+            
+            public VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR(vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures(VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR, vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR(vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures, VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkQueueFamilyGlobalPriorityProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_global_priority</para>
         /// </remarks>
-        public readonly partial record struct VkQueueFamilyGlobalPriorityPropertiesKHR(vulkan.VkQueueFamilyGlobalPriorityProperties Value)
+        public unsafe partial struct VkQueueFamilyGlobalPriorityPropertiesKHR()
         {
-            public static implicit operator vulkan.VkQueueFamilyGlobalPriorityProperties (VkQueueFamilyGlobalPriorityPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
             
-            public static implicit operator VkQueueFamilyGlobalPriorityPropertiesKHR (vulkan.VkQueueFamilyGlobalPriorityProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of supported global queue priorities in this queue family, and it must: be greater than 0.
+            /// </summary>
+            public uint priorityCount;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_GLOBAL_PRIORITY_SIZE"/> <see cref="T:VkQueueGlobalPriority"/> enums representing all supported global queue priorities in this queue family. The first <see cref="M:priorityCount"/> elements of the array will be valid.
+            /// </summary>
+            public fixed uint priorities[16];
+            
+            public VkQueueFamilyGlobalPriorityPropertiesKHR(vulkan.VkQueueFamilyGlobalPriorityProperties value) : this() => this = value;
+            
+            public vulkan.VkQueueFamilyGlobalPriorityProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkQueueFamilyGlobalPriorityProperties(VkQueueFamilyGlobalPriorityPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkQueueFamilyGlobalPriorityPropertiesKHR, vulkan.VkQueueFamilyGlobalPriorityProperties>(from);
+            
+            public static implicit operator VkQueueFamilyGlobalPriorityPropertiesKHR(vulkan.VkQueueFamilyGlobalPriorityProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkQueueFamilyGlobalPriorityProperties, VkQueueFamilyGlobalPriorityPropertiesKHR>(from);
         }
         
         /// <remarks>
@@ -95206,24 +97847,88 @@ namespace XenoAtom.Interop
             public static implicit operator VkDriverIdKHR (vulkan.VkDriverId from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkConformanceVersion"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_driver_properties</para>
         /// </remarks>
-        public readonly partial record struct VkConformanceVersionKHR(vulkan.VkConformanceVersion Value)
+        public partial struct VkConformanceVersionKHR
         {
-            public static implicit operator vulkan.VkConformanceVersion (VkConformanceVersionKHR from) => from.Value;
+            /// <summary>
+            /// The major version number of the conformance test suite.
+            /// </summary>
+            public byte major;
             
-            public static implicit operator VkConformanceVersionKHR (vulkan.VkConformanceVersion from) => new (from);
+            /// <summary>
+            /// The minor version number of the conformance test suite.
+            /// </summary>
+            public byte minor;
+            
+            /// <summary>
+            /// The subminor version number of the conformance test suite.
+            /// </summary>
+            public byte subminor;
+            
+            /// <summary>
+            /// The patch version number of the conformance test suite.
+            /// </summary>
+            public byte patch;
+            
+            public VkConformanceVersionKHR(vulkan.VkConformanceVersion value) : this() => this = value;
+            
+            public vulkan.VkConformanceVersion Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkConformanceVersion(VkConformanceVersionKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkConformanceVersionKHR, vulkan.VkConformanceVersion>(from);
+            
+            public static implicit operator VkConformanceVersionKHR(vulkan.VkConformanceVersion from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkConformanceVersion, VkConformanceVersionKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceDriverProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_driver_properties</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceDriverPropertiesKHR(vulkan.VkPhysicalDeviceDriverProperties Value)
+        public unsafe partial struct VkPhysicalDeviceDriverPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceDriverProperties (VkPhysicalDeviceDriverPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DRIVER_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceDriverPropertiesKHR (vulkan.VkPhysicalDeviceDriverProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A unique identifier for the driver of the physical device.
+            /// </summary>
+            public vulkan.VkDriverId driverID;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_DRIVER_NAME_SIZE"/> <c>char</c> containing a null-terminated UTF-8 string which is the name of the driver.
+            /// </summary>
+            public fixed byte driverName[256];
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_DRIVER_INFO_SIZE"/> <c>char</c> containing a null-terminated UTF-8 string with additional information about the driver.
+            /// </summary>
+            public fixed byte driverInfo[256];
+            
+            /// <summary>
+            /// The latest version of the Vulkan conformance test that the implementor has successfully tested this driver against prior to release (see <see cref="T:VkConformanceVersion"/>). // end::VK_KHR_driver_properties-properties[]
+            /// </summary>
+            public vulkan.VkConformanceVersion conformanceVersion;
+            
+            public VkPhysicalDeviceDriverPropertiesKHR(vulkan.VkPhysicalDeviceDriverProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceDriverProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceDriverProperties(VkPhysicalDeviceDriverPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceDriverPropertiesKHR, vulkan.VkPhysicalDeviceDriverProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceDriverPropertiesKHR(vulkan.VkPhysicalDeviceDriverProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceDriverProperties, VkPhysicalDeviceDriverPropertiesKHR>(from);
         }
         
         /// <remarks>
@@ -95236,14 +97941,65 @@ namespace XenoAtom.Interop
             public static implicit operator VkShaderFloatControlsIndependenceKHR (vulkan.VkShaderFloatControlsIndependence from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceFloatControlsProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_float_controls</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceFloatControlsPropertiesKHR(vulkan.VkPhysicalDeviceFloatControlsProperties Value)
+        public partial struct VkPhysicalDeviceFloatControlsPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceFloatControlsProperties (VkPhysicalDeviceFloatControlsPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FLOAT_CONTROLS_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceFloatControlsPropertiesKHR (vulkan.VkPhysicalDeviceFloatControlsProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkShaderFloatControlsIndependence denormBehaviorIndependence;
+            
+            public vulkan.VkShaderFloatControlsIndependence roundingModeIndependence;
+            
+            public vulkan.VkBool32 shaderSignedZeroInfNanPreserveFloat16;
+            
+            public vulkan.VkBool32 shaderSignedZeroInfNanPreserveFloat32;
+            
+            public vulkan.VkBool32 shaderSignedZeroInfNanPreserveFloat64;
+            
+            public vulkan.VkBool32 shaderDenormPreserveFloat16;
+            
+            public vulkan.VkBool32 shaderDenormPreserveFloat32;
+            
+            public vulkan.VkBool32 shaderDenormPreserveFloat64;
+            
+            public vulkan.VkBool32 shaderDenormFlushToZeroFloat16;
+            
+            public vulkan.VkBool32 shaderDenormFlushToZeroFloat32;
+            
+            public vulkan.VkBool32 shaderDenormFlushToZeroFloat64;
+            
+            public vulkan.VkBool32 shaderRoundingModeRTEFloat16;
+            
+            public vulkan.VkBool32 shaderRoundingModeRTEFloat32;
+            
+            public vulkan.VkBool32 shaderRoundingModeRTEFloat64;
+            
+            public vulkan.VkBool32 shaderRoundingModeRTZFloat16;
+            
+            public vulkan.VkBool32 shaderRoundingModeRTZFloat32;
+            
+            public vulkan.VkBool32 shaderRoundingModeRTZFloat64;
+            
+            public VkPhysicalDeviceFloatControlsPropertiesKHR(vulkan.VkPhysicalDeviceFloatControlsProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceFloatControlsProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceFloatControlsProperties(VkPhysicalDeviceFloatControlsPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceFloatControlsPropertiesKHR, vulkan.VkPhysicalDeviceFloatControlsProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceFloatControlsPropertiesKHR(vulkan.VkPhysicalDeviceFloatControlsProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceFloatControlsProperties, VkPhysicalDeviceFloatControlsPropertiesKHR>(from);
         }
         
         /// <remarks>
@@ -95266,24 +98022,81 @@ namespace XenoAtom.Interop
             public static implicit operator VkResolveModeFlagsKHR (vulkan.VkResolveModeFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubpassDescriptionDepthStencilResolve"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_depth_stencil_resolve</para>
         /// </remarks>
-        public readonly partial record struct VkSubpassDescriptionDepthStencilResolveKHR(vulkan.VkSubpassDescriptionDepthStencilResolve Value)
+        public partial struct VkSubpassDescriptionDepthStencilResolveKHR()
         {
-            public static implicit operator vulkan.VkSubpassDescriptionDepthStencilResolve (VkSubpassDescriptionDepthStencilResolveKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_DEPTH_STENCIL_RESOLVE;
             
-            public static implicit operator VkSubpassDescriptionDepthStencilResolveKHR (vulkan.VkSubpassDescriptionDepthStencilResolve from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkResolveModeFlagBits"/> value describing the depth resolve mode.
+            /// </summary>
+            public vulkan.VkResolveModeFlags depthResolveMode;
+            
+            /// <summary>
+            /// A <see cref="T:VkResolveModeFlagBits"/> value describing the stencil resolve mode.
+            /// </summary>
+            public vulkan.VkResolveModeFlags stencilResolveMode;
+            
+            /// <summary>
+            /// `NULL` or a pointer to a <see cref="T:VkAttachmentReference2"/> structure defining the depth/stencil resolve attachment for this subpass and its layout.
+            /// </summary>
+            public vulkan.VkAttachmentReference2* pDepthStencilResolveAttachment;
+            
+            public VkSubpassDescriptionDepthStencilResolveKHR(vulkan.VkSubpassDescriptionDepthStencilResolve value) : this() => this = value;
+            
+            public vulkan.VkSubpassDescriptionDepthStencilResolve Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubpassDescriptionDepthStencilResolve(VkSubpassDescriptionDepthStencilResolveKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubpassDescriptionDepthStencilResolveKHR, vulkan.VkSubpassDescriptionDepthStencilResolve>(from);
+            
+            public static implicit operator VkSubpassDescriptionDepthStencilResolveKHR(vulkan.VkSubpassDescriptionDepthStencilResolve from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubpassDescriptionDepthStencilResolve, VkSubpassDescriptionDepthStencilResolveKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceDepthStencilResolveProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_depth_stencil_resolve</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceDepthStencilResolvePropertiesKHR(vulkan.VkPhysicalDeviceDepthStencilResolveProperties Value)
+        public partial struct VkPhysicalDeviceDepthStencilResolvePropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceDepthStencilResolveProperties (VkPhysicalDeviceDepthStencilResolvePropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_STENCIL_RESOLVE_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceDepthStencilResolvePropertiesKHR (vulkan.VkPhysicalDeviceDepthStencilResolveProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkResolveModeFlags supportedDepthResolveModes;
+            
+            public vulkan.VkResolveModeFlags supportedStencilResolveModes;
+            
+            public vulkan.VkBool32 independentResolveNone;
+            
+            public vulkan.VkBool32 independentResolve;
+            
+            public VkPhysicalDeviceDepthStencilResolvePropertiesKHR(vulkan.VkPhysicalDeviceDepthStencilResolveProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceDepthStencilResolveProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceDepthStencilResolveProperties(VkPhysicalDeviceDepthStencilResolvePropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceDepthStencilResolvePropertiesKHR, vulkan.VkPhysicalDeviceDepthStencilResolveProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceDepthStencilResolvePropertiesKHR(vulkan.VkPhysicalDeviceDepthStencilResolveProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceDepthStencilResolveProperties, VkPhysicalDeviceDepthStencilResolvePropertiesKHR>(from);
         }
         
         /// <remarks>
@@ -95316,64 +98129,230 @@ namespace XenoAtom.Interop
             public static implicit operator VkSemaphoreWaitFlagsKHR (vulkan.VkSemaphoreWaitFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceTimelineSemaphoreFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceTimelineSemaphoreFeaturesKHR(vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures Value)
+        public partial struct VkPhysicalDeviceTimelineSemaphoreFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures (VkPhysicalDeviceTimelineSemaphoreFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceTimelineSemaphoreFeaturesKHR (vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 timelineSemaphore;
+            
+            public VkPhysicalDeviceTimelineSemaphoreFeaturesKHR(vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures(VkPhysicalDeviceTimelineSemaphoreFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceTimelineSemaphoreFeaturesKHR, vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceTimelineSemaphoreFeaturesKHR(vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceTimelineSemaphoreFeatures, VkPhysicalDeviceTimelineSemaphoreFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceTimelineSemaphoreProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceTimelineSemaphorePropertiesKHR(vulkan.VkPhysicalDeviceTimelineSemaphoreProperties Value)
+        public partial struct VkPhysicalDeviceTimelineSemaphorePropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceTimelineSemaphoreProperties (VkPhysicalDeviceTimelineSemaphorePropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceTimelineSemaphorePropertiesKHR (vulkan.VkPhysicalDeviceTimelineSemaphoreProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public ulong maxTimelineSemaphoreValueDifference;
+            
+            public VkPhysicalDeviceTimelineSemaphorePropertiesKHR(vulkan.VkPhysicalDeviceTimelineSemaphoreProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceTimelineSemaphoreProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceTimelineSemaphoreProperties(VkPhysicalDeviceTimelineSemaphorePropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceTimelineSemaphorePropertiesKHR, vulkan.VkPhysicalDeviceTimelineSemaphoreProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceTimelineSemaphorePropertiesKHR(vulkan.VkPhysicalDeviceTimelineSemaphoreProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceTimelineSemaphoreProperties, VkPhysicalDeviceTimelineSemaphorePropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSemaphoreTypeCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
-        public readonly partial record struct VkSemaphoreTypeCreateInfoKHR(vulkan.VkSemaphoreTypeCreateInfo Value)
+        public partial struct VkSemaphoreTypeCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkSemaphoreTypeCreateInfo (VkSemaphoreTypeCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SEMAPHORE_TYPE_CREATE_INFO;
             
-            public static implicit operator VkSemaphoreTypeCreateInfoKHR (vulkan.VkSemaphoreTypeCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSemaphoreType"/> value specifying the type of the semaphore.
+            /// </summary>
+            public vulkan.VkSemaphoreType semaphoreType;
+            
+            /// <summary>
+            /// The initial payload value if <see cref="M:semaphoreType"/> is <see cref="T:VK_SEMAPHORE_TYPE_TIMELINE"/>.
+            /// </summary>
+            public ulong initialValue;
+            
+            public VkSemaphoreTypeCreateInfoKHR(vulkan.VkSemaphoreTypeCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkSemaphoreTypeCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSemaphoreTypeCreateInfo(VkSemaphoreTypeCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSemaphoreTypeCreateInfoKHR, vulkan.VkSemaphoreTypeCreateInfo>(from);
+            
+            public static implicit operator VkSemaphoreTypeCreateInfoKHR(vulkan.VkSemaphoreTypeCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSemaphoreTypeCreateInfo, VkSemaphoreTypeCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkTimelineSemaphoreSubmitInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
-        public readonly partial record struct VkTimelineSemaphoreSubmitInfoKHR(vulkan.VkTimelineSemaphoreSubmitInfo Value)
+        public partial struct VkTimelineSemaphoreSubmitInfoKHR()
         {
-            public static implicit operator vulkan.VkTimelineSemaphoreSubmitInfo (VkTimelineSemaphoreSubmitInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_TIMELINE_SEMAPHORE_SUBMIT_INFO;
             
-            public static implicit operator VkTimelineSemaphoreSubmitInfoKHR (vulkan.VkTimelineSemaphoreSubmitInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of semaphore wait values specified in <see cref="M:pWaitSemaphoreValues"/>.
+            /// </summary>
+            public uint waitSemaphoreValueCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:waitSemaphoreValueCount"/> values for the corresponding semaphores in <see cref="T:VkSubmitInfo.pWaitSemaphores"/> to wait for.
+            /// </summary>
+            public ulong* pWaitSemaphoreValues;
+            
+            /// <summary>
+            /// The number of semaphore signal values specified in <see cref="M:pSignalSemaphoreValues"/>.
+            /// </summary>
+            public uint signalSemaphoreValueCount;
+            
+            /// <summary>
+            /// A pointer to an array <see cref="M:signalSemaphoreValueCount"/> values for the corresponding semaphores in <see cref="T:VkSubmitInfo.pSignalSemaphores"/> to set when signaled.
+            /// </summary>
+            public ulong* pSignalSemaphoreValues;
+            
+            public VkTimelineSemaphoreSubmitInfoKHR(vulkan.VkTimelineSemaphoreSubmitInfo value) : this() => this = value;
+            
+            public vulkan.VkTimelineSemaphoreSubmitInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkTimelineSemaphoreSubmitInfo(VkTimelineSemaphoreSubmitInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkTimelineSemaphoreSubmitInfoKHR, vulkan.VkTimelineSemaphoreSubmitInfo>(from);
+            
+            public static implicit operator VkTimelineSemaphoreSubmitInfoKHR(vulkan.VkTimelineSemaphoreSubmitInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkTimelineSemaphoreSubmitInfo, VkTimelineSemaphoreSubmitInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSemaphoreWaitInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
-        public readonly partial record struct VkSemaphoreWaitInfoKHR(vulkan.VkSemaphoreWaitInfo Value)
+        public partial struct VkSemaphoreWaitInfoKHR()
         {
-            public static implicit operator vulkan.VkSemaphoreWaitInfo (VkSemaphoreWaitInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SEMAPHORE_WAIT_INFO;
             
-            public static implicit operator VkSemaphoreWaitInfoKHR (vulkan.VkSemaphoreWaitInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkSemaphoreWaitFlagBits"/> specifying additional parameters for the semaphore wait operation.
+            /// </summary>
+            public vulkan.VkSemaphoreWaitFlags flags;
+            
+            /// <summary>
+            /// The number of semaphores to wait on.
+            /// </summary>
+            public uint semaphoreCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:semaphoreCount"/> semaphore handles to wait on.
+            /// </summary>
+            public vulkan.VkSemaphore* pSemaphores;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:semaphoreCount"/> timeline semaphore values.
+            /// </summary>
+            public ulong* pValues;
+            
+            public VkSemaphoreWaitInfoKHR(vulkan.VkSemaphoreWaitInfo value) : this() => this = value;
+            
+            public vulkan.VkSemaphoreWaitInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSemaphoreWaitInfo(VkSemaphoreWaitInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSemaphoreWaitInfoKHR, vulkan.VkSemaphoreWaitInfo>(from);
+            
+            public static implicit operator VkSemaphoreWaitInfoKHR(vulkan.VkSemaphoreWaitInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSemaphoreWaitInfo, VkSemaphoreWaitInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSemaphoreSignalInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_timeline_semaphore</para>
         /// </remarks>
-        public readonly partial record struct VkSemaphoreSignalInfoKHR(vulkan.VkSemaphoreSignalInfo Value)
+        public partial struct VkSemaphoreSignalInfoKHR()
         {
-            public static implicit operator vulkan.VkSemaphoreSignalInfo (VkSemaphoreSignalInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SEMAPHORE_SIGNAL_INFO;
             
-            public static implicit operator VkSemaphoreSignalInfoKHR (vulkan.VkSemaphoreSignalInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The handle of the semaphore to signal.
+            /// </summary>
+            public vulkan.VkSemaphore semaphore;
+            
+            /// <summary>
+            /// The value to signal.
+            /// </summary>
+            public ulong value;
+            
+            public VkSemaphoreSignalInfoKHR(vulkan.VkSemaphoreSignalInfo value) : this() => this = value;
+            
+            public vulkan.VkSemaphoreSignalInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSemaphoreSignalInfo(VkSemaphoreSignalInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSemaphoreSignalInfoKHR, vulkan.VkSemaphoreSignalInfo>(from);
+            
+            public static implicit operator VkSemaphoreSignalInfoKHR(vulkan.VkSemaphoreSignalInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSemaphoreSignalInfo, VkSemaphoreSignalInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetSemaphoreCounterValueKHR : IEquatable<PFN_vkGetSemaphoreCounterValueKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetSemaphoreCounterValueKHR>
@@ -95523,24 +98502,66 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceVulkanMemoryModelFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_vulkan_memory_model</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceVulkanMemoryModelFeaturesKHR(vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures Value)
+        public partial struct VkPhysicalDeviceVulkanMemoryModelFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures (VkPhysicalDeviceVulkanMemoryModelFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VULKAN_MEMORY_MODEL_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceVulkanMemoryModelFeaturesKHR (vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 vulkanMemoryModel;
+            
+            public vulkan.VkBool32 vulkanMemoryModelDeviceScope;
+            
+            public vulkan.VkBool32 vulkanMemoryModelAvailabilityVisibilityChains;
+            
+            public VkPhysicalDeviceVulkanMemoryModelFeaturesKHR(vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures(VkPhysicalDeviceVulkanMemoryModelFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceVulkanMemoryModelFeaturesKHR, vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceVulkanMemoryModelFeaturesKHR(vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceVulkanMemoryModelFeatures, VkPhysicalDeviceVulkanMemoryModelFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderTerminateInvocationFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_terminate_invocation</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures Value)
+        public partial struct VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures (VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_TERMINATE_INVOCATION_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR (vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderTerminateInvocation;
+            
+            public VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures(VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR, vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderTerminateInvocationFeatures, VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceFragmentShadingRatesKHR : IEquatable<PFN_vkGetPhysicalDeviceFragmentShadingRatesKHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceFragmentShadingRatesKHR>
@@ -95700,34 +98721,117 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceDynamicRenderingLocalReadFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dynamic_rendering_local_read</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR(vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures Value)
+        public partial struct VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures (VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_LOCAL_READ_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR (vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 dynamicRenderingLocalRead;
+            
+            public VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR(vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures(VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR, vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR(vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceDynamicRenderingLocalReadFeatures, VkPhysicalDeviceDynamicRenderingLocalReadFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderingAttachmentLocationInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dynamic_rendering_local_read</para>
         /// </remarks>
-        public readonly partial record struct VkRenderingAttachmentLocationInfoKHR(vulkan.VkRenderingAttachmentLocationInfo Value)
+        public partial struct VkRenderingAttachmentLocationInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderingAttachmentLocationInfo (VkRenderingAttachmentLocationInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_LOCATION_INFO;
             
-            public static implicit operator VkRenderingAttachmentLocationInfoKHR (vulkan.VkRenderingAttachmentLocationInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Set to <see cref="T:VkCommandBufferInheritanceRenderingInfo.colorAttachmentCount"/>.
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// Set to `NULL`.
+            /// </summary>
+            public uint* pColorAttachmentLocations;
+            
+            public VkRenderingAttachmentLocationInfoKHR(vulkan.VkRenderingAttachmentLocationInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderingAttachmentLocationInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderingAttachmentLocationInfo(VkRenderingAttachmentLocationInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderingAttachmentLocationInfoKHR, vulkan.VkRenderingAttachmentLocationInfo>(from);
+            
+            public static implicit operator VkRenderingAttachmentLocationInfoKHR(vulkan.VkRenderingAttachmentLocationInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderingAttachmentLocationInfo, VkRenderingAttachmentLocationInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderingInputAttachmentIndexInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_dynamic_rendering_local_read</para>
         /// </remarks>
-        public readonly partial record struct VkRenderingInputAttachmentIndexInfoKHR(vulkan.VkRenderingInputAttachmentIndexInfo Value)
+        public partial struct VkRenderingInputAttachmentIndexInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderingInputAttachmentIndexInfo (VkRenderingInputAttachmentIndexInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDERING_INPUT_ATTACHMENT_INDEX_INFO;
             
-            public static implicit operator VkRenderingInputAttachmentIndexInfoKHR (vulkan.VkRenderingInputAttachmentIndexInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Set to <see cref="T:VkCommandBufferInheritanceRenderingInfo.colorAttachmentCount"/>.
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// Set to `NULL`.
+            /// </summary>
+            public uint* pColorAttachmentInputIndices;
+            
+            /// <summary>
+            /// Set to `NULL`.
+            /// </summary>
+            public uint* pDepthInputAttachmentIndex;
+            
+            /// <summary>
+            /// Set to `NULL`.
+            /// </summary>
+            public uint* pStencilInputAttachmentIndex;
+            
+            public VkRenderingInputAttachmentIndexInfoKHR(vulkan.VkRenderingInputAttachmentIndexInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderingInputAttachmentIndexInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderingInputAttachmentIndexInfo(VkRenderingInputAttachmentIndexInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderingInputAttachmentIndexInfoKHR, vulkan.VkRenderingInputAttachmentIndexInfo>(from);
+            
+            public static implicit operator VkRenderingInputAttachmentIndexInfoKHR(vulkan.VkRenderingInputAttachmentIndexInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderingInputAttachmentIndexInfo, VkRenderingInputAttachmentIndexInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetRenderingAttachmentLocationsKHR : IEquatable<PFN_vkCmdSetRenderingAttachmentLocationsKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetRenderingAttachmentLocationsKHR>
@@ -95828,34 +98932,102 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_separate_depth_stencil_layouts</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR(vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures Value)
+        public partial struct VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures (VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SEPARATE_DEPTH_STENCIL_LAYOUTS_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR (vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 separateDepthStencilLayouts;
+            
+            public VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR(vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures(VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR, vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR(vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSeparateDepthStencilLayoutsFeatures, VkPhysicalDeviceSeparateDepthStencilLayoutsFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkAttachmentReferenceStencilLayout"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_separate_depth_stencil_layouts</para>
         /// </remarks>
-        public readonly partial record struct VkAttachmentReferenceStencilLayoutKHR(vulkan.VkAttachmentReferenceStencilLayout Value)
+        public partial struct VkAttachmentReferenceStencilLayoutKHR()
         {
-            public static implicit operator vulkan.VkAttachmentReferenceStencilLayout (VkAttachmentReferenceStencilLayoutKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_STENCIL_LAYOUT;
             
-            public static implicit operator VkAttachmentReferenceStencilLayoutKHR (vulkan.VkAttachmentReferenceStencilLayout from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageLayout"/> value specifying the layout the stencil aspect of the attachment uses during the subpass.
+            /// </summary>
+            public vulkan.VkImageLayout stencilLayout;
+            
+            public VkAttachmentReferenceStencilLayoutKHR(vulkan.VkAttachmentReferenceStencilLayout value) : this() => this = value;
+            
+            public vulkan.VkAttachmentReferenceStencilLayout Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkAttachmentReferenceStencilLayout(VkAttachmentReferenceStencilLayoutKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkAttachmentReferenceStencilLayoutKHR, vulkan.VkAttachmentReferenceStencilLayout>(from);
+            
+            public static implicit operator VkAttachmentReferenceStencilLayoutKHR(vulkan.VkAttachmentReferenceStencilLayout from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkAttachmentReferenceStencilLayout, VkAttachmentReferenceStencilLayoutKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkAttachmentDescriptionStencilLayout"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_separate_depth_stencil_layouts</para>
         /// </remarks>
-        public readonly partial record struct VkAttachmentDescriptionStencilLayoutKHR(vulkan.VkAttachmentDescriptionStencilLayout Value)
+        public partial struct VkAttachmentDescriptionStencilLayoutKHR()
         {
-            public static implicit operator vulkan.VkAttachmentDescriptionStencilLayout (VkAttachmentDescriptionStencilLayoutKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_STENCIL_LAYOUT;
             
-            public static implicit operator VkAttachmentDescriptionStencilLayoutKHR (vulkan.VkAttachmentDescriptionStencilLayout from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The layout the stencil aspect of the attachment image subresource will be in when a render pass instance begins.
+            /// </summary>
+            public vulkan.VkImageLayout stencilInitialLayout;
+            
+            /// <summary>
+            /// The layout the stencil aspect of the attachment image subresource will be transitioned to when a render pass instance ends.
+            /// </summary>
+            public vulkan.VkImageLayout stencilFinalLayout;
+            
+            public VkAttachmentDescriptionStencilLayoutKHR(vulkan.VkAttachmentDescriptionStencilLayout value) : this() => this = value;
+            
+            public vulkan.VkAttachmentDescriptionStencilLayout Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkAttachmentDescriptionStencilLayout(VkAttachmentDescriptionStencilLayoutKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkAttachmentDescriptionStencilLayoutKHR, vulkan.VkAttachmentDescriptionStencilLayout>(from);
+            
+            public static implicit operator VkAttachmentDescriptionStencilLayoutKHR(vulkan.VkAttachmentDescriptionStencilLayout from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkAttachmentDescriptionStencilLayout, VkAttachmentDescriptionStencilLayoutKHR>(from);
         }
         
         public readonly partial struct PFN_vkWaitForPresentKHR : IEquatable<PFN_vkWaitForPresentKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkWaitForPresentKHR>
@@ -95911,64 +99083,194 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceUniformBufferStandardLayoutFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_uniform_buffer_standard_layout</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR(vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures Value)
+        public partial struct VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures (VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_UNIFORM_BUFFER_STANDARD_LAYOUT_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR (vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 uniformBufferStandardLayout;
+            
+            public VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR(vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures(VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR, vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR(vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceUniformBufferStandardLayoutFeatures, VkPhysicalDeviceUniformBufferStandardLayoutFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceBufferDeviceAddressFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_buffer_device_address</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceBufferDeviceAddressFeaturesKHR(vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures Value)
+        public partial struct VkPhysicalDeviceBufferDeviceAddressFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures (VkPhysicalDeviceBufferDeviceAddressFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceBufferDeviceAddressFeaturesKHR (vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 bufferDeviceAddress;
+            
+            public vulkan.VkBool32 bufferDeviceAddressCaptureReplay;
+            
+            public vulkan.VkBool32 bufferDeviceAddressMultiDevice;
+            
+            public VkPhysicalDeviceBufferDeviceAddressFeaturesKHR(vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures(VkPhysicalDeviceBufferDeviceAddressFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceBufferDeviceAddressFeaturesKHR, vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceBufferDeviceAddressFeaturesKHR(vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceBufferDeviceAddressFeatures, VkPhysicalDeviceBufferDeviceAddressFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferDeviceAddressInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_buffer_device_address</para>
         /// </remarks>
-        public readonly partial record struct VkBufferDeviceAddressInfoKHR(vulkan.VkBufferDeviceAddressInfo Value)
+        public partial struct VkBufferDeviceAddressInfoKHR()
         {
-            public static implicit operator vulkan.VkBufferDeviceAddressInfo (VkBufferDeviceAddressInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO;
             
-            public static implicit operator VkBufferDeviceAddressInfoKHR (vulkan.VkBufferDeviceAddressInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies the buffer whose address is being queried.
+            /// </summary>
+            public vulkan.VkBuffer buffer;
+            
+            public VkBufferDeviceAddressInfoKHR(vulkan.VkBufferDeviceAddressInfo value) : this() => this = value;
+            
+            public vulkan.VkBufferDeviceAddressInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferDeviceAddressInfo(VkBufferDeviceAddressInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferDeviceAddressInfoKHR, vulkan.VkBufferDeviceAddressInfo>(from);
+            
+            public static implicit operator VkBufferDeviceAddressInfoKHR(vulkan.VkBufferDeviceAddressInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferDeviceAddressInfo, VkBufferDeviceAddressInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferOpaqueCaptureAddressCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_buffer_device_address</para>
         /// </remarks>
-        public readonly partial record struct VkBufferOpaqueCaptureAddressCreateInfoKHR(vulkan.VkBufferOpaqueCaptureAddressCreateInfo Value)
+        public partial struct VkBufferOpaqueCaptureAddressCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkBufferOpaqueCaptureAddressCreateInfo (VkBufferOpaqueCaptureAddressCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_OPAQUE_CAPTURE_ADDRESS_CREATE_INFO;
             
-            public static implicit operator VkBufferOpaqueCaptureAddressCreateInfoKHR (vulkan.VkBufferOpaqueCaptureAddressCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The opaque capture address requested for the buffer.
+            /// </summary>
+            public ulong opaqueCaptureAddress;
+            
+            public VkBufferOpaqueCaptureAddressCreateInfoKHR(vulkan.VkBufferOpaqueCaptureAddressCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkBufferOpaqueCaptureAddressCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferOpaqueCaptureAddressCreateInfo(VkBufferOpaqueCaptureAddressCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferOpaqueCaptureAddressCreateInfoKHR, vulkan.VkBufferOpaqueCaptureAddressCreateInfo>(from);
+            
+            public static implicit operator VkBufferOpaqueCaptureAddressCreateInfoKHR(vulkan.VkBufferOpaqueCaptureAddressCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferOpaqueCaptureAddressCreateInfo, VkBufferOpaqueCaptureAddressCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryOpaqueCaptureAddressAllocateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_buffer_device_address</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryOpaqueCaptureAddressAllocateInfoKHR(vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo Value)
+        public partial struct VkMemoryOpaqueCaptureAddressAllocateInfoKHR()
         {
-            public static implicit operator vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo (VkMemoryOpaqueCaptureAddressAllocateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_OPAQUE_CAPTURE_ADDRESS_ALLOCATE_INFO;
             
-            public static implicit operator VkMemoryOpaqueCaptureAddressAllocateInfoKHR (vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The opaque capture address requested for the memory allocation.
+            /// </summary>
+            public ulong opaqueCaptureAddress;
+            
+            public VkMemoryOpaqueCaptureAddressAllocateInfoKHR(vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo value) : this() => this = value;
+            
+            public vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo(VkMemoryOpaqueCaptureAddressAllocateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryOpaqueCaptureAddressAllocateInfoKHR, vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo>(from);
+            
+            public static implicit operator VkMemoryOpaqueCaptureAddressAllocateInfoKHR(vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryOpaqueCaptureAddressAllocateInfo, VkMemoryOpaqueCaptureAddressAllocateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceMemoryOpaqueCaptureAddressInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_buffer_device_address</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceMemoryOpaqueCaptureAddressInfoKHR(vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo Value)
+        public partial struct VkDeviceMemoryOpaqueCaptureAddressInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo (VkDeviceMemoryOpaqueCaptureAddressInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_MEMORY_OPAQUE_CAPTURE_ADDRESS_INFO;
             
-            public static implicit operator VkDeviceMemoryOpaqueCaptureAddressInfoKHR (vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies the memory whose address is being queried.
+            /// </summary>
+            public vulkan.VkDeviceMemory memory;
+            
+            public VkDeviceMemoryOpaqueCaptureAddressInfoKHR(vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo(VkDeviceMemoryOpaqueCaptureAddressInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceMemoryOpaqueCaptureAddressInfoKHR, vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo>(from);
+            
+            public static implicit operator VkDeviceMemoryOpaqueCaptureAddressInfoKHR(vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceMemoryOpaqueCaptureAddressInfo, VkDeviceMemoryOpaqueCaptureAddressInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetBufferDeviceAddressKHR : IEquatable<PFN_vkGetBufferDeviceAddressKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetBufferDeviceAddressKHR>
@@ -96733,24 +100035,88 @@ namespace XenoAtom.Interop
             public static implicit operator VkMemoryUnmapFlagsKHR (vulkan.VkMemoryUnmapFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryMapInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_map_memory2</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryMapInfoKHR(vulkan.VkMemoryMapInfo Value)
+        public partial struct VkMemoryMapInfoKHR()
         {
-            public static implicit operator vulkan.VkMemoryMapInfo (VkMemoryMapInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_MAP_INFO;
             
-            public static implicit operator VkMemoryMapInfoKHR (vulkan.VkMemoryMapInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkMemoryMapFlagBits"/> specifying additional parameters of the memory map operation.
+            /// </summary>
+            public vulkan.VkMemoryMapFlags flags;
+            
+            /// <summary>
+            /// The <see cref="T:VkDeviceMemory"/> object to be mapped.
+            /// </summary>
+            public vulkan.VkDeviceMemory memory;
+            
+            /// <summary>
+            /// A zero-based byte offset from the beginning of the memory object.
+            /// </summary>
+            public vulkan.VkDeviceSize offset;
+            
+            /// <summary>
+            /// The size of the memory range to map, or <see cref="T:VK_WHOLE_SIZE"/> to map from <see cref="M:offset"/> to the end of the allocation.
+            /// </summary>
+            public vulkan.VkDeviceSize size;
+            
+            public VkMemoryMapInfoKHR(vulkan.VkMemoryMapInfo value) : this() => this = value;
+            
+            public vulkan.VkMemoryMapInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryMapInfo(VkMemoryMapInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryMapInfoKHR, vulkan.VkMemoryMapInfo>(from);
+            
+            public static implicit operator VkMemoryMapInfoKHR(vulkan.VkMemoryMapInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryMapInfo, VkMemoryMapInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryUnmapInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_map_memory2</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryUnmapInfoKHR(vulkan.VkMemoryUnmapInfo Value)
+        public partial struct VkMemoryUnmapInfoKHR()
         {
-            public static implicit operator vulkan.VkMemoryUnmapInfo (VkMemoryUnmapInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_UNMAP_INFO;
             
-            public static implicit operator VkMemoryUnmapInfoKHR (vulkan.VkMemoryUnmapInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkMemoryUnmapFlagBits"/> specifying additional parameters of the memory map operation.
+            /// </summary>
+            public vulkan.VkMemoryUnmapFlags flags;
+            
+            /// <summary>
+            /// The <see cref="T:VkDeviceMemory"/> object to be unmapped.
+            /// </summary>
+            public vulkan.VkDeviceMemory memory;
+            
+            public VkMemoryUnmapInfoKHR(vulkan.VkMemoryUnmapInfo value) : this() => this = value;
+            
+            public vulkan.VkMemoryUnmapInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryUnmapInfo(VkMemoryUnmapInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryUnmapInfoKHR, vulkan.VkMemoryUnmapInfo>(from);
+            
+            public static implicit operator VkMemoryUnmapInfoKHR(vulkan.VkMemoryUnmapInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryUnmapInfo, VkMemoryUnmapInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkMapMemory2KHR : IEquatable<PFN_vkMapMemory2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkMapMemory2KHR>
@@ -96851,24 +100217,189 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderIntegerDotProductFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_integer_dot_product</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR(vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures Value)
+        public partial struct VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures (VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR (vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderIntegerDotProduct;
+            
+            public VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR(vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures(VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR, vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR(vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderIntegerDotProductFeatures, VkPhysicalDeviceShaderIntegerDotProductFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderIntegerDotProductProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_integer_dot_product</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR(vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties Value)
+        public partial struct VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties (VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_INTEGER_DOT_PRODUCT_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR (vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct8BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct8BitSignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct8BitMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned dot product operations from operands packed into 32-bit integers using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct4x8BitPackedUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed dot product operations from operands packed into 32-bit integers using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct4x8BitPackedSignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness dot product operations from operands packed into 32-bit integers using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct4x8BitPackedMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct16BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct16BitSignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct16BitMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct32BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct32BitSignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct32BitMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct64BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct64BitSignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProduct64BitMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating8BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. * <see cref="M:integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated"/> is a boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. * <see cref="M:integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated"/> is a boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned accumulating saturating dot product operations from operands packed into 32-bit integers using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. * <see cref="M:integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated"/> is a boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed accumulating saturating dot product operations from operands packed into 32-bit integers using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. * <see cref="M:integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated"/> is a boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness accumulating saturating dot product operations from operands packed into 32-bit integers using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating8BitSignedAccelerated;
+            
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated;
+            
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated;
+            
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated;
+            
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating16BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. * <see cref="M:integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated"/> is a boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating16BitSignedAccelerated;
+            
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating32BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. * <see cref="M:integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated"/> is a boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating32BitSignedAccelerated;
+            
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating64BitUnsignedAccelerated;
+            
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. * <see cref="M:integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated"/> is a boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below. // end::VK_KHR_shader_integer_dot_product-properties[]
+            /// </summary>
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating64BitSignedAccelerated;
+            
+            public vulkan.VkBool32 integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated;
+            
+            public VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR(vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties(VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR, vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR(vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderIntegerDotProductProperties, VkPhysicalDeviceShaderIntegerDotProductPropertiesKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR : IEquatable<PFN_vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR>
@@ -97131,84 +100662,437 @@ namespace XenoAtom.Interop
             public static implicit operator VkSubmitFlagsKHR (vulkan.VkSubmitFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryBarrier2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryBarrier2KHR(vulkan.VkMemoryBarrier2 Value)
+        public partial struct VkMemoryBarrier2KHR()
         {
-            public static implicit operator vulkan.VkMemoryBarrier2 (VkMemoryBarrier2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_BARRIER_2;
             
-            public static implicit operator VkMemoryBarrier2KHR (vulkan.VkMemoryBarrier2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages to be included in the first synchronization scope.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags2 srcStageMask;
+            
+            /// <summary>
+            /// A tlink:VkAccessFlags2 mask of access flags to be included in the first access scope.
+            /// </summary>
+            public vulkan.VkAccessFlags2 srcAccessMask;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages to be included in the second synchronization scope.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags2 dstStageMask;
+            
+            /// <summary>
+            /// A tlink:VkAccessFlags2 mask of access flags to be included in the second access scope.
+            /// </summary>
+            public vulkan.VkAccessFlags2 dstAccessMask;
+            
+            public VkMemoryBarrier2KHR(vulkan.VkMemoryBarrier2 value) : this() => this = value;
+            
+            public vulkan.VkMemoryBarrier2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryBarrier2(VkMemoryBarrier2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryBarrier2KHR, vulkan.VkMemoryBarrier2>(from);
+            
+            public static implicit operator VkMemoryBarrier2KHR(vulkan.VkMemoryBarrier2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryBarrier2, VkMemoryBarrier2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferMemoryBarrier2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkBufferMemoryBarrier2KHR(vulkan.VkBufferMemoryBarrier2 Value)
+        public partial struct VkBufferMemoryBarrier2KHR()
         {
-            public static implicit operator vulkan.VkBufferMemoryBarrier2 (VkBufferMemoryBarrier2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_MEMORY_BARRIER_2;
             
-            public static implicit operator VkBufferMemoryBarrier2KHR (vulkan.VkBufferMemoryBarrier2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages to be included in the first synchronization scope.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags2 srcStageMask;
+            
+            /// <summary>
+            /// A tlink:VkAccessFlags2 mask of access flags to be included in the first access scope.
+            /// </summary>
+            public vulkan.VkAccessFlags2 srcAccessMask;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages to be included in the second synchronization scope.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags2 dstStageMask;
+            
+            /// <summary>
+            /// A tlink:VkAccessFlags2 mask of access flags to be included in the second access scope.
+            /// </summary>
+            public vulkan.VkAccessFlags2 dstAccessMask;
+            
+            /// <summary>
+            /// The source queue family for a queue family ownership transfer.
+            /// </summary>
+            public uint srcQueueFamilyIndex;
+            
+            /// <summary>
+            /// The destination queue family for a queue family ownership transfer.
+            /// </summary>
+            public uint dstQueueFamilyIndex;
+            
+            /// <summary>
+            /// A handle to the buffer whose backing memory is affected by the barrier.
+            /// </summary>
+            public vulkan.VkBuffer buffer;
+            
+            /// <summary>
+            /// An offset in bytes into the backing memory for <see cref="M:buffer"/>; this is relative to the base offset as bound to the buffer (see <see cref="M:vkBindBufferMemory"/>).
+            /// </summary>
+            public vulkan.VkDeviceSize offset;
+            
+            /// <summary>
+            /// A size in bytes of the affected area of backing memory for <see cref="M:buffer"/>, or <see cref="T:VK_WHOLE_SIZE"/> to use the range from <see cref="M:offset"/> to the end of the buffer.
+            /// </summary>
+            public vulkan.VkDeviceSize size;
+            
+            public VkBufferMemoryBarrier2KHR(vulkan.VkBufferMemoryBarrier2 value) : this() => this = value;
+            
+            public vulkan.VkBufferMemoryBarrier2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferMemoryBarrier2(VkBufferMemoryBarrier2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferMemoryBarrier2KHR, vulkan.VkBufferMemoryBarrier2>(from);
+            
+            public static implicit operator VkBufferMemoryBarrier2KHR(vulkan.VkBufferMemoryBarrier2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferMemoryBarrier2, VkBufferMemoryBarrier2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageMemoryBarrier2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkImageMemoryBarrier2KHR(vulkan.VkImageMemoryBarrier2 Value)
+        public partial struct VkImageMemoryBarrier2KHR()
         {
-            public static implicit operator vulkan.VkImageMemoryBarrier2 (VkImageMemoryBarrier2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2;
             
-            public static implicit operator VkImageMemoryBarrier2KHR (vulkan.VkImageMemoryBarrier2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages to be included in the first synchronization scope.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags2 srcStageMask;
+            
+            /// <summary>
+            /// A tlink:VkAccessFlags2 mask of access flags to be included in the first access scope.
+            /// </summary>
+            public vulkan.VkAccessFlags2 srcAccessMask;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages to be included in the second synchronization scope.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags2 dstStageMask;
+            
+            /// <summary>
+            /// A tlink:VkAccessFlags2 mask of access flags to be included in the second access scope.
+            /// </summary>
+            public vulkan.VkAccessFlags2 dstAccessMask;
+            
+            /// <summary>
+            /// The old layout in an image layout transition.
+            /// </summary>
+            public vulkan.VkImageLayout oldLayout;
+            
+            /// <summary>
+            /// The new layout in an image layout transition.
+            /// </summary>
+            public vulkan.VkImageLayout newLayout;
+            
+            /// <summary>
+            /// The source queue family for a queue family ownership transfer.
+            /// </summary>
+            public uint srcQueueFamilyIndex;
+            
+            /// <summary>
+            /// The destination queue family for a queue family ownership transfer.
+            /// </summary>
+            public uint dstQueueFamilyIndex;
+            
+            /// <summary>
+            /// A handle to the image affected by this barrier.
+            /// </summary>
+            public vulkan.VkImage image;
+            
+            /// <summary>
+            /// Describes the image subresource range within <see cref="M:image"/> that is affected by this barrier.
+            /// </summary>
+            public vulkan.VkImageSubresourceRange subresourceRange;
+            
+            public VkImageMemoryBarrier2KHR(vulkan.VkImageMemoryBarrier2 value) : this() => this = value;
+            
+            public vulkan.VkImageMemoryBarrier2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageMemoryBarrier2(VkImageMemoryBarrier2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageMemoryBarrier2KHR, vulkan.VkImageMemoryBarrier2>(from);
+            
+            public static implicit operator VkImageMemoryBarrier2KHR(vulkan.VkImageMemoryBarrier2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageMemoryBarrier2, VkImageMemoryBarrier2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDependencyInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkDependencyInfoKHR(vulkan.VkDependencyInfo Value)
+        public partial struct VkDependencyInfoKHR()
         {
-            public static implicit operator vulkan.VkDependencyInfo (VkDependencyInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEPENDENCY_INFO;
             
-            public static implicit operator VkDependencyInfoKHR (vulkan.VkDependencyInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkDependencyFlagBits"/> specifying how execution and memory dependencies are formed.
+            /// </summary>
+            public vulkan.VkDependencyFlags dependencyFlags;
+            
+            /// <summary>
+            /// The length of the <see cref="M:pMemoryBarriers"/> array.
+            /// </summary>
+            public uint memoryBarrierCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkMemoryBarrier2"/> structures defining memory dependencies between any memory accesses.
+            /// </summary>
+            public vulkan.VkMemoryBarrier2* pMemoryBarriers;
+            
+            /// <summary>
+            /// The length of the <see cref="M:pBufferMemoryBarriers"/> array.
+            /// </summary>
+            public uint bufferMemoryBarrierCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkBufferMemoryBarrier2"/> structures defining memory dependencies between buffer ranges.
+            /// </summary>
+            public vulkan.VkBufferMemoryBarrier2* pBufferMemoryBarriers;
+            
+            /// <summary>
+            /// The length of the <see cref="M:pImageMemoryBarriers"/> array.
+            /// </summary>
+            public uint imageMemoryBarrierCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageMemoryBarrier2"/> structures defining memory dependencies between image subresources.
+            /// </summary>
+            public vulkan.VkImageMemoryBarrier2* pImageMemoryBarriers;
+            
+            public VkDependencyInfoKHR(vulkan.VkDependencyInfo value) : this() => this = value;
+            
+            public vulkan.VkDependencyInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDependencyInfo(VkDependencyInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDependencyInfoKHR, vulkan.VkDependencyInfo>(from);
+            
+            public static implicit operator VkDependencyInfoKHR(vulkan.VkDependencyInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDependencyInfo, VkDependencyInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubmitInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkSubmitInfo2KHR(vulkan.VkSubmitInfo2 Value)
+        public partial struct VkSubmitInfo2KHR()
         {
-            public static implicit operator vulkan.VkSubmitInfo2 (VkSubmitInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBMIT_INFO_2;
             
-            public static implicit operator VkSubmitInfo2KHR (vulkan.VkSubmitInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkSubmitFlagBits"/>.
+            /// </summary>
+            public vulkan.VkSubmitFlags flags;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pWaitSemaphoreInfos"/>.
+            /// </summary>
+            public uint waitSemaphoreInfoCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkSemaphoreSubmitInfo"/> structures defining semaphore wait operations.
+            /// </summary>
+            public vulkan.VkSemaphoreSubmitInfo* pWaitSemaphoreInfos;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pCommandBufferInfos"/> and the number of command buffers to execute in the batch.
+            /// </summary>
+            public uint commandBufferInfoCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkCommandBufferSubmitInfo"/> structures describing command buffers to execute in the batch.
+            /// </summary>
+            public vulkan.VkCommandBufferSubmitInfo* pCommandBufferInfos;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pSignalSemaphoreInfos"/>.
+            /// </summary>
+            public uint signalSemaphoreInfoCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkSemaphoreSubmitInfo"/> describing semaphore signal operations.
+            /// </summary>
+            public vulkan.VkSemaphoreSubmitInfo* pSignalSemaphoreInfos;
+            
+            public VkSubmitInfo2KHR(vulkan.VkSubmitInfo2 value) : this() => this = value;
+            
+            public vulkan.VkSubmitInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubmitInfo2(VkSubmitInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubmitInfo2KHR, vulkan.VkSubmitInfo2>(from);
+            
+            public static implicit operator VkSubmitInfo2KHR(vulkan.VkSubmitInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubmitInfo2, VkSubmitInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSemaphoreSubmitInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkSemaphoreSubmitInfoKHR(vulkan.VkSemaphoreSubmitInfo Value)
+        public partial struct VkSemaphoreSubmitInfoKHR()
         {
-            public static implicit operator vulkan.VkSemaphoreSubmitInfo (VkSemaphoreSubmitInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SEMAPHORE_SUBMIT_INFO;
             
-            public static implicit operator VkSemaphoreSubmitInfoKHR (vulkan.VkSemaphoreSubmitInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSemaphore"/> affected by this operation.
+            /// </summary>
+            public vulkan.VkSemaphore semaphore;
+            
+            /// <summary>
+            /// Either the value used to signal <see cref="M:semaphore"/> or the value waited on by <see cref="M:semaphore"/>, if <see cref="M:semaphore"/> is a timeline semaphore. Otherwise it is ignored.
+            /// </summary>
+            public ulong value;
+            
+            /// <summary>
+            /// A tlink:VkPipelineStageFlags2 mask of pipeline stages which limit the first synchronization scope of a semaphore signal operation, or second synchronization scope of a semaphore wait operation as described in the semaphore wait operation and semaphore signal operation sections of the synchronization chapter.
+            /// </summary>
+            public vulkan.VkPipelineStageFlags2 stageMask;
+            
+            /// <summary>
+            /// The index of the device within a device group that executes the semaphore wait or signal operation.
+            /// </summary>
+            public uint deviceIndex;
+            
+            public VkSemaphoreSubmitInfoKHR(vulkan.VkSemaphoreSubmitInfo value) : this() => this = value;
+            
+            public vulkan.VkSemaphoreSubmitInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSemaphoreSubmitInfo(VkSemaphoreSubmitInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSemaphoreSubmitInfoKHR, vulkan.VkSemaphoreSubmitInfo>(from);
+            
+            public static implicit operator VkSemaphoreSubmitInfoKHR(vulkan.VkSemaphoreSubmitInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSemaphoreSubmitInfo, VkSemaphoreSubmitInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCommandBufferSubmitInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkCommandBufferSubmitInfoKHR(vulkan.VkCommandBufferSubmitInfo Value)
+        public partial struct VkCommandBufferSubmitInfoKHR()
         {
-            public static implicit operator vulkan.VkCommandBufferSubmitInfo (VkCommandBufferSubmitInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_SUBMIT_INFO;
             
-            public static implicit operator VkCommandBufferSubmitInfoKHR (vulkan.VkCommandBufferSubmitInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkCommandBuffer"/> to be submitted for execution.
+            /// </summary>
+            public vulkan.VkCommandBuffer commandBuffer;
+            
+            /// <summary>
+            /// A bitmask indicating which devices in a device group execute the command buffer. A <see cref="M:deviceMask"/> of `0` is equivalent to setting all bits corresponding to valid devices in the group to `1`.
+            /// </summary>
+            public uint deviceMask;
+            
+            public VkCommandBufferSubmitInfoKHR(vulkan.VkCommandBufferSubmitInfo value) : this() => this = value;
+            
+            public vulkan.VkCommandBufferSubmitInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCommandBufferSubmitInfo(VkCommandBufferSubmitInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCommandBufferSubmitInfoKHR, vulkan.VkCommandBufferSubmitInfo>(from);
+            
+            public static implicit operator VkCommandBufferSubmitInfoKHR(vulkan.VkCommandBufferSubmitInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCommandBufferSubmitInfo, VkCommandBufferSubmitInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSynchronization2Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSynchronization2FeaturesKHR(vulkan.VkPhysicalDeviceSynchronization2Features Value)
+        public partial struct VkPhysicalDeviceSynchronization2FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSynchronization2Features (VkPhysicalDeviceSynchronization2FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SYNCHRONIZATION_2_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceSynchronization2FeaturesKHR (vulkan.VkPhysicalDeviceSynchronization2Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 synchronization2;
+            
+            public VkPhysicalDeviceSynchronization2FeaturesKHR(vulkan.VkPhysicalDeviceSynchronization2Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSynchronization2Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSynchronization2Features(VkPhysicalDeviceSynchronization2FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSynchronization2FeaturesKHR, vulkan.VkPhysicalDeviceSynchronization2Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceSynchronization2FeaturesKHR(vulkan.VkPhysicalDeviceSynchronization2Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSynchronization2Features, VkPhysicalDeviceSynchronization2FeaturesKHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetEvent2KHR : IEquatable<PFN_vkCmdSetEvent2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetEvent2KHR>
@@ -98815,124 +102699,595 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_zero_initialize_workgroup_memory</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR(vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures Value)
+        public partial struct VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures (VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ZERO_INITIALIZE_WORKGROUP_MEMORY_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR (vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderZeroInitializeWorkgroupMemory;
+            
+            public VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR(vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures(VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR, vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR(vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures, VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyBufferInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkCopyBufferInfo2KHR(vulkan.VkCopyBufferInfo2 Value)
+        public partial struct VkCopyBufferInfo2KHR()
         {
-            public static implicit operator vulkan.VkCopyBufferInfo2 (VkCopyBufferInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_BUFFER_INFO_2;
             
-            public static implicit operator VkCopyBufferInfo2KHR (vulkan.VkCopyBufferInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The source buffer.
+            /// </summary>
+            public vulkan.VkBuffer srcBuffer;
+            
+            /// <summary>
+            /// The destination buffer.
+            /// </summary>
+            public vulkan.VkBuffer dstBuffer;
+            
+            /// <summary>
+            /// The number of regions to copy.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkBufferCopy2"/> structures specifying the regions to copy.
+            /// </summary>
+            public vulkan.VkBufferCopy2* pRegions;
+            
+            public VkCopyBufferInfo2KHR(vulkan.VkCopyBufferInfo2 value) : this() => this = value;
+            
+            public vulkan.VkCopyBufferInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyBufferInfo2(VkCopyBufferInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyBufferInfo2KHR, vulkan.VkCopyBufferInfo2>(from);
+            
+            public static implicit operator VkCopyBufferInfo2KHR(vulkan.VkCopyBufferInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyBufferInfo2, VkCopyBufferInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyImageInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkCopyImageInfo2KHR(vulkan.VkCopyImageInfo2 Value)
+        public partial struct VkCopyImageInfo2KHR()
         {
-            public static implicit operator vulkan.VkCopyImageInfo2 (VkCopyImageInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_IMAGE_INFO_2;
             
-            public static implicit operator VkCopyImageInfo2KHR (vulkan.VkCopyImageInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The source image.
+            /// </summary>
+            public vulkan.VkImage srcImage;
+            
+            /// <summary>
+            /// The current layout of the source image subresource.
+            /// </summary>
+            public vulkan.VkImageLayout srcImageLayout;
+            
+            /// <summary>
+            /// The destination image.
+            /// </summary>
+            public vulkan.VkImage dstImage;
+            
+            /// <summary>
+            /// The current layout of the destination image subresource.
+            /// </summary>
+            public vulkan.VkImageLayout dstImageLayout;
+            
+            /// <summary>
+            /// The number of regions to copy.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageCopy2"/> structures specifying the regions to copy.
+            /// </summary>
+            public vulkan.VkImageCopy2* pRegions;
+            
+            public VkCopyImageInfo2KHR(vulkan.VkCopyImageInfo2 value) : this() => this = value;
+            
+            public vulkan.VkCopyImageInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyImageInfo2(VkCopyImageInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyImageInfo2KHR, vulkan.VkCopyImageInfo2>(from);
+            
+            public static implicit operator VkCopyImageInfo2KHR(vulkan.VkCopyImageInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyImageInfo2, VkCopyImageInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyBufferToImageInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkCopyBufferToImageInfo2KHR(vulkan.VkCopyBufferToImageInfo2 Value)
+        public partial struct VkCopyBufferToImageInfo2KHR()
         {
-            public static implicit operator vulkan.VkCopyBufferToImageInfo2 (VkCopyBufferToImageInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_BUFFER_TO_IMAGE_INFO_2;
             
-            public static implicit operator VkCopyBufferToImageInfo2KHR (vulkan.VkCopyBufferToImageInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The source buffer.
+            /// </summary>
+            public vulkan.VkBuffer srcBuffer;
+            
+            /// <summary>
+            /// The destination image.
+            /// </summary>
+            public vulkan.VkImage dstImage;
+            
+            /// <summary>
+            /// The layout of the destination image subresources for the copy.
+            /// </summary>
+            public vulkan.VkImageLayout dstImageLayout;
+            
+            /// <summary>
+            /// The number of regions to copy.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkBufferImageCopy2"/> structures specifying the regions to copy.
+            /// </summary>
+            public vulkan.VkBufferImageCopy2* pRegions;
+            
+            public VkCopyBufferToImageInfo2KHR(vulkan.VkCopyBufferToImageInfo2 value) : this() => this = value;
+            
+            public vulkan.VkCopyBufferToImageInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyBufferToImageInfo2(VkCopyBufferToImageInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyBufferToImageInfo2KHR, vulkan.VkCopyBufferToImageInfo2>(from);
+            
+            public static implicit operator VkCopyBufferToImageInfo2KHR(vulkan.VkCopyBufferToImageInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyBufferToImageInfo2, VkCopyBufferToImageInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyImageToBufferInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkCopyImageToBufferInfo2KHR(vulkan.VkCopyImageToBufferInfo2 Value)
+        public partial struct VkCopyImageToBufferInfo2KHR()
         {
-            public static implicit operator vulkan.VkCopyImageToBufferInfo2 (VkCopyImageToBufferInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_IMAGE_TO_BUFFER_INFO_2;
             
-            public static implicit operator VkCopyImageToBufferInfo2KHR (vulkan.VkCopyImageToBufferInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The source image.
+            /// </summary>
+            public vulkan.VkImage srcImage;
+            
+            /// <summary>
+            /// The layout of the source image subresources for the copy.
+            /// </summary>
+            public vulkan.VkImageLayout srcImageLayout;
+            
+            /// <summary>
+            /// The destination buffer.
+            /// </summary>
+            public vulkan.VkBuffer dstBuffer;
+            
+            /// <summary>
+            /// The number of regions to copy.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkBufferImageCopy2"/> structures specifying the regions to copy.
+            /// </summary>
+            public vulkan.VkBufferImageCopy2* pRegions;
+            
+            public VkCopyImageToBufferInfo2KHR(vulkan.VkCopyImageToBufferInfo2 value) : this() => this = value;
+            
+            public vulkan.VkCopyImageToBufferInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyImageToBufferInfo2(VkCopyImageToBufferInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyImageToBufferInfo2KHR, vulkan.VkCopyImageToBufferInfo2>(from);
+            
+            public static implicit operator VkCopyImageToBufferInfo2KHR(vulkan.VkCopyImageToBufferInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyImageToBufferInfo2, VkCopyImageToBufferInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBlitImageInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkBlitImageInfo2KHR(vulkan.VkBlitImageInfo2 Value)
+        public partial struct VkBlitImageInfo2KHR()
         {
-            public static implicit operator vulkan.VkBlitImageInfo2 (VkBlitImageInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BLIT_IMAGE_INFO_2;
             
-            public static implicit operator VkBlitImageInfo2KHR (vulkan.VkBlitImageInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The source image.
+            /// </summary>
+            public vulkan.VkImage srcImage;
+            
+            /// <summary>
+            /// The layout of the source image subresources for the blit.
+            /// </summary>
+            public vulkan.VkImageLayout srcImageLayout;
+            
+            /// <summary>
+            /// The destination image.
+            /// </summary>
+            public vulkan.VkImage dstImage;
+            
+            /// <summary>
+            /// The layout of the destination image subresources for the blit.
+            /// </summary>
+            public vulkan.VkImageLayout dstImageLayout;
+            
+            /// <summary>
+            /// The number of regions to blit.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageBlit2"/> structures specifying the regions to blit.
+            /// </summary>
+            public vulkan.VkImageBlit2* pRegions;
+            
+            /// <summary>
+            /// A <see cref="T:VkFilter"/> specifying the filter to apply if the blits require scaling.
+            /// </summary>
+            public vulkan.VkFilter filter;
+            
+            public VkBlitImageInfo2KHR(vulkan.VkBlitImageInfo2 value) : this() => this = value;
+            
+            public vulkan.VkBlitImageInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBlitImageInfo2(VkBlitImageInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBlitImageInfo2KHR, vulkan.VkBlitImageInfo2>(from);
+            
+            public static implicit operator VkBlitImageInfo2KHR(vulkan.VkBlitImageInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBlitImageInfo2, VkBlitImageInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkResolveImageInfo2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkResolveImageInfo2KHR(vulkan.VkResolveImageInfo2 Value)
+        public partial struct VkResolveImageInfo2KHR()
         {
-            public static implicit operator vulkan.VkResolveImageInfo2 (VkResolveImageInfo2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RESOLVE_IMAGE_INFO_2;
             
-            public static implicit operator VkResolveImageInfo2KHR (vulkan.VkResolveImageInfo2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The source image.
+            /// </summary>
+            public vulkan.VkImage srcImage;
+            
+            /// <summary>
+            /// The layout of the source image subresources for the resolve.
+            /// </summary>
+            public vulkan.VkImageLayout srcImageLayout;
+            
+            /// <summary>
+            /// The destination image.
+            /// </summary>
+            public vulkan.VkImage dstImage;
+            
+            /// <summary>
+            /// The layout of the destination image subresources for the resolve.
+            /// </summary>
+            public vulkan.VkImageLayout dstImageLayout;
+            
+            /// <summary>
+            /// The number of regions to resolve.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageResolve2"/> structures specifying the regions to resolve.
+            /// </summary>
+            public vulkan.VkImageResolve2* pRegions;
+            
+            public VkResolveImageInfo2KHR(vulkan.VkResolveImageInfo2 value) : this() => this = value;
+            
+            public vulkan.VkResolveImageInfo2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkResolveImageInfo2(VkResolveImageInfo2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkResolveImageInfo2KHR, vulkan.VkResolveImageInfo2>(from);
+            
+            public static implicit operator VkResolveImageInfo2KHR(vulkan.VkResolveImageInfo2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkResolveImageInfo2, VkResolveImageInfo2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferCopy2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkBufferCopy2KHR(vulkan.VkBufferCopy2 Value)
+        public partial struct VkBufferCopy2KHR()
         {
-            public static implicit operator vulkan.VkBufferCopy2 (VkBufferCopy2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_COPY_2;
             
-            public static implicit operator VkBufferCopy2KHR (vulkan.VkBufferCopy2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The starting offset in bytes from the start of <see cref="M:srcBuffer"/>.
+            /// </summary>
+            public vulkan.VkDeviceSize srcOffset;
+            
+            /// <summary>
+            /// The starting offset in bytes from the start of <see cref="M:dstBuffer"/>.
+            /// </summary>
+            public vulkan.VkDeviceSize dstOffset;
+            
+            /// <summary>
+            /// The number of bytes to copy.
+            /// </summary>
+            public vulkan.VkDeviceSize size;
+            
+            public VkBufferCopy2KHR(vulkan.VkBufferCopy2 value) : this() => this = value;
+            
+            public vulkan.VkBufferCopy2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferCopy2(VkBufferCopy2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferCopy2KHR, vulkan.VkBufferCopy2>(from);
+            
+            public static implicit operator VkBufferCopy2KHR(vulkan.VkBufferCopy2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferCopy2, VkBufferCopy2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageCopy2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkImageCopy2KHR(vulkan.VkImageCopy2 Value)
+        public partial struct VkImageCopy2KHR()
         {
-            public static implicit operator vulkan.VkImageCopy2 (VkImageCopy2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_COPY_2;
             
-            public static implicit operator VkImageCopy2KHR (vulkan.VkImageCopy2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers srcSubresource;
+            
+            /// <summary>
+            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
+            public vulkan.VkOffset3D srcOffset;
+            
+            public vulkan.VkImageSubresourceLayers dstSubresource;
+            
+            public vulkan.VkOffset3D dstOffset;
+            
+            /// <summary>
+            /// The size in texels of the image to copy in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
+            /// </summary>
+            public vulkan.VkExtent3D extent;
+            
+            public VkImageCopy2KHR(vulkan.VkImageCopy2 value) : this() => this = value;
+            
+            public vulkan.VkImageCopy2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageCopy2(VkImageCopy2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageCopy2KHR, vulkan.VkImageCopy2>(from);
+            
+            public static implicit operator VkImageCopy2KHR(vulkan.VkImageCopy2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageCopy2, VkImageCopy2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageBlit2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkImageBlit2KHR(vulkan.VkImageBlit2 Value)
+        public partial struct VkImageBlit2KHR()
         {
-            public static implicit operator vulkan.VkImageBlit2 (VkImageBlit2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_BLIT_2;
             
-            public static implicit operator VkImageBlit2KHR (vulkan.VkImageBlit2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The subresource to blit from.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers srcSubresource;
+            
+            /// <summary>
+            /// A pointer to an array of two <see cref="T:VkOffset3D"/> structures specifying the bounds of the source region within <see cref="M:srcSubresource"/>.
+            /// </summary>
+            public FixedArray2<vulkan.VkOffset3D> srcOffsets;
+            
+            /// <summary>
+            /// The subresource to blit into.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers dstSubresource;
+            
+            /// <summary>
+            /// A pointer to an array of two <see cref="T:VkOffset3D"/> structures specifying the bounds of the destination region within <see cref="M:dstSubresource"/>.
+            /// </summary>
+            public FixedArray2<vulkan.VkOffset3D> dstOffsets;
+            
+            public VkImageBlit2KHR(vulkan.VkImageBlit2 value) : this() => this = value;
+            
+            public vulkan.VkImageBlit2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageBlit2(VkImageBlit2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageBlit2KHR, vulkan.VkImageBlit2>(from);
+            
+            public static implicit operator VkImageBlit2KHR(vulkan.VkImageBlit2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageBlit2, VkImageBlit2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferImageCopy2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkBufferImageCopy2KHR(vulkan.VkBufferImageCopy2 Value)
+        public partial struct VkBufferImageCopy2KHR()
         {
-            public static implicit operator vulkan.VkBufferImageCopy2 (VkBufferImageCopy2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_IMAGE_COPY_2;
             
-            public static implicit operator VkBufferImageCopy2KHR (vulkan.VkBufferImageCopy2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The offset in bytes from the start of the buffer object where the image data is copied from or to.
+            /// </summary>
+            public vulkan.VkDeviceSize bufferOffset;
+            
+            /// <summary>
+            /// And <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
+            public uint bufferRowLength;
+            
+            public uint bufferImageHeight;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageSubresourceLayers"/> used to specify the specific image subresources of the image used for the source or destination image data.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers imageSubresource;
+            
+            /// <summary>
+            /// Selects the initial <see cref="M:x"/>, <see cref="M:y"/>, <see cref="M:z"/> offsets in texels of the sub-region of the source or destination image data.
+            /// </summary>
+            public vulkan.VkOffset3D imageOffset;
+            
+            /// <summary>
+            /// The size in texels of the image to copy in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
+            /// </summary>
+            public vulkan.VkExtent3D imageExtent;
+            
+            public VkBufferImageCopy2KHR(vulkan.VkBufferImageCopy2 value) : this() => this = value;
+            
+            public vulkan.VkBufferImageCopy2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferImageCopy2(VkBufferImageCopy2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferImageCopy2KHR, vulkan.VkBufferImageCopy2>(from);
+            
+            public static implicit operator VkBufferImageCopy2KHR(vulkan.VkBufferImageCopy2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferImageCopy2, VkBufferImageCopy2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageResolve2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
-        public readonly partial record struct VkImageResolve2KHR(vulkan.VkImageResolve2 Value)
+        public partial struct VkImageResolve2KHR()
         {
-            public static implicit operator vulkan.VkImageResolve2 (VkImageResolve2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_RESOLVE_2;
             
-            public static implicit operator VkImageResolve2KHR (vulkan.VkImageResolve2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively. ifndef::VK_KHR_maintenance10[] Resolve of depth/stencil images is not supported.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers srcSubresource;
+            
+            /// <summary>
+            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
+            public vulkan.VkOffset3D srcOffset;
+            
+            public vulkan.VkImageSubresourceLayers dstSubresource;
+            
+            public vulkan.VkOffset3D dstOffset;
+            
+            /// <summary>
+            /// The size in texels of the source image to resolve in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
+            /// </summary>
+            public vulkan.VkExtent3D extent;
+            
+            public VkImageResolve2KHR(vulkan.VkImageResolve2 value) : this() => this = value;
+            
+            public vulkan.VkImageResolve2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageResolve2(VkImageResolve2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageResolve2KHR, vulkan.VkImageResolve2>(from);
+            
+            public static implicit operator VkImageResolve2KHR(vulkan.VkImageResolve2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageResolve2, VkImageResolve2KHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdCopyBuffer2KHR : IEquatable<PFN_vkCmdCopyBuffer2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdCopyBuffer2KHR>
@@ -99249,14 +103604,40 @@ namespace XenoAtom.Interop
             public static implicit operator VkFormatFeatureFlagBits2KHR (vulkan.VkFormatFeatureFlagBits2 from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkFormatProperties3"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_format_feature_flags2</para>
         /// </remarks>
-        public readonly partial record struct VkFormatProperties3KHR(vulkan.VkFormatProperties3 Value)
+        public partial struct VkFormatProperties3KHR()
         {
-            public static implicit operator vulkan.VkFormatProperties3 (VkFormatProperties3KHR from) => from.Value;
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_FORMAT_PROPERTIES_3;
             
-            public static implicit operator VkFormatProperties3KHR (vulkan.VkFormatProperties3 from) => new (from);
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by images created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_IMAGE_TILING_LINEAR"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 linearTilingFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by images created with a <see cref="M:tiling"/> parameter of <see cref="T:VK_IMAGE_TILING_OPTIMAL"/>.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 optimalTilingFeatures;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkFormatFeatureFlagBits2"/> specifying features supported by buffers.
+            /// </summary>
+            public vulkan.VkFormatFeatureFlags2 bufferFeatures;
+            
+            public VkFormatProperties3KHR(vulkan.VkFormatProperties3 value) : this() => this = value;
+            
+            public vulkan.VkFormatProperties3 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkFormatProperties3(VkFormatProperties3KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkFormatProperties3KHR, vulkan.VkFormatProperties3>(from);
+            
+            public static implicit operator VkFormatProperties3KHR(vulkan.VkFormatProperties3 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkFormatProperties3, VkFormatProperties3KHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdTraceRaysIndirect2KHR : IEquatable<PFN_vkCmdTraceRaysIndirect2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdTraceRaysIndirect2KHR>
@@ -99304,44 +103685,131 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMaintenance4Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance4</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMaintenance4FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance4Features Value)
+        public partial struct VkPhysicalDeviceMaintenance4FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMaintenance4Features (VkPhysicalDeviceMaintenance4FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_4_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceMaintenance4FeaturesKHR (vulkan.VkPhysicalDeviceMaintenance4Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 maintenance4;
+            
+            public VkPhysicalDeviceMaintenance4FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance4Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMaintenance4Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMaintenance4Features(VkPhysicalDeviceMaintenance4FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMaintenance4FeaturesKHR, vulkan.VkPhysicalDeviceMaintenance4Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceMaintenance4FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance4Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMaintenance4Features, VkPhysicalDeviceMaintenance4FeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMaintenance4Properties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance4</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMaintenance4PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance4Properties Value)
+        public partial struct VkPhysicalDeviceMaintenance4PropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMaintenance4Properties (VkPhysicalDeviceMaintenance4PropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_4_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceMaintenance4PropertiesKHR (vulkan.VkPhysicalDeviceMaintenance4Properties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkDeviceSize maxBufferSize;
+            
+            public VkPhysicalDeviceMaintenance4PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance4Properties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMaintenance4Properties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMaintenance4Properties(VkPhysicalDeviceMaintenance4PropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMaintenance4PropertiesKHR, vulkan.VkPhysicalDeviceMaintenance4Properties>(from);
+            
+            public static implicit operator VkPhysicalDeviceMaintenance4PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance4Properties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMaintenance4Properties, VkPhysicalDeviceMaintenance4PropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceBufferMemoryRequirements"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance4</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceBufferMemoryRequirementsKHR(vulkan.VkDeviceBufferMemoryRequirements Value)
+        public partial struct VkDeviceBufferMemoryRequirementsKHR()
         {
-            public static implicit operator vulkan.VkDeviceBufferMemoryRequirements (VkDeviceBufferMemoryRequirementsKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_BUFFER_MEMORY_REQUIREMENTS;
             
-            public static implicit operator VkDeviceBufferMemoryRequirementsKHR (vulkan.VkDeviceBufferMemoryRequirements from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkBufferCreateInfo"/> structure containing parameters affecting creation of the buffer to query.
+            /// </summary>
+            public vulkan.VkBufferCreateInfo* pCreateInfo;
+            
+            public VkDeviceBufferMemoryRequirementsKHR(vulkan.VkDeviceBufferMemoryRequirements value) : this() => this = value;
+            
+            public vulkan.VkDeviceBufferMemoryRequirements Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceBufferMemoryRequirements(VkDeviceBufferMemoryRequirementsKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceBufferMemoryRequirementsKHR, vulkan.VkDeviceBufferMemoryRequirements>(from);
+            
+            public static implicit operator VkDeviceBufferMemoryRequirementsKHR(vulkan.VkDeviceBufferMemoryRequirements from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceBufferMemoryRequirements, VkDeviceBufferMemoryRequirementsKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceImageMemoryRequirements"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance4</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceImageMemoryRequirementsKHR(vulkan.VkDeviceImageMemoryRequirements Value)
+        public partial struct VkDeviceImageMemoryRequirementsKHR()
         {
-            public static implicit operator vulkan.VkDeviceImageMemoryRequirements (VkDeviceImageMemoryRequirementsKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_IMAGE_MEMORY_REQUIREMENTS;
             
-            public static implicit operator VkDeviceImageMemoryRequirementsKHR (vulkan.VkDeviceImageMemoryRequirements from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkImageCreateInfo"/> structure containing parameters affecting creation of the image to query.
+            /// </summary>
+            public vulkan.VkImageCreateInfo* pCreateInfo;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageAspectFlagBits"/> value specifying the aspect corresponding to the image plane to query. This parameter is ignored unless <see cref="M:pCreateInfo"/>-&gt;tiling is <see cref="T:VK_IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT"/>, or <see cref="M:pCreateInfo"/>-&gt;flags has <see cref="T:VK_IMAGE_CREATE_DISJOINT_BIT"/> set.
+            /// </summary>
+            public vulkan.VkImageAspectFlags planeAspect;
+            
+            public VkDeviceImageMemoryRequirementsKHR(vulkan.VkDeviceImageMemoryRequirements value) : this() => this = value;
+            
+            public vulkan.VkDeviceImageMemoryRequirements Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceImageMemoryRequirements(VkDeviceImageMemoryRequirementsKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceImageMemoryRequirementsKHR, vulkan.VkDeviceImageMemoryRequirements>(from);
+            
+            public static implicit operator VkDeviceImageMemoryRequirementsKHR(vulkan.VkDeviceImageMemoryRequirements from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceImageMemoryRequirements, VkDeviceImageMemoryRequirementsKHR>(from);
         }
         
         public readonly partial struct PFN_vkGetDeviceBufferMemoryRequirementsKHR : IEquatable<PFN_vkGetDeviceBufferMemoryRequirementsKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceBufferMemoryRequirementsKHR>
@@ -99506,14 +103974,35 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderSubgroupRotateFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_subgroup_rotate</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR(vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures Value)
+        public partial struct VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures (VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SUBGROUP_ROTATE_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR (vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderSubgroupRotate;
+            
+            public vulkan.VkBool32 shaderSubgroupRotateClustered;
+            
+            public VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR(vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures(VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR, vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR(vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderSubgroupRotateFeatures, VkPhysicalDeviceShaderSubgroupRotateFeaturesKHR>(from);
         }
         
         /// <remarks>
@@ -99556,84 +104045,307 @@ namespace XenoAtom.Interop
             public static implicit operator VkBufferUsageFlagBits2KHR (vulkan.VkBufferUsageFlagBits2 from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMaintenance5Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance5</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMaintenance5FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance5Features Value)
+        public partial struct VkPhysicalDeviceMaintenance5FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMaintenance5Features (VkPhysicalDeviceMaintenance5FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceMaintenance5FeaturesKHR (vulkan.VkPhysicalDeviceMaintenance5Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 maintenance5;
+            
+            public VkPhysicalDeviceMaintenance5FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance5Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMaintenance5Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMaintenance5Features(VkPhysicalDeviceMaintenance5FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMaintenance5FeaturesKHR, vulkan.VkPhysicalDeviceMaintenance5Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceMaintenance5FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance5Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMaintenance5Features, VkPhysicalDeviceMaintenance5FeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMaintenance5Properties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance5</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMaintenance5PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance5Properties Value)
+        public partial struct VkPhysicalDeviceMaintenance5PropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMaintenance5Properties (VkPhysicalDeviceMaintenance5PropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_5_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceMaintenance5PropertiesKHR (vulkan.VkPhysicalDeviceMaintenance5Properties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A boolean value indicating whether the fragment shading and multisample coverage operations are performed after sample counting for fragment shaders with <c>EarlyFragmentTests</c> execution mode.
+            /// </summary>
+            public vulkan.VkBool32 earlyFragmentMultisampleCoverageAfterSampleCounting;
+            
+            /// <summary>
+            /// A boolean value indicating whether the sample mask test operation is performed before sample counting for fragment shaders using the <c>EarlyFragmentTests</c> execution mode.
+            /// </summary>
+            public vulkan.VkBool32 earlyFragmentSampleMaskTestBeforeSampleCounting;
+            
+            /// <summary>
+            /// A boolean indicating that depth/stencil texturing operations with <see cref="T:VK_COMPONENT_SWIZZLE_ONE"/> have defined behavior.
+            /// </summary>
+            public vulkan.VkBool32 depthStencilSwizzleOneSupport;
+            
+            /// <summary>
+            /// A boolean value indicating whether the point size of the final rasterization of polygons with <see cref="T:VK_POLYGON_MODE_POINT"/> is controlled by <c>PointSize</c>.
+            /// </summary>
+            public vulkan.VkBool32 polygonModePointSize;
+            
+            /// <summary>
+            /// A boolean value indicating whether non-strict lines with a width of 1.0 are rasterized as parallelograms or using Bresenham's algorithm.
+            /// </summary>
+            public vulkan.VkBool32 nonStrictSinglePixelWideLinesUseParallelogram;
+            
+            /// <summary>
+            /// A boolean value indicating whether non-strict lines with a width greater than 1.0 are rasterized as parallelograms or using Bresenham's algorithm. // end::VK_KHR_maintenance5-properties[]
+            /// </summary>
+            public vulkan.VkBool32 nonStrictWideLinesUseParallelogram;
+            
+            public VkPhysicalDeviceMaintenance5PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance5Properties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMaintenance5Properties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMaintenance5Properties(VkPhysicalDeviceMaintenance5PropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMaintenance5PropertiesKHR, vulkan.VkPhysicalDeviceMaintenance5Properties>(from);
+            
+            public static implicit operator VkPhysicalDeviceMaintenance5PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance5Properties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMaintenance5Properties, VkPhysicalDeviceMaintenance5PropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderingAreaInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance5</para>
         /// </remarks>
-        public readonly partial record struct VkRenderingAreaInfoKHR(vulkan.VkRenderingAreaInfo Value)
+        public partial struct VkRenderingAreaInfoKHR()
         {
-            public static implicit operator vulkan.VkRenderingAreaInfo (VkRenderingAreaInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDERING_AREA_INFO;
             
-            public static implicit operator VkRenderingAreaInfoKHR (vulkan.VkRenderingAreaInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The viewMask used for rendering.
+            /// </summary>
+            public uint viewMask;
+            
+            /// <summary>
+            /// The number of entries in <see cref="M:pColorAttachmentFormats"/>
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkFormat"/> values defining the format of color attachments used in the render pass instance.
+            /// </summary>
+            public vulkan.VkFormat* pColorAttachmentFormats;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value defining the format of the depth attachment used in the render pass instance.
+            /// </summary>
+            public vulkan.VkFormat depthAttachmentFormat;
+            
+            /// <summary>
+            /// A <see cref="T:VkFormat"/> value defining the format of the stencil attachment used in the render pass instance.
+            /// </summary>
+            public vulkan.VkFormat stencilAttachmentFormat;
+            
+            public VkRenderingAreaInfoKHR(vulkan.VkRenderingAreaInfo value) : this() => this = value;
+            
+            public vulkan.VkRenderingAreaInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderingAreaInfo(VkRenderingAreaInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderingAreaInfoKHR, vulkan.VkRenderingAreaInfo>(from);
+            
+            public static implicit operator VkRenderingAreaInfoKHR(vulkan.VkRenderingAreaInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderingAreaInfo, VkRenderingAreaInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceImageSubresourceInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance5</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceImageSubresourceInfoKHR(vulkan.VkDeviceImageSubresourceInfo Value)
+        public partial struct VkDeviceImageSubresourceInfoKHR()
         {
-            public static implicit operator vulkan.VkDeviceImageSubresourceInfo (VkDeviceImageSubresourceInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_IMAGE_SUBRESOURCE_INFO;
             
-            public static implicit operator VkDeviceImageSubresourceInfoKHR (vulkan.VkDeviceImageSubresourceInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkImageCreateInfo"/> structure containing parameters affecting creation of the image to query.
+            /// </summary>
+            public vulkan.VkImageCreateInfo* pCreateInfo;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkImageSubresource2"/> structure selecting a specific image subresource for the query.
+            /// </summary>
+            public vulkan.VkImageSubresource2* pSubresource;
+            
+            public VkDeviceImageSubresourceInfoKHR(vulkan.VkDeviceImageSubresourceInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceImageSubresourceInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceImageSubresourceInfo(VkDeviceImageSubresourceInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceImageSubresourceInfoKHR, vulkan.VkDeviceImageSubresourceInfo>(from);
+            
+            public static implicit operator VkDeviceImageSubresourceInfoKHR(vulkan.VkDeviceImageSubresourceInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceImageSubresourceInfo, VkDeviceImageSubresourceInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageSubresource2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance5</para>
         /// </remarks>
-        public readonly partial record struct VkImageSubresource2KHR(vulkan.VkImageSubresource2 Value)
+        public partial struct VkImageSubresource2KHR()
         {
-            public static implicit operator vulkan.VkImageSubresource2 (VkImageSubresource2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_SUBRESOURCE_2;
             
-            public static implicit operator VkImageSubresource2KHR (vulkan.VkImageSubresource2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageSubresource"/> structure.
+            /// </summary>
+            public vulkan.VkImageSubresource imageSubresource;
+            
+            public VkImageSubresource2KHR(vulkan.VkImageSubresource2 value) : this() => this = value;
+            
+            public vulkan.VkImageSubresource2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageSubresource2(VkImageSubresource2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageSubresource2KHR, vulkan.VkImageSubresource2>(from);
+            
+            public static implicit operator VkImageSubresource2KHR(vulkan.VkImageSubresource2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageSubresource2, VkImageSubresource2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubresourceLayout2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance5</para>
         /// </remarks>
-        public readonly partial record struct VkSubresourceLayout2KHR(vulkan.VkSubresourceLayout2 Value)
+        public partial struct VkSubresourceLayout2KHR()
         {
-            public static implicit operator vulkan.VkSubresourceLayout2 (VkSubresourceLayout2KHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBRESOURCE_LAYOUT_2;
             
-            public static implicit operator VkSubresourceLayout2KHR (vulkan.VkSubresourceLayout2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSubresourceLayout"/> structure.
+            /// </summary>
+            public vulkan.VkSubresourceLayout subresourceLayout;
+            
+            public VkSubresourceLayout2KHR(vulkan.VkSubresourceLayout2 value) : this() => this = value;
+            
+            public vulkan.VkSubresourceLayout2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubresourceLayout2(VkSubresourceLayout2KHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubresourceLayout2KHR, vulkan.VkSubresourceLayout2>(from);
+            
+            public static implicit operator VkSubresourceLayout2KHR(vulkan.VkSubresourceLayout2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubresourceLayout2, VkSubresourceLayout2KHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineCreateFlags2CreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineCreateFlags2CreateInfoKHR(vulkan.VkPipelineCreateFlags2CreateInfo Value)
+        public partial struct VkPipelineCreateFlags2CreateInfoKHR()
         {
-            public static implicit operator vulkan.VkPipelineCreateFlags2CreateInfo (VkPipelineCreateFlags2CreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_CREATE_FLAGS_2_CREATE_INFO;
             
-            public static implicit operator VkPipelineCreateFlags2CreateInfoKHR (vulkan.VkPipelineCreateFlags2CreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkPipelineCreateFlagBits2"/> specifying how a pipeline will be generated.
+            /// </summary>
+            public vulkan.VkPipelineCreateFlags2 flags;
+            
+            public VkPipelineCreateFlags2CreateInfoKHR(vulkan.VkPipelineCreateFlags2CreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineCreateFlags2CreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineCreateFlags2CreateInfo(VkPipelineCreateFlags2CreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineCreateFlags2CreateInfoKHR, vulkan.VkPipelineCreateFlags2CreateInfo>(from);
+            
+            public static implicit operator VkPipelineCreateFlags2CreateInfoKHR(vulkan.VkPipelineCreateFlags2CreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineCreateFlags2CreateInfo, VkPipelineCreateFlags2CreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferUsageFlags2CreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_extended_flags</para>
         /// </remarks>
-        public readonly partial record struct VkBufferUsageFlags2CreateInfoKHR(vulkan.VkBufferUsageFlags2CreateInfo Value)
+        public partial struct VkBufferUsageFlags2CreateInfoKHR()
         {
-            public static implicit operator vulkan.VkBufferUsageFlags2CreateInfo (VkBufferUsageFlags2CreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_USAGE_FLAGS_2_CREATE_INFO;
             
-            public static implicit operator VkBufferUsageFlags2CreateInfoKHR (vulkan.VkBufferUsageFlags2CreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkBufferUsageFlagBits2"/> specifying allowed usages of the buffer.
+            /// </summary>
+            public vulkan.VkBufferUsageFlags2 usage;
+            
+            public VkBufferUsageFlags2CreateInfoKHR(vulkan.VkBufferUsageFlags2CreateInfo value) : this() => this = value;
+            
+            public vulkan.VkBufferUsageFlags2CreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferUsageFlags2CreateInfo(VkBufferUsageFlags2CreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferUsageFlags2CreateInfoKHR, vulkan.VkBufferUsageFlags2CreateInfo>(from);
+            
+            public static implicit operator VkBufferUsageFlags2CreateInfoKHR(vulkan.VkBufferUsageFlags2CreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferUsageFlags2CreateInfo, VkBufferUsageFlags2CreateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdBindIndexBuffer2KHR : IEquatable<PFN_vkCmdBindIndexBuffer2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdBindIndexBuffer2KHR>
@@ -100412,64 +105124,188 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceVertexAttributeDivisorProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_vertex_attribute_divisor</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR(vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties Value)
+        public partial struct VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties (VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR (vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxVertexAttribDivisor;
+            
+            public vulkan.VkBool32 supportsNonZeroFirstInstance;
+            
+            public VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR(vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties(VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR, vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR(vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceVertexAttributeDivisorProperties, VkPhysicalDeviceVertexAttributeDivisorPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkVertexInputBindingDivisorDescription"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_vertex_attribute_divisor</para>
         /// </remarks>
-        public readonly partial record struct VkVertexInputBindingDivisorDescriptionKHR(vulkan.VkVertexInputBindingDivisorDescription Value)
+        public partial struct VkVertexInputBindingDivisorDescriptionKHR
         {
-            public static implicit operator vulkan.VkVertexInputBindingDivisorDescription (VkVertexInputBindingDivisorDescriptionKHR from) => from.Value;
+            /// <summary>
+            /// The binding number for which the divisor is specified.
+            /// </summary>
+            public uint binding;
             
-            public static implicit operator VkVertexInputBindingDivisorDescriptionKHR (vulkan.VkVertexInputBindingDivisorDescription from) => new (from);
+            /// <summary>
+            /// The number of successive instances that will use the same value of the vertex attribute when instanced rendering is enabled. For example, if the divisor is N, the same vertex attribute will be applied to N successive instances before moving on to the next vertex attribute. The maximum value of <see cref="M:divisor"/> is implementation-dependent and can be queried using <see cref="T:VkPhysicalDeviceVertexAttributeDivisorProperties.maxVertexAttribDivisor"/>. A value of `0` can: be used for the divisor if the <see cref="M:vertexAttributeInstanceRateZeroDivisor"/> feature is enabled. In this case, the same vertex attribute will be applied to all instances.
+            /// </summary>
+            public uint divisor;
+            
+            public VkVertexInputBindingDivisorDescriptionKHR(vulkan.VkVertexInputBindingDivisorDescription value) : this() => this = value;
+            
+            public vulkan.VkVertexInputBindingDivisorDescription Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkVertexInputBindingDivisorDescription(VkVertexInputBindingDivisorDescriptionKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkVertexInputBindingDivisorDescriptionKHR, vulkan.VkVertexInputBindingDivisorDescription>(from);
+            
+            public static implicit operator VkVertexInputBindingDivisorDescriptionKHR(vulkan.VkVertexInputBindingDivisorDescription from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkVertexInputBindingDivisorDescription, VkVertexInputBindingDivisorDescriptionKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineVertexInputDivisorStateCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_vertex_attribute_divisor</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineVertexInputDivisorStateCreateInfoKHR(vulkan.VkPipelineVertexInputDivisorStateCreateInfo Value)
+        public partial struct VkPipelineVertexInputDivisorStateCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkPipelineVertexInputDivisorStateCreateInfo (VkPipelineVertexInputDivisorStateCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO;
             
-            public static implicit operator VkPipelineVertexInputDivisorStateCreateInfoKHR (vulkan.VkPipelineVertexInputDivisorStateCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pVertexBindingDivisors"/> array.
+            /// </summary>
+            public uint vertexBindingDivisorCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkVertexInputBindingDivisorDescription"/> structures specifying the divisor value for each binding.
+            /// </summary>
+            public vulkan.VkVertexInputBindingDivisorDescription* pVertexBindingDivisors;
+            
+            public VkPipelineVertexInputDivisorStateCreateInfoKHR(vulkan.VkPipelineVertexInputDivisorStateCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineVertexInputDivisorStateCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineVertexInputDivisorStateCreateInfo(VkPipelineVertexInputDivisorStateCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineVertexInputDivisorStateCreateInfoKHR, vulkan.VkPipelineVertexInputDivisorStateCreateInfo>(from);
+            
+            public static implicit operator VkPipelineVertexInputDivisorStateCreateInfoKHR(vulkan.VkPipelineVertexInputDivisorStateCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineVertexInputDivisorStateCreateInfo, VkPipelineVertexInputDivisorStateCreateInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceVertexAttributeDivisorFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_vertex_attribute_divisor</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR(vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures Value)
+        public partial struct VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures (VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR (vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 vertexAttributeInstanceRateDivisor;
+            
+            public vulkan.VkBool32 vertexAttributeInstanceRateZeroDivisor;
+            
+            public VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR(vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures(VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR, vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR(vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures, VkPhysicalDeviceVertexAttributeDivisorFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderFloatControls2Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_float_controls2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderFloatControls2FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloatControls2Features Value)
+        public partial struct VkPhysicalDeviceShaderFloatControls2FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderFloatControls2Features (VkPhysicalDeviceShaderFloatControls2FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT_CONTROLS_2_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderFloatControls2FeaturesKHR (vulkan.VkPhysicalDeviceShaderFloatControls2Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderFloatControls2;
+            
+            public VkPhysicalDeviceShaderFloatControls2FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloatControls2Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderFloatControls2Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderFloatControls2Features(VkPhysicalDeviceShaderFloatControls2FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderFloatControls2FeaturesKHR, vulkan.VkPhysicalDeviceShaderFloatControls2Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderFloatControls2FeaturesKHR(vulkan.VkPhysicalDeviceShaderFloatControls2Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderFloatControls2Features, VkPhysicalDeviceShaderFloatControls2FeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceIndexTypeUint8Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_index_type_uint8</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceIndexTypeUint8FeaturesKHR(vulkan.VkPhysicalDeviceIndexTypeUint8Features Value)
+        public partial struct VkPhysicalDeviceIndexTypeUint8FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceIndexTypeUint8Features (VkPhysicalDeviceIndexTypeUint8FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceIndexTypeUint8FeaturesKHR (vulkan.VkPhysicalDeviceIndexTypeUint8Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 indexTypeUint8;
+            
+            public VkPhysicalDeviceIndexTypeUint8FeaturesKHR(vulkan.VkPhysicalDeviceIndexTypeUint8Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceIndexTypeUint8Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceIndexTypeUint8Features(VkPhysicalDeviceIndexTypeUint8FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceIndexTypeUint8FeaturesKHR, vulkan.VkPhysicalDeviceIndexTypeUint8Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceIndexTypeUint8FeaturesKHR(vulkan.VkPhysicalDeviceIndexTypeUint8Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceIndexTypeUint8Features, VkPhysicalDeviceIndexTypeUint8FeaturesKHR>(from);
         }
         
         /// <remarks>
@@ -100482,34 +105318,119 @@ namespace XenoAtom.Interop
             public static implicit operator VkLineRasterizationModeKHR (vulkan.VkLineRasterizationMode from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceLineRasterizationFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_line_rasterization</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceLineRasterizationFeaturesKHR(vulkan.VkPhysicalDeviceLineRasterizationFeatures Value)
+        public partial struct VkPhysicalDeviceLineRasterizationFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationFeatures (VkPhysicalDeviceLineRasterizationFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceLineRasterizationFeaturesKHR (vulkan.VkPhysicalDeviceLineRasterizationFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 rectangularLines;
+            
+            public vulkan.VkBool32 bresenhamLines;
+            
+            public vulkan.VkBool32 smoothLines;
+            
+            public vulkan.VkBool32 stippledRectangularLines;
+            
+            public vulkan.VkBool32 stippledBresenhamLines;
+            
+            public vulkan.VkBool32 stippledSmoothLines;
+            
+            public VkPhysicalDeviceLineRasterizationFeaturesKHR(vulkan.VkPhysicalDeviceLineRasterizationFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceLineRasterizationFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationFeatures(VkPhysicalDeviceLineRasterizationFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceLineRasterizationFeaturesKHR, vulkan.VkPhysicalDeviceLineRasterizationFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceLineRasterizationFeaturesKHR(vulkan.VkPhysicalDeviceLineRasterizationFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceLineRasterizationFeatures, VkPhysicalDeviceLineRasterizationFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceLineRasterizationProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_line_rasterization</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceLineRasterizationPropertiesKHR(vulkan.VkPhysicalDeviceLineRasterizationProperties Value)
+        public partial struct VkPhysicalDeviceLineRasterizationPropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationProperties (VkPhysicalDeviceLineRasterizationPropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceLineRasterizationPropertiesKHR (vulkan.VkPhysicalDeviceLineRasterizationProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint lineSubPixelPrecisionBits;
+            
+            public VkPhysicalDeviceLineRasterizationPropertiesKHR(vulkan.VkPhysicalDeviceLineRasterizationProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceLineRasterizationProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationProperties(VkPhysicalDeviceLineRasterizationPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceLineRasterizationPropertiesKHR, vulkan.VkPhysicalDeviceLineRasterizationProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceLineRasterizationPropertiesKHR(vulkan.VkPhysicalDeviceLineRasterizationProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceLineRasterizationProperties, VkPhysicalDeviceLineRasterizationPropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineRasterizationLineStateCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_line_rasterization</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineRasterizationLineStateCreateInfoKHR(vulkan.VkPipelineRasterizationLineStateCreateInfo Value)
+        public partial struct VkPipelineRasterizationLineStateCreateInfoKHR()
         {
-            public static implicit operator vulkan.VkPipelineRasterizationLineStateCreateInfo (VkPipelineRasterizationLineStateCreateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO;
             
-            public static implicit operator VkPipelineRasterizationLineStateCreateInfoKHR (vulkan.VkPipelineRasterizationLineStateCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkLineRasterizationMode"/> value selecting the style of line rasterization.
+            /// </summary>
+            public vulkan.VkLineRasterizationMode lineRasterizationMode;
+            
+            /// <summary>
+            /// Enables stippled line rasterization.
+            /// </summary>
+            public vulkan.VkBool32 stippledLineEnable;
+            
+            /// <summary>
+            /// The repeat factor used in stippled line rasterization.
+            /// </summary>
+            public uint lineStippleFactor;
+            
+            /// <summary>
+            /// The bit pattern used in stippled line rasterization.
+            /// </summary>
+            public ushort lineStipplePattern;
+            
+            public VkPipelineRasterizationLineStateCreateInfoKHR(vulkan.VkPipelineRasterizationLineStateCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineRasterizationLineStateCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineRasterizationLineStateCreateInfo(VkPipelineRasterizationLineStateCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineRasterizationLineStateCreateInfoKHR, vulkan.VkPipelineRasterizationLineStateCreateInfo>(from);
+            
+            public static implicit operator VkPipelineRasterizationLineStateCreateInfoKHR(vulkan.VkPipelineRasterizationLineStateCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineRasterizationLineStateCreateInfo, VkPipelineRasterizationLineStateCreateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetLineStippleKHR : IEquatable<PFN_vkCmdSetLineStippleKHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetLineStippleKHR>
@@ -100732,84 +105653,349 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderExpectAssumeFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_shader_expect_assume</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderExpectAssumeFeaturesKHR(vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures Value)
+        public partial struct VkPhysicalDeviceShaderExpectAssumeFeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures (VkPhysicalDeviceShaderExpectAssumeFeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_EXPECT_ASSUME_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderExpectAssumeFeaturesKHR (vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderExpectAssume;
+            
+            public VkPhysicalDeviceShaderExpectAssumeFeaturesKHR(vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures(VkPhysicalDeviceShaderExpectAssumeFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderExpectAssumeFeaturesKHR, vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderExpectAssumeFeaturesKHR(vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderExpectAssumeFeatures, VkPhysicalDeviceShaderExpectAssumeFeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMaintenance6Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMaintenance6FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance6Features Value)
+        public partial struct VkPhysicalDeviceMaintenance6FeaturesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMaintenance6Features (VkPhysicalDeviceMaintenance6FeaturesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_6_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceMaintenance6FeaturesKHR (vulkan.VkPhysicalDeviceMaintenance6Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 maintenance6;
+            
+            public VkPhysicalDeviceMaintenance6FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance6Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMaintenance6Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMaintenance6Features(VkPhysicalDeviceMaintenance6FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMaintenance6FeaturesKHR, vulkan.VkPhysicalDeviceMaintenance6Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceMaintenance6FeaturesKHR(vulkan.VkPhysicalDeviceMaintenance6Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMaintenance6Features, VkPhysicalDeviceMaintenance6FeaturesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMaintenance6Properties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMaintenance6PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance6Properties Value)
+        public partial struct VkPhysicalDeviceMaintenance6PropertiesKHR()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMaintenance6Properties (VkPhysicalDeviceMaintenance6PropertiesKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_6_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceMaintenance6PropertiesKHR (vulkan.VkPhysicalDeviceMaintenance6Properties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A boolean value indicating that an implementation supports creating image views with <see cref="T:VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT"/> where the <see cref="M:layerCount"/> member of <see cref="M:subresourceRange"/> is greater than `1`.
+            /// </summary>
+            public vulkan.VkBool32 blockTexelViewCompatibleMultipleLayers;
+            
+            /// <summary>
+            /// The maximum number of combined image sampler descriptors that the implementation uses to access any of the formats that require a sampler {YCbCr} conversion supported by the implementation.
+            /// </summary>
+            public uint maxCombinedImageSamplerDescriptorCount;
+            
+            /// <summary>
+            /// A boolean value indicating that an implementation clamps the inputs to combiner operations. // end::VK_KHR_maintenance6-properties[]
+            /// </summary>
+            public vulkan.VkBool32 fragmentShadingRateClampCombinerInputs;
+            
+            public VkPhysicalDeviceMaintenance6PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance6Properties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMaintenance6Properties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMaintenance6Properties(VkPhysicalDeviceMaintenance6PropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMaintenance6PropertiesKHR, vulkan.VkPhysicalDeviceMaintenance6Properties>(from);
+            
+            public static implicit operator VkPhysicalDeviceMaintenance6PropertiesKHR(vulkan.VkPhysicalDeviceMaintenance6Properties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMaintenance6Properties, VkPhysicalDeviceMaintenance6PropertiesKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBindMemoryStatus"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
-        public readonly partial record struct VkBindMemoryStatusKHR(vulkan.VkBindMemoryStatus Value)
+        public partial struct VkBindMemoryStatusKHR()
         {
-            public static implicit operator vulkan.VkBindMemoryStatus (VkBindMemoryStatusKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BIND_MEMORY_STATUS;
             
-            public static implicit operator VkBindMemoryStatusKHR (vulkan.VkBindMemoryStatus from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkResult"/> value.
+            /// </summary>
+            public vulkan.VkResult* pResult;
+            
+            public VkBindMemoryStatusKHR(vulkan.VkBindMemoryStatus value) : this() => this = value;
+            
+            public vulkan.VkBindMemoryStatus Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBindMemoryStatus(VkBindMemoryStatusKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBindMemoryStatusKHR, vulkan.VkBindMemoryStatus>(from);
+            
+            public static implicit operator VkBindMemoryStatusKHR(vulkan.VkBindMemoryStatus from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBindMemoryStatus, VkBindMemoryStatusKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBindDescriptorSetsInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
-        public readonly partial record struct VkBindDescriptorSetsInfoKHR(vulkan.VkBindDescriptorSetsInfo Value)
+        public partial struct VkBindDescriptorSetsInfoKHR()
         {
-            public static implicit operator vulkan.VkBindDescriptorSetsInfo (VkBindDescriptorSetsInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BIND_DESCRIPTOR_SETS_INFO;
             
-            public static implicit operator VkBindDescriptorSetsInfoKHR (vulkan.VkBindDescriptorSetsInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkShaderStageFlagBits"/> specifying the shader stages the descriptor sets will be bound to.
+            /// </summary>
+            public vulkan.VkShaderStageFlags stageFlags;
+            
+            /// <summary>
+            /// A <see cref="T:VkPipelineLayout"/> object used to program the bindings. If the <see cref="M:dynamicPipelineLayout"/> feature is enabled, <see cref="M:layout"/> can: be dlink:VK_NULL_HANDLE and the layout must: be specified by chaining the <see cref="T:VkPipelineLayoutCreateInfo"/> structure off the <see cref="M:pNext"/>
+            /// </summary>
+            public vulkan.VkPipelineLayout layout;
+            
+            /// <summary>
+            /// The set number of the first descriptor set to be bound.
+            /// </summary>
+            public uint firstSet;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pDescriptorSets"/> array.
+            /// </summary>
+            public uint descriptorSetCount;
+            
+            /// <summary>
+            /// A pointer to an array of handles to <see cref="T:VkDescriptorSet"/> objects describing the descriptor sets to bind to.
+            /// </summary>
+            public vulkan.VkDescriptorSet* pDescriptorSets;
+            
+            /// <summary>
+            /// The number of dynamic offsets in the <see cref="M:pDynamicOffsets"/> array.
+            /// </summary>
+            public uint dynamicOffsetCount;
+            
+            /// <summary>
+            /// A pointer to an array of <c>uint32_t</c> values specifying dynamic offsets.
+            /// </summary>
+            public uint* pDynamicOffsets;
+            
+            public VkBindDescriptorSetsInfoKHR(vulkan.VkBindDescriptorSetsInfo value) : this() => this = value;
+            
+            public vulkan.VkBindDescriptorSetsInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBindDescriptorSetsInfo(VkBindDescriptorSetsInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBindDescriptorSetsInfoKHR, vulkan.VkBindDescriptorSetsInfo>(from);
+            
+            public static implicit operator VkBindDescriptorSetsInfoKHR(vulkan.VkBindDescriptorSetsInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBindDescriptorSetsInfo, VkBindDescriptorSetsInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPushConstantsInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
-        public readonly partial record struct VkPushConstantsInfoKHR(vulkan.VkPushConstantsInfo Value)
+        public partial struct VkPushConstantsInfoKHR()
         {
-            public static implicit operator vulkan.VkPushConstantsInfo (VkPushConstantsInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PUSH_CONSTANTS_INFO;
             
-            public static implicit operator VkPushConstantsInfoKHR (vulkan.VkPushConstantsInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The pipeline layout used to program the push constant updates. If the <see cref="M:dynamicPipelineLayout"/> feature is enabled, <see cref="M:layout"/> can: be dlink:VK_NULL_HANDLE and the layout must: be specified by chaining <see cref="T:VkPipelineLayoutCreateInfo"/> structure off the <see cref="M:pNext"/>
+            /// </summary>
+            public vulkan.VkPipelineLayout layout;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkShaderStageFlagBits"/> specifying the shader stages that will use the push constants in the updated range.
+            /// </summary>
+            public vulkan.VkShaderStageFlags stageFlags;
+            
+            /// <summary>
+            /// The start offset of the push constant range to update, in units of bytes.
+            /// </summary>
+            public uint offset;
+            
+            /// <summary>
+            /// The size of the push constant range to update, in units of bytes.
+            /// </summary>
+            public uint size;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:size"/> bytes containing the new push constant values.
+            /// </summary>
+            public void* pValues;
+            
+            public VkPushConstantsInfoKHR(vulkan.VkPushConstantsInfo value) : this() => this = value;
+            
+            public vulkan.VkPushConstantsInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPushConstantsInfo(VkPushConstantsInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPushConstantsInfoKHR, vulkan.VkPushConstantsInfo>(from);
+            
+            public static implicit operator VkPushConstantsInfoKHR(vulkan.VkPushConstantsInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPushConstantsInfo, VkPushConstantsInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPushDescriptorSetInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
-        public readonly partial record struct VkPushDescriptorSetInfoKHR(vulkan.VkPushDescriptorSetInfo Value)
+        public partial struct VkPushDescriptorSetInfoKHR()
         {
-            public static implicit operator vulkan.VkPushDescriptorSetInfo (VkPushDescriptorSetInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PUSH_DESCRIPTOR_SET_INFO;
             
-            public static implicit operator VkPushDescriptorSetInfoKHR (vulkan.VkPushDescriptorSetInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkShaderStageFlagBits"/> specifying the shader stages that will use the descriptors.
+            /// </summary>
+            public vulkan.VkShaderStageFlags stageFlags;
+            
+            /// <summary>
+            /// A <see cref="T:VkPipelineLayout"/> object used to program the bindings. If the <see cref="M:dynamicPipelineLayout"/> feature is enabled, <see cref="M:layout"/> can: be dlink:VK_NULL_HANDLE and the layout must: be specified by chaining <see cref="T:VkPipelineLayoutCreateInfo"/> structure off the <see cref="M:pNext"/>
+            /// </summary>
+            public vulkan.VkPipelineLayout layout;
+            
+            /// <summary>
+            /// The set number of the descriptor set in the pipeline layout that will be updated.
+            /// </summary>
+            public uint set;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pDescriptorWrites"/> array.
+            /// </summary>
+            public uint descriptorWriteCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkWriteDescriptorSet"/> structures describing the descriptors to be updated.
+            /// </summary>
+            public vulkan.VkWriteDescriptorSet* pDescriptorWrites;
+            
+            public VkPushDescriptorSetInfoKHR(vulkan.VkPushDescriptorSetInfo value) : this() => this = value;
+            
+            public vulkan.VkPushDescriptorSetInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPushDescriptorSetInfo(VkPushDescriptorSetInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPushDescriptorSetInfoKHR, vulkan.VkPushDescriptorSetInfo>(from);
+            
+            public static implicit operator VkPushDescriptorSetInfoKHR(vulkan.VkPushDescriptorSetInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPushDescriptorSetInfo, VkPushDescriptorSetInfoKHR>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPushDescriptorSetWithTemplateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_KHR_maintenance6</para>
         /// </remarks>
-        public readonly partial record struct VkPushDescriptorSetWithTemplateInfoKHR(vulkan.VkPushDescriptorSetWithTemplateInfo Value)
+        public partial struct VkPushDescriptorSetWithTemplateInfoKHR()
         {
-            public static implicit operator vulkan.VkPushDescriptorSetWithTemplateInfo (VkPushDescriptorSetWithTemplateInfoKHR from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PUSH_DESCRIPTOR_SET_WITH_TEMPLATE_INFO;
             
-            public static implicit operator VkPushDescriptorSetWithTemplateInfoKHR (vulkan.VkPushDescriptorSetWithTemplateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A descriptor update template defining how to interpret the descriptor information in <see cref="M:pData"/>.
+            /// </summary>
+            public vulkan.VkDescriptorUpdateTemplate descriptorUpdateTemplate;
+            
+            /// <summary>
+            /// A <see cref="T:VkPipelineLayout"/> object used to program the bindings. It must: be compatible with the layout used to create the <see cref="M:descriptorUpdateTemplate"/> handle. If the <see cref="M:dynamicPipelineLayout"/> feature is enabled, <see cref="M:layout"/> can: be dlink:VK_NULL_HANDLE and the layout must: be specified by chaining <see cref="T:VkPipelineLayoutCreateInfo"/> structure off the <see cref="M:pNext"/>
+            /// </summary>
+            public vulkan.VkPipelineLayout layout;
+            
+            /// <summary>
+            /// The set number of the descriptor set in the pipeline layout that will be updated. This must: be the same number used to create the <see cref="M:descriptorUpdateTemplate"/> handle.
+            /// </summary>
+            public uint set;
+            
+            /// <summary>
+            /// A pointer to memory containing descriptors for the templated update.
+            /// </summary>
+            public void* pData;
+            
+            public VkPushDescriptorSetWithTemplateInfoKHR(vulkan.VkPushDescriptorSetWithTemplateInfo value) : this() => this = value;
+            
+            public vulkan.VkPushDescriptorSetWithTemplateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPushDescriptorSetWithTemplateInfo(VkPushDescriptorSetWithTemplateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPushDescriptorSetWithTemplateInfoKHR, vulkan.VkPushDescriptorSetWithTemplateInfo>(from);
+            
+            public static implicit operator VkPushDescriptorSetWithTemplateInfoKHR(vulkan.VkPushDescriptorSetWithTemplateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPushDescriptorSetWithTemplateInfo, VkPushDescriptorSetWithTemplateInfoKHR>(from);
         }
         
         public readonly partial struct PFN_vkCmdBindDescriptorSets2KHR : IEquatable<PFN_vkCmdBindDescriptorSets2KHR>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdBindDescriptorSets2KHR>
@@ -103099,14 +108285,33 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceTextureCompressionASTCHDRFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_texture_compression_astc_hdr</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures Value)
+        public partial struct VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures (VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXTURE_COMPRESSION_ASTC_HDR_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT (vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 textureCompressionASTC_HDR;
+            
+            public VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures(VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT, vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT(vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceTextureCompressionASTCHDRFeatures, VkPhysicalDeviceTextureCompressionASTCHDRFeaturesEXT>(from);
         }
         
         /// <remarks>
@@ -103129,34 +108334,127 @@ namespace XenoAtom.Interop
             public static implicit operator VkPipelineRobustnessImageBehaviorEXT (vulkan.VkPipelineRobustnessImageBehavior from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePipelineRobustnessFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_robustness</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePipelineRobustnessFeaturesEXT(vulkan.VkPhysicalDevicePipelineRobustnessFeatures Value)
+        public partial struct VkPhysicalDevicePipelineRobustnessFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePipelineRobustnessFeatures (VkPhysicalDevicePipelineRobustnessFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_FEATURES;
             
-            public static implicit operator VkPhysicalDevicePipelineRobustnessFeaturesEXT (vulkan.VkPhysicalDevicePipelineRobustnessFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 pipelineRobustness;
+            
+            public VkPhysicalDevicePipelineRobustnessFeaturesEXT(vulkan.VkPhysicalDevicePipelineRobustnessFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePipelineRobustnessFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePipelineRobustnessFeatures(VkPhysicalDevicePipelineRobustnessFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePipelineRobustnessFeaturesEXT, vulkan.VkPhysicalDevicePipelineRobustnessFeatures>(from);
+            
+            public static implicit operator VkPhysicalDevicePipelineRobustnessFeaturesEXT(vulkan.VkPhysicalDevicePipelineRobustnessFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePipelineRobustnessFeatures, VkPhysicalDevicePipelineRobustnessFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePipelineRobustnessProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_robustness</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePipelineRobustnessPropertiesEXT(vulkan.VkPhysicalDevicePipelineRobustnessProperties Value)
+        public partial struct VkPhysicalDevicePipelineRobustnessPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePipelineRobustnessProperties (VkPhysicalDevicePipelineRobustnessPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_ROBUSTNESS_PROPERTIES;
             
-            public static implicit operator VkPhysicalDevicePipelineRobustnessPropertiesEXT (vulkan.VkPhysicalDevicePipelineRobustnessProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to storage buffers when no robustness features are enabled
+            /// </summary>
+            public vulkan.VkPipelineRobustnessBufferBehavior defaultRobustnessStorageBuffers;
+            
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to uniform buffers when no robustness features are enabled
+            /// </summary>
+            public vulkan.VkPipelineRobustnessBufferBehavior defaultRobustnessUniformBuffers;
+            
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to vertex input attributes when no robustness features are enabled
+            /// </summary>
+            public vulkan.VkPipelineRobustnessBufferBehavior defaultRobustnessVertexInputs;
+            
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to images when no robustness features are enabled // end::VK_EXT_pipeline_robustness-properties[]
+            /// </summary>
+            public vulkan.VkPipelineRobustnessImageBehavior defaultRobustnessImages;
+            
+            public VkPhysicalDevicePipelineRobustnessPropertiesEXT(vulkan.VkPhysicalDevicePipelineRobustnessProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePipelineRobustnessProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePipelineRobustnessProperties(VkPhysicalDevicePipelineRobustnessPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePipelineRobustnessPropertiesEXT, vulkan.VkPhysicalDevicePipelineRobustnessProperties>(from);
+            
+            public static implicit operator VkPhysicalDevicePipelineRobustnessPropertiesEXT(vulkan.VkPhysicalDevicePipelineRobustnessProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePipelineRobustnessProperties, VkPhysicalDevicePipelineRobustnessPropertiesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineRobustnessCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_robustness</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineRobustnessCreateInfoEXT(vulkan.VkPipelineRobustnessCreateInfo Value)
+        public partial struct VkPipelineRobustnessCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkPipelineRobustnessCreateInfo (VkPipelineRobustnessCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_ROBUSTNESS_CREATE_INFO;
             
-            public static implicit operator VkPipelineRobustnessCreateInfoEXT (vulkan.VkPipelineRobustnessCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Sets the behavior of out of bounds accesses made to resources bound as: ** <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/>
+            /// </summary>
+            public vulkan.VkPipelineRobustnessBufferBehavior storageBuffers;
+            
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to resources bound as: ** <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/>
+            /// </summary>
+            public vulkan.VkPipelineRobustnessBufferBehavior uniformBuffers;
+            
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to vertex input attributes
+            /// </summary>
+            public vulkan.VkPipelineRobustnessBufferBehavior vertexInputs;
+            
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to resources bound as: ** <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE"/>
+            /// </summary>
+            public vulkan.VkPipelineRobustnessImageBehavior images;
+            
+            public VkPipelineRobustnessCreateInfoEXT(vulkan.VkPipelineRobustnessCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineRobustnessCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineRobustnessCreateInfo(VkPipelineRobustnessCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineRobustnessCreateInfoEXT, vulkan.VkPipelineRobustnessCreateInfo>(from);
+            
+            public static implicit operator VkPipelineRobustnessCreateInfoEXT(vulkan.VkPipelineRobustnessCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineRobustnessCreateInfo, VkPipelineRobustnessCreateInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdBeginConditionalRenderingEXT : IEquatable<PFN_vkCmdBeginConditionalRenderingEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdBeginConditionalRenderingEXT>
@@ -104834,24 +110132,67 @@ namespace XenoAtom.Interop
             public static implicit operator VkSamplerReductionModeEXT (vulkan.VkSamplerReductionMode from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSamplerReductionModeCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_sampler_filter_minmax</para>
         /// </remarks>
-        public readonly partial record struct VkSamplerReductionModeCreateInfoEXT(vulkan.VkSamplerReductionModeCreateInfo Value)
+        public partial struct VkSamplerReductionModeCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkSamplerReductionModeCreateInfo (VkSamplerReductionModeCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SAMPLER_REDUCTION_MODE_CREATE_INFO;
             
-            public static implicit operator VkSamplerReductionModeCreateInfoEXT (vulkan.VkSamplerReductionModeCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSamplerReductionMode"/> value controlling how texture filtering combines texel values.
+            /// </summary>
+            public vulkan.VkSamplerReductionMode reductionMode;
+            
+            public VkSamplerReductionModeCreateInfoEXT(vulkan.VkSamplerReductionModeCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkSamplerReductionModeCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSamplerReductionModeCreateInfo(VkSamplerReductionModeCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSamplerReductionModeCreateInfoEXT, vulkan.VkSamplerReductionModeCreateInfo>(from);
+            
+            public static implicit operator VkSamplerReductionModeCreateInfoEXT(vulkan.VkSamplerReductionModeCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSamplerReductionModeCreateInfo, VkSamplerReductionModeCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSamplerFilterMinmaxProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_sampler_filter_minmax</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties Value)
+        public partial struct VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties (VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_FILTER_MINMAX_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT (vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 filterMinmaxSingleComponentFormats;
+            
+            public vulkan.VkBool32 filterMinmaxImageComponentMapping;
+            
+            public VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties(VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT, vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT(vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSamplerFilterMinmaxProperties, VkPhysicalDeviceSamplerFilterMinmaxPropertiesEXT>(from);
         }
         
         public readonly partial struct PFN_vkCreateGpaSessionAMD : IEquatable<PFN_vkCreateGpaSessionAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateGpaSessionAMD>
@@ -106223,44 +111564,141 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceInlineUniformBlockFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_inline_uniform_block</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceInlineUniformBlockFeaturesEXT(vulkan.VkPhysicalDeviceInlineUniformBlockFeatures Value)
+        public partial struct VkPhysicalDeviceInlineUniformBlockFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceInlineUniformBlockFeatures (VkPhysicalDeviceInlineUniformBlockFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceInlineUniformBlockFeaturesEXT (vulkan.VkPhysicalDeviceInlineUniformBlockFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 inlineUniformBlock;
+            
+            public vulkan.VkBool32 descriptorBindingInlineUniformBlockUpdateAfterBind;
+            
+            public VkPhysicalDeviceInlineUniformBlockFeaturesEXT(vulkan.VkPhysicalDeviceInlineUniformBlockFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceInlineUniformBlockFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceInlineUniformBlockFeatures(VkPhysicalDeviceInlineUniformBlockFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceInlineUniformBlockFeaturesEXT, vulkan.VkPhysicalDeviceInlineUniformBlockFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceInlineUniformBlockFeaturesEXT(vulkan.VkPhysicalDeviceInlineUniformBlockFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceInlineUniformBlockFeatures, VkPhysicalDeviceInlineUniformBlockFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceInlineUniformBlockProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_inline_uniform_block</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceInlineUniformBlockPropertiesEXT(vulkan.VkPhysicalDeviceInlineUniformBlockProperties Value)
+        public partial struct VkPhysicalDeviceInlineUniformBlockPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceInlineUniformBlockProperties (VkPhysicalDeviceInlineUniformBlockPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INLINE_UNIFORM_BLOCK_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceInlineUniformBlockPropertiesEXT (vulkan.VkPhysicalDeviceInlineUniformBlockProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxInlineUniformBlockSize;
+            
+            public uint maxPerStageDescriptorInlineUniformBlocks;
+            
+            public uint maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks;
+            
+            public uint maxDescriptorSetInlineUniformBlocks;
+            
+            public uint maxDescriptorSetUpdateAfterBindInlineUniformBlocks;
+            
+            public VkPhysicalDeviceInlineUniformBlockPropertiesEXT(vulkan.VkPhysicalDeviceInlineUniformBlockProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceInlineUniformBlockProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceInlineUniformBlockProperties(VkPhysicalDeviceInlineUniformBlockPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceInlineUniformBlockPropertiesEXT, vulkan.VkPhysicalDeviceInlineUniformBlockProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceInlineUniformBlockPropertiesEXT(vulkan.VkPhysicalDeviceInlineUniformBlockProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceInlineUniformBlockProperties, VkPhysicalDeviceInlineUniformBlockPropertiesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkWriteDescriptorSetInlineUniformBlock"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_inline_uniform_block</para>
         /// </remarks>
-        public readonly partial record struct VkWriteDescriptorSetInlineUniformBlockEXT(vulkan.VkWriteDescriptorSetInlineUniformBlock Value)
+        public partial struct VkWriteDescriptorSetInlineUniformBlockEXT()
         {
-            public static implicit operator vulkan.VkWriteDescriptorSetInlineUniformBlock (VkWriteDescriptorSetInlineUniformBlockEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_INLINE_UNIFORM_BLOCK;
             
-            public static implicit operator VkWriteDescriptorSetInlineUniformBlockEXT (vulkan.VkWriteDescriptorSetInlineUniformBlock from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of bytes of inline uniform block data pointed to by <see cref="M:pData"/>.
+            /// </summary>
+            public uint dataSize;
+            
+            /// <summary>
+            /// A pointer to <see cref="M:dataSize"/> number of bytes of data to write to the inline uniform block.
+            /// </summary>
+            public void* pData;
+            
+            public VkWriteDescriptorSetInlineUniformBlockEXT(vulkan.VkWriteDescriptorSetInlineUniformBlock value) : this() => this = value;
+            
+            public vulkan.VkWriteDescriptorSetInlineUniformBlock Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkWriteDescriptorSetInlineUniformBlock(VkWriteDescriptorSetInlineUniformBlockEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkWriteDescriptorSetInlineUniformBlockEXT, vulkan.VkWriteDescriptorSetInlineUniformBlock>(from);
+            
+            public static implicit operator VkWriteDescriptorSetInlineUniformBlockEXT(vulkan.VkWriteDescriptorSetInlineUniformBlock from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkWriteDescriptorSetInlineUniformBlock, VkWriteDescriptorSetInlineUniformBlockEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDescriptorPoolInlineUniformBlockCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_inline_uniform_block</para>
         /// </remarks>
-        public readonly partial record struct VkDescriptorPoolInlineUniformBlockCreateInfoEXT(vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo Value)
+        public partial struct VkDescriptorPoolInlineUniformBlockCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo (VkDescriptorPoolInlineUniformBlockCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_INLINE_UNIFORM_BLOCK_CREATE_INFO;
             
-            public static implicit operator VkDescriptorPoolInlineUniformBlockCreateInfoEXT (vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of inline uniform block bindings to allocate.
+            /// </summary>
+            public uint maxInlineUniformBlockBindings;
+            
+            public VkDescriptorPoolInlineUniformBlockCreateInfoEXT(vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo(VkDescriptorPoolInlineUniformBlockCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDescriptorPoolInlineUniformBlockCreateInfoEXT, vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo>(from);
+            
+            public static implicit operator VkDescriptorPoolInlineUniformBlockCreateInfoEXT(vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDescriptorPoolInlineUniformBlockCreateInfo, VkDescriptorPoolInlineUniformBlockCreateInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetSampleLocationsEXT : IEquatable<PFN_vkCmdSetSampleLocationsEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetSampleLocationsEXT>
@@ -106383,14 +111821,46 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkAttachmentSampleCountInfoAMD"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_framebuffer_mixed_samples</para>
         /// </remarks>
-        public readonly partial record struct VkAttachmentSampleCountInfoNV(vulkan.VkAttachmentSampleCountInfoAMD Value)
+        public partial struct VkAttachmentSampleCountInfoNV()
         {
-            public static implicit operator vulkan.VkAttachmentSampleCountInfoAMD (VkAttachmentSampleCountInfoNV from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ATTACHMENT_SAMPLE_COUNT_INFO_AMD;
             
-            public static implicit operator VkAttachmentSampleCountInfoNV (vulkan.VkAttachmentSampleCountInfoAMD from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of color attachments specified in a render pass instance.
+            /// </summary>
+            public uint colorAttachmentCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkSampleCountFlagBits"/> values defining the sample count of color attachments.
+            /// </summary>
+            public vulkan.VkSampleCountFlags* pColorAttachmentSamples;
+            
+            /// <summary>
+            /// A <see cref="T:VkSampleCountFlagBits"/> value defining the sample count of a depth/stencil attachment.
+            /// </summary>
+            public vulkan.VkSampleCountFlags depthStencilAttachmentSamples;
+            
+            public VkAttachmentSampleCountInfoNV(vulkan.VkAttachmentSampleCountInfoAMD value) : this() => this = value;
+            
+            public vulkan.VkAttachmentSampleCountInfoAMD Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkAttachmentSampleCountInfoAMD(VkAttachmentSampleCountInfoNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkAttachmentSampleCountInfoNV, vulkan.VkAttachmentSampleCountInfoAMD>(from);
+            
+            public static implicit operator VkAttachmentSampleCountInfoNV(vulkan.VkAttachmentSampleCountInfoAMD from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkAttachmentSampleCountInfoAMD, VkAttachmentSampleCountInfoNV>(from);
         }
         
         public readonly partial struct PFN_vkGetImageDrmFormatModifierPropertiesEXT : IEquatable<PFN_vkGetImageDrmFormatModifierPropertiesEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetImageDrmFormatModifierPropertiesEXT>
@@ -106737,54 +112207,250 @@ namespace XenoAtom.Interop
             public static implicit operator VkDescriptorBindingFlagsEXT (vulkan.VkDescriptorBindingFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDescriptorSetLayoutBindingFlagsCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_descriptor_indexing</para>
         /// </remarks>
-        public readonly partial record struct VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo Value)
+        public partial struct VkDescriptorSetLayoutBindingFlagsCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo (VkDescriptorSetLayoutBindingFlagsCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_BINDING_FLAGS_CREATE_INFO;
             
-            public static implicit operator VkDescriptorSetLayoutBindingFlagsCreateInfoEXT (vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Zero or the number of elements in <see cref="M:pBindingFlags"/>.
+            /// </summary>
+            public uint bindingCount;
+            
+            /// <summary>
+            /// A pointer to an array of tlink:VkDescriptorBindingFlags bitfields, one for each descriptor set layout binding.
+            /// </summary>
+            public vulkan.VkDescriptorBindingFlags* pBindingFlags;
+            
+            public VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo(VkDescriptorSetLayoutBindingFlagsCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDescriptorSetLayoutBindingFlagsCreateInfoEXT, vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo>(from);
+            
+            public static implicit operator VkDescriptorSetLayoutBindingFlagsCreateInfoEXT(vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDescriptorSetLayoutBindingFlagsCreateInfo, VkDescriptorSetLayoutBindingFlagsCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceDescriptorIndexingFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_descriptor_indexing</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceDescriptorIndexingFeaturesEXT(vulkan.VkPhysicalDeviceDescriptorIndexingFeatures Value)
+        public partial struct VkPhysicalDeviceDescriptorIndexingFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceDescriptorIndexingFeatures (VkPhysicalDeviceDescriptorIndexingFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceDescriptorIndexingFeaturesEXT (vulkan.VkPhysicalDeviceDescriptorIndexingFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderInputAttachmentArrayDynamicIndexing;
+            
+            public vulkan.VkBool32 shaderUniformTexelBufferArrayDynamicIndexing;
+            
+            public vulkan.VkBool32 shaderStorageTexelBufferArrayDynamicIndexing;
+            
+            public vulkan.VkBool32 shaderUniformBufferArrayNonUniformIndexing;
+            
+            public vulkan.VkBool32 shaderSampledImageArrayNonUniformIndexing;
+            
+            public vulkan.VkBool32 shaderStorageBufferArrayNonUniformIndexing;
+            
+            public vulkan.VkBool32 shaderStorageImageArrayNonUniformIndexing;
+            
+            public vulkan.VkBool32 shaderInputAttachmentArrayNonUniformIndexing;
+            
+            public vulkan.VkBool32 shaderUniformTexelBufferArrayNonUniformIndexing;
+            
+            public vulkan.VkBool32 shaderStorageTexelBufferArrayNonUniformIndexing;
+            
+            public vulkan.VkBool32 descriptorBindingUniformBufferUpdateAfterBind;
+            
+            public vulkan.VkBool32 descriptorBindingSampledImageUpdateAfterBind;
+            
+            public vulkan.VkBool32 descriptorBindingStorageImageUpdateAfterBind;
+            
+            public vulkan.VkBool32 descriptorBindingStorageBufferUpdateAfterBind;
+            
+            public vulkan.VkBool32 descriptorBindingUniformTexelBufferUpdateAfterBind;
+            
+            public vulkan.VkBool32 descriptorBindingStorageTexelBufferUpdateAfterBind;
+            
+            public vulkan.VkBool32 descriptorBindingUpdateUnusedWhilePending;
+            
+            public vulkan.VkBool32 descriptorBindingPartiallyBound;
+            
+            public vulkan.VkBool32 descriptorBindingVariableDescriptorCount;
+            
+            public vulkan.VkBool32 runtimeDescriptorArray;
+            
+            public VkPhysicalDeviceDescriptorIndexingFeaturesEXT(vulkan.VkPhysicalDeviceDescriptorIndexingFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceDescriptorIndexingFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceDescriptorIndexingFeatures(VkPhysicalDeviceDescriptorIndexingFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceDescriptorIndexingFeaturesEXT, vulkan.VkPhysicalDeviceDescriptorIndexingFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceDescriptorIndexingFeaturesEXT(vulkan.VkPhysicalDeviceDescriptorIndexingFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceDescriptorIndexingFeatures, VkPhysicalDeviceDescriptorIndexingFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceDescriptorIndexingProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_descriptor_indexing</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceDescriptorIndexingPropertiesEXT(vulkan.VkPhysicalDeviceDescriptorIndexingProperties Value)
+        public partial struct VkPhysicalDeviceDescriptorIndexingPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceDescriptorIndexingProperties (VkPhysicalDeviceDescriptorIndexingPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceDescriptorIndexingPropertiesEXT (vulkan.VkPhysicalDeviceDescriptorIndexingProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint maxUpdateAfterBindDescriptorsInAllPools;
+            
+            public vulkan.VkBool32 shaderUniformBufferArrayNonUniformIndexingNative;
+            
+            public vulkan.VkBool32 shaderSampledImageArrayNonUniformIndexingNative;
+            
+            public vulkan.VkBool32 shaderStorageBufferArrayNonUniformIndexingNative;
+            
+            public vulkan.VkBool32 shaderStorageImageArrayNonUniformIndexingNative;
+            
+            public vulkan.VkBool32 shaderInputAttachmentArrayNonUniformIndexingNative;
+            
+            public vulkan.VkBool32 robustBufferAccessUpdateAfterBind;
+            
+            public vulkan.VkBool32 quadDivergentImplicitLod;
+            
+            public uint maxPerStageDescriptorUpdateAfterBindSamplers;
+            
+            public uint maxPerStageDescriptorUpdateAfterBindUniformBuffers;
+            
+            public uint maxPerStageDescriptorUpdateAfterBindStorageBuffers;
+            
+            public uint maxPerStageDescriptorUpdateAfterBindSampledImages;
+            
+            public uint maxPerStageDescriptorUpdateAfterBindStorageImages;
+            
+            public uint maxPerStageDescriptorUpdateAfterBindInputAttachments;
+            
+            public uint maxPerStageUpdateAfterBindResources;
+            
+            public uint maxDescriptorSetUpdateAfterBindSamplers;
+            
+            public uint maxDescriptorSetUpdateAfterBindUniformBuffers;
+            
+            public uint maxDescriptorSetUpdateAfterBindUniformBuffersDynamic;
+            
+            public uint maxDescriptorSetUpdateAfterBindStorageBuffers;
+            
+            public uint maxDescriptorSetUpdateAfterBindStorageBuffersDynamic;
+            
+            public uint maxDescriptorSetUpdateAfterBindSampledImages;
+            
+            public uint maxDescriptorSetUpdateAfterBindStorageImages;
+            
+            public uint maxDescriptorSetUpdateAfterBindInputAttachments;
+            
+            public VkPhysicalDeviceDescriptorIndexingPropertiesEXT(vulkan.VkPhysicalDeviceDescriptorIndexingProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceDescriptorIndexingProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceDescriptorIndexingProperties(VkPhysicalDeviceDescriptorIndexingPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceDescriptorIndexingPropertiesEXT, vulkan.VkPhysicalDeviceDescriptorIndexingProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceDescriptorIndexingPropertiesEXT(vulkan.VkPhysicalDeviceDescriptorIndexingProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceDescriptorIndexingProperties, VkPhysicalDeviceDescriptorIndexingPropertiesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDescriptorSetVariableDescriptorCountAllocateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_descriptor_indexing</para>
         /// </remarks>
-        public readonly partial record struct VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo Value)
+        public partial struct VkDescriptorSetVariableDescriptorCountAllocateInfoEXT()
         {
-            public static implicit operator vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo (VkDescriptorSetVariableDescriptorCountAllocateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_ALLOCATE_INFO;
             
-            public static implicit operator VkDescriptorSetVariableDescriptorCountAllocateInfoEXT (vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Zero or the number of elements in <see cref="M:pDescriptorCounts"/>.
+            /// </summary>
+            public uint descriptorSetCount;
+            
+            /// <summary>
+            /// A pointer to an array of descriptor counts, with each member specifying the number of descriptors in a variable-sized descriptor binding in the corresponding descriptor set being allocated.
+            /// </summary>
+            public uint* pDescriptorCounts;
+            
+            public VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo value) : this() => this = value;
+            
+            public vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo(VkDescriptorSetVariableDescriptorCountAllocateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDescriptorSetVariableDescriptorCountAllocateInfoEXT, vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo>(from);
+            
+            public static implicit operator VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDescriptorSetVariableDescriptorCountAllocateInfo, VkDescriptorSetVariableDescriptorCountAllocateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDescriptorSetVariableDescriptorCountLayoutSupport"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_descriptor_indexing</para>
         /// </remarks>
-        public readonly partial record struct VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport Value)
+        public partial struct VkDescriptorSetVariableDescriptorCountLayoutSupportEXT()
         {
-            public static implicit operator vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport (VkDescriptorSetVariableDescriptorCountLayoutSupportEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_VARIABLE_DESCRIPTOR_COUNT_LAYOUT_SUPPORT;
             
-            public static implicit operator VkDescriptorSetVariableDescriptorCountLayoutSupportEXT (vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Indicates the maximum number of descriptors supported in the highest numbered binding of the layout, if that binding is variable-sized. If the highest numbered binding of the layout has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:maxVariableDescriptorCount"/> indicates the maximum byte size supported for the binding, if that binding is variable-sized.
+            /// </summary>
+            public uint maxVariableDescriptorCount;
+            
+            public VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport value) : this() => this = value;
+            
+            public vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport(VkDescriptorSetVariableDescriptorCountLayoutSupportEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDescriptorSetVariableDescriptorCountLayoutSupportEXT, vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport>(from);
+            
+            public static implicit operator VkDescriptorSetVariableDescriptorCountLayoutSupportEXT(vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDescriptorSetVariableDescriptorCountLayoutSupport, VkDescriptorSetVariableDescriptorCountLayoutSupportEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdBindShadingRateImageNV : IEquatable<PFN_vkCmdBindShadingRateImageNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdBindShadingRateImageNV>
@@ -107051,34 +112717,152 @@ namespace XenoAtom.Interop
             public static implicit operator VkBuildAccelerationStructureFlagsNV (vulkan.VkBuildAccelerationStructureFlagsKHR from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkTransformMatrixKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_ray_tracing</para>
         /// </remarks>
-        public readonly partial record struct VkTransformMatrixNV(vulkan.VkTransformMatrixKHR Value)
+        public partial struct VkTransformMatrixNV
         {
-            public static implicit operator vulkan.VkTransformMatrixKHR (VkTransformMatrixNV from) => from.Value;
+            /// <summary>
+            /// A 3x4 row-major affine transformation matrix.
+            /// </summary>
+            public FixedArray3<FixedArray4<float>> matrix;
             
-            public static implicit operator VkTransformMatrixNV (vulkan.VkTransformMatrixKHR from) => new (from);
+            public VkTransformMatrixNV(vulkan.VkTransformMatrixKHR value) : this() => this = value;
+            
+            public vulkan.VkTransformMatrixKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkTransformMatrixKHR(VkTransformMatrixNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkTransformMatrixNV, vulkan.VkTransformMatrixKHR>(from);
+            
+            public static implicit operator VkTransformMatrixNV(vulkan.VkTransformMatrixKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkTransformMatrixKHR, VkTransformMatrixNV>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkAabbPositionsKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_ray_tracing</para>
         /// </remarks>
-        public readonly partial record struct VkAabbPositionsNV(vulkan.VkAabbPositionsKHR Value)
+        public partial struct VkAabbPositionsNV
         {
-            public static implicit operator vulkan.VkAabbPositionsKHR (VkAabbPositionsNV from) => from.Value;
+            /// <summary>
+            /// The x position of one opposing corner of a bounding box.
+            /// </summary>
+            public float minX;
             
-            public static implicit operator VkAabbPositionsNV (vulkan.VkAabbPositionsKHR from) => new (from);
+            /// <summary>
+            /// The y position of one opposing corner of a bounding box.
+            /// </summary>
+            public float minY;
+            
+            /// <summary>
+            /// The z position of one opposing corner of a bounding box.
+            /// </summary>
+            public float minZ;
+            
+            /// <summary>
+            /// The x position of the other opposing corner of a bounding box.
+            /// </summary>
+            public float maxX;
+            
+            /// <summary>
+            /// The y position of the other opposing corner of a bounding box.
+            /// </summary>
+            public float maxY;
+            
+            /// <summary>
+            /// The z position of the other opposing corner of a bounding box.
+            /// </summary>
+            public float maxZ;
+            
+            public VkAabbPositionsNV(vulkan.VkAabbPositionsKHR value) : this() => this = value;
+            
+            public vulkan.VkAabbPositionsKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkAabbPositionsKHR(VkAabbPositionsNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkAabbPositionsNV, vulkan.VkAabbPositionsKHR>(from);
+            
+            public static implicit operator VkAabbPositionsNV(vulkan.VkAabbPositionsKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkAabbPositionsKHR, VkAabbPositionsNV>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkAccelerationStructureInstanceKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_ray_tracing</para>
         /// </remarks>
-        public readonly partial record struct VkAccelerationStructureInstanceNV(vulkan.VkAccelerationStructureInstanceKHR Value)
+        public partial struct VkAccelerationStructureInstanceNV
         {
-            public static implicit operator vulkan.VkAccelerationStructureInstanceKHR (VkAccelerationStructureInstanceNV from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkTransformMatrixKHR"/> structure describing a transformation to be applied to the acceleration structure.
+            /// </summary>
+            public vulkan.VkTransformMatrixKHR transform;
             
-            public static implicit operator VkAccelerationStructureInstanceNV (vulkan.VkAccelerationStructureInstanceKHR from) => new (from);
+            private uint __bitfield__1;
+            
+            public uint instanceCustomIndex
+            {
+                get
+                {
+                    return unchecked((uint)((__bitfield__1 >> 0) & 0b111111111111111111111111));
+                }
+                set
+                {
+                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
+                }
+            }
+            
+            public uint mask
+            {
+                get
+                {
+                    return unchecked((uint)((__bitfield__1 >> 24) & 0b11111111));
+                }
+                set
+                {
+                    __bitfield__1 = (__bitfield__1 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
+                }
+            }
+            
+            private uint __bitfield__4;
+            
+            public uint instanceShaderBindingTableRecordOffset
+            {
+                get
+                {
+                    return unchecked((uint)((__bitfield__4 >> 0) & 0b111111111111111111111111));
+                }
+                set
+                {
+                    __bitfield__4 = (__bitfield__4 & unchecked((uint)0b11111111000000000000000000000000)) | ((((uint)value) & unchecked((uint)0b111111111111111111111111)) << 0);
+                }
+            }
+            
+            public vulkan.VkGeometryInstanceFlagsKHR flags
+            {
+                get
+                {
+                    return unchecked((vulkan.VkGeometryInstanceFlagsKHR)((__bitfield__4 >> 24) & 0b11111111));
+                }
+                set
+                {
+                    __bitfield__4 = (__bitfield__4 & unchecked((uint)0b00000000111111111111111111111111)) | ((((uint)value) & unchecked((uint)0b11111111)) << 24);
+                }
+            }
+            
+            /// <summary>
+            /// : ** a device address containing the value obtained from for a bottom level acceleration structure (used by device operations which reference acceleration structures) ** a device address containing a bottom level cluster acceleration structure built using <see cref="M:vkCmdBuildClusterAccelerationStructureIndirectNV"/> ** a <see cref="T:VkAccelerationStructureKHR"/> object (used by host operations which reference acceleration structures).
+            /// </summary>
+            public ulong accelerationStructureReference;
+            
+            public VkAccelerationStructureInstanceNV(vulkan.VkAccelerationStructureInstanceKHR value) : this() => this = value;
+            
+            public vulkan.VkAccelerationStructureInstanceKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkAccelerationStructureInstanceKHR(VkAccelerationStructureInstanceNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkAccelerationStructureInstanceNV, vulkan.VkAccelerationStructureInstanceKHR>(from);
+            
+            public static implicit operator VkAccelerationStructureInstanceNV(vulkan.VkAccelerationStructureInstanceKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkAccelerationStructureInstanceKHR, VkAccelerationStructureInstanceNV>(from);
         }
         
         public readonly partial struct PFN_vkCreateAccelerationStructureNV : IEquatable<PFN_vkCreateAccelerationStructureNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateAccelerationStructureNV>
@@ -107880,14 +113664,36 @@ namespace XenoAtom.Interop
             public static implicit operator VkQueueGlobalPriorityEXT (vulkan.VkQueueGlobalPriority from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceQueueGlobalPriorityCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_global_priority</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceQueueGlobalPriorityCreateInfoEXT(vulkan.VkDeviceQueueGlobalPriorityCreateInfo Value)
+        public partial struct VkDeviceQueueGlobalPriorityCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkDeviceQueueGlobalPriorityCreateInfo (VkDeviceQueueGlobalPriorityCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO;
             
-            public static implicit operator VkDeviceQueueGlobalPriorityCreateInfoEXT (vulkan.VkDeviceQueueGlobalPriorityCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The system-wide priority associated to these queues as specified by <see cref="T:VkQueueGlobalPriority"/>
+            /// </summary>
+            public vulkan.VkQueueGlobalPriority globalPriority;
+            
+            public VkDeviceQueueGlobalPriorityCreateInfoEXT(vulkan.VkDeviceQueueGlobalPriorityCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkDeviceQueueGlobalPriorityCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceQueueGlobalPriorityCreateInfo(VkDeviceQueueGlobalPriorityCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceQueueGlobalPriorityCreateInfoEXT, vulkan.VkDeviceQueueGlobalPriorityCreateInfo>(from);
+            
+            public static implicit operator VkDeviceQueueGlobalPriorityCreateInfoEXT(vulkan.VkDeviceQueueGlobalPriorityCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceQueueGlobalPriorityCreateInfo, VkDeviceQueueGlobalPriorityCreateInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetMemoryHostPointerPropertiesEXT : IEquatable<PFN_vkGetMemoryHostPointerPropertiesEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetMemoryHostPointerPropertiesEXT>
@@ -108071,14 +113877,36 @@ namespace XenoAtom.Interop
             public static implicit operator VkTimeDomainEXT (vulkan.VkTimeDomainKHR from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCalibratedTimestampInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_calibrated_timestamps</para>
         /// </remarks>
-        public readonly partial record struct VkCalibratedTimestampInfoEXT(vulkan.VkCalibratedTimestampInfoKHR Value)
+        public partial struct VkCalibratedTimestampInfoEXT()
         {
-            public static implicit operator vulkan.VkCalibratedTimestampInfoKHR (VkCalibratedTimestampInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_CALIBRATED_TIMESTAMP_INFO_KHR;
             
-            public static implicit operator VkCalibratedTimestampInfoEXT (vulkan.VkCalibratedTimestampInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkTimeDomainKHR"/> value specifying the time domain from which the calibrated timestamp value should be returned.
+            /// </summary>
+            public vulkan.VkTimeDomainKHR timeDomain;
+            
+            public VkCalibratedTimestampInfoEXT(vulkan.VkCalibratedTimestampInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkCalibratedTimestampInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCalibratedTimestampInfoKHR(VkCalibratedTimestampInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCalibratedTimestampInfoEXT, vulkan.VkCalibratedTimestampInfoKHR>(from);
+            
+            public static implicit operator VkCalibratedTimestampInfoEXT(vulkan.VkCalibratedTimestampInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCalibratedTimestampInfoKHR, VkCalibratedTimestampInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT : IEquatable<PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT>
@@ -108197,34 +114025,99 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkVertexInputBindingDivisorDescription"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_vertex_attribute_divisor</para>
         /// </remarks>
-        public readonly partial record struct VkVertexInputBindingDivisorDescriptionEXT(vulkan.VkVertexInputBindingDivisorDescription Value)
+        public partial struct VkVertexInputBindingDivisorDescriptionEXT
         {
-            public static implicit operator vulkan.VkVertexInputBindingDivisorDescription (VkVertexInputBindingDivisorDescriptionEXT from) => from.Value;
+            /// <summary>
+            /// The binding number for which the divisor is specified.
+            /// </summary>
+            public uint binding;
             
-            public static implicit operator VkVertexInputBindingDivisorDescriptionEXT (vulkan.VkVertexInputBindingDivisorDescription from) => new (from);
+            /// <summary>
+            /// The number of successive instances that will use the same value of the vertex attribute when instanced rendering is enabled. For example, if the divisor is N, the same vertex attribute will be applied to N successive instances before moving on to the next vertex attribute. The maximum value of <see cref="M:divisor"/> is implementation-dependent and can be queried using <see cref="T:VkPhysicalDeviceVertexAttributeDivisorProperties.maxVertexAttribDivisor"/>. A value of `0` can: be used for the divisor if the <see cref="M:vertexAttributeInstanceRateZeroDivisor"/> feature is enabled. In this case, the same vertex attribute will be applied to all instances.
+            /// </summary>
+            public uint divisor;
+            
+            public VkVertexInputBindingDivisorDescriptionEXT(vulkan.VkVertexInputBindingDivisorDescription value) : this() => this = value;
+            
+            public vulkan.VkVertexInputBindingDivisorDescription Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkVertexInputBindingDivisorDescription(VkVertexInputBindingDivisorDescriptionEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkVertexInputBindingDivisorDescriptionEXT, vulkan.VkVertexInputBindingDivisorDescription>(from);
+            
+            public static implicit operator VkVertexInputBindingDivisorDescriptionEXT(vulkan.VkVertexInputBindingDivisorDescription from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkVertexInputBindingDivisorDescription, VkVertexInputBindingDivisorDescriptionEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineVertexInputDivisorStateCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_vertex_attribute_divisor</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineVertexInputDivisorStateCreateInfoEXT(vulkan.VkPipelineVertexInputDivisorStateCreateInfo Value)
+        public partial struct VkPipelineVertexInputDivisorStateCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkPipelineVertexInputDivisorStateCreateInfo (VkPipelineVertexInputDivisorStateCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_DIVISOR_STATE_CREATE_INFO;
             
-            public static implicit operator VkPipelineVertexInputDivisorStateCreateInfoEXT (vulkan.VkPipelineVertexInputDivisorStateCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in the <see cref="M:pVertexBindingDivisors"/> array.
+            /// </summary>
+            public uint vertexBindingDivisorCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkVertexInputBindingDivisorDescription"/> structures specifying the divisor value for each binding.
+            /// </summary>
+            public vulkan.VkVertexInputBindingDivisorDescription* pVertexBindingDivisors;
+            
+            public VkPipelineVertexInputDivisorStateCreateInfoEXT(vulkan.VkPipelineVertexInputDivisorStateCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineVertexInputDivisorStateCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineVertexInputDivisorStateCreateInfo(VkPipelineVertexInputDivisorStateCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineVertexInputDivisorStateCreateInfoEXT, vulkan.VkPipelineVertexInputDivisorStateCreateInfo>(from);
+            
+            public static implicit operator VkPipelineVertexInputDivisorStateCreateInfoEXT(vulkan.VkPipelineVertexInputDivisorStateCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineVertexInputDivisorStateCreateInfo, VkPipelineVertexInputDivisorStateCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceVertexAttributeDivisorFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_vertex_attribute_divisor</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures Value)
+        public partial struct VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures (VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT (vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 vertexAttributeInstanceRateDivisor;
+            
+            public vulkan.VkBool32 vertexAttributeInstanceRateZeroDivisor;
+            
+            public VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures(VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT, vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT(vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceVertexAttributeDivisorFeatures, VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT>(from);
         }
         
         /// <remarks>
@@ -108247,34 +114140,104 @@ namespace XenoAtom.Interop
             public static implicit operator VkPipelineCreationFeedbackFlagsEXT (vulkan.VkPipelineCreationFeedbackFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineCreationFeedbackCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_creation_feedback</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineCreationFeedbackCreateInfoEXT(vulkan.VkPipelineCreationFeedbackCreateInfo Value)
+        public partial struct VkPipelineCreationFeedbackCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkPipelineCreationFeedbackCreateInfo (VkPipelineCreationFeedbackCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_CREATION_FEEDBACK_CREATE_INFO;
             
-            public static implicit operator VkPipelineCreationFeedbackCreateInfoEXT (vulkan.VkPipelineCreationFeedbackCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A pointer to a <see cref="T:VkPipelineCreationFeedback"/> structure.
+            /// </summary>
+            public vulkan.VkPipelineCreationFeedback* pPipelineCreationFeedback;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pPipelineStageCreationFeedbacks"/>.
+            /// </summary>
+            public uint pipelineStageCreationFeedbackCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="M:pipelineStageCreationFeedbackCount"/> <see cref="T:VkPipelineCreationFeedback"/> structures.
+            /// </summary>
+            public vulkan.VkPipelineCreationFeedback* pPipelineStageCreationFeedbacks;
+            
+            public VkPipelineCreationFeedbackCreateInfoEXT(vulkan.VkPipelineCreationFeedbackCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineCreationFeedbackCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineCreationFeedbackCreateInfo(VkPipelineCreationFeedbackCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineCreationFeedbackCreateInfoEXT, vulkan.VkPipelineCreationFeedbackCreateInfo>(from);
+            
+            public static implicit operator VkPipelineCreationFeedbackCreateInfoEXT(vulkan.VkPipelineCreationFeedbackCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineCreationFeedbackCreateInfo, VkPipelineCreationFeedbackCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineCreationFeedback"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_creation_feedback</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineCreationFeedbackEXT(vulkan.VkPipelineCreationFeedback Value)
+        public partial struct VkPipelineCreationFeedbackEXT
         {
-            public static implicit operator vulkan.VkPipelineCreationFeedback (VkPipelineCreationFeedbackEXT from) => from.Value;
+            /// <summary>
+            /// A bitmask of <see cref="T:VkPipelineCreationFeedbackFlagBits"/> providing feedback about the creation of a pipeline or of a pipeline stage.
+            /// </summary>
+            public vulkan.VkPipelineCreationFeedbackFlags flags;
             
-            public static implicit operator VkPipelineCreationFeedbackEXT (vulkan.VkPipelineCreationFeedback from) => new (from);
+            /// <summary>
+            /// The duration spent creating a pipeline or pipeline stage in nanoseconds.
+            /// </summary>
+            public ulong duration;
+            
+            public VkPipelineCreationFeedbackEXT(vulkan.VkPipelineCreationFeedback value) : this() => this = value;
+            
+            public vulkan.VkPipelineCreationFeedback Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineCreationFeedback(VkPipelineCreationFeedbackEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineCreationFeedbackEXT, vulkan.VkPipelineCreationFeedback>(from);
+            
+            public static implicit operator VkPipelineCreationFeedbackEXT(vulkan.VkPipelineCreationFeedback from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineCreationFeedback, VkPipelineCreationFeedbackEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_compute_shader_derivatives</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR Value)
+        public partial struct VkPhysicalDeviceComputeShaderDerivativesFeaturesNV()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR (VkPhysicalDeviceComputeShaderDerivativesFeaturesNV from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR;
             
-            public static implicit operator VkPhysicalDeviceComputeShaderDerivativesFeaturesNV (vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-computeDerivativeGroupQuads]] <see cref="M:computeDerivativeGroupQuads"/> indicates that the implementation supports the <c>ComputeDerivativeGroupQuadsKHR</c> SPIR-V capability. * [[features-computeDerivativeGroupLinear]] <see cref="M:computeDerivativeGroupLinear"/> indicates that the implementation supports the <c>ComputeDerivativeGroupLinearKHR</c> SPIR-V capability.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 computeDerivativeGroupQuads;
+            
+            public vulkan.VkBool32 computeDerivativeGroupLinear;
+            
+            public VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR(VkPhysicalDeviceComputeShaderDerivativesFeaturesNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceComputeShaderDerivativesFeaturesNV, vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR>(from);
+            
+            public static implicit operator VkPhysicalDeviceComputeShaderDerivativesFeaturesNV(vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR, VkPhysicalDeviceComputeShaderDerivativesFeaturesNV>(from);
         }
         
         public readonly partial struct PFN_vkCmdDrawMeshTasksNV : IEquatable<PFN_vkCmdDrawMeshTasksNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdDrawMeshTasksNV>
@@ -108421,14 +114384,33 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_fragment_shader_barycentric</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR Value)
+        public partial struct VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR (VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_BARYCENTRIC_FEATURES_KHR;
             
-            public static implicit operator VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV (vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-fragmentShaderBarycentric]] <see cref="M:fragmentShaderBarycentric"/> indicates that the implementation supports the <c>BaryCoordKHR</c> and <c>BaryCoordNoPerspKHR</c> SPIR-V fragment shader built-ins and supports the <c>PerVertexKHR</c> SPIR-V decoration on fragment shader input variables.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 fragmentShaderBarycentric;
+            
+            public VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR(VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV, vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR>(from);
+            
+            public static implicit operator VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV(vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR, VkPhysicalDeviceFragmentShaderBarycentricFeaturesNV>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetExclusiveScissorEnableNV : IEquatable<PFN_vkCmdSetExclusiveScissorEnableNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetExclusiveScissorEnableNV>
@@ -109062,14 +115044,36 @@ namespace XenoAtom.Interop
             public static implicit operator VkPerformanceConfigurationINTEL (vulkan.VkPerformanceConfigurationINTEL_T from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkQueryPoolPerformanceQueryCreateInfoINTEL"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_INTEL_performance_query</para>
         /// </remarks>
-        public readonly partial record struct VkQueryPoolCreateInfoINTEL(vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL Value)
+        public partial struct VkQueryPoolCreateInfoINTEL()
         {
-            public static implicit operator vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL (VkQueryPoolCreateInfoINTEL from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUERY_POOL_PERFORMANCE_QUERY_CREATE_INFO_INTEL;
             
-            public static implicit operator VkQueryPoolCreateInfoINTEL (vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Describe how performance queries should be captured.
+            /// </summary>
+            public vulkan.VkQueryPoolSamplingModeINTEL performanceCountersSampling;
+            
+            public VkQueryPoolCreateInfoINTEL(vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL value) : this() => this = value;
+            
+            public vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL(VkQueryPoolCreateInfoINTEL from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkQueryPoolCreateInfoINTEL, vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL>(from);
+            
+            public static implicit operator VkQueryPoolCreateInfoINTEL(vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkQueryPoolPerformanceQueryCreateInfoINTEL, VkQueryPoolCreateInfoINTEL>(from);
         }
         
         public readonly partial struct PFN_vkInitializePerformanceApiINTEL : IEquatable<PFN_vkInitializePerformanceApiINTEL>, IvkDeviceFunctionPointer<vulkan.PFN_vkInitializePerformanceApiINTEL>
@@ -109691,64 +115695,196 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceScalarBlockLayoutFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_scalar_block_layout</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceScalarBlockLayoutFeaturesEXT(vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures Value)
+        public partial struct VkPhysicalDeviceScalarBlockLayoutFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures (VkPhysicalDeviceScalarBlockLayoutFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SCALAR_BLOCK_LAYOUT_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceScalarBlockLayoutFeaturesEXT (vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 scalarBlockLayout;
+            
+            public VkPhysicalDeviceScalarBlockLayoutFeaturesEXT(vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures(VkPhysicalDeviceScalarBlockLayoutFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceScalarBlockLayoutFeaturesEXT, vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceScalarBlockLayoutFeaturesEXT(vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceScalarBlockLayoutFeatures, VkPhysicalDeviceScalarBlockLayoutFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSubgroupSizeControlFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_subgroup_size_control</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures Value)
+        public partial struct VkPhysicalDeviceSubgroupSizeControlFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures (VkPhysicalDeviceSubgroupSizeControlFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceSubgroupSizeControlFeaturesEXT (vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 subgroupSizeControl;
+            
+            public vulkan.VkBool32 computeFullSubgroups;
+            
+            public VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures(VkPhysicalDeviceSubgroupSizeControlFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSubgroupSizeControlFeaturesEXT, vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceSubgroupSizeControlFeaturesEXT(vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSubgroupSizeControlFeatures, VkPhysicalDeviceSubgroupSizeControlFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSubgroupSizeControlProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_subgroup_size_control</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(vulkan.VkPhysicalDeviceSubgroupSizeControlProperties Value)
+        public partial struct VkPhysicalDeviceSubgroupSizeControlPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSubgroupSizeControlProperties (VkPhysicalDeviceSubgroupSizeControlPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_SIZE_CONTROL_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceSubgroupSizeControlPropertiesEXT (vulkan.VkPhysicalDeviceSubgroupSizeControlProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint minSubgroupSize;
+            
+            public uint maxSubgroupSize;
+            
+            public uint maxComputeWorkgroupSubgroups;
+            
+            public vulkan.VkShaderStageFlags requiredSubgroupSizeStages;
+            
+            public VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(vulkan.VkPhysicalDeviceSubgroupSizeControlProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSubgroupSizeControlProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSubgroupSizeControlProperties(VkPhysicalDeviceSubgroupSizeControlPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSubgroupSizeControlPropertiesEXT, vulkan.VkPhysicalDeviceSubgroupSizeControlProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceSubgroupSizeControlPropertiesEXT(vulkan.VkPhysicalDeviceSubgroupSizeControlProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSubgroupSizeControlProperties, VkPhysicalDeviceSubgroupSizeControlPropertiesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineShaderStageRequiredSubgroupSizeCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_subgroup_size_control</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo Value)
+        public partial struct VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo (VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO;
             
-            public static implicit operator VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT (vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// An unsigned integer value specifying the required subgroup size for the newly created pipeline shader stage.
+            /// </summary>
+            public uint requiredSubgroupSize;
+            
+            public VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo(VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT, vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo>(from);
+            
+            public static implicit operator VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo, VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceBufferDeviceAddressFeaturesEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_buffer_device_address</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceBufferAddressFeaturesEXT(vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT Value)
+        public partial struct VkPhysicalDeviceBufferAddressFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT (VkPhysicalDeviceBufferAddressFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_BUFFER_DEVICE_ADDRESS_FEATURES_EXT;
             
-            public static implicit operator VkPhysicalDeviceBufferAddressFeaturesEXT (vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-bufferDeviceAddressEXT]] <see cref="M:bufferDeviceAddress"/> indicates that the implementation supports accessing buffer memory in shaders as storage buffers via an address queried from <see cref="M:vkGetBufferDeviceAddressEXT"/>. * [[features-bufferDeviceAddressCaptureReplayEXT]] <see cref="M:bufferDeviceAddressCaptureReplay"/> indicates that the implementation supports saving and reusing buffer addresses, e.g. for trace capture and replay. * [[features-bufferDeviceAddressMultiDeviceEXT]] <see cref="M:bufferDeviceAddressMultiDevice"/> indicates that the implementation supports the <see cref="M:bufferDeviceAddress"/> feature for logical devices created with multiple physical devices. If this feature is not supported, buffer addresses must: not be queried on a logical device created with more than one physical device.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 bufferDeviceAddress;
+            
+            public vulkan.VkBool32 bufferDeviceAddressCaptureReplay;
+            
+            public vulkan.VkBool32 bufferDeviceAddressMultiDevice;
+            
+            public VkPhysicalDeviceBufferAddressFeaturesEXT(vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT(VkPhysicalDeviceBufferAddressFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceBufferAddressFeaturesEXT, vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT>(from);
+            
+            public static implicit operator VkPhysicalDeviceBufferAddressFeaturesEXT(vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceBufferDeviceAddressFeaturesEXT, VkPhysicalDeviceBufferAddressFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkBufferDeviceAddressInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_buffer_device_address</para>
         /// </remarks>
-        public readonly partial record struct VkBufferDeviceAddressInfoEXT(vulkan.VkBufferDeviceAddressInfo Value)
+        public partial struct VkBufferDeviceAddressInfoEXT()
         {
-            public static implicit operator vulkan.VkBufferDeviceAddressInfo (VkBufferDeviceAddressInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_DEVICE_ADDRESS_INFO;
             
-            public static implicit operator VkBufferDeviceAddressInfoEXT (vulkan.VkBufferDeviceAddressInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Specifies the buffer whose address is being queried.
+            /// </summary>
+            public vulkan.VkBuffer buffer;
+            
+            public VkBufferDeviceAddressInfoEXT(vulkan.VkBufferDeviceAddressInfo value) : this() => this = value;
+            
+            public vulkan.VkBufferDeviceAddressInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkBufferDeviceAddressInfo(VkBufferDeviceAddressInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkBufferDeviceAddressInfoEXT, vulkan.VkBufferDeviceAddressInfo>(from);
+            
+            public static implicit operator VkBufferDeviceAddressInfoEXT(vulkan.VkBufferDeviceAddressInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkBufferDeviceAddressInfo, VkBufferDeviceAddressInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetBufferDeviceAddressEXT : IEquatable<PFN_vkGetBufferDeviceAddressEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetBufferDeviceAddressEXT>
@@ -109820,14 +115956,56 @@ namespace XenoAtom.Interop
             public static implicit operator VkToolPurposeFlagsEXT (vulkan.VkToolPurposeFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceToolProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_tooling_info</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceToolPropertiesEXT(vulkan.VkPhysicalDeviceToolProperties Value)
+        public unsafe partial struct VkPhysicalDeviceToolPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceToolProperties (VkPhysicalDeviceToolPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TOOL_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceToolPropertiesEXT (vulkan.VkPhysicalDeviceToolProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A null-terminated UTF-8 string containing the name of the tool.
+            /// </summary>
+            public fixed byte name[256];
+            
+            /// <summary>
+            /// A null-terminated UTF-8 string containing the version of the tool.
+            /// </summary>
+            public fixed byte version[256];
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkToolPurposeFlagBits"/> which is populated with purposes supported by the tool.
+            /// </summary>
+            public vulkan.VkToolPurposeFlags purposes;
+            
+            /// <summary>
+            /// A null-terminated UTF-8 string containing a description of the tool.
+            /// </summary>
+            public fixed byte description[256];
+            
+            /// <summary>
+            /// A null-terminated UTF-8 string containing the name of the layer implementing the tool, if the tool is implemented in a layer - otherwise it may: be an empty string.
+            /// </summary>
+            public fixed byte layer[256];
+            
+            public VkPhysicalDeviceToolPropertiesEXT(vulkan.VkPhysicalDeviceToolProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceToolProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceToolProperties(VkPhysicalDeviceToolPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceToolPropertiesEXT, vulkan.VkPhysicalDeviceToolProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceToolPropertiesEXT(vulkan.VkPhysicalDeviceToolProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceToolProperties, VkPhysicalDeviceToolPropertiesEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceToolPropertiesEXT : IEquatable<PFN_vkGetPhysicalDeviceToolPropertiesEXT>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceToolPropertiesEXT>
@@ -109890,14 +116068,36 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageStencilUsageCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_separate_stencil_usage</para>
         /// </remarks>
-        public readonly partial record struct VkImageStencilUsageCreateInfoEXT(vulkan.VkImageStencilUsageCreateInfo Value)
+        public partial struct VkImageStencilUsageCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkImageStencilUsageCreateInfo (VkImageStencilUsageCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_CREATE_INFO;
             
-            public static implicit operator VkImageStencilUsageCreateInfoEXT (vulkan.VkImageStencilUsageCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits"/> describing the intended usage of the stencil aspect of the image.
+            /// </summary>
+            public vulkan.VkImageUsageFlags stencilUsage;
+            
+            public VkImageStencilUsageCreateInfoEXT(vulkan.VkImageStencilUsageCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkImageStencilUsageCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageStencilUsageCreateInfo(VkImageStencilUsageCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageStencilUsageCreateInfoEXT, vulkan.VkImageStencilUsageCreateInfo>(from);
+            
+            public static implicit operator VkImageStencilUsageCreateInfoEXT(vulkan.VkImageStencilUsageCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageStencilUsageCreateInfo, VkImageStencilUsageCreateInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV : IEquatable<PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV>, IvkInstanceFunctionPointer<vulkan.PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV>
@@ -110178,34 +116378,119 @@ namespace XenoAtom.Interop
             public static implicit operator VkLineRasterizationModeEXT (vulkan.VkLineRasterizationMode from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceLineRasterizationFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_line_rasterization</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceLineRasterizationFeaturesEXT(vulkan.VkPhysicalDeviceLineRasterizationFeatures Value)
+        public partial struct VkPhysicalDeviceLineRasterizationFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationFeatures (VkPhysicalDeviceLineRasterizationFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceLineRasterizationFeaturesEXT (vulkan.VkPhysicalDeviceLineRasterizationFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 rectangularLines;
+            
+            public vulkan.VkBool32 bresenhamLines;
+            
+            public vulkan.VkBool32 smoothLines;
+            
+            public vulkan.VkBool32 stippledRectangularLines;
+            
+            public vulkan.VkBool32 stippledBresenhamLines;
+            
+            public vulkan.VkBool32 stippledSmoothLines;
+            
+            public VkPhysicalDeviceLineRasterizationFeaturesEXT(vulkan.VkPhysicalDeviceLineRasterizationFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceLineRasterizationFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationFeatures(VkPhysicalDeviceLineRasterizationFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceLineRasterizationFeaturesEXT, vulkan.VkPhysicalDeviceLineRasterizationFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceLineRasterizationFeaturesEXT(vulkan.VkPhysicalDeviceLineRasterizationFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceLineRasterizationFeatures, VkPhysicalDeviceLineRasterizationFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceLineRasterizationProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_line_rasterization</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceLineRasterizationPropertiesEXT(vulkan.VkPhysicalDeviceLineRasterizationProperties Value)
+        public partial struct VkPhysicalDeviceLineRasterizationPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationProperties (VkPhysicalDeviceLineRasterizationPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_LINE_RASTERIZATION_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceLineRasterizationPropertiesEXT (vulkan.VkPhysicalDeviceLineRasterizationProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public uint lineSubPixelPrecisionBits;
+            
+            public VkPhysicalDeviceLineRasterizationPropertiesEXT(vulkan.VkPhysicalDeviceLineRasterizationProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceLineRasterizationProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceLineRasterizationProperties(VkPhysicalDeviceLineRasterizationPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceLineRasterizationPropertiesEXT, vulkan.VkPhysicalDeviceLineRasterizationProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceLineRasterizationPropertiesEXT(vulkan.VkPhysicalDeviceLineRasterizationProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceLineRasterizationProperties, VkPhysicalDeviceLineRasterizationPropertiesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineRasterizationLineStateCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_line_rasterization</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineRasterizationLineStateCreateInfoEXT(vulkan.VkPipelineRasterizationLineStateCreateInfo Value)
+        public partial struct VkPipelineRasterizationLineStateCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkPipelineRasterizationLineStateCreateInfo (VkPipelineRasterizationLineStateCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_LINE_STATE_CREATE_INFO;
             
-            public static implicit operator VkPipelineRasterizationLineStateCreateInfoEXT (vulkan.VkPipelineRasterizationLineStateCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkLineRasterizationMode"/> value selecting the style of line rasterization.
+            /// </summary>
+            public vulkan.VkLineRasterizationMode lineRasterizationMode;
+            
+            /// <summary>
+            /// Enables stippled line rasterization.
+            /// </summary>
+            public vulkan.VkBool32 stippledLineEnable;
+            
+            /// <summary>
+            /// The repeat factor used in stippled line rasterization.
+            /// </summary>
+            public uint lineStippleFactor;
+            
+            /// <summary>
+            /// The bit pattern used in stippled line rasterization.
+            /// </summary>
+            public ushort lineStipplePattern;
+            
+            public VkPipelineRasterizationLineStateCreateInfoEXT(vulkan.VkPipelineRasterizationLineStateCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineRasterizationLineStateCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineRasterizationLineStateCreateInfo(VkPipelineRasterizationLineStateCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineRasterizationLineStateCreateInfoEXT, vulkan.VkPipelineRasterizationLineStateCreateInfo>(from);
+            
+            public static implicit operator VkPipelineRasterizationLineStateCreateInfoEXT(vulkan.VkPipelineRasterizationLineStateCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineRasterizationLineStateCreateInfo, VkPipelineRasterizationLineStateCreateInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetLineStippleEXT : IEquatable<PFN_vkCmdSetLineStippleEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetLineStippleEXT>
@@ -110248,14 +116533,33 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceHostQueryResetFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_query_reset</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceHostQueryResetFeaturesEXT(vulkan.VkPhysicalDeviceHostQueryResetFeatures Value)
+        public partial struct VkPhysicalDeviceHostQueryResetFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceHostQueryResetFeatures (VkPhysicalDeviceHostQueryResetFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_QUERY_RESET_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceHostQueryResetFeaturesEXT (vulkan.VkPhysicalDeviceHostQueryResetFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 hostQueryReset;
+            
+            public VkPhysicalDeviceHostQueryResetFeaturesEXT(vulkan.VkPhysicalDeviceHostQueryResetFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceHostQueryResetFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceHostQueryResetFeatures(VkPhysicalDeviceHostQueryResetFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceHostQueryResetFeaturesEXT, vulkan.VkPhysicalDeviceHostQueryResetFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceHostQueryResetFeaturesEXT(vulkan.VkPhysicalDeviceHostQueryResetFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceHostQueryResetFeatures, VkPhysicalDeviceHostQueryResetFeaturesEXT>(from);
         }
         
         public readonly partial struct PFN_vkResetQueryPoolEXT : IEquatable<PFN_vkResetQueryPoolEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkResetQueryPoolEXT>
@@ -110298,14 +116602,33 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceIndexTypeUint8Features"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_index_type_uint8</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceIndexTypeUint8FeaturesEXT(vulkan.VkPhysicalDeviceIndexTypeUint8Features Value)
+        public partial struct VkPhysicalDeviceIndexTypeUint8FeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceIndexTypeUint8Features (VkPhysicalDeviceIndexTypeUint8FeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INDEX_TYPE_UINT8_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceIndexTypeUint8FeaturesEXT (vulkan.VkPhysicalDeviceIndexTypeUint8Features from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 indexTypeUint8;
+            
+            public VkPhysicalDeviceIndexTypeUint8FeaturesEXT(vulkan.VkPhysicalDeviceIndexTypeUint8Features value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceIndexTypeUint8Features Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceIndexTypeUint8Features(VkPhysicalDeviceIndexTypeUint8FeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceIndexTypeUint8FeaturesEXT, vulkan.VkPhysicalDeviceIndexTypeUint8Features>(from);
+            
+            public static implicit operator VkPhysicalDeviceIndexTypeUint8FeaturesEXT(vulkan.VkPhysicalDeviceIndexTypeUint8Features from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceIndexTypeUint8Features, VkPhysicalDeviceIndexTypeUint8FeaturesEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetCullModeEXT : IEquatable<PFN_vkCmdSetCullModeEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetCullModeEXT>
@@ -110853,124 +117176,544 @@ namespace XenoAtom.Interop
             public static implicit operator VkHostImageCopyFlagsEXT (vulkan.VkHostImageCopyFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceHostImageCopyFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceHostImageCopyFeaturesEXT(vulkan.VkPhysicalDeviceHostImageCopyFeatures Value)
+        public partial struct VkPhysicalDeviceHostImageCopyFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceHostImageCopyFeatures (VkPhysicalDeviceHostImageCopyFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_IMAGE_COPY_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceHostImageCopyFeaturesEXT (vulkan.VkPhysicalDeviceHostImageCopyFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 hostImageCopy;
+            
+            public VkPhysicalDeviceHostImageCopyFeaturesEXT(vulkan.VkPhysicalDeviceHostImageCopyFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceHostImageCopyFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceHostImageCopyFeatures(VkPhysicalDeviceHostImageCopyFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceHostImageCopyFeaturesEXT, vulkan.VkPhysicalDeviceHostImageCopyFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceHostImageCopyFeaturesEXT(vulkan.VkPhysicalDeviceHostImageCopyFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceHostImageCopyFeatures, VkPhysicalDeviceHostImageCopyFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceHostImageCopyProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceHostImageCopyPropertiesEXT(vulkan.VkPhysicalDeviceHostImageCopyProperties Value)
+        public unsafe partial struct VkPhysicalDeviceHostImageCopyPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceHostImageCopyProperties (VkPhysicalDeviceHostImageCopyPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_HOST_IMAGE_COPY_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceHostImageCopyPropertiesEXT (vulkan.VkPhysicalDeviceHostImageCopyProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// An integer related to the number of image layouts for host copies from images available or queried, as described below.
+            /// </summary>
+            public uint copySrcLayoutCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageLayout"/> in which supported image layouts for use with host copy operations from images are returned.
+            /// </summary>
+            public vulkan.VkImageLayout* pCopySrcLayouts;
+            
+            /// <summary>
+            /// An integer related to the number of image layouts for host copies to images available or queried, as described below.
+            /// </summary>
+            public uint copyDstLayoutCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageLayout"/> in which supported image layouts for use with host copy operations to images are returned.
+            /// </summary>
+            public vulkan.VkImageLayout* pCopyDstLayouts;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_UUID_SIZE"/> <c>uint8_t</c> values representing a universally unique identifier for the implementation's swizzling layout of images created with <see cref="T:VK_IMAGE_TILING_OPTIMAL"/>.
+            /// </summary>
+            public fixed byte optimalTilingLayoutUUID[16];
+            
+            /// <summary>
+            /// Indicates that specifying the <see cref="T:VK_IMAGE_USAGE_HOST_TRANSFER_BIT"/> flag in <see cref="T:VkImageCreateInfo.usage"/> does not affect the memory type requirements of the image. // end::VK_EXT_host_image_copy-properties[]
+            /// </summary>
+            public vulkan.VkBool32 identicalMemoryTypeRequirements;
+            
+            public VkPhysicalDeviceHostImageCopyPropertiesEXT(vulkan.VkPhysicalDeviceHostImageCopyProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceHostImageCopyProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceHostImageCopyProperties(VkPhysicalDeviceHostImageCopyPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceHostImageCopyPropertiesEXT, vulkan.VkPhysicalDeviceHostImageCopyProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceHostImageCopyPropertiesEXT(vulkan.VkPhysicalDeviceHostImageCopyProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceHostImageCopyProperties, VkPhysicalDeviceHostImageCopyPropertiesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMemoryToImageCopy"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkMemoryToImageCopyEXT(vulkan.VkMemoryToImageCopy Value)
+        public partial struct VkMemoryToImageCopyEXT()
         {
-            public static implicit operator vulkan.VkMemoryToImageCopy (VkMemoryToImageCopyEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_TO_IMAGE_COPY;
             
-            public static implicit operator VkMemoryToImageCopyEXT (vulkan.VkMemoryToImageCopy from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The host memory address which is the source of the copy.
+            /// </summary>
+            public void* pHostPointer;
+            
+            /// <summary>
+            /// And <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
+            public uint memoryRowLength;
+            
+            public uint memoryImageHeight;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageSubresourceLayers"/> used to specify the specific image subresources of the image used for the source or destination image data.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers imageSubresource;
+            
+            /// <summary>
+            /// Selects the initial <see cref="M:x"/>, <see cref="M:y"/>, <see cref="M:z"/> offsets in texels of the sub-region of the destination image data.
+            /// </summary>
+            public vulkan.VkOffset3D imageOffset;
+            
+            /// <summary>
+            /// The size in texels of the image to copy in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
+            /// </summary>
+            public vulkan.VkExtent3D imageExtent;
+            
+            public VkMemoryToImageCopyEXT(vulkan.VkMemoryToImageCopy value) : this() => this = value;
+            
+            public vulkan.VkMemoryToImageCopy Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMemoryToImageCopy(VkMemoryToImageCopyEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMemoryToImageCopyEXT, vulkan.VkMemoryToImageCopy>(from);
+            
+            public static implicit operator VkMemoryToImageCopyEXT(vulkan.VkMemoryToImageCopy from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMemoryToImageCopy, VkMemoryToImageCopyEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageToMemoryCopy"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkImageToMemoryCopyEXT(vulkan.VkImageToMemoryCopy Value)
+        public partial struct VkImageToMemoryCopyEXT()
         {
-            public static implicit operator vulkan.VkImageToMemoryCopy (VkImageToMemoryCopyEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_TO_MEMORY_COPY;
             
-            public static implicit operator VkImageToMemoryCopyEXT (vulkan.VkImageToMemoryCopy from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The host memory address which is the destination of the copy.
+            /// </summary>
+            public void* pHostPointer;
+            
+            /// <summary>
+            /// And <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
+            public uint memoryRowLength;
+            
+            public uint memoryImageHeight;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageSubresourceLayers"/> used to specify the specific image subresources of the image used for the source or destination image data.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers imageSubresource;
+            
+            /// <summary>
+            /// Selects the initial <see cref="M:x"/>, <see cref="M:y"/>, <see cref="M:z"/> offsets in texels of the sub-region of the source image data.
+            /// </summary>
+            public vulkan.VkOffset3D imageOffset;
+            
+            /// <summary>
+            /// The size in texels of the image to copy in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
+            /// </summary>
+            public vulkan.VkExtent3D imageExtent;
+            
+            public VkImageToMemoryCopyEXT(vulkan.VkImageToMemoryCopy value) : this() => this = value;
+            
+            public vulkan.VkImageToMemoryCopy Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageToMemoryCopy(VkImageToMemoryCopyEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageToMemoryCopyEXT, vulkan.VkImageToMemoryCopy>(from);
+            
+            public static implicit operator VkImageToMemoryCopyEXT(vulkan.VkImageToMemoryCopy from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageToMemoryCopy, VkImageToMemoryCopyEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyMemoryToImageInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkCopyMemoryToImageInfoEXT(vulkan.VkCopyMemoryToImageInfo Value)
+        public partial struct VkCopyMemoryToImageInfoEXT()
         {
-            public static implicit operator vulkan.VkCopyMemoryToImageInfo (VkCopyMemoryToImageInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_MEMORY_TO_IMAGE_INFO;
             
-            public static implicit operator VkCopyMemoryToImageInfoEXT (vulkan.VkCopyMemoryToImageInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkHostImageCopyFlagBits"/> values describing additional copy parameters.
+            /// </summary>
+            public vulkan.VkHostImageCopyFlags flags;
+            
+            /// <summary>
+            /// The destination image.
+            /// </summary>
+            public vulkan.VkImage dstImage;
+            
+            /// <summary>
+            /// The layout of the destination image subresources for the copy.
+            /// </summary>
+            public vulkan.VkImageLayout dstImageLayout;
+            
+            /// <summary>
+            /// The number of regions to copy.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkMemoryToImageCopy"/> structures specifying the regions to copy.
+            /// </summary>
+            public vulkan.VkMemoryToImageCopy* pRegions;
+            
+            public VkCopyMemoryToImageInfoEXT(vulkan.VkCopyMemoryToImageInfo value) : this() => this = value;
+            
+            public vulkan.VkCopyMemoryToImageInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyMemoryToImageInfo(VkCopyMemoryToImageInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyMemoryToImageInfoEXT, vulkan.VkCopyMemoryToImageInfo>(from);
+            
+            public static implicit operator VkCopyMemoryToImageInfoEXT(vulkan.VkCopyMemoryToImageInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyMemoryToImageInfo, VkCopyMemoryToImageInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyImageToMemoryInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkCopyImageToMemoryInfoEXT(vulkan.VkCopyImageToMemoryInfo Value)
+        public partial struct VkCopyImageToMemoryInfoEXT()
         {
-            public static implicit operator vulkan.VkCopyImageToMemoryInfo (VkCopyImageToMemoryInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_IMAGE_TO_MEMORY_INFO;
             
-            public static implicit operator VkCopyImageToMemoryInfoEXT (vulkan.VkCopyImageToMemoryInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkHostImageCopyFlagBits"/> values describing additional copy parameters.
+            /// </summary>
+            public vulkan.VkHostImageCopyFlags flags;
+            
+            /// <summary>
+            /// The source image.
+            /// </summary>
+            public vulkan.VkImage srcImage;
+            
+            /// <summary>
+            /// The layout of the source image subresources for the copy.
+            /// </summary>
+            public vulkan.VkImageLayout srcImageLayout;
+            
+            /// <summary>
+            /// The number of regions to copy.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageToMemoryCopy"/> structures specifying the regions to copy.
+            /// </summary>
+            public vulkan.VkImageToMemoryCopy* pRegions;
+            
+            public VkCopyImageToMemoryInfoEXT(vulkan.VkCopyImageToMemoryInfo value) : this() => this = value;
+            
+            public vulkan.VkCopyImageToMemoryInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyImageToMemoryInfo(VkCopyImageToMemoryInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyImageToMemoryInfoEXT, vulkan.VkCopyImageToMemoryInfo>(from);
+            
+            public static implicit operator VkCopyImageToMemoryInfoEXT(vulkan.VkCopyImageToMemoryInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyImageToMemoryInfo, VkCopyImageToMemoryInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyImageToImageInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkCopyImageToImageInfoEXT(vulkan.VkCopyImageToImageInfo Value)
+        public partial struct VkCopyImageToImageInfoEXT()
         {
-            public static implicit operator vulkan.VkCopyImageToImageInfo (VkCopyImageToImageInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_IMAGE_TO_IMAGE_INFO;
             
-            public static implicit operator VkCopyImageToImageInfoEXT (vulkan.VkCopyImageToImageInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkHostImageCopyFlagBits"/> values describing additional copy parameters.
+            /// </summary>
+            public vulkan.VkHostImageCopyFlags flags;
+            
+            /// <summary>
+            /// The source image.
+            /// </summary>
+            public vulkan.VkImage srcImage;
+            
+            /// <summary>
+            /// The layout of the source image subresources for the copy.
+            /// </summary>
+            public vulkan.VkImageLayout srcImageLayout;
+            
+            /// <summary>
+            /// The destination image.
+            /// </summary>
+            public vulkan.VkImage dstImage;
+            
+            /// <summary>
+            /// The layout of the destination image subresources for the copy.
+            /// </summary>
+            public vulkan.VkImageLayout dstImageLayout;
+            
+            /// <summary>
+            /// The number of regions to copy.
+            /// </summary>
+            public uint regionCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageCopy2"/> structures specifying the regions to copy.
+            /// </summary>
+            public vulkan.VkImageCopy2* pRegions;
+            
+            public VkCopyImageToImageInfoEXT(vulkan.VkCopyImageToImageInfo value) : this() => this = value;
+            
+            public vulkan.VkCopyImageToImageInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyImageToImageInfo(VkCopyImageToImageInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyImageToImageInfoEXT, vulkan.VkCopyImageToImageInfo>(from);
+            
+            public static implicit operator VkCopyImageToImageInfoEXT(vulkan.VkCopyImageToImageInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyImageToImageInfo, VkCopyImageToImageInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkHostImageLayoutTransitionInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkHostImageLayoutTransitionInfoEXT(vulkan.VkHostImageLayoutTransitionInfo Value)
+        public partial struct VkHostImageLayoutTransitionInfoEXT()
         {
-            public static implicit operator vulkan.VkHostImageLayoutTransitionInfo (VkHostImageLayoutTransitionInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_HOST_IMAGE_LAYOUT_TRANSITION_INFO;
             
-            public static implicit operator VkHostImageLayoutTransitionInfoEXT (vulkan.VkHostImageLayoutTransitionInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A handle to the image affected by this layout transition.
+            /// </summary>
+            public vulkan.VkImage image;
+            
+            /// <summary>
+            /// The old layout in an image layout transition.
+            /// </summary>
+            public vulkan.VkImageLayout oldLayout;
+            
+            /// <summary>
+            /// The new layout in an image layout transition.
+            /// </summary>
+            public vulkan.VkImageLayout newLayout;
+            
+            /// <summary>
+            /// Describes the image subresource range within <see cref="M:image"/> that is affected by this layout transition.
+            /// </summary>
+            public vulkan.VkImageSubresourceRange subresourceRange;
+            
+            public VkHostImageLayoutTransitionInfoEXT(vulkan.VkHostImageLayoutTransitionInfo value) : this() => this = value;
+            
+            public vulkan.VkHostImageLayoutTransitionInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkHostImageLayoutTransitionInfo(VkHostImageLayoutTransitionInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkHostImageLayoutTransitionInfoEXT, vulkan.VkHostImageLayoutTransitionInfo>(from);
+            
+            public static implicit operator VkHostImageLayoutTransitionInfoEXT(vulkan.VkHostImageLayoutTransitionInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkHostImageLayoutTransitionInfo, VkHostImageLayoutTransitionInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubresourceHostMemcpySize"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkSubresourceHostMemcpySizeEXT(vulkan.VkSubresourceHostMemcpySize Value)
+        public partial struct VkSubresourceHostMemcpySizeEXT()
         {
-            public static implicit operator vulkan.VkSubresourceHostMemcpySize (VkSubresourceHostMemcpySizeEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBRESOURCE_HOST_MEMCPY_SIZE;
             
-            public static implicit operator VkSubresourceHostMemcpySizeEXT (vulkan.VkSubresourceHostMemcpySize from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The size in bytes of the image subresource.
+            /// </summary>
+            public vulkan.VkDeviceSize size;
+            
+            public VkSubresourceHostMemcpySizeEXT(vulkan.VkSubresourceHostMemcpySize value) : this() => this = value;
+            
+            public vulkan.VkSubresourceHostMemcpySize Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubresourceHostMemcpySize(VkSubresourceHostMemcpySizeEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubresourceHostMemcpySizeEXT, vulkan.VkSubresourceHostMemcpySize>(from);
+            
+            public static implicit operator VkSubresourceHostMemcpySizeEXT(vulkan.VkSubresourceHostMemcpySize from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubresourceHostMemcpySize, VkSubresourceHostMemcpySizeEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkHostImageCopyDevicePerformanceQuery"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_host_image_copy</para>
         /// </remarks>
-        public readonly partial record struct VkHostImageCopyDevicePerformanceQueryEXT(vulkan.VkHostImageCopyDevicePerformanceQuery Value)
+        public partial struct VkHostImageCopyDevicePerformanceQueryEXT()
         {
-            public static implicit operator vulkan.VkHostImageCopyDevicePerformanceQuery (VkHostImageCopyDevicePerformanceQueryEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_HOST_IMAGE_COPY_DEVICE_PERFORMANCE_QUERY;
             
-            public static implicit operator VkHostImageCopyDevicePerformanceQueryEXT (vulkan.VkHostImageCopyDevicePerformanceQuery from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Returns <see cref="T:VK_TRUE"/> if use of host image copy has no adverse effect on device access performance, compared to an image that is created with exact same creation parameters, and bound to the same <see cref="T:VkDeviceMemory"/>, except that the <see cref="T:VK_IMAGE_USAGE_HOST_TRANSFER_BIT"/> usage flag is replaced with <see cref="T:VK_IMAGE_USAGE_TRANSFER_SRC_BIT"/> and <see cref="T:VK_IMAGE_USAGE_TRANSFER_DST_BIT"/>.
+            /// </summary>
+            public vulkan.VkBool32 optimalDeviceAccess;
+            
+            /// <summary>
+            /// Returns <see cref="T:VK_TRUE"/> if use of host image copy has no impact on memory layout compared to an image that is created with exact same creation parameters, and bound to the same <see cref="T:VkDeviceMemory"/>, except that the <see cref="T:VK_IMAGE_USAGE_HOST_TRANSFER_BIT"/> usage flag is replaced with <see cref="T:VK_IMAGE_USAGE_TRANSFER_SRC_BIT"/> and <see cref="T:VK_IMAGE_USAGE_TRANSFER_DST_BIT"/>.
+            /// </summary>
+            public vulkan.VkBool32 identicalMemoryLayout;
+            
+            public VkHostImageCopyDevicePerformanceQueryEXT(vulkan.VkHostImageCopyDevicePerformanceQuery value) : this() => this = value;
+            
+            public vulkan.VkHostImageCopyDevicePerformanceQuery Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkHostImageCopyDevicePerformanceQuery(VkHostImageCopyDevicePerformanceQueryEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkHostImageCopyDevicePerformanceQueryEXT, vulkan.VkHostImageCopyDevicePerformanceQuery>(from);
+            
+            public static implicit operator VkHostImageCopyDevicePerformanceQueryEXT(vulkan.VkHostImageCopyDevicePerformanceQuery from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkHostImageCopyDevicePerformanceQuery, VkHostImageCopyDevicePerformanceQueryEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSubresourceLayout2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_image_compression_control</para>
         /// </remarks>
-        public readonly partial record struct VkSubresourceLayout2EXT(vulkan.VkSubresourceLayout2 Value)
+        public partial struct VkSubresourceLayout2EXT()
         {
-            public static implicit operator vulkan.VkSubresourceLayout2 (VkSubresourceLayout2EXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SUBRESOURCE_LAYOUT_2;
             
-            public static implicit operator VkSubresourceLayout2EXT (vulkan.VkSubresourceLayout2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkSubresourceLayout"/> structure.
+            /// </summary>
+            public vulkan.VkSubresourceLayout subresourceLayout;
+            
+            public VkSubresourceLayout2EXT(vulkan.VkSubresourceLayout2 value) : this() => this = value;
+            
+            public vulkan.VkSubresourceLayout2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSubresourceLayout2(VkSubresourceLayout2EXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubresourceLayout2EXT, vulkan.VkSubresourceLayout2>(from);
+            
+            public static implicit operator VkSubresourceLayout2EXT(vulkan.VkSubresourceLayout2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSubresourceLayout2, VkSubresourceLayout2EXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkImageSubresource2"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_image_compression_control</para>
         /// </remarks>
-        public readonly partial record struct VkImageSubresource2EXT(vulkan.VkImageSubresource2 Value)
+        public partial struct VkImageSubresource2EXT()
         {
-            public static implicit operator vulkan.VkImageSubresource2 (VkImageSubresource2EXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_SUBRESOURCE_2;
             
-            public static implicit operator VkImageSubresource2EXT (vulkan.VkImageSubresource2 from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageSubresource"/> structure.
+            /// </summary>
+            public vulkan.VkImageSubresource imageSubresource;
+            
+            public VkImageSubresource2EXT(vulkan.VkImageSubresource2 value) : this() => this = value;
+            
+            public vulkan.VkImageSubresource2 Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkImageSubresource2(VkImageSubresource2EXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkImageSubresource2EXT, vulkan.VkImageSubresource2>(from);
+            
+            public static implicit operator VkImageSubresource2EXT(vulkan.VkImageSubresource2 from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkImageSubresource2, VkImageSubresource2EXT>(from);
         }
         
         public readonly partial struct PFN_vkCopyMemoryToImageEXT : IEquatable<PFN_vkCopyMemoryToImageEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCopyMemoryToImageEXT>
@@ -111270,94 +118013,349 @@ namespace XenoAtom.Interop
             public static implicit operator VkPresentGravityFlagsEXT (vulkan.VkPresentGravityFlagsKHR from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSurfacePresentModeKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_surface_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkSurfacePresentModeEXT(vulkan.VkSurfacePresentModeKHR Value)
+        public partial struct VkSurfacePresentModeEXT()
         {
-            public static implicit operator vulkan.VkSurfacePresentModeKHR (VkSurfacePresentModeEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SURFACE_PRESENT_MODE_KHR;
             
-            public static implicit operator VkSurfacePresentModeEXT (vulkan.VkSurfacePresentModeKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The presentation mode the swapchain will use.
+            /// </summary>
+            public vulkan.VkPresentModeKHR presentMode;
+            
+            public VkSurfacePresentModeEXT(vulkan.VkSurfacePresentModeKHR value) : this() => this = value;
+            
+            public vulkan.VkSurfacePresentModeKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSurfacePresentModeKHR(VkSurfacePresentModeEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSurfacePresentModeEXT, vulkan.VkSurfacePresentModeKHR>(from);
+            
+            public static implicit operator VkSurfacePresentModeEXT(vulkan.VkSurfacePresentModeKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSurfacePresentModeKHR, VkSurfacePresentModeEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSurfacePresentScalingCapabilitiesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_surface_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkSurfacePresentScalingCapabilitiesEXT(vulkan.VkSurfacePresentScalingCapabilitiesKHR Value)
+        public partial struct VkSurfacePresentScalingCapabilitiesEXT()
         {
-            public static implicit operator vulkan.VkSurfacePresentScalingCapabilitiesKHR (VkSurfacePresentScalingCapabilitiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SURFACE_PRESENT_SCALING_CAPABILITIES_KHR;
             
-            public static implicit operator VkSurfacePresentScalingCapabilitiesEXT (vulkan.VkSurfacePresentScalingCapabilitiesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkPresentScalingFlagBitsKHR"/> representing the scaling methods supported by the surface, or `0` if application-defined scaling is not supported.
+            /// </summary>
+            public vulkan.VkPresentScalingFlagsKHR supportedPresentScaling;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkPresentGravityFlagBitsKHR"/> representing the X-axis pixel gravity supported by the surface, or `0` if Vulkan-defined pixel gravity is not supported for the X axis.
+            /// </summary>
+            public vulkan.VkPresentGravityFlagsKHR supportedPresentGravityX;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkPresentGravityFlagBitsKHR"/> representing the Y-axis pixel gravity supported by the surface, or `0` if Vulkan-defined pixel gravity is not supported for the Y axis.
+            /// </summary>
+            public vulkan.VkPresentGravityFlagsKHR supportedPresentGravityY;
+            
+            /// <summary>
+            /// Contains the smallest valid swapchain extent for the surface on the specified device when one of the scaling methods specified in <see cref="M:supportedPresentScaling"/> is used, or the special value [eq]#(0xFFFFFFFF, 0xFFFFFFFF)# indicating that the surface size will be determined by the extent of a swapchain targeting the surface. The <see cref="M:width"/> and <see cref="M:height"/> of the extent will each be smaller than or equal to the corresponding <see cref="M:width"/> and <see cref="M:height"/> of <see cref="T:VkSurfaceCapabilitiesKHR.minImageExtent"/>.
+            /// </summary>
+            public vulkan.VkExtent2D minScaledImageExtent;
+            
+            /// <summary>
+            /// Contains the largest valid swapchain extent for the surface on the specified device when one of the scaling methods specified in <see cref="M:supportedPresentScaling"/> is used, or the special value described above for <see cref="M:minScaledImageExtent"/>. The <see cref="M:width"/> and <see cref="M:height"/> of the extent will each be greater than or equal to the corresponding <see cref="M:width"/> and <see cref="M:height"/> of <see cref="T:VkSurfaceCapabilitiesKHR.maxImageExtent"/>.
+            /// </summary>
+            public vulkan.VkExtent2D maxScaledImageExtent;
+            
+            public VkSurfacePresentScalingCapabilitiesEXT(vulkan.VkSurfacePresentScalingCapabilitiesKHR value) : this() => this = value;
+            
+            public vulkan.VkSurfacePresentScalingCapabilitiesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSurfacePresentScalingCapabilitiesKHR(VkSurfacePresentScalingCapabilitiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSurfacePresentScalingCapabilitiesEXT, vulkan.VkSurfacePresentScalingCapabilitiesKHR>(from);
+            
+            public static implicit operator VkSurfacePresentScalingCapabilitiesEXT(vulkan.VkSurfacePresentScalingCapabilitiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSurfacePresentScalingCapabilitiesKHR, VkSurfacePresentScalingCapabilitiesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSurfacePresentModeCompatibilityKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_surface_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkSurfacePresentModeCompatibilityEXT(vulkan.VkSurfacePresentModeCompatibilityKHR Value)
+        public partial struct VkSurfacePresentModeCompatibilityEXT()
         {
-            public static implicit operator vulkan.VkSurfacePresentModeCompatibilityKHR (VkSurfacePresentModeCompatibilityEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SURFACE_PRESENT_MODE_COMPATIBILITY_KHR;
             
-            public static implicit operator VkSurfacePresentModeCompatibilityEXT (vulkan.VkSurfacePresentModeCompatibilityKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// An integer related to the number of present modes available or queried, as described below.
+            /// </summary>
+            public uint presentModeCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkPresentModeKHR"/> in which present modes compatible with a given present mode are returned.
+            /// </summary>
+            public vulkan.VkPresentModeKHR* pPresentModes;
+            
+            public VkSurfacePresentModeCompatibilityEXT(vulkan.VkSurfacePresentModeCompatibilityKHR value) : this() => this = value;
+            
+            public vulkan.VkSurfacePresentModeCompatibilityKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSurfacePresentModeCompatibilityKHR(VkSurfacePresentModeCompatibilityEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSurfacePresentModeCompatibilityEXT, vulkan.VkSurfacePresentModeCompatibilityKHR>(from);
+            
+            public static implicit operator VkSurfacePresentModeCompatibilityEXT(vulkan.VkSurfacePresentModeCompatibilityKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSurfacePresentModeCompatibilityKHR, VkSurfacePresentModeCompatibilityEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_swapchain_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT(vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR Value)
+        public partial struct VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR (VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR;
             
-            public static implicit operator VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT (vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-swapchainMaintenance1]] <see cref="M:swapchainMaintenance1"/> indicates that the implementation supports the following: ** <see cref="T:VkSwapchainPresentFenceInfoKHR"/>, specifying a fence that is signaled when the resources associated with a present operation can: be safely destroyed. ** <see cref="T:VkSwapchainPresentModesCreateInfoKHR"/> and <see cref="T:VkSwapchainPresentModeInfoKHR"/>, allowing the swapchain to switch present modes without a need for recreation. ** <see cref="T:VkSwapchainPresentScalingCreateInfoKHR"/>, specifying the scaling behavior of the swapchain in presence of window resizing. ** The <see cref="T:VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR"/> flag, allowing the implementation to defer the allocation of swapchain image memory until first acquisition. ** <see cref="M:vkReleaseSwapchainImagesKHR"/>, allowing acquired swapchain images to be released without presenting them.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 swapchainMaintenance1;
+            
+            public VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT(vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR(VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT, vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR>(from);
+            
+            public static implicit operator VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT(vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR, VkPhysicalDeviceSwapchainMaintenance1FeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSwapchainPresentFenceInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_swapchain_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkSwapchainPresentFenceInfoEXT(vulkan.VkSwapchainPresentFenceInfoKHR Value)
+        public partial struct VkSwapchainPresentFenceInfoEXT()
         {
-            public static implicit operator vulkan.VkSwapchainPresentFenceInfoKHR (VkSwapchainPresentFenceInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SWAPCHAIN_PRESENT_FENCE_INFO_KHR;
             
-            public static implicit operator VkSwapchainPresentFenceInfoEXT (vulkan.VkSwapchainPresentFenceInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of swapchains being presented to by this command.
+            /// </summary>
+            public uint swapchainCount;
+            
+            /// <summary>
+            /// A list of fences with <see cref="M:swapchainCount"/> entries. Each entry must: be dlink:VK_NULL_HANDLE or the handle of a fence to signal when the relevant operations on the associated swapchain have completed.
+            /// </summary>
+            public vulkan.VkFence* pFences;
+            
+            public VkSwapchainPresentFenceInfoEXT(vulkan.VkSwapchainPresentFenceInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkSwapchainPresentFenceInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSwapchainPresentFenceInfoKHR(VkSwapchainPresentFenceInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSwapchainPresentFenceInfoEXT, vulkan.VkSwapchainPresentFenceInfoKHR>(from);
+            
+            public static implicit operator VkSwapchainPresentFenceInfoEXT(vulkan.VkSwapchainPresentFenceInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSwapchainPresentFenceInfoKHR, VkSwapchainPresentFenceInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSwapchainPresentModesCreateInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_swapchain_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkSwapchainPresentModesCreateInfoEXT(vulkan.VkSwapchainPresentModesCreateInfoKHR Value)
+        public partial struct VkSwapchainPresentModesCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkSwapchainPresentModesCreateInfoKHR (VkSwapchainPresentModesCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SWAPCHAIN_PRESENT_MODES_CREATE_INFO_KHR;
             
-            public static implicit operator VkSwapchainPresentModesCreateInfoEXT (vulkan.VkSwapchainPresentModesCreateInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of presentation modes provided.
+            /// </summary>
+            public uint presentModeCount;
+            
+            /// <summary>
+            /// A list of presentation modes with <see cref="M:presentModeCount"/> entries
+            /// </summary>
+            public vulkan.VkPresentModeKHR* pPresentModes;
+            
+            public VkSwapchainPresentModesCreateInfoEXT(vulkan.VkSwapchainPresentModesCreateInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkSwapchainPresentModesCreateInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSwapchainPresentModesCreateInfoKHR(VkSwapchainPresentModesCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSwapchainPresentModesCreateInfoEXT, vulkan.VkSwapchainPresentModesCreateInfoKHR>(from);
+            
+            public static implicit operator VkSwapchainPresentModesCreateInfoEXT(vulkan.VkSwapchainPresentModesCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSwapchainPresentModesCreateInfoKHR, VkSwapchainPresentModesCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSwapchainPresentModeInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_swapchain_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkSwapchainPresentModeInfoEXT(vulkan.VkSwapchainPresentModeInfoKHR Value)
+        public partial struct VkSwapchainPresentModeInfoEXT()
         {
-            public static implicit operator vulkan.VkSwapchainPresentModeInfoKHR (VkSwapchainPresentModeInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SWAPCHAIN_PRESENT_MODE_INFO_KHR;
             
-            public static implicit operator VkSwapchainPresentModeInfoEXT (vulkan.VkSwapchainPresentModeInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of swapchains being presented to by this command.
+            /// </summary>
+            public uint swapchainCount;
+            
+            /// <summary>
+            /// A list of presentation modes with <see cref="M:swapchainCount"/> entries.
+            /// </summary>
+            public vulkan.VkPresentModeKHR* pPresentModes;
+            
+            public VkSwapchainPresentModeInfoEXT(vulkan.VkSwapchainPresentModeInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkSwapchainPresentModeInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSwapchainPresentModeInfoKHR(VkSwapchainPresentModeInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSwapchainPresentModeInfoEXT, vulkan.VkSwapchainPresentModeInfoKHR>(from);
+            
+            public static implicit operator VkSwapchainPresentModeInfoEXT(vulkan.VkSwapchainPresentModeInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSwapchainPresentModeInfoKHR, VkSwapchainPresentModeInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkSwapchainPresentScalingCreateInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_swapchain_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkSwapchainPresentScalingCreateInfoEXT(vulkan.VkSwapchainPresentScalingCreateInfoKHR Value)
+        public partial struct VkSwapchainPresentScalingCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkSwapchainPresentScalingCreateInfoKHR (VkSwapchainPresentScalingCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR;
             
-            public static implicit operator VkSwapchainPresentScalingCreateInfoEXT (vulkan.VkSwapchainPresentScalingCreateInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// `0` or the scaling method to use when the dimensions of the surface and swapchain images differ.
+            /// </summary>
+            public vulkan.VkPresentScalingFlagsKHR scalingBehavior;
+            
+            /// <summary>
+            /// `0` or the x-axis direction in which swapchain image pixels gravitate relative to the surface when <see cref="M:scalingBehavior"/> does not result in a one-to-one pixel mapping between the scaled swapchain image and the surface.
+            /// </summary>
+            public vulkan.VkPresentGravityFlagsKHR presentGravityX;
+            
+            /// <summary>
+            /// `0` or the y-axis direction in which swapchain image pixels gravitate relative to the surface when <see cref="M:scalingBehavior"/> does not result in a one-to-one pixel mapping between the scaled swapchain image and the surface.
+            /// </summary>
+            public vulkan.VkPresentGravityFlagsKHR presentGravityY;
+            
+            public VkSwapchainPresentScalingCreateInfoEXT(vulkan.VkSwapchainPresentScalingCreateInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkSwapchainPresentScalingCreateInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkSwapchainPresentScalingCreateInfoKHR(VkSwapchainPresentScalingCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSwapchainPresentScalingCreateInfoEXT, vulkan.VkSwapchainPresentScalingCreateInfoKHR>(from);
+            
+            public static implicit operator VkSwapchainPresentScalingCreateInfoEXT(vulkan.VkSwapchainPresentScalingCreateInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkSwapchainPresentScalingCreateInfoKHR, VkSwapchainPresentScalingCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkReleaseSwapchainImagesInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_swapchain_maintenance1</para>
         /// </remarks>
-        public readonly partial record struct VkReleaseSwapchainImagesInfoEXT(vulkan.VkReleaseSwapchainImagesInfoKHR Value)
+        public partial struct VkReleaseSwapchainImagesInfoEXT()
         {
-            public static implicit operator vulkan.VkReleaseSwapchainImagesInfoKHR (VkReleaseSwapchainImagesInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RELEASE_SWAPCHAIN_IMAGES_INFO_KHR;
             
-            public static implicit operator VkReleaseSwapchainImagesInfoEXT (vulkan.VkReleaseSwapchainImagesInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A swapchain to which images are being released.
+            /// </summary>
+            public vulkan.VkSwapchainKHR swapchain;
+            
+            /// <summary>
+            /// The number of image indices to be released.
+            /// </summary>
+            public uint imageIndexCount;
+            
+            /// <summary>
+            /// A pointer to an array of indices into the array of <see cref="M:swapchain"/>'s presentable images, with <see cref="M:imageIndexCount"/> entries.
+            /// </summary>
+            public uint* pImageIndices;
+            
+            public VkReleaseSwapchainImagesInfoEXT(vulkan.VkReleaseSwapchainImagesInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkReleaseSwapchainImagesInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkReleaseSwapchainImagesInfoKHR(VkReleaseSwapchainImagesInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkReleaseSwapchainImagesInfoEXT, vulkan.VkReleaseSwapchainImagesInfoKHR>(from);
+            
+            public static implicit operator VkReleaseSwapchainImagesInfoEXT(vulkan.VkReleaseSwapchainImagesInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkReleaseSwapchainImagesInfoKHR, VkReleaseSwapchainImagesInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkReleaseSwapchainImagesEXT : IEquatable<PFN_vkReleaseSwapchainImagesEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkReleaseSwapchainImagesEXT>
@@ -111409,14 +118407,33 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_shader_demote_to_helper_invocation</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures Value)
+        public partial struct VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures (VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_DEMOTE_TO_HELPER_INVOCATION_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT (vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 shaderDemoteToHelperInvocation;
+            
+            public VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures(VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT, vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT(vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceShaderDemoteToHelperInvocationFeatures, VkPhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetGeneratedCommandsMemoryRequirementsNV : IEquatable<PFN_vkGetGeneratedCommandsMemoryRequirementsNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetGeneratedCommandsMemoryRequirementsNV>
@@ -111770,14 +118787,39 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceTexelBufferAlignmentProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_texel_buffer_alignment</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties Value)
+        public partial struct VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties (VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TEXEL_BUFFER_ALIGNMENT_PROPERTIES;
             
-            public static implicit operator VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT (vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkDeviceSize storageTexelBufferOffsetAlignmentBytes;
+            
+            public vulkan.VkBool32 storageTexelBufferOffsetSingleTexelAlignment;
+            
+            public vulkan.VkDeviceSize uniformTexelBufferOffsetAlignmentBytes;
+            
+            public vulkan.VkBool32 uniformTexelBufferOffsetSingleTexelAlignment;
+            
+            public VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties(VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT, vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties>(from);
+            
+            public static implicit operator VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT(vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceTexelBufferAlignmentProperties, VkPhysicalDeviceTexelBufferAlignmentPropertiesEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetDepthBias2EXT : IEquatable<PFN_vkCmdSetDepthBias2EXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetDepthBias2EXT>
@@ -111966,24 +119008,68 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceRobustness2FeaturesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_robustness2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceRobustness2FeaturesEXT(vulkan.VkPhysicalDeviceRobustness2FeaturesKHR Value)
+        public partial struct VkPhysicalDeviceRobustness2FeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceRobustness2FeaturesKHR (VkPhysicalDeviceRobustness2FeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_KHR;
             
-            public static implicit operator VkPhysicalDeviceRobustness2FeaturesEXT (vulkan.VkPhysicalDeviceRobustness2FeaturesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-robustBufferAccess2]] <see cref="M:robustBufferAccess2"/> enables &lt;&lt;shaders-robust-buffer-access2&gt;&gt; guarantees for shader buffer accesses. * [[features-robustImageAccess2]] <see cref="M:robustImageAccess2"/> enables &lt;&lt;shaders-robust-image-access2&gt;&gt; guarantees for shader image accesses. * [[{vuprefix}features-nullDescriptor]] <see cref="M:nullDescriptor"/> indicates whether descriptors can: be written with a dlink:VK_NULL_HANDLE resource or view, which are considered valid to access and act as if the descriptor were bound to nothing.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 robustBufferAccess2;
+            
+            public vulkan.VkBool32 robustImageAccess2;
+            
+            public vulkan.VkBool32 nullDescriptor;
+            
+            public VkPhysicalDeviceRobustness2FeaturesEXT(vulkan.VkPhysicalDeviceRobustness2FeaturesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceRobustness2FeaturesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceRobustness2FeaturesKHR(VkPhysicalDeviceRobustness2FeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceRobustness2FeaturesEXT, vulkan.VkPhysicalDeviceRobustness2FeaturesKHR>(from);
+            
+            public static implicit operator VkPhysicalDeviceRobustness2FeaturesEXT(vulkan.VkPhysicalDeviceRobustness2FeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceRobustness2FeaturesKHR, VkPhysicalDeviceRobustness2FeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceRobustness2PropertiesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_robustness2</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceRobustness2PropertiesEXT(vulkan.VkPhysicalDeviceRobustness2PropertiesKHR Value)
+        public partial struct VkPhysicalDeviceRobustness2PropertiesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceRobustness2PropertiesKHR (VkPhysicalDeviceRobustness2PropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_PROPERTIES_KHR;
             
-            public static implicit operator VkPhysicalDeviceRobustness2PropertiesEXT (vulkan.VkPhysicalDeviceRobustness2PropertiesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-robustStorageBufferAccessSizeAlignment]] <see cref="M:robustStorageBufferAccessSizeAlignment"/> is the number of bytes that the range of a storage buffer descriptor is rounded up to when used for bounds-checking when the <see cref="M:robustBufferAccess2"/> feature is enabled. This value must: be either 1 or 4. * [[limits-robustUniformBufferAccessSizeAlignment]] <see cref="M:robustUniformBufferAccessSizeAlignment"/> is the number of bytes that the range of a uniform buffer descriptor is rounded up to when used for bounds-checking when the <see cref="M:robustBufferAccess2"/> feature is enabled. This value must: be a power of two in the range [1, 256].
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkDeviceSize robustStorageBufferAccessSizeAlignment;
+            
+            public vulkan.VkDeviceSize robustUniformBufferAccessSizeAlignment;
+            
+            public VkPhysicalDeviceRobustness2PropertiesEXT(vulkan.VkPhysicalDeviceRobustness2PropertiesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceRobustness2PropertiesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceRobustness2PropertiesKHR(VkPhysicalDeviceRobustness2PropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceRobustness2PropertiesEXT, vulkan.VkPhysicalDeviceRobustness2PropertiesKHR>(from);
+            
+            public static implicit operator VkPhysicalDeviceRobustness2PropertiesEXT(vulkan.VkPhysicalDeviceRobustness2PropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceRobustness2PropertiesKHR, VkPhysicalDeviceRobustness2PropertiesEXT>(from);
         }
         
         /// <remarks>
@@ -112006,34 +119092,97 @@ namespace XenoAtom.Interop
             public static implicit operator VkPrivateDataSlotCreateFlagsEXT (vulkan.VkPrivateDataSlotCreateFlags from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePrivateDataFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_private_data</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePrivateDataFeaturesEXT(vulkan.VkPhysicalDevicePrivateDataFeatures Value)
+        public partial struct VkPhysicalDevicePrivateDataFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePrivateDataFeatures (VkPhysicalDevicePrivateDataFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRIVATE_DATA_FEATURES;
             
-            public static implicit operator VkPhysicalDevicePrivateDataFeaturesEXT (vulkan.VkPhysicalDevicePrivateDataFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 privateData;
+            
+            public VkPhysicalDevicePrivateDataFeaturesEXT(vulkan.VkPhysicalDevicePrivateDataFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePrivateDataFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePrivateDataFeatures(VkPhysicalDevicePrivateDataFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePrivateDataFeaturesEXT, vulkan.VkPhysicalDevicePrivateDataFeatures>(from);
+            
+            public static implicit operator VkPhysicalDevicePrivateDataFeaturesEXT(vulkan.VkPhysicalDevicePrivateDataFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePrivateDataFeatures, VkPhysicalDevicePrivateDataFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDevicePrivateDataCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_private_data</para>
         /// </remarks>
-        public readonly partial record struct VkDevicePrivateDataCreateInfoEXT(vulkan.VkDevicePrivateDataCreateInfo Value)
+        public partial struct VkDevicePrivateDataCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkDevicePrivateDataCreateInfo (VkDevicePrivateDataCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DEVICE_PRIVATE_DATA_CREATE_INFO;
             
-            public static implicit operator VkDevicePrivateDataCreateInfoEXT (vulkan.VkDevicePrivateDataCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The amount of slots to reserve.
+            /// </summary>
+            public uint privateDataSlotRequestCount;
+            
+            public VkDevicePrivateDataCreateInfoEXT(vulkan.VkDevicePrivateDataCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkDevicePrivateDataCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDevicePrivateDataCreateInfo(VkDevicePrivateDataCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDevicePrivateDataCreateInfoEXT, vulkan.VkDevicePrivateDataCreateInfo>(from);
+            
+            public static implicit operator VkDevicePrivateDataCreateInfoEXT(vulkan.VkDevicePrivateDataCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDevicePrivateDataCreateInfo, VkDevicePrivateDataCreateInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPrivateDataSlotCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_private_data</para>
         /// </remarks>
-        public readonly partial record struct VkPrivateDataSlotCreateInfoEXT(vulkan.VkPrivateDataSlotCreateInfo Value)
+        public partial struct VkPrivateDataSlotCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkPrivateDataSlotCreateInfo (VkPrivateDataSlotCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PRIVATE_DATA_SLOT_CREATE_INFO;
             
-            public static implicit operator VkPrivateDataSlotCreateInfoEXT (vulkan.VkPrivateDataSlotCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// Reserved for future use.
+            /// </summary>
+            public vulkan.VkPrivateDataSlotCreateFlags flags;
+            
+            public VkPrivateDataSlotCreateInfoEXT(vulkan.VkPrivateDataSlotCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPrivateDataSlotCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPrivateDataSlotCreateInfo(VkPrivateDataSlotCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPrivateDataSlotCreateInfoEXT, vulkan.VkPrivateDataSlotCreateInfo>(from);
+            
+            public static implicit operator VkPrivateDataSlotCreateInfoEXT(vulkan.VkPrivateDataSlotCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPrivateDataSlotCreateInfo, VkPrivateDataSlotCreateInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkCreatePrivateDataSlotEXT : IEquatable<PFN_vkCreatePrivateDataSlotEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreatePrivateDataSlotEXT>
@@ -112215,14 +119364,33 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePipelineCreationCacheControlFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_creation_cache_control</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures Value)
+        public partial struct VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures (VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_CREATION_CACHE_CONTROL_FEATURES;
             
-            public static implicit operator VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT (vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 pipelineCreationCacheControl;
+            
+            public VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures(VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT, vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures>(from);
+            
+            public static implicit operator VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT(vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePipelineCreationCacheControlFeatures, VkPhysicalDevicePipelineCreationCacheControlFeaturesEXT>(from);
         }
         
         public readonly partial struct PFN_vkQueueSetPerfHintQCOM : IEquatable<PFN_vkQueueSetPerfHintQCOM>, IvkDeviceFunctionPointer<vulkan.PFN_vkQueueSetPerfHintQCOM>
@@ -113544,14 +120712,33 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceImageRobustnessFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_image_robustness</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceImageRobustnessFeaturesEXT(vulkan.VkPhysicalDeviceImageRobustnessFeatures Value)
+        public partial struct VkPhysicalDeviceImageRobustnessFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceImageRobustnessFeatures (VkPhysicalDeviceImageRobustnessFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_IMAGE_ROBUSTNESS_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceImageRobustnessFeaturesEXT (vulkan.VkPhysicalDeviceImageRobustnessFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 robustImageAccess;
+            
+            public VkPhysicalDeviceImageRobustnessFeaturesEXT(vulkan.VkPhysicalDeviceImageRobustnessFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceImageRobustnessFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceImageRobustnessFeatures(VkPhysicalDeviceImageRobustnessFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceImageRobustnessFeaturesEXT, vulkan.VkPhysicalDeviceImageRobustnessFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceImageRobustnessFeaturesEXT(vulkan.VkPhysicalDeviceImageRobustnessFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceImageRobustnessFeatures, VkPhysicalDeviceImageRobustnessFeaturesEXT>(from);
         }
         
         /// <remarks>
@@ -113574,34 +120761,140 @@ namespace XenoAtom.Interop
             public static implicit operator VkDeviceFaultVendorBinaryHeaderVersionEXT (vulkan.VkDeviceFaultVendorBinaryHeaderVersionKHR from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceFaultAddressInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_device_fault</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceFaultAddressInfoEXT(vulkan.VkDeviceFaultAddressInfoKHR Value)
+        public partial struct VkDeviceFaultAddressInfoEXT
         {
-            public static implicit operator vulkan.VkDeviceFaultAddressInfoKHR (VkDeviceFaultAddressInfoEXT from) => from.Value;
+            /// <summary>
+            /// Either the type of memory operation that triggered a page fault, or the type of association between an instruction pointer and a fault.
+            /// </summary>
+            public vulkan.VkDeviceFaultAddressTypeKHR addressType;
             
-            public static implicit operator VkDeviceFaultAddressInfoEXT (vulkan.VkDeviceFaultAddressInfoKHR from) => new (from);
+            /// <summary>
+            /// The GPU virtual address recorded by the device.
+            /// </summary>
+            public vulkan.VkDeviceAddress reportedAddress;
+            
+            /// <summary>
+            /// A power of two value that specifies how precisely the device can report the address.
+            /// </summary>
+            public vulkan.VkDeviceSize addressPrecision;
+            
+            public VkDeviceFaultAddressInfoEXT(vulkan.VkDeviceFaultAddressInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkDeviceFaultAddressInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceFaultAddressInfoKHR(VkDeviceFaultAddressInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceFaultAddressInfoEXT, vulkan.VkDeviceFaultAddressInfoKHR>(from);
+            
+            public static implicit operator VkDeviceFaultAddressInfoEXT(vulkan.VkDeviceFaultAddressInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceFaultAddressInfoKHR, VkDeviceFaultAddressInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceFaultVendorInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_device_fault</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceFaultVendorInfoEXT(vulkan.VkDeviceFaultVendorInfoKHR Value)
+        public unsafe partial struct VkDeviceFaultVendorInfoEXT
         {
-            public static implicit operator vulkan.VkDeviceFaultVendorInfoKHR (VkDeviceFaultVendorInfoEXT from) => from.Value;
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_DESCRIPTION_SIZE"/> <c>char</c> containing a null-terminated UTF-8 string which is a human readable description of the fault.
+            /// </summary>
+            public fixed byte description[256];
             
-            public static implicit operator VkDeviceFaultVendorInfoEXT (vulkan.VkDeviceFaultVendorInfoKHR from) => new (from);
+            /// <summary>
+            /// The vendor-specific fault code for this fault.
+            /// </summary>
+            public ulong vendorFaultCode;
+            
+            /// <summary>
+            /// The vendor-specific fault data associated with this fault.
+            /// </summary>
+            public ulong vendorFaultData;
+            
+            public VkDeviceFaultVendorInfoEXT(vulkan.VkDeviceFaultVendorInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkDeviceFaultVendorInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceFaultVendorInfoKHR(VkDeviceFaultVendorInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceFaultVendorInfoEXT, vulkan.VkDeviceFaultVendorInfoKHR>(from);
+            
+            public static implicit operator VkDeviceFaultVendorInfoEXT(vulkan.VkDeviceFaultVendorInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceFaultVendorInfoKHR, VkDeviceFaultVendorInfoEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkDeviceFaultVendorBinaryHeaderVersionOneKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_device_fault</para>
         /// </remarks>
-        public readonly partial record struct VkDeviceFaultVendorBinaryHeaderVersionOneEXT(vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR Value)
+        public unsafe partial struct VkDeviceFaultVendorBinaryHeaderVersionOneEXT
         {
-            public static implicit operator vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR (VkDeviceFaultVendorBinaryHeaderVersionOneEXT from) => from.Value;
+            /// <summary>
+            /// The length in bytes of the crash dump header.
+            /// </summary>
+            public uint headerSize;
             
-            public static implicit operator VkDeviceFaultVendorBinaryHeaderVersionOneEXT (vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR from) => new (from);
+            /// <summary>
+            /// A <see cref="T:VkDeviceFaultVendorBinaryHeaderVersionKHR"/> enum value specifying the version of the header. A consumer of the crash dump should: use the header version to interpret the remainder of the header. <see cref="M:headerVersion"/> must: be written as exactly 4 bytes.
+            /// </summary>
+            public vulkan.VkDeviceFaultVendorBinaryHeaderVersionKHR headerVersion;
+            
+            /// <summary>
+            /// The <see cref="T:VkPhysicalDeviceProperties.vendorID"/> of the implementation.
+            /// </summary>
+            public uint vendorID;
+            
+            /// <summary>
+            /// The <see cref="T:VkPhysicalDeviceProperties.deviceID"/> of the implementation.
+            /// </summary>
+            public uint deviceID;
+            
+            /// <summary>
+            /// The <see cref="T:VkPhysicalDeviceProperties.driverVersion"/> of the implementation.
+            /// </summary>
+            public uint driverVersion;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_UUID_SIZE"/> <c>uint8_t</c> values matching the <see cref="T:VkPhysicalDeviceProperties.pipelineCacheUUID"/> property of the implementation.
+            /// </summary>
+            public fixed byte pipelineCacheUUID[16];
+            
+            /// <summary>
+            /// Zero, or an offset from the base address of the crash dump header to a null-terminated UTF-8 string containing the name of the application. If <see cref="M:applicationNameOffset"/> is non-zero, this string must: match the application name specified via <see cref="T:VkApplicationInfo.pApplicationName"/> during instance creation.
+            /// </summary>
+            public uint applicationNameOffset;
+            
+            /// <summary>
+            /// Must: be zero or the value specified by <see cref="T:VkApplicationInfo.applicationVersion"/> during instance creation.
+            /// </summary>
+            public uint applicationVersion;
+            
+            /// <summary>
+            /// Zero, or an offset from the base address of the crash dump header to a null-terminated UTF-8 string containing the name of the engine (if any) used to create the application. If <see cref="M:engineNameOffset"/> is non-zero, this string must: match the engine name specified via <see cref="T:VkApplicationInfo.pEngineName"/> during instance creation.
+            /// </summary>
+            public uint engineNameOffset;
+            
+            /// <summary>
+            /// Must: be zero or the value specified by <see cref="T:VkApplicationInfo.engineVersion"/> during instance creation.
+            /// </summary>
+            public uint engineVersion;
+            
+            /// <summary>
+            /// Must: be zero or the value specified by <see cref="T:VkApplicationInfo.apiVersion"/> during instance creation.
+            /// </summary>
+            public uint apiVersion;
+            
+            public VkDeviceFaultVendorBinaryHeaderVersionOneEXT(vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR value) : this() => this = value;
+            
+            public vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR(VkDeviceFaultVendorBinaryHeaderVersionOneEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkDeviceFaultVendorBinaryHeaderVersionOneEXT, vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR>(from);
+            
+            public static implicit operator VkDeviceFaultVendorBinaryHeaderVersionOneEXT(vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkDeviceFaultVendorBinaryHeaderVersionOneKHR, VkDeviceFaultVendorBinaryHeaderVersionOneEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetDeviceFaultInfoEXT : IEquatable<PFN_vkGetDeviceFaultInfoEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceFaultInfoEXT>
@@ -113677,44 +120970,130 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_ARM_rasterization_order_attachment_access</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM(vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT Value)
+        public partial struct VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT (VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_FEATURES_EXT;
             
-            public static implicit operator VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM (vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-rasterizationOrderColorAttachmentAccess]] <see cref="M:rasterizationOrderColorAttachmentAccess"/> indicates that rasterization order access to color and input attachments is supported by the implementation. * [[features-rasterizationOrderDepthAttachmentAccess]] <see cref="M:rasterizationOrderDepthAttachmentAccess"/> indicates that rasterization order access to the depth aspect of depth/stencil and input attachments is supported by the implementation. * [[features-rasterizationOrderStencilAttachmentAccess]] <see cref="M:rasterizationOrderStencilAttachmentAccess"/> indicates that rasterization order access to the stencil aspect of depth/stencil and input attachments is supported by the implementation.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 rasterizationOrderColorAttachmentAccess;
+            
+            public vulkan.VkBool32 rasterizationOrderDepthAttachmentAccess;
+            
+            public vulkan.VkBool32 rasterizationOrderStencilAttachmentAccess;
+            
+            public VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM(vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT(VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM, vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT>(from);
+            
+            public static implicit operator VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM(vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT, VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesARM>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_VALVE_mutable_descriptor_type</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE(vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT Value)
+        public partial struct VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT (VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MUTABLE_DESCRIPTOR_TYPE_FEATURES_EXT;
             
-            public static implicit operator VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE (vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-mutableDescriptorType]] <see cref="M:mutableDescriptorType"/> indicates that the implementation must: support using the <see cref="T:VkDescriptorType"/> of <see cref="T:VK_DESCRIPTOR_TYPE_MUTABLE_EXT"/> with at least the following descriptor types, where any combination of the types must: be supported: ** <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER"/> ** <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER"/>
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 mutableDescriptorType;
+            
+            public VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE(vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT(VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE, vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT>(from);
+            
+            public static implicit operator VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE(vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMutableDescriptorTypeFeaturesEXT, VkPhysicalDeviceMutableDescriptorTypeFeaturesVALVE>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMutableDescriptorTypeListEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_VALVE_mutable_descriptor_type</para>
         /// </remarks>
-        public readonly partial record struct VkMutableDescriptorTypeListVALVE(vulkan.VkMutableDescriptorTypeListEXT Value)
+        public partial struct VkMutableDescriptorTypeListVALVE
         {
-            public static implicit operator vulkan.VkMutableDescriptorTypeListEXT (VkMutableDescriptorTypeListVALVE from) => from.Value;
+            /// <summary>
+            /// The number of elements in <see cref="M:pDescriptorTypes"/>.
+            /// </summary>
+            public uint descriptorTypeCount;
             
-            public static implicit operator VkMutableDescriptorTypeListVALVE (vulkan.VkMutableDescriptorTypeListEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to an array of <see cref="M:descriptorTypeCount"/> <see cref="T:VkDescriptorType"/> values defining which descriptor types a given binding may mutate to.
+            /// </summary>
+            public vulkan.VkDescriptorType* pDescriptorTypes;
+            
+            public VkMutableDescriptorTypeListVALVE(vulkan.VkMutableDescriptorTypeListEXT value) : this() => this = value;
+            
+            public vulkan.VkMutableDescriptorTypeListEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMutableDescriptorTypeListEXT(VkMutableDescriptorTypeListVALVE from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMutableDescriptorTypeListVALVE, vulkan.VkMutableDescriptorTypeListEXT>(from);
+            
+            public static implicit operator VkMutableDescriptorTypeListVALVE(vulkan.VkMutableDescriptorTypeListEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMutableDescriptorTypeListEXT, VkMutableDescriptorTypeListVALVE>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMutableDescriptorTypeCreateInfoEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_VALVE_mutable_descriptor_type</para>
         /// </remarks>
-        public readonly partial record struct VkMutableDescriptorTypeCreateInfoVALVE(vulkan.VkMutableDescriptorTypeCreateInfoEXT Value)
+        public partial struct VkMutableDescriptorTypeCreateInfoVALVE()
         {
-            public static implicit operator vulkan.VkMutableDescriptorTypeCreateInfoEXT (VkMutableDescriptorTypeCreateInfoVALVE from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MUTABLE_DESCRIPTOR_TYPE_CREATE_INFO_EXT;
             
-            public static implicit operator VkMutableDescriptorTypeCreateInfoVALVE (vulkan.VkMutableDescriptorTypeCreateInfoEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of elements in <see cref="M:pMutableDescriptorTypeLists"/>.
+            /// </summary>
+            public uint mutableDescriptorTypeListCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkMutableDescriptorTypeListEXT"/> structures.
+            /// </summary>
+            public vulkan.VkMutableDescriptorTypeListEXT* pMutableDescriptorTypeLists;
+            
+            public VkMutableDescriptorTypeCreateInfoVALVE(vulkan.VkMutableDescriptorTypeCreateInfoEXT value) : this() => this = value;
+            
+            public vulkan.VkMutableDescriptorTypeCreateInfoEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMutableDescriptorTypeCreateInfoEXT(VkMutableDescriptorTypeCreateInfoVALVE from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMutableDescriptorTypeCreateInfoVALVE, vulkan.VkMutableDescriptorTypeCreateInfoEXT>(from);
+            
+            public static implicit operator VkMutableDescriptorTypeCreateInfoVALVE(vulkan.VkMutableDescriptorTypeCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMutableDescriptorTypeCreateInfoEXT, VkMutableDescriptorTypeCreateInfoVALVE>(from);
         }
         
         public readonly partial struct PFN_vkCmdSetVertexInputEXT : IEquatable<PFN_vkCmdSetVertexInputEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdSetVertexInputEXT>
@@ -113785,14 +121164,33 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_present_mode_fifo_latest_ready</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT(vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR Value)
+        public partial struct VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR (VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_MODE_FIFO_LATEST_READY_FEATURES_KHR;
             
-            public static implicit operator VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT (vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-presentModeFifoLatestReady]] <see cref="M:presentModeFifoLatestReady"/> specifies whether the implementation supports the <see cref="T:VK_PRESENT_MODE_FIFO_LATEST_READY_KHR"/> present mode.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 presentModeFifoLatestReady;
+            
+            public VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT(vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR(VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT, vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR>(from);
+            
+            public static implicit operator VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT(vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePresentModeFifoLatestReadyFeaturesKHR, VkPhysicalDevicePresentModeFifoLatestReadyFeaturesEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI : IEquatable<PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI>
@@ -114058,14 +121456,36 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_properties</para>
         /// </remarks>
-        public readonly partial record struct VkPipelineInfoEXT(vulkan.VkPipelineInfoKHR Value)
+        public partial struct VkPipelineInfoEXT()
         {
-            public static implicit operator vulkan.VkPipelineInfoKHR (VkPipelineInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_INFO_KHR;
             
-            public static implicit operator VkPipelineInfoEXT (vulkan.VkPipelineInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A <see cref="T:VkPipeline"/> handle.
+            /// </summary>
+            public vulkan.VkPipeline pipeline;
+            
+            public VkPipelineInfoEXT(vulkan.VkPipelineInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkPipelineInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineInfoKHR(VkPipelineInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPipelineInfoEXT, vulkan.VkPipelineInfoKHR>(from);
+            
+            public static implicit operator VkPipelineInfoEXT(vulkan.VkPipelineInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineInfoKHR, VkPipelineInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkGetPipelinePropertiesEXT : IEquatable<PFN_vkGetPipelinePropertiesEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkGetPipelinePropertiesEXT>
@@ -114414,24 +121834,70 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceGlobalPriorityQueryFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_global_priority_query</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures Value)
+        public partial struct VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures (VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES;
             
-            public static implicit operator VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT (vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 globalPriorityQuery;
+            
+            public VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures(VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT, vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures>(from);
+            
+            public static implicit operator VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT(vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceGlobalPriorityQueryFeatures, VkPhysicalDeviceGlobalPriorityQueryFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkQueueFamilyGlobalPriorityProperties"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_global_priority_query</para>
         /// </remarks>
-        public readonly partial record struct VkQueueFamilyGlobalPriorityPropertiesEXT(vulkan.VkQueueFamilyGlobalPriorityProperties Value)
+        public unsafe partial struct VkQueueFamilyGlobalPriorityPropertiesEXT()
         {
-            public static implicit operator vulkan.VkQueueFamilyGlobalPriorityProperties (VkQueueFamilyGlobalPriorityPropertiesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES;
             
-            public static implicit operator VkQueueFamilyGlobalPriorityPropertiesEXT (vulkan.VkQueueFamilyGlobalPriorityProperties from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of supported global queue priorities in this queue family, and it must: be greater than 0.
+            /// </summary>
+            public uint priorityCount;
+            
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_GLOBAL_PRIORITY_SIZE"/> <see cref="T:VkQueueGlobalPriority"/> enums representing all supported global queue priorities in this queue family. The first <see cref="M:priorityCount"/> elements of the array will be valid.
+            /// </summary>
+            public fixed uint priorities[16];
+            
+            public VkQueueFamilyGlobalPriorityPropertiesEXT(vulkan.VkQueueFamilyGlobalPriorityProperties value) : this() => this = value;
+            
+            public vulkan.VkQueueFamilyGlobalPriorityProperties Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkQueueFamilyGlobalPriorityProperties(VkQueueFamilyGlobalPriorityPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkQueueFamilyGlobalPriorityPropertiesEXT, vulkan.VkQueueFamilyGlobalPriorityProperties>(from);
+            
+            public static implicit operator VkQueueFamilyGlobalPriorityPropertiesEXT(vulkan.VkQueueFamilyGlobalPriorityProperties from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkQueueFamilyGlobalPriorityProperties, VkQueueFamilyGlobalPriorityPropertiesEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdDrawMultiEXT : IEquatable<PFN_vkCmdDrawMultiEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdDrawMultiEXT>
@@ -114592,14 +122058,36 @@ namespace XenoAtom.Interop
             public static implicit operator VkOpacityMicromapSpecialIndexEXT (vulkan.VkOpacityMicromapSpecialIndexKHR from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkMicromapTriangleKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_opacity_micromap</para>
         /// </remarks>
-        public readonly partial record struct VkMicromapTriangleEXT(vulkan.VkMicromapTriangleKHR Value)
+        public partial struct VkMicromapTriangleEXT
         {
-            public static implicit operator vulkan.VkMicromapTriangleKHR (VkMicromapTriangleEXT from) => from.Value;
+            /// <summary>
+            /// The offset in bytes of the start of the data for this triangle. This is a byte aligned value.
+            /// </summary>
+            public uint dataOffset;
             
-            public static implicit operator VkMicromapTriangleEXT (vulkan.VkMicromapTriangleKHR from) => new (from);
+            /// <summary>
+            /// The subdivision level of this triangle
+            /// </summary>
+            public ushort subdivisionLevel;
+            
+            /// <summary>
+            /// The format of this triangle
+            /// </summary>
+            public ushort format;
+            
+            public VkMicromapTriangleEXT(vulkan.VkMicromapTriangleKHR value) : this() => this = value;
+            
+            public vulkan.VkMicromapTriangleKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkMicromapTriangleKHR(VkMicromapTriangleEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkMicromapTriangleEXT, vulkan.VkMicromapTriangleKHR>(from);
+            
+            public static implicit operator VkMicromapTriangleEXT(vulkan.VkMicromapTriangleKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkMicromapTriangleKHR, VkMicromapTriangleEXT>(from);
         }
         
         public readonly partial struct PFN_vkCreateMicromapEXT : IEquatable<PFN_vkCreateMicromapEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateMicromapEXT>
@@ -115848,74 +123336,236 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceDepthClampZeroOneFeaturesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_depth_clamp_zero_one</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceDepthClampZeroOneFeaturesEXT(vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR Value)
+        public partial struct VkPhysicalDeviceDepthClampZeroOneFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR (VkPhysicalDeviceDepthClampZeroOneFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DEPTH_CLAMP_ZERO_ONE_FEATURES_KHR;
             
-            public static implicit operator VkPhysicalDeviceDepthClampZeroOneFeaturesEXT (vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 depthClampZeroOne;
+            
+            public VkPhysicalDeviceDepthClampZeroOneFeaturesEXT(vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR(VkPhysicalDeviceDepthClampZeroOneFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceDepthClampZeroOneFeaturesEXT, vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR>(from);
+            
+            public static implicit operator VkPhysicalDeviceDepthClampZeroOneFeaturesEXT(vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceDepthClampZeroOneFeaturesKHR, VkPhysicalDeviceDepthClampZeroOneFeaturesEXT>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_QCOM_fragment_density_map_offset</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM(vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT Value)
+        public partial struct VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT (VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_FEATURES_EXT;
             
-            public static implicit operator VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM (vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-fragmentDensityMapOffset]] <see cref="M:fragmentDensityMapOffset"/> specifies whether the implementation supports fragment density map offsets
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 fragmentDensityMapOffset;
+            
+            public VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM(vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT(VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM, vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT>(from);
+            
+            public static implicit operator VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM(vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceFragmentDensityMapOffsetFeaturesEXT, VkPhysicalDeviceFragmentDensityMapOffsetFeaturesQCOM>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_QCOM_fragment_density_map_offset</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM(vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT Value)
+        public partial struct VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT (VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT;
             
-            public static implicit operator VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM (vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[limits-fragmentdensityoffsetgranularity]] <see cref="M:fragmentDensityOffsetGranularity"/> is the granularity for fragment density offsets.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkExtent2D fragmentDensityOffsetGranularity;
+            
+            public VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM(vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT(VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM, vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT>(from);
+            
+            public static implicit operator VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM(vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceFragmentDensityMapOffsetPropertiesEXT, VkPhysicalDeviceFragmentDensityMapOffsetPropertiesQCOM>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderPassFragmentDensityMapOffsetEndInfoEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_QCOM_fragment_density_map_offset</para>
         /// </remarks>
-        public readonly partial record struct VkSubpassFragmentDensityMapOffsetEndInfoQCOM(vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT Value)
+        public partial struct VkSubpassFragmentDensityMapOffsetEndInfoQCOM()
         {
-            public static implicit operator vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT (VkSubpassFragmentDensityMapOffsetEndInfoQCOM from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT;
             
-            public static implicit operator VkSubpassFragmentDensityMapOffsetEndInfoQCOM (vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// The number of offsets being specified.
+            /// </summary>
+            public uint fragmentDensityOffsetCount;
+            
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkOffset2D"/> structs, each of which describes the offset per layer.
+            /// </summary>
+            public vulkan.VkOffset2D* pFragmentDensityOffsets;
+            
+            public VkSubpassFragmentDensityMapOffsetEndInfoQCOM(vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT value) : this() => this = value;
+            
+            public vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT(VkSubpassFragmentDensityMapOffsetEndInfoQCOM from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkSubpassFragmentDensityMapOffsetEndInfoQCOM, vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT>(from);
+            
+            public static implicit operator VkSubpassFragmentDensityMapOffsetEndInfoQCOM(vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderPassFragmentDensityMapOffsetEndInfoEXT, VkSubpassFragmentDensityMapOffsetEndInfoQCOM>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyMemoryIndirectCommandKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_copy_memory_indirect</para>
         /// </remarks>
-        public readonly partial record struct VkCopyMemoryIndirectCommandNV(vulkan.VkCopyMemoryIndirectCommandKHR Value)
+        public partial struct VkCopyMemoryIndirectCommandNV
         {
-            public static implicit operator vulkan.VkCopyMemoryIndirectCommandKHR (VkCopyMemoryIndirectCommandNV from) => from.Value;
+            /// <summary>
+            /// The starting address of the source device memory to copy from.
+            /// </summary>
+            public vulkan.VkDeviceAddress srcAddress;
             
-            public static implicit operator VkCopyMemoryIndirectCommandNV (vulkan.VkCopyMemoryIndirectCommandKHR from) => new (from);
+            /// <summary>
+            /// The starting address of the destination device memory to copy to.
+            /// </summary>
+            public vulkan.VkDeviceAddress dstAddress;
+            
+            /// <summary>
+            /// The size of the copy in bytes.
+            /// </summary>
+            public vulkan.VkDeviceSize size;
+            
+            public VkCopyMemoryIndirectCommandNV(vulkan.VkCopyMemoryIndirectCommandKHR value) : this() => this = value;
+            
+            public vulkan.VkCopyMemoryIndirectCommandKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyMemoryIndirectCommandKHR(VkCopyMemoryIndirectCommandNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyMemoryIndirectCommandNV, vulkan.VkCopyMemoryIndirectCommandKHR>(from);
+            
+            public static implicit operator VkCopyMemoryIndirectCommandNV(vulkan.VkCopyMemoryIndirectCommandKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyMemoryIndirectCommandKHR, VkCopyMemoryIndirectCommandNV>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkCopyMemoryToImageIndirectCommandKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_copy_memory_indirect</para>
         /// </remarks>
-        public readonly partial record struct VkCopyMemoryToImageIndirectCommandNV(vulkan.VkCopyMemoryToImageIndirectCommandKHR Value)
+        public partial struct VkCopyMemoryToImageIndirectCommandNV
         {
-            public static implicit operator vulkan.VkCopyMemoryToImageIndirectCommandKHR (VkCopyMemoryToImageIndirectCommandNV from) => from.Value;
+            /// <summary>
+            /// The starting address of the source device memory to copy from.
+            /// </summary>
+            public vulkan.VkDeviceAddress srcAddress;
             
-            public static implicit operator VkCopyMemoryToImageIndirectCommandNV (vulkan.VkCopyMemoryToImageIndirectCommandKHR from) => new (from);
+            /// <summary>
+            /// And <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
+            public uint bufferRowLength;
+            
+            public uint bufferImageHeight;
+            
+            /// <summary>
+            /// A <see cref="T:VkImageSubresourceLayers"/> structure used to specify the specific image subresources of the image used for the destination image data, which must: match the value specified in corresponding index of the <see cref="M:pCopyMemoryToImageIndirectInfo"/>-&gt;pImageSubresources array of <see cref="M:vkCmdCopyMemoryToImageIndirectKHR"/> during command recording.
+            /// </summary>
+            public vulkan.VkImageSubresourceLayers imageSubresource;
+            
+            /// <summary>
+            /// Selects the initial <see cref="M:x"/>, <see cref="M:y"/>, <see cref="M:z"/> offsets in texels of the sub-region of the destination image data.
+            /// </summary>
+            public vulkan.VkOffset3D imageOffset;
+            
+            /// <summary>
+            /// The size in texels of the destination image in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
+            /// </summary>
+            public vulkan.VkExtent3D imageExtent;
+            
+            public VkCopyMemoryToImageIndirectCommandNV(vulkan.VkCopyMemoryToImageIndirectCommandKHR value) : this() => this = value;
+            
+            public vulkan.VkCopyMemoryToImageIndirectCommandKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkCopyMemoryToImageIndirectCommandKHR(VkCopyMemoryToImageIndirectCommandNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkCopyMemoryToImageIndirectCommandNV, vulkan.VkCopyMemoryToImageIndirectCommandKHR>(from);
+            
+            public static implicit operator VkCopyMemoryToImageIndirectCommandNV(vulkan.VkCopyMemoryToImageIndirectCommandKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkCopyMemoryToImageIndirectCommandKHR, VkCopyMemoryToImageIndirectCommandNV>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_copy_memory_indirect</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceCopyMemoryIndirectPropertiesNV(vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR Value)
+        public partial struct VkPhysicalDeviceCopyMemoryIndirectPropertiesNV()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR (VkPhysicalDeviceCopyMemoryIndirectPropertiesNV from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COPY_MEMORY_INDIRECT_PROPERTIES_KHR;
             
-            public static implicit operator VkPhysicalDeviceCopyMemoryIndirectPropertiesNV (vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkQueueFlagBits"/> indicating the types of queues on which indirect copy commands are supported. If a queue family supports any of the bits set in <see cref="M:supportedQueues"/>, then it must: support at least one indirect copy command.
+            /// </summary>
+            public vulkan.VkQueueFlags supportedQueues;
+            
+            public VkPhysicalDeviceCopyMemoryIndirectPropertiesNV(vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR(VkPhysicalDeviceCopyMemoryIndirectPropertiesNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceCopyMemoryIndirectPropertiesNV, vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR>(from);
+            
+            public static implicit operator VkPhysicalDeviceCopyMemoryIndirectPropertiesNV(vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceCopyMemoryIndirectPropertiesKHR, VkPhysicalDeviceCopyMemoryIndirectPropertiesNV>(from);
         }
         
         public readonly partial struct PFN_vkCmdCopyMemoryIndirectNV : IEquatable<PFN_vkCmdCopyMemoryIndirectNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdCopyMemoryIndirectNV>
@@ -116068,24 +123718,70 @@ namespace XenoAtom.Interop
             public static implicit operator VkMemoryDecompressionMethodFlagsNV (vulkan.VkMemoryDecompressionMethodFlagsEXT from) => new (from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMemoryDecompressionFeaturesEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_memory_decompression</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMemoryDecompressionFeaturesNV(vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT Value)
+        public partial struct VkPhysicalDeviceMemoryDecompressionFeaturesNV()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT (VkPhysicalDeviceMemoryDecompressionFeaturesNV from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT;
             
-            public static implicit operator VkPhysicalDeviceMemoryDecompressionFeaturesNV (vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure. * [[features-memoryDecompression]] <see cref="M:memoryDecompression"/> indicates whether memory decompression is supported.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 memoryDecompression;
+            
+            public VkPhysicalDeviceMemoryDecompressionFeaturesNV(vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT(VkPhysicalDeviceMemoryDecompressionFeaturesNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMemoryDecompressionFeaturesNV, vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT>(from);
+            
+            public static implicit operator VkPhysicalDeviceMemoryDecompressionFeaturesNV(vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMemoryDecompressionFeaturesEXT, VkPhysicalDeviceMemoryDecompressionFeaturesNV>(from);
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDeviceMemoryDecompressionPropertiesEXT"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_NV_memory_decompression</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDeviceMemoryDecompressionPropertiesNV(vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT Value)
+        public partial struct VkPhysicalDeviceMemoryDecompressionPropertiesNV()
         {
-            public static implicit operator vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT (VkPhysicalDeviceMemoryDecompressionPropertiesNV from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT;
             
-            public static implicit operator VkPhysicalDeviceMemoryDecompressionPropertiesNV (vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// A bitmask of <see cref="T:VkMemoryDecompressionMethodFlagBitsEXT"/> specifying memory decompression methods supported by the implementation.
+            /// </summary>
+            public vulkan.VkMemoryDecompressionMethodFlagsEXT decompressionMethods;
+            
+            /// <summary>
+            /// Specifies the maximum supported count value identified by either <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/> or the value specified in <see cref="M:vkCmdDecompressMemoryIndirectCountEXT"/>
+            /// </summary>
+            public ulong maxDecompressionIndirectCount;
+            
+            public VkPhysicalDeviceMemoryDecompressionPropertiesNV(vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT(VkPhysicalDeviceMemoryDecompressionPropertiesNV from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDeviceMemoryDecompressionPropertiesNV, vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT>(from);
+            
+            public static implicit operator VkPhysicalDeviceMemoryDecompressionPropertiesNV(vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDeviceMemoryDecompressionPropertiesEXT, VkPhysicalDeviceMemoryDecompressionPropertiesNV>(from);
         }
         
         public readonly partial struct PFN_vkCmdDecompressMemoryNV : IEquatable<PFN_vkCmdDecompressMemoryNV>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdDecompressMemoryNV>
@@ -119085,14 +126781,33 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPhysicalDevicePipelineProtectedAccessFeatures"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_pipeline_protected_access</para>
         /// </remarks>
-        public readonly partial record struct VkPhysicalDevicePipelineProtectedAccessFeaturesEXT(vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures Value)
+        public partial struct VkPhysicalDevicePipelineProtectedAccessFeaturesEXT()
         {
-            public static implicit operator vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures (VkPhysicalDevicePipelineProtectedAccessFeaturesEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_PROTECTED_ACCESS_FEATURES;
             
-            public static implicit operator VkPhysicalDevicePipelineProtectedAccessFeaturesEXT (vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public vulkan.VkBool32 pipelineProtectedAccess;
+            
+            public VkPhysicalDevicePipelineProtectedAccessFeaturesEXT(vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures value) : this() => this = value;
+            
+            public vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures(VkPhysicalDevicePipelineProtectedAccessFeaturesEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkPhysicalDevicePipelineProtectedAccessFeaturesEXT, vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures>(from);
+            
+            public static implicit operator VkPhysicalDevicePipelineProtectedAccessFeaturesEXT(vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPhysicalDevicePipelineProtectedAccessFeatures, VkPhysicalDevicePipelineProtectedAccessFeaturesEXT>(from);
         }
         
         public readonly partial struct PFN_vkAntiLagUpdateAMD : IEquatable<PFN_vkAntiLagUpdateAMD>, IvkDeviceFunctionPointer<vulkan.PFN_vkAntiLagUpdateAMD>
@@ -119154,14 +126869,36 @@ namespace XenoAtom.Interop
             }
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkPipelineShaderStageRequiredSubgroupSizeCreateInfo"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_shader_object</para>
         /// </remarks>
-        public readonly partial record struct VkShaderRequiredSubgroupSizeCreateInfoEXT(vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo Value)
+        public partial struct VkShaderRequiredSubgroupSizeCreateInfoEXT()
         {
-            public static implicit operator vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo (VkShaderRequiredSubgroupSizeCreateInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_REQUIRED_SUBGROUP_SIZE_CREATE_INFO;
             
-            public static implicit operator VkShaderRequiredSubgroupSizeCreateInfoEXT (vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            /// <summary>
+            /// An unsigned integer value specifying the required subgroup size for the newly created pipeline shader stage.
+            /// </summary>
+            public uint requiredSubgroupSize;
+            
+            public VkShaderRequiredSubgroupSizeCreateInfoEXT(vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo value) : this() => this = value;
+            
+            public vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo(VkShaderRequiredSubgroupSizeCreateInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkShaderRequiredSubgroupSizeCreateInfoEXT, vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo>(from);
+            
+            public static implicit operator VkShaderRequiredSubgroupSizeCreateInfoEXT(vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkPipelineShaderStageRequiredSubgroupSizeCreateInfo, VkShaderRequiredSubgroupSizeCreateInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkCreateShadersEXT : IEquatable<PFN_vkCreateShadersEXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCreateShadersEXT>
@@ -123010,14 +130747,31 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
         }
         
+        /// <summary>
+        /// Alias of <see cref="VkRenderingEndInfoKHR"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
         /// <remarks>
         /// <para>Extension: VK_EXT_fragment_density_map_offset</para>
         /// </remarks>
-        public readonly partial record struct VkRenderingEndInfoEXT(vulkan.VkRenderingEndInfoKHR Value)
+        public partial struct VkRenderingEndInfoEXT()
         {
-            public static implicit operator vulkan.VkRenderingEndInfoKHR (VkRenderingEndInfoEXT from) => from.Value;
+            /// <summary>
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
+            /// </summary>
+            public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_RENDERING_END_INFO_KHR;
             
-            public static implicit operator VkRenderingEndInfoEXT (vulkan.VkRenderingEndInfoKHR from) => new (from);
+            /// <summary>
+            /// `NULL` or a pointer to a structure extending this structure.
+            /// </summary>
+            public void* pNext;
+            
+            public VkRenderingEndInfoEXT(vulkan.VkRenderingEndInfoKHR value) : this() => this = value;
+            
+            public vulkan.VkRenderingEndInfoKHR Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkRenderingEndInfoKHR(VkRenderingEndInfoEXT from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkRenderingEndInfoEXT, vulkan.VkRenderingEndInfoKHR>(from);
+            
+            public static implicit operator VkRenderingEndInfoEXT(vulkan.VkRenderingEndInfoKHR from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkRenderingEndInfoKHR, VkRenderingEndInfoEXT>(from);
         }
         
         public readonly partial struct PFN_vkCmdEndRendering2EXT : IEquatable<PFN_vkCmdEndRendering2EXT>, IvkDeviceFunctionPointer<vulkan.PFN_vkCmdEndRendering2EXT>

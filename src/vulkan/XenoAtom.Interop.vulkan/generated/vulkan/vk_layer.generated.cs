@@ -208,11 +208,24 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkLayerDestroyDevice (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkAllocationCallbacks*, vulkan.PFN_vkDestroyDevice, void> from) => new (from);
         }
         
-        public readonly partial record struct VkLayerInstanceLink(vulkan.VkLayerInstanceLink_ Value)
+        /// <summary>
+        /// Alias of <see cref="VkLayerInstanceLink_"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
+        public partial struct VkLayerInstanceLink
         {
-            public static implicit operator vulkan.VkLayerInstanceLink_ (VkLayerInstanceLink from) => from.Value;
+            public vulkan.VkLayerInstanceLink_* pNext;
             
-            public static implicit operator VkLayerInstanceLink (vulkan.VkLayerInstanceLink_ from) => new (from);
+            public vulkan.PFN_vkGetInstanceProcAddr pfnNextGetInstanceProcAddr;
+            
+            public vulkan.PFN_GetPhysicalDeviceProcAddr pfnNextGetPhysicalDeviceProcAddr;
+            
+            public VkLayerInstanceLink(vulkan.VkLayerInstanceLink_ value) : this() => this = value;
+            
+            public vulkan.VkLayerInstanceLink_ Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkLayerInstanceLink_(VkLayerInstanceLink from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkLayerInstanceLink, vulkan.VkLayerInstanceLink_>(from);
+            
+            public static implicit operator VkLayerInstanceLink(vulkan.VkLayerInstanceLink_ from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkLayerInstanceLink_, VkLayerInstanceLink>(from);
         }
         
         public readonly partial struct PFN_vkSetInstanceLoaderData : IEquatable<PFN_vkSetInstanceLoaderData>
@@ -284,11 +297,24 @@ namespace XenoAtom.Interop
             public vulkan.VkLayerDeviceCreateInfo.VkLayerDeviceCreateInfo__union_0 u;
         }
         
-        public readonly partial record struct VkLayerDeviceLink(vulkan.VkLayerDeviceLink_ Value)
+        /// <summary>
+        /// Alias of <see cref="VkLayerDeviceLink_"/>, with the same fields and implicitly convertible from/to it.
+        /// </summary>
+        public partial struct VkLayerDeviceLink
         {
-            public static implicit operator vulkan.VkLayerDeviceLink_ (VkLayerDeviceLink from) => from.Value;
+            public vulkan.VkLayerDeviceLink_* pNext;
             
-            public static implicit operator VkLayerDeviceLink (vulkan.VkLayerDeviceLink_ from) => new (from);
+            public vulkan.PFN_vkGetInstanceProcAddr pfnNextGetInstanceProcAddr;
+            
+            public vulkan.PFN_vkGetDeviceProcAddr pfnNextGetDeviceProcAddr;
+            
+            public VkLayerDeviceLink(vulkan.VkLayerDeviceLink_ value) : this() => this = value;
+            
+            public vulkan.VkLayerDeviceLink_ Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkLayerDeviceLink_(VkLayerDeviceLink from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkLayerDeviceLink, vulkan.VkLayerDeviceLink_>(from);
+            
+            public static implicit operator VkLayerDeviceLink(vulkan.VkLayerDeviceLink_ from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkLayerDeviceLink_, VkLayerDeviceLink>(from);
         }
         
         public readonly partial struct PFN_vkSetDeviceLoaderData : IEquatable<PFN_vkSetDeviceLoaderData>
@@ -423,11 +449,19 @@ namespace XenoAtom.Interop
         /// VkLayerDeviceInfo avoids issues with finding the
         /// exact instance being used.
         /// </summary>
-        public readonly partial record struct VkLayerDeviceInfo(vulkan.VkLayerDeviceInfo_ Value)
+        public partial struct VkLayerDeviceInfo
         {
-            public static implicit operator vulkan.VkLayerDeviceInfo_ (VkLayerDeviceInfo from) => from.Value;
+            public void* device_info;
             
-            public static implicit operator VkLayerDeviceInfo (vulkan.VkLayerDeviceInfo_ from) => new (from);
+            public vulkan.PFN_vkGetInstanceProcAddr pfnNextGetInstanceProcAddr;
+            
+            public VkLayerDeviceInfo(vulkan.VkLayerDeviceInfo_ value) : this() => this = value;
+            
+            public vulkan.VkLayerDeviceInfo_ Value { readonly get => this; init => this = value; }
+            
+            public static implicit operator vulkan.VkLayerDeviceInfo_(VkLayerDeviceInfo from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<VkLayerDeviceInfo, vulkan.VkLayerDeviceInfo_>(from);
+            
+            public static implicit operator VkLayerDeviceInfo(vulkan.VkLayerDeviceInfo_ from) => global::System.Runtime.CompilerServices.Unsafe.BitCast<vulkan.VkLayerDeviceInfo_, VkLayerDeviceInfo>(from);
         }
         
         public readonly partial record struct VkLoaderFlagBits(vulkan.VkLoaderFeatureFlags Value)
