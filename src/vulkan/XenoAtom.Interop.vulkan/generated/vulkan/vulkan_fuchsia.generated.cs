@@ -72,7 +72,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGEPIPE_SURFACE_CREATE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -111,7 +111,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_ZIRCON_HANDLE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -140,7 +140,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_ZIRCON_HANDLE_PROPERTIES_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -164,7 +164,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_GET_ZIRCON_HANDLE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -193,7 +193,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_SEMAPHORE_ZIRCON_HANDLE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -232,7 +232,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SEMAPHORE_GET_ZIRCON_HANDLE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -266,7 +266,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_CREATE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -290,7 +290,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_BUFFER_COLLECTION_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -345,7 +345,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_IMAGE_CREATE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -374,7 +374,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_CONSTRAINTS_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -418,7 +418,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_CONSTRAINTS_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -452,7 +452,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_BUFFER_CREATE_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -481,7 +481,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SYSMEM_COLOR_SPACE_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -505,7 +505,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_COLLECTION_PROPERTIES_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -525,7 +525,7 @@ namespace XenoAtom.Interop
             public uint createInfoIndex;
             
             /// <summary>
-            /// The Sysmem <c>PixelFormatType</c> as defined in `fuchsia.sysmem/image_formats.fidl`
+            /// The Sysmem <c>PixelFormatType</c> as defined in <c>fuchsia.sysmem/image_formats.fidl</c>
             /// </summary>
             public ulong sysmemPixelFormat;
             
@@ -545,12 +545,12 @@ namespace XenoAtom.Interop
             public vulkan.VkComponentMapping samplerYcbcrConversionComponents;
             
             /// <summary>
-            /// A <see cref="T:VkSamplerYcbcrModelConversion"/> value specifying the suggested {YCbCr} model
+            /// A <see cref="T:VkSamplerYcbcrModelConversion"/> value specifying the suggested Y′CBCR model
             /// </summary>
             public vulkan.VkSamplerYcbcrModelConversion suggestedYcbcrModel;
             
             /// <summary>
-            /// A <see cref="T:VkSamplerYcbcrRange"/> value specifying the suggested {YCbCr} range
+            /// A <see cref="T:VkSamplerYcbcrRange"/> value specifying the suggested Y′CBCR range
             /// </summary>
             public vulkan.VkSamplerYcbcrRange suggestedYcbcrRange;
             
@@ -579,7 +579,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_FORMAT_CONSTRAINTS_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure
+            /// <c>NULL</c> or a pointer to a structure extending this structure
             /// </summary>
             public void* pNext;
             
@@ -599,7 +599,7 @@ namespace XenoAtom.Interop
             public vulkan.VkImageFormatConstraintsFlagsFUCHSIA flags;
             
             /// <summary>
-            /// A <c>PixelFormatType</c> value from the `fuchsia.sysmem/image_formats.fidl` FIDL interface
+            /// A <c>PixelFormatType</c> value from the <c>fuchsia.sysmem/image_formats.fidl</c> FIDL interface
             /// </summary>
             public ulong sysmemPixelFormat;
             
@@ -638,7 +638,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMAGE_CONSTRAINTS_INFO_FUCHSIA;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -686,7 +686,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateImagePipeSurfaceFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkImagePipeSurfaceCreateInfoFUCHSIA*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateImagePipeSurfaceFUCHSIA`.
+            /// Gets the prototype of the function <c>vkCreateImagePipeSurfaceFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateImagePipeSurfaceFUCHSIA"u8;
             
@@ -739,7 +739,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryZirconHandleFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkMemoryGetZirconHandleInfoFUCHSIA*, uint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryZirconHandleFUCHSIA`.
+            /// Gets the prototype of the function <c>vkGetMemoryZirconHandleFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryZirconHandleFUCHSIA"u8;
             
@@ -791,7 +791,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryZirconHandlePropertiesFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkExternalMemoryHandleTypeFlags, uint, vulkan.VkMemoryZirconHandlePropertiesFUCHSIA*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryZirconHandlePropertiesFUCHSIA`.
+            /// Gets the prototype of the function <c>vkGetMemoryZirconHandlePropertiesFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryZirconHandlePropertiesFUCHSIA"u8;
             
@@ -844,7 +844,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkImportSemaphoreZirconHandleFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImportSemaphoreZirconHandleInfoFUCHSIA*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkImportSemaphoreZirconHandleFUCHSIA`.
+            /// Gets the prototype of the function <c>vkImportSemaphoreZirconHandleFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkImportSemaphoreZirconHandleFUCHSIA"u8;
             
@@ -895,7 +895,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetSemaphoreZirconHandleFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreGetZirconHandleInfoFUCHSIA*, uint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetSemaphoreZirconHandleFUCHSIA`.
+            /// Gets the prototype of the function <c>vkGetSemaphoreZirconHandleFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetSemaphoreZirconHandleFUCHSIA"u8;
             
@@ -947,7 +947,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateBufferCollectionFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferCollectionCreateInfoFUCHSIA*, vulkan.VkAllocationCallbacks*, vulkan.VkBufferCollectionFUCHSIA*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateBufferCollectionFUCHSIA`.
+            /// Gets the prototype of the function <c>vkCreateBufferCollectionFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateBufferCollectionFUCHSIA"u8;
             
@@ -1000,7 +1000,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkSetBufferCollectionImageConstraintsFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferCollectionFUCHSIA, vulkan.VkImageConstraintsInfoFUCHSIA*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkSetBufferCollectionImageConstraintsFUCHSIA`.
+            /// Gets the prototype of the function <c>vkSetBufferCollectionImageConstraintsFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkSetBufferCollectionImageConstraintsFUCHSIA"u8;
             
@@ -1052,7 +1052,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkSetBufferCollectionBufferConstraintsFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferCollectionFUCHSIA, vulkan.VkBufferConstraintsInfoFUCHSIA*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkSetBufferCollectionBufferConstraintsFUCHSIA`.
+            /// Gets the prototype of the function <c>vkSetBufferCollectionBufferConstraintsFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkSetBufferCollectionBufferConstraintsFUCHSIA"u8;
             
@@ -1104,7 +1104,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkDestroyBufferCollectionFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferCollectionFUCHSIA, vulkan.VkAllocationCallbacks*, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkDestroyBufferCollectionFUCHSIA`.
+            /// Gets the prototype of the function <c>vkDestroyBufferCollectionFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkDestroyBufferCollectionFUCHSIA"u8;
             
@@ -1150,7 +1150,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetBufferCollectionPropertiesFUCHSIA (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkBufferCollectionFUCHSIA, vulkan.VkBufferCollectionPropertiesFUCHSIA*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetBufferCollectionPropertiesFUCHSIA`.
+            /// Gets the prototype of the function <c>vkGetBufferCollectionPropertiesFUCHSIA</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetBufferCollectionPropertiesFUCHSIA"u8;
             

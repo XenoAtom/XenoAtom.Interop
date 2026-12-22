@@ -32,7 +32,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_DIRECTFB_SURFACE_CREATE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -85,7 +85,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateDirectFBSurfaceEXT (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkDirectFBSurfaceCreateInfoEXT*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateDirectFBSurfaceEXT`.
+            /// Gets the prototype of the function <c>vkCreateDirectFBSurfaceEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateDirectFBSurfaceEXT"u8;
             
@@ -161,7 +161,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetPhysicalDeviceDirectFBPresentationSupportEXT (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, void*, vulkan.VkBool32> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetPhysicalDeviceDirectFBPresentationSupportEXT`.
+            /// Gets the prototype of the function <c>vkGetPhysicalDeviceDirectFBPresentationSupportEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceDirectFBPresentationSupportEXT"u8;
             

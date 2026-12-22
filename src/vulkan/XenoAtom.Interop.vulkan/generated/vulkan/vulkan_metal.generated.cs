@@ -106,7 +106,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_METAL_SURFACE_CREATE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -116,7 +116,7 @@ namespace XenoAtom.Interop
             public vulkan.VkMetalSurfaceCreateFlagsEXT flags;
             
             /// <summary>
-            /// A reference to a basetype:CAMetalLayer object representing a renderable surface.
+            /// A reference to a <see cref="T:CAMetalLayer"/> object representing a renderable surface.
             /// </summary>
             public void* pLayer;
         }
@@ -150,7 +150,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_OBJECT_CREATE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -174,7 +174,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_OBJECTS_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
         }
@@ -193,12 +193,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_DEVICE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// The Metal `id&lt;MTLDevice&gt;` object underlying the <see cref="T:VkPhysicalDevice"/> associated with the <see cref="T:VkDevice"/> object identified in the call. The implementation will return the <c>MTLDevice</c> in this member, or it will return `NULL` if no <c>MTLDevice</c> could be found underlying the <see cref="T:VkPhysicalDevice"/> object.
+            /// The Metal <c>id&lt;MTLDevice&gt;</c> object underlying the <see cref="T:VkPhysicalDevice"/> associated with the <see cref="T:VkDevice"/> object identified in the call. The implementation will return the <c>MTLDevice</c> in this member, or it will return <c>NULL</c> if no <c>MTLDevice</c> could be found underlying the <see cref="T:VkPhysicalDevice"/> object.
             /// </summary>
             public vulkan.MTLDevice_id mtlDevice;
         }
@@ -243,7 +243,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_COMMAND_QUEUE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -253,7 +253,7 @@ namespace XenoAtom.Interop
             public vulkan.VkQueue queue;
             
             /// <summary>
-            /// The Metal `id&lt;MTLCommandQueue&gt;` object underlying the <see cref="T:VkQueue"/> object in <see cref="M:queue"/>. The implementation will return the <c>MTLCommandQueue</c> in this member, or it will return `NULL` if no <c>MTLCommandQueue</c> could be found underlying the <see cref="T:VkQueue"/> object.
+            /// The Metal <c>id&lt;MTLCommandQueue&gt;</c> object underlying the <see cref="T:VkQueue"/> object in <see cref="M:queue"/>. The implementation will return the <c>MTLCommandQueue</c> in this member, or it will return <c>NULL</c> if no <c>MTLCommandQueue</c> could be found underlying the <see cref="T:VkQueue"/> object.
             /// </summary>
             public vulkan.MTLCommandQueue_id mtlCommandQueue;
         }
@@ -298,7 +298,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_BUFFER_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -308,7 +308,7 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceMemory memory;
             
             /// <summary>
-            /// The Metal `id&lt;MTLBuffer&gt;` object underlying the <see cref="T:VkDeviceMemory"/> object in <see cref="M:memory"/>. The implementation will return the <c>MTLBuffer</c> in this member, or it will return `NULL` if no <c>MTLBuffer</c> could be found underlying the <see cref="T:VkDeviceMemory"/> object.
+            /// The Metal <c>id&lt;MTLBuffer&gt;</c> object underlying the <see cref="T:VkDeviceMemory"/> object in <see cref="M:memory"/>. The implementation will return the <c>MTLBuffer</c> in this member, or it will return <c>NULL</c> if no <c>MTLBuffer</c> could be found underlying the <see cref="T:VkDeviceMemory"/> object.
             /// </summary>
             public vulkan.MTLBuffer_id mtlBuffer;
         }
@@ -353,12 +353,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_METAL_BUFFER_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// The Metal `id&lt;MTLBuffer&gt;` object that is to underlie the <see cref="T:VkDeviceMemory"/>.
+            /// The Metal <c>id&lt;MTLBuffer&gt;</c> object that is to underlie the <see cref="T:VkDeviceMemory"/>.
             /// </summary>
             public vulkan.MTLBuffer_id mtlBuffer;
         }
@@ -377,22 +377,22 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_TEXTURE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Dlink:VK_NULL_HANDLE or a <see cref="T:VkImage"/>.
+            /// <see cref="T:VK_NULL_HANDLE"/> or a <see cref="T:VkImage"/>.
             /// </summary>
             public vulkan.VkImage image;
             
             /// <summary>
-            /// Dlink:VK_NULL_HANDLE or a <see cref="T:VkImageView"/>.
+            /// <see cref="T:VK_NULL_HANDLE"/> or a <see cref="T:VkImageView"/>.
             /// </summary>
             public vulkan.VkImageView imageView;
             
             /// <summary>
-            /// Dlink:VK_NULL_HANDLE or a <see cref="T:VkBufferView"/>.
+            /// <see cref="T:VK_NULL_HANDLE"/> or a <see cref="T:VkBufferView"/>.
             /// </summary>
             public vulkan.VkBufferView bufferView;
             
@@ -402,7 +402,7 @@ namespace XenoAtom.Interop
             public vulkan.VkImageAspectFlags plane;
             
             /// <summary>
-            /// The Metal `id&lt;MTLTexture&gt;` object underlying the <see cref="T:VkImage"/>, <see cref="T:VkImageView"/>, or <see cref="T:VkBufferView"/> object in <see cref="M:image"/>, <see cref="M:imageView"/>, or <see cref="M:bufferView"/>, respectively, at the plane indicated in <see cref="M:aspectMask"/>. The implementation will return the <c>MTLTexture</c> in this member, or it will return `NULL` if no <c>MTLTexture</c> could be found underlying the <see cref="T:VkImage"/>, <see cref="T:VkImageView"/>, or <see cref="T:VkBufferView"/> object, at the plane indicated in <see cref="M:aspectMask"/>.
+            /// The Metal <c>id&lt;MTLTexture&gt;</c> object underlying the <see cref="T:VkImage"/>, <see cref="T:VkImageView"/>, or <see cref="T:VkBufferView"/> object in <see cref="M:image"/>, <see cref="M:imageView"/>, or <see cref="M:bufferView"/>, respectively, at the plane indicated in <see cref="M:aspectMask"/>. The implementation will return the <c>MTLTexture</c> in this member, or it will return <c>NULL</c> if no <c>MTLTexture</c> could be found underlying the <see cref="T:VkImage"/>, <see cref="T:VkImageView"/>, or <see cref="T:VkBufferView"/> object, at the plane indicated in <see cref="M:aspectMask"/>.
             /// </summary>
             public vulkan.MTLTexture_id mtlTexture;
         }
@@ -447,17 +447,17 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_METAL_TEXTURE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Specifies the plane of the <see cref="T:VkImage"/> that the `id&lt;MTLTexture&gt;` object should be attached to.
+            /// Specifies the plane of the <see cref="T:VkImage"/> that the <c>id&lt;MTLTexture&gt;</c> object should be attached to.
             /// </summary>
             public vulkan.VkImageAspectFlags plane;
             
             /// <summary>
-            /// A the Metal `id&lt;MTLTexture&gt;` object that is to underlie the <see cref="T:VkImage"/> plane.
+            /// A the Metal <c>id&lt;MTLTexture&gt;</c> object that is to underlie the <see cref="T:VkImage"/> plane.
             /// </summary>
             public vulkan.MTLTexture_id mtlTexture;
         }
@@ -476,7 +476,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_IO_SURFACE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -486,7 +486,7 @@ namespace XenoAtom.Interop
             public vulkan.VkImage image;
             
             /// <summary>
-            /// The Metal basetype:IOSurfaceRef object underlying the <see cref="T:VkImage"/> object in <see cref="M:image"/>. The implementation will return the basetype:IOSurfaceRef in this member, or it will return `NULL` if no basetype:IOSurfaceRef could be found underlying the <see cref="T:VkImage"/> object.
+            /// The Metal <see cref="T:IOSurfaceRef"/> object underlying the <see cref="T:VkImage"/> object in <see cref="M:image"/>. The implementation will return the <see cref="T:IOSurfaceRef"/> in this member, or it will return <c>NULL</c> if no <see cref="T:IOSurfaceRef"/> could be found underlying the <see cref="T:VkImage"/> object.
             /// </summary>
             public vulkan.IOSurfaceRef ioSurface;
         }
@@ -531,12 +531,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_METAL_IO_SURFACE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Dlink:VK_NULL_HANDLE or the Metal basetype:IOSurfaceRef object that is to underlie the <see cref="T:VkImage"/>.
+            /// <see cref="T:VK_NULL_HANDLE"/> or the Metal <see cref="T:IOSurfaceRef"/> object that is to underlie the <see cref="T:VkImage"/>.
             /// </summary>
             public vulkan.IOSurfaceRef ioSurface;
         }
@@ -555,19 +555,19 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_METAL_SHARED_EVENT_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Dlink:VK_NULL_HANDLE or a <see cref="T:VkSemaphore"/>.
+            /// <see cref="T:VK_NULL_HANDLE"/> or a <see cref="T:VkSemaphore"/>.
             /// </summary>
             public vulkan.VkSemaphore semaphore;
             
             public vulkan.VkEvent @event;
             
             /// <summary>
-            /// The Metal `id&lt;MTLSharedEvent&gt;` object underlying the <see cref="T:VkSemaphore"/> or <see cref="T:VkEvent"/> object in <see cref="M:semaphore"/> or <see cref="M:event"/>, respectively. The implementation will return the <c>MTLSharedEvent</c> in this member, or it will return `NULL` if no <c>MTLSharedEvent</c> could be found underlying the <see cref="T:VkSemaphore"/> or <see cref="T:VkEvent"/> object.
+            /// The Metal <c>id&lt;MTLSharedEvent&gt;</c> object underlying the <see cref="T:VkSemaphore"/> or <see cref="T:VkEvent"/> object in <see cref="M:semaphore"/> or <see cref="M:event"/>, respectively. The implementation will return the <c>MTLSharedEvent</c> in this member, or it will return <c>NULL</c> if no <c>MTLSharedEvent</c> could be found underlying the <see cref="T:VkSemaphore"/> or <see cref="T:VkEvent"/> object.
             /// </summary>
             public vulkan.MTLSharedEvent_id mtlSharedEvent;
         }
@@ -612,12 +612,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_METAL_SHARED_EVENT_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// The Metal `id&lt;MTLSharedEvent&gt;` object that is to underlie the <see cref="T:VkSemaphore"/> or <see cref="T:VkEvent"/>.
+            /// The Metal <c>id&lt;MTLSharedEvent&gt;</c> object that is to underlie the <see cref="T:VkSemaphore"/> or <see cref="T:VkEvent"/>.
             /// </summary>
             public vulkan.MTLSharedEvent_id mtlSharedEvent;
         }
@@ -636,7 +636,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -646,7 +646,7 @@ namespace XenoAtom.Interop
             public vulkan.VkExternalMemoryHandleTypeFlags handleType;
             
             /// <summary>
-            /// `NULL` or the external handle to import.
+            /// <c>NULL</c> or the external handle to import.
             /// </summary>
             public void* handle;
         }
@@ -665,12 +665,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// A bitmask containing one bit set for every memory type which the specified Metal handle can: be imported as.
+            /// A bitmask containing one bit set for every memory type which the specified Metal handle can be imported as.
             /// </summary>
             public uint memoryTypeBits;
         }
@@ -689,7 +689,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_GET_METAL_HANDLE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -727,7 +727,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateMetalSurfaceEXT (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkMetalSurfaceCreateInfoEXT*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateMetalSurfaceEXT`.
+            /// Gets the prototype of the function <c>vkCreateMetalSurfaceEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateMetalSurfaceEXT"u8;
             
@@ -803,7 +803,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkExportMetalObjectsEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkExportMetalObjectsInfoEXT*, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkExportMetalObjectsEXT`.
+            /// Gets the prototype of the function <c>vkExportMetalObjectsEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkExportMetalObjectsEXT"u8;
             
@@ -862,7 +862,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryMetalHandleEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkMemoryGetMetalHandleInfoEXT*, void**, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryMetalHandleEXT`.
+            /// Gets the prototype of the function <c>vkGetMemoryMetalHandleEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryMetalHandleEXT"u8;
             
@@ -936,7 +936,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryMetalHandlePropertiesEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkExternalMemoryHandleTypeFlags, void*, vulkan.VkMemoryMetalHandlePropertiesEXT*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryMetalHandlePropertiesEXT`.
+            /// Gets the prototype of the function <c>vkGetMemoryMetalHandlePropertiesEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryMetalHandlePropertiesEXT"u8;
             

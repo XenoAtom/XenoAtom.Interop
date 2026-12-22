@@ -32,7 +32,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_STREAM_DESCRIPTOR_SURFACE_CREATE_INFO_GGP;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -71,7 +71,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PRESENT_FRAME_TOKEN_GGP;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -104,7 +104,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateStreamDescriptorSurfaceGGP (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkStreamDescriptorSurfaceCreateInfoGGP*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateStreamDescriptorSurfaceGGP`.
+            /// Gets the prototype of the function <c>vkCreateStreamDescriptorSurfaceGGP</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateStreamDescriptorSurfaceGGP"u8;
             

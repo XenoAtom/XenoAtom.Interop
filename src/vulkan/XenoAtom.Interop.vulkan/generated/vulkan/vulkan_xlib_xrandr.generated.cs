@@ -41,7 +41,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkAcquireXlibDisplayEXT (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, void*, vulkan.VkDisplayKHR, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkAcquireXlibDisplayEXT`.
+            /// Gets the prototype of the function <c>vkAcquireXlibDisplayEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkAcquireXlibDisplayEXT"u8;
             
@@ -93,7 +93,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetRandROutputDisplayEXT (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, void*, nuint, vulkan.VkDisplayKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetRandROutputDisplayEXT`.
+            /// Gets the prototype of the function <c>vkGetRandROutputDisplayEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetRandROutputDisplayEXT"u8;
             

@@ -32,7 +32,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IOS_SURFACE_CREATE_INFO_MVK;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -42,7 +42,7 @@ namespace XenoAtom.Interop
             public vulkan.VkIOSSurfaceCreateFlagsMVK flags;
             
             /// <summary>
-            /// A reference to either a basetype:CAMetalLayer object or a <c>UIView</c> object.
+            /// A reference to either a <see cref="T:CAMetalLayer"/> object or a <c>UIView</c> object.
             /// </summary>
             public void* pView;
         }
@@ -80,7 +80,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateIOSSurfaceMVK (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkIOSSurfaceCreateInfoMVK*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateIOSSurfaceMVK`.
+            /// Gets the prototype of the function <c>vkCreateIOSSurfaceMVK</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateIOSSurfaceMVK"u8;
             

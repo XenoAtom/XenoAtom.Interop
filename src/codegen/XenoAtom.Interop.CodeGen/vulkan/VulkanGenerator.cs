@@ -36,6 +36,38 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
     private readonly List<int> _tempOptionalParameterIndexList = new();
     private readonly Dictionary<string, Dictionary<string, string>> _mapStructToFieldsWithDefaultValue = new();
 
+    /// <summary>
+    /// The versions and extensions that are generated, evaluated by the conditional directives of the documentation.
+    /// </summary>
+    private readonly HashSet<string> _generatedVersionsAndExtensions = new();
+
+    /// <summary>
+    /// The flags that are equivalent to several other flags (e.g. VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT).
+    /// </summary>
+    private readonly Dictionary<string, string[]> _equivalentFlags = new();
+
+    /// <summary>
+    /// The defines of the platforms that are generated.
+    /// </summary>
+    private static readonly string[] PlatformDefines =
+    [
+        "VK_USE_PLATFORM_ANDROID_KHR",
+        "VK_USE_PLATFORM_IOS_MVK",
+        "VK_USE_PLATFORM_MACOS_MVK",
+        "VK_USE_PLATFORM_METAL_EXT",
+        "VK_USE_PLATFORM_VI_NN",
+        "VK_USE_PLATFORM_WAYLAND_KHR",
+        "VK_USE_PLATFORM_WIN32_KHR",
+        "VK_USE_PLATFORM_XCB_KHR",
+        "VK_USE_PLATFORM_XLIB_KHR",
+        "VK_USE_PLATFORM_DIRECTFB_EXT",
+        "VK_USE_PLATFORM_XLIB_XRANDR_EXT",
+        "VK_USE_PLATFORM_GGP",
+        "VK_USE_PLATFORM_SCREEN_QNX",
+        "VK_ENABLE_BETA_EXTENSIONS",
+        "VK_USE_PLATFORM_FUCHSIA"
+    ];
+
     private readonly HashSet<string> GlobalCommands =
     [
         "vkEnumerateInstanceVersion",
@@ -86,24 +118,6 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
             TargetVendor = "linux",
             TargetSystem = "gnu",
             DefaultCallingConvention = CallingConvention.StdCall, // For Vulkan, on Windows it's stdcall, otherwise it's cdecl
-            Defines =
-            {
-                "VK_USE_PLATFORM_ANDROID_KHR",
-                "VK_USE_PLATFORM_IOS_MVK",
-                "VK_USE_PLATFORM_MACOS_MVK",
-                "VK_USE_PLATFORM_METAL_EXT",
-                "VK_USE_PLATFORM_VI_NN",
-                "VK_USE_PLATFORM_WAYLAND_KHR",
-                "VK_USE_PLATFORM_WIN32_KHR",
-                "VK_USE_PLATFORM_XCB_KHR",
-                "VK_USE_PLATFORM_XLIB_KHR",
-                "VK_USE_PLATFORM_DIRECTFB_EXT",
-                "VK_USE_PLATFORM_XLIB_XRANDR_EXT",
-                "VK_USE_PLATFORM_GGP",
-                "VK_USE_PLATFORM_SCREEN_QNX",
-                "VK_ENABLE_BETA_EXTENSIONS",
-                "VK_USE_PLATFORM_FUCHSIA"
-            },
             AdditionalArguments =
             {
                 "-nostdinc"
@@ -144,6 +158,8 @@ typedef unsigned long uint64_t;
                 e => e.MapMacroToConst($@"VK_LOD_CLAMP_NONE", "float"),
             },
         };
+
+        csOptions.Defines.AddRange(PlatformDefines);
 
         var files = new List<string>()
         {
@@ -504,7 +520,9 @@ typedef unsigned long uint64_t;
                 {
                     Children =
                     {
-                        new CSharpTextComment($"Gets the prototype of the function `{csFunction.Name}`.")
+                        new CSharpTextComment("Gets the prototype of the function "),
+                        new CSharpXmlComment("c") { IsInline = true, Children = { new CSharpTextComment(csFunction.Name) } },
+                        new CSharpTextComment(".")
                     }
                 }
             }
@@ -1418,6 +1436,16 @@ typedef unsigned long uint64_t;
         LoadApiVersionsAndExtensionsFromRegistry(registry);
         LoadCommandParameterFromRegistry(registry);
         LoadStructureTypesFromRegistry(registry);
+        LoadEquivalentFlagsFromRegistry(registry);
+    }
+
+    private void LoadEquivalentFlagsFromRegistry(XElement registry)
+    {
+        foreach (var equivalent in registry.Elements("sync").Elements().Elements("syncequivalent"))
+        {
+            var flags = equivalent.Attribute("stage") ?? equivalent.Attribute("access");
+            _equivalentFlags[equivalent.Parent!.Attribute("name")!.Value] = flags!.Value.Split(',');
+        }
     }
 
     /// <summary>
@@ -1498,6 +1526,8 @@ typedef unsigned long uint64_t;
                 continue;
             }
 
+            _generatedVersionsAndExtensions.Add(feature.Attribute("name")!.Value);
+
             foreach (var type in feature.Elements("require").Elements("type"))
             {
                 var name = type.Attribute("name")!.Value!;
@@ -1516,6 +1546,8 @@ typedef unsigned long uint64_t;
                 }
             }
         }
+
+        var platformDefines = registry.Elements("platforms").Elements("platform").ToDictionary(x => x.Attribute("name")!.Value, x => x.Attribute("protect")!.Value);
 
         var extensions = registry.Elements("extensions").FirstOrDefault();
         if (extensions != null)
@@ -1539,6 +1571,12 @@ typedef unsigned long uint64_t;
                 if (!supportedApis.Split(",").Contains("vulkan"))
                 {
                     continue;
+                }
+
+                var platform = extension.Attribute("platform")?.Value;
+                if (platform is null || PlatformDefines.Contains(platformDefines[platform]))
+                {
+                    _generatedVersionsAndExtensions.Add(extensionName);
                 }
                 
                 foreach (var type in extension.Elements("require").Elements("type"))
@@ -1751,16 +1789,41 @@ typedef unsigned long uint64_t;
     private void ProcessVulkanDocsZip(string zipFilePath)
     {
         using var zipStream = new ZipArchive(File.OpenRead(zipFilePath));
-        foreach (var entry in zipStream.Entries)
+        var markup = new VulkanDocMarkup(_generatedVersionsAndExtensions, GetIncludedDocLines);
+        markup.LoadAttributes(ReadLines("/config/attribs.adoc").Single());
+        var chapters = ReadLines("/chapters/").ToList();
+        foreach (var lines in chapters.Concat(ReadLines("/appendices/")))
         {
-            if (entry.FullName.Contains("/chapters/") && entry.FullName.EndsWith(".adoc", StringComparison.Ordinal))
+            markup.LoadTitles(lines);
+        }
+
+        foreach (var lines in chapters)
+        {
+            using var reader = new StringReader(string.Join('\n', markup.Preprocess(lines)));
+            ProcessVulkanDoc(reader, markup);
+        }
+
+        IEnumerable<string[]> ReadLines(string path)
+        {
+            foreach (var entry in zipStream.Entries)
             {
-                using var stream = entry.Open();
-                using var reader = new StreamReader(stream);
-                ProcessVulkanDoc(reader);
+                if (entry.FullName.Contains(path) && entry.FullName.EndsWith(".adoc", StringComparison.Ordinal))
+                {
+                    using var reader = new StreamReader(entry.Open());
+                    yield return reader.ReadToEnd().ReplaceLineEndings("\n").Split('\n');
+                }
             }
         }
     }
+
+    /// <summary>
+    /// Gets the lines of a file included by the documentation. The files generated from the registry are not in the documentation: only the
+    /// definitions of the equivalent flags are used by a description.
+    /// </summary>
+    private IEnumerable<string> GetIncludedDocLines(string path)
+        => path.Contains("/sync/flagDefinitions/", StringComparison.Ordinal) && _equivalentFlags.TryGetValue(Path.GetFileNameWithoutExtension(path), out var flags)
+            ? flags.Select(x => $"  ** ename:{x}")
+            : [];
 
     // A parameter can have an anchor (e.g. `  * [[limits-maxImageDimension1D]] pname:maxImageDimension1D is ...`), but the ones
     // starting with VUID are the rules of the valid usage. The description of a long name can start on the next line
@@ -1770,7 +1833,7 @@ typedef unsigned long uint64_t;
     [GeneratedRegex(@"^\s+\*\s+\[\[(?!VUID-)[^\]]+\]\]\s*$")]
     private static partial Regex RegexParseAnchorOnly();
 
-    private void ProcessVulkanDoc(StreamReader reader)
+    private void ProcessVulkanDoc(StringReader reader, VulkanDocMarkup markup)
     {
         string? line = null;
 
@@ -1816,7 +1879,7 @@ typedef unsigned long uint64_t;
 
                 var isFunction = kind == VulkanDocTypeKind.Function;
                 _functionRegistry.TryGetValue(name, out var command);
-                definition.Description = TransformTextContentToCSharpComment(dict.TryGetValue("desc", out var value) ? value! : string.Empty, isFunction);
+                definition.Description = markup.ToComment(dict.TryGetValue("desc", out var value) ? value! : string.Empty, isFunction);
 
                 // The following code will try to parse the parameters of the function, like this example:
 
@@ -1877,11 +1940,7 @@ typedef unsigned long uint64_t;
                     {
                         if (currentParameterName != null)
                         {
-                            if (!line.StartsWith("ifdef::", StringComparison.Ordinal) && !line.StartsWith("endif::", StringComparison.Ordinal))
-                            {
-                                paramDocBuilder.Append(' ');
-                                paramDocBuilder.Append(line.Trim());
-                            }
+                            VulkanDocMarkup.AppendLine(paramDocBuilder, line);
                         }
 
                         continue;
@@ -1940,11 +1999,11 @@ typedef unsigned long uint64_t;
                     var vkParameter = command.Parameters[parameterIndex];
                     if (vkParameter.Optional == VulkanCommandOptional.True)
                     {
-                        paramDesc += " This parameter is optional.";
+                        paramDesc = VulkanDocMarkup.AppendSentence(paramDesc, "This parameter is optional.");
                     }
                 }
             }
-            definition.Parameters.Add(new VulkanDocParameter(currentParameterName, TransformTextContentToCSharpComment(paramDesc, isFunction)));
+            definition.Parameters.Add(new VulkanDocParameter(currentParameterName, markup.ToComment(paramDesc, isFunction)));
         }
 
         void AddReturnCodes(CSharpXmlComment remarks, string context, string[]? codes)
@@ -2040,155 +2099,6 @@ typedef unsigned long uint64_t;
         }
 
         return dict;
-    }
-
-    [GeneratedRegex(@"<<(?<id>[^,]+),(?<content>.*?)>>")]
-    private static partial Regex ParseSpecialTextMarkers();
-    
-    [GeneratedRegex(@"\b(?<link>ename|sname|fname|elink|pname|slink|flink|code):(?<target>\w+)")]
-    private static partial Regex ParseDocTextLinks();
-
-    private static CSharpComment TransformTextContentToCSharpComment(string text, bool isInFunction)
-    {
-        // Enum => ename:VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR
-        // Struct => sname:VkDeviceMemory
-        // Function => fname:vkCmdClearAttachments
-        // Struct field => slink:VkImageSubresourceRange::pname:aspectMask
-        // And similarly for elink, slink, flink
-
-        // We substitute the special markers <<id,content>> with just the content
-        text = ParseSpecialTextMarkers().Replace(text, m =>
-        {
-            var content = m.Groups["content"].Value;
-            return content.Trim();
-        });
-        
-        var regex = ParseDocTextLinks();
-
-        int index = 0;
-
-        var group = new CSharpGroupComment();
-
-        while (true)
-        {
-            var match = regex.Match(text, index);
-            if (!match.Success)
-            {
-                break;
-            }
-
-            var length = match.Index - index;
-            if (length > 0)
-            {
-                group.Children.Add(new CSharpTextComment(text.Substring(index, length)));
-            }
-            index = match.Index + match.Length;
-
-            var link = match.Groups["link"].Value;
-            var target = match.Groups["target"].Value;
-            string memberTarget = string.Empty;
-
-            if (index + 2 <= text.Length && text[index] == ':' && text[index] == ':')
-            {
-                index += 2;
-                match = regex.Match(text, index);
-                if (!match.Success)
-                {
-                    return group;
-                    //throw new InvalidOperationException($"Invalid link format in {text}, expecting link after :: at index {index}");
-                }
-
-                memberTarget = $".{match.Groups["target"].Value}";
-                index = match.Index + match.Length;
-            }
-
-            string? docTarget = null;
-            switch (link)
-            {
-                case "code":
-                    docTarget = target;
-                    break;
-                case "ename":
-                case "sname":
-                case "elink":
-                case "slink":
-                    docTarget = $"T:{target}{memberTarget}";
-                    break;
-                case "pname":
-                    docTarget = isInFunction ? target : $"M:{target}";
-                    break;
-                case "fname":
-                case "flink":
-                    docTarget = $"M:{target}";
-                    break;
-            }
-
-            if (docTarget != null)
-            {
-                if (link == "code")
-                {
-                    group.Children.Add(new CSharpXmlComment("c")
-                    {
-                        IsInline = true,
-                        Children =
-                        {
-                            new CSharpTextComment(docTarget)
-                        }
-                    });
-                }
-                else if (link == "pname" && isInFunction)
-                {
-                    group.Children.Add(new CSharpXmlComment("paramref")
-                    {
-                        IsInline = true,
-                        IsSelfClosing = true,
-                        Attributes =
-                        {
-                            new CSharpXmlAttribute("name", docTarget)
-                        }
-                    });
-                }
-                else
-                {
-                    group.Children.Add(new CSharpXmlComment("see")
-                    {
-                        IsInline = true,
-                        IsSelfClosing = true,
-                        Attributes =
-                        {
-                            new CSharpXmlAttribute("cref", docTarget)
-                        }
-                    });
-                }
-            }
-        }
-
-        if (index < text.Length)
-        {
-            group.Children.Add(new CSharpTextComment(text.Substring(index)));
-        }
-
-        // Capitalize the first letter of the comment
-        if (group.Children.FirstOrDefault() is CSharpTextComment csTextComment)
-        {
-            if (csTextComment.Text.StartsWith("is ", StringComparison.Ordinal))
-            {
-                if (csTextComment.Text.Length > 3)
-                {
-                    csTextComment.Text = char.ToUpper(csTextComment.Text[3]) + csTextComment.Text[4..];
-                }
-                else
-                {
-                    group.Children.RemoveAt(0);
-                }
-            }
-            else if (csTextComment.Text.Length > 1)
-            {
-                csTextComment.Text = char.ToUpper(csTextComment.Text[0]) + csTextComment.Text[1..];
-            }
-        }
-
-        return group;
     }
 
     private static bool IsValidPointerTypeForSpan(CppType type)

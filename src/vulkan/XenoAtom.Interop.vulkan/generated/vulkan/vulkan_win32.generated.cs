@@ -27,17 +27,17 @@ namespace XenoAtom.Interop
         public enum VkFullScreenExclusiveEXT : uint
         {
             /// <summary>
-            /// Specifies that the implementation should: determine the appropriate full-screen method by whatever means it deems appropriate.
+            /// Specifies that the implementation should determine the appropriate full-screen method by whatever means it deems appropriate.
             /// </summary>
             VK_FULL_SCREEN_EXCLUSIVE_DEFAULT_EXT = unchecked((uint)0),
             
             /// <summary>
-            /// Specifies that the implementation may: use full-screen exclusive mechanisms when available. Such mechanisms may: result in better performance and/or the availability of different presentation capabilities, but may: require a more disruptive transition during swapchain initialization, first presentation and/or destruction.
+            /// Specifies that the implementation may use full-screen exclusive mechanisms when available. Such mechanisms may result in better performance and/or the availability of different presentation capabilities, but may require a more disruptive transition during swapchain initialization, first presentation and/or destruction.
             /// </summary>
             VK_FULL_SCREEN_EXCLUSIVE_ALLOWED_EXT = unchecked((uint)1),
             
             /// <summary>
-            /// Specifies that the implementation should: avoid using full-screen mechanisms which rely on disruptive transitions.
+            /// Specifies that the implementation should avoid using full-screen mechanisms which rely on disruptive transitions.
             /// </summary>
             VK_FULL_SCREEN_EXCLUSIVE_DISALLOWED_EXT = unchecked((uint)2),
             
@@ -50,17 +50,17 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// Specifies that the implementation should: determine the appropriate full-screen method by whatever means it deems appropriate.
+        /// Specifies that the implementation should determine the appropriate full-screen method by whatever means it deems appropriate.
         /// </summary>
         public const vulkan.VkFullScreenExclusiveEXT VK_FULL_SCREEN_EXCLUSIVE_DEFAULT_EXT = VkFullScreenExclusiveEXT.VK_FULL_SCREEN_EXCLUSIVE_DEFAULT_EXT;
         
         /// <summary>
-        /// Specifies that the implementation may: use full-screen exclusive mechanisms when available. Such mechanisms may: result in better performance and/or the availability of different presentation capabilities, but may: require a more disruptive transition during swapchain initialization, first presentation and/or destruction.
+        /// Specifies that the implementation may use full-screen exclusive mechanisms when available. Such mechanisms may result in better performance and/or the availability of different presentation capabilities, but may require a more disruptive transition during swapchain initialization, first presentation and/or destruction.
         /// </summary>
         public const vulkan.VkFullScreenExclusiveEXT VK_FULL_SCREEN_EXCLUSIVE_ALLOWED_EXT = VkFullScreenExclusiveEXT.VK_FULL_SCREEN_EXCLUSIVE_ALLOWED_EXT;
         
         /// <summary>
-        /// Specifies that the implementation should: avoid using full-screen mechanisms which rely on disruptive transitions.
+        /// Specifies that the implementation should avoid using full-screen mechanisms which rely on disruptive transitions.
         /// </summary>
         public const vulkan.VkFullScreenExclusiveEXT VK_FULL_SCREEN_EXCLUSIVE_DISALLOWED_EXT = VkFullScreenExclusiveEXT.VK_FULL_SCREEN_EXCLUSIVE_DISALLOWED_EXT;
         
@@ -85,7 +85,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -129,7 +129,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -139,12 +139,12 @@ namespace XenoAtom.Interop
             public vulkan.VkExternalMemoryHandleTypeFlags handleType;
             
             /// <summary>
-            /// `NULL` or the external handle to import.
+            /// <c>NULL</c> or the external handle to import.
             /// </summary>
             public nint handle;
             
             /// <summary>
-            /// `NULL` or a null-terminated UTF-16 string naming the payload to import.
+            /// <c>NULL</c> or a null-terminated UTF-16 string naming the payload to import.
             /// </summary>
             public char* name;
         }
@@ -163,7 +163,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -197,12 +197,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_WIN32_HANDLE_PROPERTIES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// A bitmask containing one bit set for every memory type which the specified windows handle can: be imported as.
+            /// A bitmask containing one bit set for every memory type which the specified windows handle can be imported as.
             /// </summary>
             public uint memoryTypeBits;
         }
@@ -221,7 +221,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_GET_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -250,7 +250,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -304,7 +304,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -324,12 +324,12 @@ namespace XenoAtom.Interop
             public vulkan.VkExternalSemaphoreHandleTypeFlags handleType;
             
             /// <summary>
-            /// `NULL` or the external handle to import.
+            /// <c>NULL</c> or the external handle to import.
             /// </summary>
             public nint handle;
             
             /// <summary>
-            /// `NULL` or a null-terminated UTF-16 string naming the underlying synchronization primitive to import.
+            /// <c>NULL</c> or a null-terminated UTF-16 string naming the underlying synchronization primitive to import.
             /// </summary>
             public char* name;
         }
@@ -348,7 +348,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -382,7 +382,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_D3D12_FENCE_SUBMIT_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -421,7 +421,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -450,7 +450,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_FENCE_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -470,12 +470,12 @@ namespace XenoAtom.Interop
             public vulkan.VkExternalFenceHandleTypeFlags handleType;
             
             /// <summary>
-            /// `NULL` or the external handle to import.
+            /// <c>NULL</c> or the external handle to import.
             /// </summary>
             public nint handle;
             
             /// <summary>
-            /// `NULL` or a null-terminated UTF-16 string naming the underlying synchronization primitive to import.
+            /// <c>NULL</c> or a null-terminated UTF-16 string naming the underlying synchronization primitive to import.
             /// </summary>
             public char* name;
         }
@@ -494,7 +494,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -528,7 +528,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_FENCE_GET_WIN32_HANDLE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -557,12 +557,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// `0` or a <see cref="T:VkExternalMemoryHandleTypeFlagBitsNV"/> value specifying the type of memory handle in <see cref="M:handle"/>.
+            /// <c>0</c> or a <see cref="T:VkExternalMemoryHandleTypeFlagBitsNV"/> value specifying the type of memory handle in <see cref="M:handle"/>.
             /// </summary>
             public vulkan.VkExternalMemoryHandleTypeFlagsNV handleType;
             
@@ -586,7 +586,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -615,7 +615,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_WIN32_KEYED_MUTEX_ACQUIRE_RELEASE_INFO_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -669,7 +669,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -693,7 +693,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SURFACE_CAPABILITIES_FULL_SCREEN_EXCLUSIVE_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -717,7 +717,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SURFACE_FULL_SCREEN_EXCLUSIVE_WIN32_INFO_EXT;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -750,7 +750,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateWin32SurfaceKHR (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkWin32SurfaceCreateInfoKHR*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateWin32SurfaceKHR`.
+            /// Gets the prototype of the function <c>vkCreateWin32SurfaceKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateWin32SurfaceKHR"u8;
             
@@ -826,7 +826,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetPhysicalDeviceWin32PresentationSupportKHR (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkBool32> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetPhysicalDeviceWin32PresentationSupportKHR`.
+            /// Gets the prototype of the function <c>vkGetPhysicalDeviceWin32PresentationSupportKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceWin32PresentationSupportKHR"u8;
             
@@ -871,7 +871,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryWin32HandleKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkMemoryGetWin32HandleInfoKHR*, nint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryWin32HandleKHR`.
+            /// Gets the prototype of the function <c>vkGetMemoryWin32HandleKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryWin32HandleKHR"u8;
             
@@ -945,7 +945,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryWin32HandlePropertiesKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkExternalMemoryHandleTypeFlags, nint, vulkan.VkMemoryWin32HandlePropertiesKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryWin32HandlePropertiesKHR`.
+            /// Gets the prototype of the function <c>vkGetMemoryWin32HandlePropertiesKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryWin32HandlePropertiesKHR"u8;
             
@@ -1020,7 +1020,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkImportSemaphoreWin32HandleKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImportSemaphoreWin32HandleInfoKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkImportSemaphoreWin32HandleKHR`.
+            /// Gets the prototype of the function <c>vkImportSemaphoreWin32HandleKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkImportSemaphoreWin32HandleKHR"u8;
             
@@ -1091,7 +1091,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetSemaphoreWin32HandleKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSemaphoreGetWin32HandleInfoKHR*, nint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetSemaphoreWin32HandleKHR`.
+            /// Gets the prototype of the function <c>vkGetSemaphoreWin32HandleKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetSemaphoreWin32HandleKHR"u8;
             
@@ -1165,7 +1165,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkImportFenceWin32HandleKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkImportFenceWin32HandleInfoKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkImportFenceWin32HandleKHR`.
+            /// Gets the prototype of the function <c>vkImportFenceWin32HandleKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkImportFenceWin32HandleKHR"u8;
             
@@ -1236,7 +1236,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetFenceWin32HandleKHR (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkFenceGetWin32HandleInfoKHR*, nint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetFenceWin32HandleKHR`.
+            /// Gets the prototype of the function <c>vkGetFenceWin32HandleKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetFenceWin32HandleKHR"u8;
             
@@ -1310,7 +1310,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryWin32HandleNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkDeviceMemory, vulkan.VkExternalMemoryHandleTypeFlagsNV, nint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryWin32HandleNV`.
+            /// Gets the prototype of the function <c>vkGetMemoryWin32HandleNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryWin32HandleNV"u8;
             
@@ -1385,7 +1385,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetPhysicalDeviceSurfacePresentModes2EXT (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, vulkan.VkPhysicalDeviceSurfaceInfo2KHR*, uint*, vulkan.VkPresentModeKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetPhysicalDeviceSurfacePresentModes2EXT`.
+            /// Gets the prototype of the function <c>vkGetPhysicalDeviceSurfacePresentModes2EXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceSurfacePresentModes2EXT"u8;
             
@@ -1395,7 +1395,7 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
-            /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
+            /// <param name="pPresentModes">Either <c>NULL</c> or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -1419,7 +1419,7 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
-            /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
+            /// <param name="pPresentModes">Either <c>NULL</c> or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -1484,7 +1484,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkAcquireFullScreenExclusiveModeEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkAcquireFullScreenExclusiveModeEXT`.
+            /// Gets the prototype of the function <c>vkAcquireFullScreenExclusiveModeEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkAcquireFullScreenExclusiveModeEXT"u8;
             
@@ -1535,7 +1535,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkReleaseFullScreenExclusiveModeEXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkSwapchainKHR, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkReleaseFullScreenExclusiveModeEXT`.
+            /// Gets the prototype of the function <c>vkReleaseFullScreenExclusiveModeEXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkReleaseFullScreenExclusiveModeEXT"u8;
             
@@ -1586,7 +1586,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetDeviceGroupSurfacePresentModes2EXT (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPhysicalDeviceSurfaceInfo2KHR*, vulkan.VkDeviceGroupPresentModeFlagsKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetDeviceGroupSurfacePresentModes2EXT`.
+            /// Gets the prototype of the function <c>vkGetDeviceGroupSurfacePresentModes2EXT</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetDeviceGroupSurfacePresentModes2EXT"u8;
             
@@ -1595,7 +1595,7 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
-            /// <param name="pModes">A pointer to a tlink:VkDeviceGroupPresentModeFlagsKHR in which the supported device group present modes for the surface are returned.</param>
+            /// <param name="pModes">A pointer to a <see cref="T:VkDeviceGroupPresentModeFlagsKHR"/> in which the supported device group present modes for the surface are returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -1619,7 +1619,7 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
-            /// <param name="pModes">A pointer to a tlink:VkDeviceGroupPresentModeFlagsKHR in which the supported device group present modes for the surface are returned.</param>
+            /// <param name="pModes">A pointer to a <see cref="T:VkDeviceGroupPresentModeFlagsKHR"/> in which the supported device group present modes for the surface are returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -1659,7 +1659,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkAcquireWinrtDisplayNV (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, vulkan.VkDisplayKHR, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkAcquireWinrtDisplayNV`.
+            /// Gets the prototype of the function <c>vkAcquireWinrtDisplayNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkAcquireWinrtDisplayNV"u8;
             
@@ -1710,7 +1710,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetWinrtDisplayNV (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.VkDisplayKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetWinrtDisplayNV`.
+            /// Gets the prototype of the function <c>vkGetWinrtDisplayNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetWinrtDisplayNV"u8;
             
@@ -1718,7 +1718,7 @@ namespace XenoAtom.Interop
             /// Query the VkDisplayKHR corresponding to a WinRT DisplayTarget
             /// </summary>
             /// <param name="physicalDevice">The physical device on which to query the display handle.</param>
-            /// <param name="deviceRelativeId">The value of the https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget.adapterrelativeid["`AdapterRelativeId`"] property of a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget["`DisplayTarget`"] that is enumerated by a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter["`DisplayAdapter`"] with an https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter.id["`Id`"] property matching the <paramref name="deviceLUID"/> property of a <see cref="T:VkPhysicalDeviceIDProperties"/> for <paramref name="physicalDevice"/>.</param>
+            /// <param name="deviceRelativeId">The value of the "AdapterRelativeId" property of a "DisplayTarget" that is enumerated by a "DisplayAdapter" with an "Id" property matching the <paramref name="deviceLUID"/> property of a <see cref="T:VkPhysicalDeviceIDProperties"/> for <paramref name="physicalDevice"/>.</param>
             /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -1742,7 +1742,7 @@ namespace XenoAtom.Interop
             /// Query the VkDisplayKHR corresponding to a WinRT DisplayTarget
             /// </summary>
             /// <param name="physicalDevice">The physical device on which to query the display handle.</param>
-            /// <param name="deviceRelativeId">The value of the https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget.adapterrelativeid["`AdapterRelativeId`"] property of a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget["`DisplayTarget`"] that is enumerated by a https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter["`DisplayAdapter`"] with an https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displayadapter.id["`Id`"] property matching the <paramref name="deviceLUID"/> property of a <see cref="T:VkPhysicalDeviceIDProperties"/> for <paramref name="physicalDevice"/>.</param>
+            /// <param name="deviceRelativeId">The value of the "AdapterRelativeId" property of a "DisplayTarget" that is enumerated by a "DisplayAdapter" with an "Id" property matching the <paramref name="deviceLUID"/> property of a <see cref="T:VkPhysicalDeviceIDProperties"/> for <paramref name="physicalDevice"/>.</param>
             /// <param name="pDisplay">A pointer to a <see cref="T:VkDisplayKHR"/> handle where the display is returned.</param>
             /// <remarks>
             /// <list type="bullet">

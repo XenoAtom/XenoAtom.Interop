@@ -32,7 +32,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_WAYLAND_SURFACE_CREATE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -92,7 +92,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateWaylandSurfaceKHR (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkWaylandSurfaceCreateInfoKHR*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateWaylandSurfaceKHR`.
+            /// Gets the prototype of the function <c>vkCreateWaylandSurfaceKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateWaylandSurfaceKHR"u8;
             
@@ -168,7 +168,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetPhysicalDeviceWaylandPresentationSupportKHR (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan.wl_display, vulkan.VkBool32> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetPhysicalDeviceWaylandPresentationSupportKHR`.
+            /// Gets the prototype of the function <c>vkGetPhysicalDeviceWaylandPresentationSupportKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceWaylandPresentationSupportKHR"u8;
             

@@ -32,7 +32,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SCREEN_SURFACE_CREATE_INFO_QNX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -83,7 +83,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SCREEN_BUFFER_PROPERTIES_QNX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -93,7 +93,7 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceSize allocationSize;
             
             /// <summary>
-            /// A bitmask containing one bit set for every memory type which the specified Screen buffer can: be imported as.
+            /// A bitmask containing one bit set for every memory type which the specified Screen buffer can be imported as.
             /// </summary>
             public uint memoryTypeBits;
         }
@@ -112,7 +112,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_SCREEN_BUFFER_FORMAT_PROPERTIES_QNX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -122,7 +122,7 @@ namespace XenoAtom.Interop
             public vulkan.VkFormat format;
             
             /// <summary>
-            /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatQNX"/>. It must: not be zero.
+            /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatQNX"/>. It must not be zero.
             /// </summary>
             public ulong externalFormat;
             
@@ -137,7 +137,7 @@ namespace XenoAtom.Interop
             public vulkan.VkFormatFeatureFlags formatFeatures;
             
             /// <summary>
-            /// The component swizzle that should: be used in <see cref="T:VkSamplerYcbcrConversionCreateInfo"/>.
+            /// The component swizzle that should be used in <see cref="T:VkSamplerYcbcrConversionCreateInfo"/>.
             /// </summary>
             public vulkan.VkComponentMapping samplerYcbcrConversionComponents;
             
@@ -176,7 +176,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_SCREEN_BUFFER_INFO_QNX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -205,7 +205,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_QNX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -256,7 +256,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateScreenSurfaceQNX (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkScreenSurfaceCreateInfoQNX*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateScreenSurfaceQNX`.
+            /// Gets the prototype of the function <c>vkCreateScreenSurfaceQNX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateScreenSurfaceQNX"u8;
             
@@ -309,7 +309,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetPhysicalDeviceScreenPresentationSupportQNX (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, vulkan._screen_window, vulkan.VkBool32> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetPhysicalDeviceScreenPresentationSupportQNX`.
+            /// Gets the prototype of the function <c>vkGetPhysicalDeviceScreenPresentationSupportQNX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceScreenPresentationSupportQNX"u8;
             
@@ -355,7 +355,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetScreenBufferPropertiesQNX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan._screen_buffer, vulkan.VkScreenBufferPropertiesQNX*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetScreenBufferPropertiesQNX`.
+            /// Gets the prototype of the function <c>vkGetScreenBufferPropertiesQNX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetScreenBufferPropertiesQNX"u8;
             

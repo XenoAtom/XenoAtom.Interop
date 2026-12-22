@@ -402,7 +402,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkNegotiateLoaderLayerInterfaceVersion (delegate*unmanaged[Stdcall]<vulkan.VkNegotiateLayerInterface*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkNegotiateLoaderLayerInterfaceVersion`.
+            /// Gets the prototype of the function <c>vkNegotiateLoaderLayerInterfaceVersion</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkNegotiateLoaderLayerInterfaceVersion"u8;
             

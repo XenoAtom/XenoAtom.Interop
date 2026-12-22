@@ -32,7 +32,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_XCB_SURFACE_CREATE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -85,7 +85,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateXcbSurfaceKHR (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkXcbSurfaceCreateInfoKHR*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateXcbSurfaceKHR`.
+            /// Gets the prototype of the function <c>vkCreateXcbSurfaceKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateXcbSurfaceKHR"u8;
             
@@ -161,7 +161,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetPhysicalDeviceXcbPresentationSupportKHR (delegate*unmanaged[Stdcall]<vulkan.VkPhysicalDevice, uint, void*, uint, vulkan.VkBool32> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetPhysicalDeviceXcbPresentationSupportKHR`.
+            /// Gets the prototype of the function <c>vkGetPhysicalDeviceXcbPresentationSupportKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetPhysicalDeviceXcbPresentationSupportKHR"u8;
             

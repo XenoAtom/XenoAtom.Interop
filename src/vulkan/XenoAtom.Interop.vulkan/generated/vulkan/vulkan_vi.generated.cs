@@ -32,7 +32,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_VI_SURFACE_CREATE_INFO_NN;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -42,7 +42,7 @@ namespace XenoAtom.Interop
             public vulkan.VkViSurfaceCreateFlagsNN flags;
             
             /// <summary>
-            /// The <c>nn</c>::<c>NativeWindowHandle</c> for the <c>nn</c>::<c>Layer</c> with which to associate the surface.
+            /// The <c>nn</c>::<c>vi</c>::<c>NativeWindowHandle</c> for the <c>nn</c>::<c>vi</c>::<c>Layer</c> with which to associate the surface.
             /// </summary>
             public void* window;
         }
@@ -80,7 +80,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateViSurfaceNN (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkViSurfaceCreateInfoNN*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateViSurfaceNN`.
+            /// Gets the prototype of the function <c>vkCreateViSurfaceNN</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateViSurfaceNN"u8;
             

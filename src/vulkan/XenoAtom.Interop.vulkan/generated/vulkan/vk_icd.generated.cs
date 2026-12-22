@@ -304,7 +304,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vk_icdNegotiateLoaderICDInterfaceVersion (delegate*unmanaged[Stdcall]<uint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vk_icdNegotiateLoaderICDInterfaceVersion`.
+            /// Gets the prototype of the function <c>vk_icdNegotiateLoaderICDInterfaceVersion</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vk_icdNegotiateLoaderICDInterfaceVersion"u8;
             
@@ -341,7 +341,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vk_icdGetInstanceProcAddr (delegate*unmanaged[Stdcall]<vulkan.VkInstance, byte*, vulkan.PFN_vkVoidFunction> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vk_icdGetInstanceProcAddr`.
+            /// Gets the prototype of the function <c>vk_icdGetInstanceProcAddr</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vk_icdGetInstanceProcAddr"u8;
             
@@ -378,7 +378,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vk_icdGetPhysicalDeviceProcAddr (delegate*unmanaged[Stdcall]<vulkan.VkInstance, byte*, vulkan.PFN_vkVoidFunction> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vk_icdGetPhysicalDeviceProcAddr`.
+            /// Gets the prototype of the function <c>vk_icdGetPhysicalDeviceProcAddr</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vk_icdGetPhysicalDeviceProcAddr"u8;
             
@@ -415,7 +415,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vk_icdEnumerateAdapterPhysicalDevices (delegate*unmanaged[Stdcall]<vulkan.VkInstance, ulong, uint*, vulkan.VkPhysicalDevice*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vk_icdEnumerateAdapterPhysicalDevices`.
+            /// Gets the prototype of the function <c>vk_icdEnumerateAdapterPhysicalDevices</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vk_icdEnumerateAdapterPhysicalDevices"u8;
             

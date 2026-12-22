@@ -40,7 +40,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ANDROID_SURFACE_CREATE_INFO_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -50,7 +50,7 @@ namespace XenoAtom.Interop
             public vulkan.VkAndroidSurfaceCreateFlagsKHR flags;
             
             /// <summary>
-            /// A pointer to the basetype:ANativeWindow to associate the surface with.
+            /// A pointer to the <see cref="T:ANativeWindow"/> to associate the surface with.
             /// </summary>
             public vulkan.ANativeWindow window;
         }
@@ -87,7 +87,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_USAGE_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -111,7 +111,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_PROPERTIES_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -121,7 +121,7 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceSize allocationSize;
             
             /// <summary>
-            /// A bitmask containing one bit set for every memory type which the specified Android hardware buffer can: be imported as.
+            /// A bitmask containing one bit set for every memory type which the specified Android hardware buffer can be imported as.
             /// </summary>
             public uint memoryTypeBits;
         }
@@ -140,7 +140,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -150,7 +150,7 @@ namespace XenoAtom.Interop
             public vulkan.VkFormat format;
             
             /// <summary>
-            /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatANDROID"/>. It must: not be zero.
+            /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatANDROID"/>. It must not be zero.
             /// </summary>
             public ulong externalFormat;
             
@@ -160,7 +160,7 @@ namespace XenoAtom.Interop
             public vulkan.VkFormatFeatureFlags formatFeatures;
             
             /// <summary>
-            /// The component swizzle that should: be used in <see cref="T:VkSamplerYcbcrConversionCreateInfo"/>.
+            /// The component swizzle that should be used in <see cref="T:VkSamplerYcbcrConversionCreateInfo"/>.
             /// </summary>
             public vulkan.VkComponentMapping samplerYcbcrConversionComponents;
             
@@ -199,7 +199,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_IMPORT_ANDROID_HARDWARE_BUFFER_INFO_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -223,7 +223,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_MEMORY_GET_ANDROID_HARDWARE_BUFFER_INFO_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -247,7 +247,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXTERNAL_FORMAT_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -271,7 +271,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_PROPERTIES_2_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -281,7 +281,7 @@ namespace XenoAtom.Interop
             public vulkan.VkFormat format;
             
             /// <summary>
-            /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatANDROID"/>. It must: not be zero.
+            /// An implementation-defined external format identifier for use with <see cref="T:VkExternalFormatANDROID"/>. It must not be zero.
             /// </summary>
             public ulong externalFormat;
             
@@ -291,7 +291,7 @@ namespace XenoAtom.Interop
             public vulkan.VkFormatFeatureFlags2 formatFeatures;
             
             /// <summary>
-            /// The component swizzle that should: be used in <see cref="T:VkSamplerYcbcrConversionCreateInfo"/>.
+            /// The component swizzle that should be used in <see cref="T:VkSamplerYcbcrConversionCreateInfo"/>.
             /// </summary>
             public vulkan.VkComponentMapping samplerYcbcrConversionComponents;
             
@@ -330,7 +330,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -354,22 +354,22 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Indicates that there must: be no color attachment image when performing external format resolves if it is <see cref="T:VK_TRUE"/>.
+            /// Indicates that there must be no color attachment image when performing external format resolves if it is <see cref="T:VK_TRUE"/>.
             /// </summary>
             public vulkan.VkBool32 nullColorAttachmentWithExternalFormatResolve;
             
             /// <summary>
-            /// Indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the X axis for accesses to an external format image as a resolve attachment. This must: be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>.
+            /// Indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the X axis for accesses to an external format image as a resolve attachment. This must be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>.
             /// </summary>
             public vulkan.VkChromaLocation externalFormatResolveChromaOffsetX;
             
             /// <summary>
-            /// Indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the Y axis for accesses to an external format image as a resolve attachment. This must: be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>.
+            /// Indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the Y axis for accesses to an external format image as a resolve attachment. This must be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>.
             /// </summary>
             public vulkan.VkChromaLocation externalFormatResolveChromaOffsetY;
         }
@@ -388,12 +388,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ANDROID_HARDWARE_BUFFER_FORMAT_RESOLVE_PROPERTIES_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// A <see cref="T:VkFormat"/> specifying the format of color attachment images that must: be used for color attachments when resolving to the specified external format. If the implementation supports external format resolves for the specified external format, this value will be a color format supporting the <see cref="T:VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT"/> in <see cref="T:VkFormatProperties.optimalTilingFeatures"/> as returned by <see cref="M:vkGetPhysicalDeviceFormatProperties"/> with <see cref="M:format"/> equal to <see cref="M:colorAttachmentFormat"/> If external format resolves are not supported, this value will be <see cref="T:VK_FORMAT_UNDEFINED"/>.
+            /// A <see cref="T:VkFormat"/> specifying the format of color attachment images that must be used for color attachments when resolving to the specified external format. If the implementation supports external format resolves for the specified external format, this value will be a color format supporting the <see cref="T:VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT"/> in <see cref="T:VkFormatProperties.optimalTilingFeatures"/> as returned by <see cref="M:vkGetPhysicalDeviceFormatProperties"/> with <see cref="M:format"/> equal to <see cref="M:colorAttachmentFormat"/> If external format resolves are not supported, this value will be <see cref="T:VK_FORMAT_UNDEFINED"/>.
             /// </summary>
             public vulkan.VkFormat colorAttachmentFormat;
         }
@@ -421,7 +421,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateAndroidSurfaceKHR (delegate*unmanaged[Stdcall]<vulkan.VkInstance, vulkan.VkAndroidSurfaceCreateInfoKHR*, vulkan.VkAllocationCallbacks*, vulkan.VkSurfaceKHR*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateAndroidSurfaceKHR`.
+            /// Gets the prototype of the function <c>vkCreateAndroidSurfaceKHR</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateAndroidSurfaceKHR"u8;
             
@@ -497,7 +497,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetAndroidHardwareBufferPropertiesANDROID (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.AHardwareBuffer, vulkan.VkAndroidHardwareBufferPropertiesANDROID*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetAndroidHardwareBufferPropertiesANDROID`.
+            /// Gets the prototype of the function <c>vkGetAndroidHardwareBufferPropertiesANDROID</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetAndroidHardwareBufferPropertiesANDROID"u8;
             
@@ -549,7 +549,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetMemoryAndroidHardwareBufferANDROID (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkMemoryGetAndroidHardwareBufferInfoANDROID*, vulkan.AHardwareBuffer*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetMemoryAndroidHardwareBufferANDROID`.
+            /// Gets the prototype of the function <c>vkGetMemoryAndroidHardwareBufferANDROID</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetMemoryAndroidHardwareBufferANDROID"u8;
             

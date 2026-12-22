@@ -98,17 +98,17 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Indicates whether this implementation supports constant _alpha_ &lt;&lt;framebuffer-blendfactors&gt;&gt; used as source or destination _color_ &lt;&lt;framebuffer-blending&gt;&gt;.
+            /// Indicates whether this implementation supports constant alpha Blend Factors used as source or destination color Blending.
             /// </summary>
             public vulkan.VkBool32 constantAlphaColorBlendFactors;
             
             /// <summary>
-            /// Indicates whether this implementation supports synchronization using &lt;&lt;synchronization-events&gt;&gt;.
+            /// Indicates whether this implementation supports synchronization using Events.
             /// </summary>
             public vulkan.VkBool32 events;
             
@@ -138,7 +138,7 @@ namespace XenoAtom.Interop
             public vulkan.VkBool32 mutableComparisonSamplers;
             
             /// <summary>
-            /// Indicates whether this implementation supports &lt;&lt;primsrast&gt;&gt; using a _point_ &lt;&lt;primsrast-polygonmode&gt;&gt;.
+            /// Indicates whether this implementation supports Rasterization using a point Polygon Mode.
             /// </summary>
             public vulkan.VkBool32 pointPolygons;
             
@@ -148,27 +148,27 @@ namespace XenoAtom.Interop
             public vulkan.VkBool32 samplerMipLodBias;
             
             /// <summary>
-            /// Indicates whether this implementation supports separate front and back &lt;&lt;fragops-stencil&gt;&gt; reference values.
+            /// Indicates whether this implementation supports separate front and back Stencil Test reference values.
             /// </summary>
             public vulkan.VkBool32 separateStencilMaskRef;
             
             /// <summary>
-            /// Indicates whether this implementation supports fragment shaders which use the <c>InterpolationFunction</c> capability and the extended instructions <c>InterpolateAtCentroid</c>, <c>InterpolateAtOffset</c>, and <c>InterpolateAtSample</c> from the `GLSL.std.450` extended instruction set. This member is only meaningful if the <see cref="M:sampleRateShading"/> feature is supported.
+            /// Indicates whether this implementation supports fragment shaders which use the <c>InterpolationFunction</c> capability and the extended instructions <c>InterpolateAtCentroid</c>, <c>InterpolateAtOffset</c>, and <c>InterpolateAtSample</c> from the <c>GLSL.std.450</c> extended instruction set. This member is only meaningful if the <see cref="M:sampleRateShading"/> feature is supported.
             /// </summary>
             public vulkan.VkBool32 shaderSampleRateInterpolationFunctions;
             
             /// <summary>
-            /// Indicates whether this implementation supports isoline output from the <see cref="M:tessellationShader"/> feature is supported.
+            /// Indicates whether this implementation supports isoline output from the Tessellation stage of a graphics pipeline. This member is only meaningful if the <see cref="M:tessellationShader"/> feature is supported.
             /// </summary>
             public vulkan.VkBool32 tessellationIsolines;
             
             /// <summary>
-            /// Indicates whether this implementation supports point output from the <see cref="M:tessellationShader"/> feature is supported.
+            /// Indicates whether this implementation supports point output from the Tessellation stage of a graphics pipeline. This member is only meaningful if the <see cref="M:tessellationShader"/> feature is supported.
             /// </summary>
             public vulkan.VkBool32 tessellationPointMode;
             
             /// <summary>
-            /// Indicates whether this implementation supports &lt;&lt;drawing-triangle-fans&gt;&gt; primitive topology.
+            /// Indicates whether this implementation supports Triangle Fans primitive topology.
             /// </summary>
             public vulkan.VkBool32 triangleFans;
             
@@ -192,12 +192,12 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Indicates the minimum alignment for vertex input strides. <see cref="T:VkVertexInputBindingDescription.stride"/> must: be a multiple of, and at least as large as, this value. The value must: be a power of two.
+            /// Indicates the minimum alignment for vertex input strides. <see cref="T:VkVertexInputBindingDescription.stride"/> must be a multiple of, and at least as large as, this value. The value must be a power of two.
             /// </summary>
             public uint minVertexInputBindingStrideAlignment;
         }
@@ -239,7 +239,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -249,7 +249,7 @@ namespace XenoAtom.Interop
             public uint maxExecutionGraphDepth;
             
             /// <summary>
-            /// Specifies the maximum number of unique nodes that can be dispatched from a single shader, and must: be at least 256.
+            /// Specifies the maximum number of unique nodes that can be dispatched from a single shader, and must be at least 256.
             /// </summary>
             public uint maxExecutionGraphShaderOutputNodes;
             
@@ -264,17 +264,17 @@ namespace XenoAtom.Interop
             public uint maxExecutionGraphShaderPayloadCount;
             
             /// <summary>
-            /// Specifies the alignment of non-scratch basetype:VkDeviceAddress arguments consumed by graph dispatch commands.
+            /// Specifies the alignment of non-scratch <see cref="T:VkDeviceAddress"/> arguments consumed by graph dispatch commands.
             /// </summary>
             public uint executionGraphDispatchAddressAlignment;
             
             /// <summary>
-            /// The maximum number of local workgroups that a shader can: be dispatched with in X, Y, and Z dimensions, respectively.
+            /// The maximum number of local workgroups that a shader can be dispatched with in X, Y, and Z dimensions, respectively.
             /// </summary>
             public fixed uint maxExecutionGraphWorkgroupCount[3];
             
             /// <summary>
-            /// The total number of local workgroups that a shader can: be dispatched with.
+            /// The total number of local workgroups that a shader can be dispatched with.
             /// </summary>
             public uint maxExecutionGraphWorkgroups;
         }
@@ -293,7 +293,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXECUTION_GRAPH_PIPELINE_SCRATCH_SIZE_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -327,7 +327,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_EXECUTION_GRAPH_PIPELINE_CREATE_INFO_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -352,7 +352,7 @@ namespace XenoAtom.Interop
             public vulkan.VkPipelineLibraryCreateInfoKHR* pLibraryInfo;
             
             /// <summary>
-            /// The description of binding locations used by both the pipeline and descriptor sets used with the pipeline. The implementation must: not access this object outside of the duration of the command this structure is passed to.
+            /// The description of binding locations used by both the pipeline and descriptor sets used with the pipeline. The implementation must not access this object outside of the duration of the command this structure is passed to.
             /// </summary>
             public vulkan.VkPipelineLayout layout;
             
@@ -456,17 +456,17 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_NODE_CREATE_INFO_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// The shader name to use when creating a node in an execution graph. If <see cref="M:pName"/> is `NULL`, the name of the entry point specified in SPIR-V is used as the shader name.
+            /// The shader name to use when creating a node in an execution graph. If <see cref="M:pName"/> is <c>NULL</c>, the name of the entry point specified in SPIR-V is used as the shader name.
             /// </summary>
             public byte* pName;
             
             /// <summary>
-            /// The shader index to use when creating a node in an execution graph. If <see cref="M:index"/> is <see cref="T:VK_SHADER_INDEX_UNUSED_AMDX"/> then the original index is used, either as specified by the <c>ShaderIndexAMDX</c> execution mode, or `0` if that too is not specified.
+            /// The shader index to use when creating a node in an execution graph. If <see cref="M:index"/> is <see cref="T:VK_SHADER_INDEX_UNUSED_AMDX"/> then the original index is used, either as specified by the <c>ShaderIndexAMDX</c> execution mode, or <c>0</c> if that too is not specified.
             /// </summary>
             public uint index;
         }
@@ -495,7 +495,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_CUDA_MODULE_CREATE_INFO_NV;
             
             /// <summary>
-            /// May: be `NULL` or may: be a pointer to a structure extending this structure.
+            /// May be <c>NULL</c> or may be a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -524,7 +524,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_CUDA_FUNCTION_CREATE_INFO_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -579,7 +579,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_CUDA_LAUNCH_INFO_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -589,17 +589,17 @@ namespace XenoAtom.Interop
             public vulkan.VkCudaFunctionNV function;
             
             /// <summary>
-            /// The number of local workgroups to dispatch in the X dimension. It must: be less than or equal to <see cref="T:VkPhysicalDeviceLimits.maxComputeWorkGroupCount"/>[0]
+            /// The number of local workgroups to dispatch in the X dimension. It must be less than or equal to <see cref="T:VkPhysicalDeviceLimits.maxComputeWorkGroupCount"/>[0]
             /// </summary>
             public uint gridDimX;
             
             /// <summary>
-            /// The number of local workgroups to dispatch in the Y dimension. It must: be less than or equal to <see cref="T:VkPhysicalDeviceLimits.maxComputeWorkGroupCount"/>[1]
+            /// The number of local workgroups to dispatch in the Y dimension. It must be less than or equal to <see cref="T:VkPhysicalDeviceLimits.maxComputeWorkGroupCount"/>[1]
             /// </summary>
             public uint gridDimY;
             
             /// <summary>
-            /// The number of local workgroups to dispatch in the Z dimension. It must: be less than or equal to <see cref="T:VkPhysicalDeviceLimits.maxComputeWorkGroupCount"/>[2]
+            /// The number of local workgroups to dispatch in the Z dimension. It must be less than or equal to <see cref="T:VkPhysicalDeviceLimits.maxComputeWorkGroupCount"/>[2]
             /// </summary>
             public uint gridDimZ;
             
@@ -725,7 +725,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -749,7 +749,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_PROPERTIES_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -773,7 +773,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_TRIANGLES_DISPLACEMENT_MICROMAP_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -823,7 +823,7 @@ namespace XenoAtom.Interop
             public vulkan.VkIndexType indexType;
             
             /// <summary>
-            /// A device or host address of memory containing the triangle indices. When <see cref="M:indexType"/> is <see cref="T:VK_INDEX_TYPE_NONE_KHR"/> it must: be `NULL`.
+            /// A device or host address of memory containing the triangle indices. When <see cref="M:indexType"/> is <see cref="T:VK_INDEX_TYPE_NONE_KHR"/> it must be <c>NULL</c>.
             /// </summary>
             public vulkan.VkDeviceOrHostAddressConstKHR indexBuffer;
             
@@ -872,7 +872,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -896,7 +896,7 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_ACCELERATION_STRUCTURE_DENSE_GEOMETRY_FORMAT_TRIANGLES_DATA_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
@@ -959,7 +959,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateExecutionGraphPipelinesAMDX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipelineCache, uint, vulkan.VkExecutionGraphPipelineCreateInfoAMDX*, vulkan.VkAllocationCallbacks*, vulkan.VkPipeline*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateExecutionGraphPipelinesAMDX`.
+            /// Gets the prototype of the function <c>vkCreateExecutionGraphPipelinesAMDX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateExecutionGraphPipelinesAMDX"u8;
             
@@ -967,7 +967,7 @@ namespace XenoAtom.Interop
             /// Creates a new execution graph pipeline object
             /// </summary>
             /// <param name="device">The logical device that creates the execution graph pipelines.</param>
-            /// <param name="pipelineCache">Either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled; or the handle of a valid pipeline cache object, in which case use of that cache is enabled for the duration of the command. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
+            /// <param name="pipelineCache">Either <see cref="T:VK_NULL_HANDLE"/>, indicating that pipeline caching is disabled; or the handle of a valid pipeline cache object, in which case use of that cache is enabled for the duration of the command. The implementation must not access this object outside of the duration of this command. This parameter is optional.</param>
             /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkExecutionGraphPipelineCreateInfoAMDX"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
@@ -994,7 +994,7 @@ namespace XenoAtom.Interop
             /// Creates a new execution graph pipeline object
             /// </summary>
             /// <param name="device">The logical device that creates the execution graph pipelines.</param>
-            /// <param name="pipelineCache">Either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled; or the handle of a valid pipeline cache object, in which case use of that cache is enabled for the duration of the command. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
+            /// <param name="pipelineCache">Either <see cref="T:VK_NULL_HANDLE"/>, indicating that pipeline caching is disabled; or the handle of a valid pipeline cache object, in which case use of that cache is enabled for the duration of the command. The implementation must not access this object outside of the duration of this command. This parameter is optional.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkExecutionGraphPipelineCreateInfoAMDX"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting execution graph pipeline objects are returned.</param>
@@ -1043,7 +1043,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetExecutionGraphPipelineScratchSizeAMDX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipeline, vulkan.VkExecutionGraphPipelineScratchSizeAMDX*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetExecutionGraphPipelineScratchSizeAMDX`.
+            /// Gets the prototype of the function <c>vkGetExecutionGraphPipelineScratchSizeAMDX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetExecutionGraphPipelineScratchSizeAMDX"u8;
             
@@ -1116,7 +1116,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetExecutionGraphPipelineNodeIndexAMDX (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkPipeline, vulkan.VkPipelineShaderStageNodeCreateInfoAMDX*, uint*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetExecutionGraphPipelineNodeIndexAMDX`.
+            /// Gets the prototype of the function <c>vkGetExecutionGraphPipelineNodeIndexAMDX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetExecutionGraphPipelineNodeIndexAMDX"u8;
             
@@ -1192,7 +1192,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCmdInitializeGraphScratchMemoryAMDX (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkPipeline, vulkan.VkDeviceAddress, vulkan.VkDeviceSize, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCmdInitializeGraphScratchMemoryAMDX`.
+            /// Gets the prototype of the function <c>vkCmdInitializeGraphScratchMemoryAMDX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCmdInitializeGraphScratchMemoryAMDX"u8;
             
@@ -1239,7 +1239,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCmdDispatchGraphAMDX (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDeviceAddress, vulkan.VkDeviceSize, vulkan.VkDispatchGraphCountInfoAMDX*, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCmdDispatchGraphAMDX`.
+            /// Gets the prototype of the function <c>vkCmdDispatchGraphAMDX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCmdDispatchGraphAMDX"u8;
             
@@ -1302,7 +1302,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCmdDispatchGraphIndirectAMDX (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDeviceAddress, vulkan.VkDeviceSize, vulkan.VkDispatchGraphCountInfoAMDX*, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCmdDispatchGraphIndirectAMDX`.
+            /// Gets the prototype of the function <c>vkCmdDispatchGraphIndirectAMDX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCmdDispatchGraphIndirectAMDX"u8;
             
@@ -1365,7 +1365,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCmdDispatchGraphIndirectCountAMDX (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkDeviceAddress, vulkan.VkDeviceSize, vulkan.VkDeviceAddress, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCmdDispatchGraphIndirectCountAMDX`.
+            /// Gets the prototype of the function <c>vkCmdDispatchGraphIndirectCountAMDX</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCmdDispatchGraphIndirectCountAMDX"u8;
             
@@ -1412,7 +1412,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateCudaModuleNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkCudaModuleCreateInfoNV*, vulkan.VkAllocationCallbacks*, vulkan.VkCudaModuleNV*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateCudaModuleNV`.
+            /// Gets the prototype of the function <c>vkCreateCudaModuleNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateCudaModuleNV"u8;
             
@@ -1488,7 +1488,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkGetCudaModuleCacheNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkCudaModuleNV, nuint*, void*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkGetCudaModuleCacheNV`.
+            /// Gets the prototype of the function <c>vkGetCudaModuleCacheNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkGetCudaModuleCacheNV"u8;
             
@@ -1541,7 +1541,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCreateCudaFunctionNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkCudaFunctionCreateInfoNV*, vulkan.VkAllocationCallbacks*, vulkan.VkCudaFunctionNV*, vulkan.VkResult> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCreateCudaFunctionNV`.
+            /// Gets the prototype of the function <c>vkCreateCudaFunctionNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCreateCudaFunctionNV"u8;
             
@@ -1617,7 +1617,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkDestroyCudaModuleNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkCudaModuleNV, vulkan.VkAllocationCallbacks*, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkDestroyCudaModuleNV`.
+            /// Gets the prototype of the function <c>vkDestroyCudaModuleNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkDestroyCudaModuleNV"u8;
             
@@ -1663,7 +1663,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkDestroyCudaFunctionNV (delegate*unmanaged[Stdcall]<vulkan.VkDevice, vulkan.VkCudaFunctionNV, vulkan.VkAllocationCallbacks*, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkDestroyCudaFunctionNV`.
+            /// Gets the prototype of the function <c>vkDestroyCudaFunctionNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkDestroyCudaFunctionNV"u8;
             
@@ -1709,7 +1709,7 @@ namespace XenoAtom.Interop
             public static implicit operator PFN_vkCmdCudaLaunchKernelNV (delegate*unmanaged[Stdcall]<vulkan.VkCommandBuffer, vulkan.VkCudaLaunchInfoNV*, void> from) => new (from);
             
             /// <summary>
-            /// Gets the prototype of the function `vkCmdCudaLaunchKernelNV`.
+            /// Gets the prototype of the function <c>vkCmdCudaLaunchKernelNV</c>.
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCmdCudaLaunchKernelNV"u8;
             
