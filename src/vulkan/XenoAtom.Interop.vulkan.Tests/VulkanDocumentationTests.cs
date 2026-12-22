@@ -52,6 +52,10 @@ public class VulkanDocumentationTests
     [DataRow("F:XenoAtom.Interop.vulkan.VkSamplerYcbcrModelConversion.VK_SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_709", "from Y′CBCR to R′G′B′ defined in BT.709")]
     [DataRow("F:XenoAtom.Interop.vulkan.VkCompareOp.VK_COMPARE_OP_LESS", "Specifies that the comparison evaluates reference < test.")]
     [DataRow("F:XenoAtom.Interop.vulkan.VkPipelineStageFlags2.VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT", "Equivalent to specifying all of:VK_PIPELINE_STAGE_2_COPY_BIT")]
+    // The members described by a part of a chapter shared with another structure, whose name can be an attribute
+    [DataRow("F:XenoAtom.Interop.vulkan.VkPhysicalDeviceVulkan12Features.scalarBlockLayout", "supports the layout of resource blocks in shaders using scalar alignment")]
+    [DataRow("F:XenoAtom.Interop.vulkan.VkPhysicalDeviceVulkan11Properties.subgroupSupportedStages", "subgroupSupportedStages will have the VK_SHADER_STAGE_COMPUTE_BIT bit set")]
+    [DataRow("F:XenoAtom.Interop.vulkan.VkSurfaceCapabilities2EXT.minImageCount", "The minimum number of images the specified device supports")]
     public void Description_IsConverted(string member, string expected)
     {
         var element = LoadMembers().Single(x => x.Attribute("name")!.Value == member);

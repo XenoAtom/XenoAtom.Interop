@@ -1789,41 +1789,75 @@ typedef unsigned long uint64_t;
     private void ProcessVulkanDocsZip(string zipFilePath)
     {
         using var zipStream = new ZipArchive(File.OpenRead(zipFilePath));
-        var markup = new VulkanDocMarkup(_generatedVersionsAndExtensions, GetIncludedDocLines);
-        markup.LoadAttributes(ReadLines("/config/attribs.adoc").Single());
-        var chapters = ReadLines("/chapters/").ToList();
-        foreach (var lines in chapters.Concat(ReadLines("/appendices/")))
+        var chapters = ReadLines("/chapters/").ToDictionary(x => x.Path, x => x.Lines);
+        var markup = new VulkanDocMarkup(_generatedVersionsAndExtensions, (path, tag) => GetIncludedDocLines(chapters, path, tag));
+        markup.LoadAttributes(ReadLines("/config/attribs.adoc").Single().Lines);
+        foreach (var lines in chapters.Values.Concat(ReadLines("/appendices/").Select(x => x.Lines)))
         {
             markup.LoadTitles(lines);
         }
 
-        foreach (var lines in chapters)
+        foreach (var lines in chapters.Values)
         {
             using var reader = new StringReader(string.Join('\n', markup.Preprocess(lines)));
             ProcessVulkanDoc(reader, markup);
         }
 
-        IEnumerable<string[]> ReadLines(string path)
+        // The path of a file is relative to the root folder of the archive (e.g. `chapters/features.adoc`)
+        IEnumerable<(string Path, string[] Lines)> ReadLines(string path)
         {
             foreach (var entry in zipStream.Entries)
             {
                 if (entry.FullName.Contains(path) && entry.FullName.EndsWith(".adoc", StringComparison.Ordinal))
                 {
                     using var reader = new StreamReader(entry.Open());
-                    yield return reader.ReadToEnd().ReplaceLineEndings("\n").Split('\n');
+                    yield return (entry.FullName[(entry.FullName.IndexOf('/') + 1)..], reader.ReadToEnd().ReplaceLineEndings("\n").Split('\n'));
                 }
             }
         }
     }
 
     /// <summary>
-    /// Gets the lines of a file included by the documentation. The files generated from the registry are not in the documentation: only the
-    /// definitions of the equivalent flags are used by a description.
+    /// Gets the lines of a file included by the documentation:
+    /// - The part of a chapter with a tag, shared by several elements (e.g. the members of VkPhysicalDeviceVulkan11Features). A chapter
+    ///   without a tag is not included, as each chapter is processed on its own.
+    /// - The definitions of the equivalent flags. They are generated from the registry, as the other files not in the documentation, but
+    ///   are the only ones used by a description.
     /// </summary>
-    private IEnumerable<string> GetIncludedDocLines(string path)
-        => path.Contains("/sync/flagDefinitions/", StringComparison.Ordinal) && _equivalentFlags.TryGetValue(Path.GetFileNameWithoutExtension(path), out var flags)
+    private IEnumerable<string> GetIncludedDocLines(Dictionary<string, string[]> chapters, string path, string tag)
+    {
+        if (tag.Length > 0)
+        {
+            return GetTaggedLines(chapters[path.Replace("{chapters}", "chapters")], tag);
+        }
+
+        return path.Contains("/sync/flagDefinitions/", StringComparison.Ordinal) && _equivalentFlags.TryGetValue(Path.GetFileNameWithoutExtension(path), out var flags)
             ? flags.Select(x => $"  ** ename:{x}")
             : [];
+    }
+
+    /// <summary>
+    /// Gets the lines between `// tag::name[]` and `// end::name[]`.
+    /// </summary>
+    private static IEnumerable<string> GetTaggedLines(IEnumerable<string> lines, string tag)
+    {
+        var isInTag = false;
+        foreach (var line in lines)
+        {
+            if (line.StartsWith($"// tag::{tag}[", StringComparison.Ordinal))
+            {
+                isInTag = true;
+            }
+            else if (line.StartsWith($"// end::{tag}[", StringComparison.Ordinal))
+            {
+                isInTag = false;
+            }
+            else if (isInTag)
+            {
+                yield return line;
+            }
+        }
+    }
 
     // A parameter can have an anchor (e.g. `  * [[limits-maxImageDimension1D]] pname:maxImageDimension1D is ...`), but the ones
     // starting with VUID are the rules of the valid usage. The description of a long name can start on the next line

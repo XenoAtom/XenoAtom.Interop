@@ -16,8 +16,8 @@ namespace XenoAtom.Interop.CodeGen.vulkan;
 /// of a document, <see cref="ToComment"/> converts the inline markup of a description.
 /// </summary>
 /// <param name="definedNames">The names of the versions and extensions of Vulkan used to evaluate the conditional directives.</param>
-/// <param name="include">Gets the lines of an included file from its path.</param>
-internal sealed partial class VulkanDocMarkup(IReadOnlySet<string> definedNames, Func<string, IEnumerable<string>> include)
+/// <param name="include">Gets the lines of an included file from its path and its tag, empty for the whole file.</param>
+internal sealed partial class VulkanDocMarkup(IReadOnlySet<string> definedNames, Func<string, string, IEnumerable<string>> include)
 {
     // Private characters delimiting a text without markup (e.g. a block of code) and starting an item of a list
     private const char LiteralStart = '\uE000';
@@ -164,7 +164,8 @@ internal sealed partial class VulkanDocMarkup(IReadOnlySet<string> definedNames,
             var includeDirective = RegexInclude().Match(line);
             if (includeDirective.Success)
             {
-                result.AddRange(include(includeDirective.Groups["path"].Value));
+                // The included text uses the attributes of the document (e.g. `pname:{maxMemoryAllocationSize}`)
+                result.AddRange(Preprocess(include(includeDirective.Groups["path"].Value, includeDirective.Groups["tag"].Value), attributes));
                 continue;
             }
 
@@ -402,7 +403,7 @@ internal sealed partial class VulkanDocMarkup(IReadOnlySet<string> definedNames,
     [GeneratedRegex(@"^(?<kind>ifdef|ifndef|ifeval|endif)::(?<names>[^\[]*)\[(?<text>.*)\]$")]
     private static partial Regex RegexConditional();
 
-    [GeneratedRegex(@"^include::(?<path>[^\[]+)\[.*\]$")]
+    [GeneratedRegex(@"^include::(?<path>[^\[]+)\[(tag=(?<tag>[\w-]+))?.*\]$")]
     private static partial Regex RegexInclude();
 
     [GeneratedRegex(@"^:(?<name>[\w-]+):(\s+(?<value>.*))?$")]

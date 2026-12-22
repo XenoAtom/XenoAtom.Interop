@@ -45827,28 +45827,64 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Specifies whether objects in the <c>StorageBuffer</c>, <c>ShaderRecordBufferKHR</c>, or <c>PhysicalStorageBuffer</c> storage class with the <c>Block</c> decoration can have 16-bit integer and 16-bit floating-point members. If this feature is not enabled, 16-bit integer or 16-bit floating-point members must not be used in such objects unless the <see cref="M:storageBuffer8BitAccess"/> or <see cref="M:uniformAndStorageBuffer8BitAccess"/> features are enabled or they are accessed in 32-bit multiples if the <see cref="M:shaderUntypedPointers"/> feature is enabled. This also specifies whether shader modules can declare the <c>StorageBuffer16BitAccess</c> capability.
+            /// </summary>
             public vulkan.VkBool32 storageBuffer16BitAccess;
             
+            /// <summary>
+            /// Specifies whether objects in the <c>Uniform</c> storage class with the <c>Block</c> decoration can have 16-bit integer and 16-bit floating-point members. If this feature is not enabled, 16-bit integer or 16-bit floating-point members must not be used in such objects unless the <see cref="M:uniformAndStorageBuffer8BitAccess"/> are enabled or they are accessed in 32-bit multiples if the <see cref="M:shaderUntypedPointers"/> feature is enabled. This also specifies whether shader modules can declare the <c>UniformAndStorageBuffer16BitAccess</c> capability.
+            /// </summary>
             public vulkan.VkBool32 uniformAndStorageBuffer16BitAccess;
             
+            /// <summary>
+            /// Specifies whether objects in the <c>PushConstant</c> storage class can have 16-bit integer and 16-bit floating-point members. If this feature is not enabled, 16-bit integer or floating-point members must not be used in such objects unless the <see cref="M:storagePushConstant8"/> feature is enabled or they are accessed in 32-bit multiples if the <see cref="M:shaderUntypedPointers"/> feature is enabled. This also specifies whether shader modules can declare the <c>StoragePushConstant16</c> capability.
+            /// </summary>
             public vulkan.VkBool32 storagePushConstant16;
             
+            /// <summary>
+            /// Specifies whether objects in the <c>Input</c> and <c>Output</c> storage classes can have 16-bit integer and 16-bit floating-point members. If this feature is not enabled, 16-bit integer or 16-bit floating-point members must not be used in such objects. This also specifies whether shader modules can declare the <c>StorageInputOutput16</c> capability.
+            /// </summary>
             public vulkan.VkBool32 storageInputOutput16;
             
+            /// <summary>
+            /// Specifies whether the implementation supports multiview rendering within a render pass. If this feature is not enabled, the view mask of each subpass must always be zero.
+            /// </summary>
             public vulkan.VkBool32 multiview;
             
+            /// <summary>
+            /// Specifies whether the implementation supports multiview rendering within a render pass, with geometry shaders. If this feature is not enabled, then a pipeline compiled against a subpass with a non-zero view mask must not include a geometry shader.
+            /// </summary>
             public vulkan.VkBool32 multiviewGeometryShader;
             
+            /// <summary>
+            /// Specifies whether the implementation supports multiview rendering within a render pass, with tessellation shaders. If this feature is not enabled, then a pipeline compiled against a subpass with a non-zero view mask must not include any tessellation shaders.
+            /// </summary>
             public vulkan.VkBool32 multiviewTessellationShader;
             
+            /// <summary>
+            /// Specifies whether the implementation supports the SPIR-V <c>VariablePointersStorageBuffer</c> capability. When this feature is not enabled, shader modules must not declare the <c>SPV_KHR_variable_pointers</c> extension or the <c>VariablePointersStorageBuffer</c> capability.
+            /// </summary>
             public vulkan.VkBool32 variablePointersStorageBuffer;
             
+            /// <summary>
+            /// Specifies whether the implementation supports the SPIR-V <c>VariablePointers</c> capability. When this feature is not enabled, shader modules must not declare the <c>VariablePointers</c> capability.
+            /// </summary>
             public vulkan.VkBool32 variablePointers;
             
+            /// <summary>
+            /// Specifies whether protected memory is supported.
+            /// </summary>
             public vulkan.VkBool32 protectedMemory;
             
+            /// <summary>
+            /// Specifies whether the implementation supports sampler Y′CBCR conversion. If <see cref="M:samplerYcbcrConversion"/> is <see cref="T:VK_FALSE"/>, sampler Y′CBCR conversion is not supported, and samplers using sampler Y′CBCR conversion must not be used.
+            /// </summary>
             public vulkan.VkBool32 samplerYcbcrConversion;
             
+            /// <summary>
+            /// Specifies whether the implementation supports the SPIR-V <c>DrawParameters</c> capability. When this feature is not enabled, shader modules must not declare the <c>SPV_KHR_shader_draw_parameters</c> extension or the <c>DrawParameters</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderDrawParameters;
         }
         
@@ -45871,34 +45907,79 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// An array of <see cref="T:VK_UUID_SIZE"/> <c>uint8_t</c> values representing a universally unique identifier for the device.
+            /// </summary>
             public fixed byte deviceUUID[16];
             
+            /// <summary>
+            /// An array of <see cref="T:VK_UUID_SIZE"/> <c>uint8_t</c> values representing a universally unique identifier for the driver build in use by the device.
+            /// </summary>
             public fixed byte driverUUID[16];
             
+            /// <summary>
+            /// An array of <see cref="T:VK_LUID_SIZE"/> <c>uint8_t</c> values representing a locally unique identifier for the device.
+            /// </summary>
             public fixed byte deviceLUID[8];
             
+            /// <summary>
+            /// A <c>uint32_t</c> bitfield identifying the node within a linked device adapter corresponding to the device.
+            /// </summary>
             public uint deviceNodeMask;
             
+            /// <summary>
+            /// A boolean value that will be <see cref="T:VK_TRUE"/> if <see cref="M:deviceLUID"/> contains a valid LUID and <see cref="M:deviceNodeMask"/> contains a valid node mask, and <see cref="T:VK_FALSE"/> if they do not.
+            /// </summary>
             public vulkan.VkBool32 deviceLUIDValid;
             
+            /// <summary>
+            /// The default number of invocations in each subgroup. <see cref="M:subgroupSize"/> is at least 1 if any of the physical device's queues support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>. <see cref="M:subgroupSize"/> is a power-of-two.
+            /// </summary>
             public uint subgroupSize;
             
+            /// <summary>
+            /// A bitfield of <see cref="T:VkShaderStageFlagBits"/> describing the shader stages that group operations with subgroup scope are supported in. <see cref="M:subgroupSupportedStages"/> will have the <see cref="T:VK_SHADER_STAGE_COMPUTE_BIT"/> bit set if any of the physical device's queues support <see cref="T:VK_QUEUE_COMPUTE_BIT"/>.
+            /// </summary>
             public vulkan.VkShaderStageFlags subgroupSupportedStages;
             
+            /// <summary>
+            /// A bitmask of <see cref="T:VkSubgroupFeatureFlagBits"/> specifying the sets of group operations with subgroup scope supported on this device. <see cref="M:subgroupSupportedOperations"/> will have the <see cref="T:VK_SUBGROUP_FEATURE_BASIC_BIT"/> bit set if any of the physical device's queues support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>.
+            /// </summary>
             public vulkan.VkSubgroupFeatureFlags subgroupSupportedOperations;
             
+            /// <summary>
+            /// A boolean specifying whether quad group operations are available in all stages, or are restricted to fragment and compute stages.
+            /// </summary>
             public vulkan.VkBool32 subgroupQuadOperationsInAllStages;
             
+            /// <summary>
+            /// A <see cref="T:VkPointClippingBehavior"/> value specifying the point clipping behavior supported by the implementation.
+            /// </summary>
             public vulkan.VkPointClippingBehavior pointClippingBehavior;
             
+            /// <summary>
+            /// One greater than the maximum view index that can be used in a subpass.
+            /// </summary>
             public uint maxMultiviewViewCount;
             
+            /// <summary>
+            /// The maximum valid value of instance index allowed to be generated by a drawing command recorded within a subpass of a multiview render pass instance.
+            /// </summary>
             public uint maxMultiviewInstanceIndex;
             
+            /// <summary>
+            /// Specifies how an implementation behaves when an application attempts to write to unprotected memory in a protected queue operation, read from protected memory in an unprotected queue operation, or perform a query in a protected queue operation. If this limit is <see cref="T:VK_TRUE"/>, such writes will be discarded or have undefined values written; reads and queries will return poison. If this limit is <see cref="T:VK_FALSE"/>, applications must not perform these operations. See Protected Memory Access Rules for more information.
+            /// </summary>
             public vulkan.VkBool32 protectedNoFault;
             
+            /// <summary>
+            /// A maximum number of descriptors (summed over all descriptor types) in a single descriptor set that is guaranteed to satisfy any implementation-dependent constraints on the size of a descriptor set itself. Applications can query whether a descriptor set that goes beyond this limit is supported using <see cref="M:vkGetDescriptorSetLayoutSupport"/>.
+            /// </summary>
             public uint maxPerSetDescriptors;
             
+            /// <summary>
+            /// The maximum size of a memory allocation that can be created, even if there is more space available in the heap. If <see cref="T:VkMemoryAllocateInfo.allocationSize"/> is larger the error <see cref="T:VK_ERROR_OUT_OF_DEVICE_MEMORY"/> may be returned.
+            /// </summary>
             public vulkan.VkDeviceSize maxMemoryAllocationSize;
         }
         
@@ -45931,18 +46012,39 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkBool32 drawIndirectCount;
             
+            /// <summary>
+            /// Indicates whether objects in the <c>StorageBuffer</c>, <c>ShaderRecordBufferKHR</c>, or <c>PhysicalStorageBuffer</c> storage class with the <c>Block</c> decoration can have 8-bit integer members. If this feature is not enabled, 8-bit integer members must not be used in such objects unless the <see cref="M:shaderUntypedPointer"/> feature is enabled and they are accessed in 32-bit multiples or 16-bit multiples if the <see cref="M:storageBuffer16BitAccess"/> feature is enabled. This also indicates whether shader modules can declare the <c>StorageBuffer8BitAccess</c> capability.
+            /// </summary>
             public vulkan.VkBool32 storageBuffer8BitAccess;
             
+            /// <summary>
+            /// Indicates whether objects in the <c>Uniform</c> storage class with the <c>Block</c> decoration can have 8-bit integer members. If this feature is not enabled, 8-bit integer members must not be used in such objects unless the <see cref="M:shaderUntypedPointers"/> feature is enabled and they are accessed in 32-bit multiples or 16-bit multiples if the <see cref="M:uniformAndStorageBuffer16BitAccess"/> feature is enabled. This also indicates whether shader modules can declare the <c>UniformAndStorageBuffer8BitAccess</c> capability.
+            /// </summary>
             public vulkan.VkBool32 uniformAndStorageBuffer8BitAccess;
             
+            /// <summary>
+            /// Indicates whether objects in the <c>PushConstant</c> storage class can have 8-bit integer members. If this feature is not enabled, 8-bit integer members must not be used in such objects unless the <see cref="M:shaderUntypedPointers"/> feature is enabled and they are accessed in 32-bit multiples or 16-bit multiples if the <see cref="M:storagePushConstant16"/> feature is enabled. This also indicates whether shader modules can declare the <c>StoragePushConstant8</c> capability.
+            /// </summary>
             public vulkan.VkBool32 storagePushConstant8;
             
+            /// <summary>
+            /// Indicates whether shaders can perform 64-bit unsigned and signed integer atomic operations on buffers.
+            /// </summary>
             public vulkan.VkBool32 shaderBufferInt64Atomics;
             
+            /// <summary>
+            /// Indicates whether shaders can perform 64-bit unsigned and signed integer atomic operations on shared and payload memory.
+            /// </summary>
             public vulkan.VkBool32 shaderSharedInt64Atomics;
             
+            /// <summary>
+            /// Indicates whether 16-bit floats (halfs) are supported in shader code. This also indicates whether shader modules can declare the <c>Float16</c> capability. However, this only enables a subset of the storage classes that SPIR-V allows for the <c>Float16</c> SPIR-V capability: Declaring and using 16-bit floats in the <c>Private</c>, <c>Workgroup</c> (for non-Block variables), and <c>Function</c> storage classes is enabled, while declaring them in the interface storage classes (e.g., <c>UniformConstant</c>, <c>Uniform</c>, <c>StorageBuffer</c>, <c>Input</c>, <c>Output</c>, and <c>PushConstant</c>) is not enabled.
+            /// </summary>
             public vulkan.VkBool32 shaderFloat16;
             
+            /// <summary>
+            /// Indicates whether 8-bit integers (signed and unsigned) are supported in shader code. This also indicates whether shader modules can declare the <c>Int8</c> capability. However, this only enables a subset of the storage classes that SPIR-V allows for the <c>Int8</c> SPIR-V capability: Declaring and using 8-bit integers in the <c>Private</c>, <c>Workgroup</c> (for non-Block variables), and <c>Function</c> storage classes is enabled, while declaring them in the interface storage classes (e.g., <c>UniformConstant</c>, <c>Uniform</c>, <c>StorageBuffer</c>, <c>Input</c>, <c>Output</c>, and <c>PushConstant</c>) is not enabled.
+            /// </summary>
             public vulkan.VkBool32 shaderInt8;
             
             /// <summary>
@@ -45950,44 +46052,104 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkBool32 descriptorIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of input attachments can be indexed by integer expressions that are dynamically uniform within either the subgroup or the invocation group in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT"/> must be indexed only by constant integral expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>InputAttachmentArrayDynamicIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderInputAttachmentArrayDynamicIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of uniform texel buffers can be indexed by integer expressions that are dynamically uniform within either the subgroup or the invocation group in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/> must be indexed only by constant integral expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>UniformTexelBufferArrayDynamicIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderUniformTexelBufferArrayDynamicIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of storage texel buffers can be indexed by integer expressions that are dynamically uniform within either the subgroup or the invocation group in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> must be indexed only by constant integral expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>StorageTexelBufferArrayDynamicIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderStorageTexelBufferArrayDynamicIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of uniform buffers can be indexed by non-uniform integer expressions in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER"/> or <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC"/> must not be indexed by non-uniform integer expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>UniformBufferArrayNonUniformIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderUniformBufferArrayNonUniformIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of samplers or sampled images can be indexed by non-uniform integer expressions in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLER"/>, <see cref="T:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER"/>, or <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE"/> must not be indexed by non-uniform integer expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>SampledImageArrayNonUniformIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderSampledImageArrayNonUniformIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of storage buffers can be indexed by non-uniform integer expressions in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER"/> or <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC"/> must not be indexed by non-uniform integer expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>StorageBufferArrayNonUniformIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderStorageBufferArrayNonUniformIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of storage images can be indexed by non-uniform integer expressions in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE"/> must not be indexed by non-uniform integer expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>StorageImageArrayNonUniformIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderStorageImageArrayNonUniformIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of input attachments can be indexed by non-uniform integer expressions in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INPUT_ATTACHMENT"/> must not be indexed by non-uniform integer expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>InputAttachmentArrayNonUniformIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderInputAttachmentArrayNonUniformIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of uniform texel buffers can be indexed by non-uniform integer expressions in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/> must not be indexed by non-uniform integer expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>UniformTexelBufferArrayNonUniformIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderUniformTexelBufferArrayNonUniformIndexing;
             
+            /// <summary>
+            /// Indicates whether arrays of storage texel buffers can be indexed by non-uniform integer expressions in shader code. If this feature is not enabled, resources with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/> must not be indexed by non-uniform integer expressions when aggregated into arrays in shader code. This also indicates whether shader modules can declare the <c>StorageTexelBufferArrayNonUniformIndexing</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderStorageTexelBufferArrayNonUniformIndexing;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating uniform buffer descriptors after a set is bound. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/> must not be used with <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER"/>.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingUniformBufferUpdateAfterBind;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating sampled image descriptors after a set is bound. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/> must not be used with <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLER"/>, <see cref="T:VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER"/>, or <see cref="T:VK_DESCRIPTOR_TYPE_SAMPLED_IMAGE"/>.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingSampledImageUpdateAfterBind;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating storage image descriptors after a set is bound. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/> must not be used with <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_IMAGE"/>.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingStorageImageUpdateAfterBind;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating storage buffer descriptors after a set is bound. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/> must not be used with <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_BUFFER"/>.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingStorageBufferUpdateAfterBind;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating uniform texel buffer descriptors after a set is bound. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/> must not be used with <see cref="T:VK_DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER"/>.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingUniformTexelBufferUpdateAfterBind;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating storage texel buffer descriptors after a set is bound. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/> must not be used with <see cref="T:VK_DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER"/>.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingStorageTexelBufferUpdateAfterBind;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating descriptors while the set is in use. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_UNUSED_WHILE_PENDING_BIT"/> must not be used.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingUpdateUnusedWhilePending;
             
+            /// <summary>
+            /// Indicates whether the implementation supports statically using a descriptor set binding in which some descriptors are not valid. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_PARTIALLY_BOUND_BIT"/> must not be used.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingPartiallyBound;
             
+            /// <summary>
+            /// Indicates whether the implementation supports descriptor sets with a variable-sized last binding. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_VARIABLE_DESCRIPTOR_COUNT_BIT"/> must not be used.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingVariableDescriptorCount;
             
+            /// <summary>
+            /// Indicates whether the implementation supports the SPIR-V <c>RuntimeDescriptorArray</c> capability. If this feature is not enabled, descriptors must not be declared in runtime arrays.
+            /// </summary>
             public vulkan.VkBool32 runtimeDescriptorArray;
             
             /// <summary>
@@ -45995,30 +46157,69 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkBool32 samplerFilterMinmax;
             
+            /// <summary>
+            /// Indicates that the implementation supports the layout of resource blocks in shaders using scalar alignment.
+            /// </summary>
             public vulkan.VkBool32 scalarBlockLayout;
             
+            /// <summary>
+            /// Indicates that the implementation supports specifying the image view for attachments at render pass begin time via <see cref="T:VkRenderPassAttachmentBeginInfo"/>.
+            /// </summary>
             public vulkan.VkBool32 imagelessFramebuffer;
             
+            /// <summary>
+            /// Indicates that the implementation supports the same layouts for uniform buffers as for storage and other kinds of buffers. See Standard Buffer Layout.
+            /// </summary>
             public vulkan.VkBool32 uniformBufferStandardLayout;
             
+            /// <summary>
+            /// A boolean specifying whether subgroup operations can use 8-bit integer, 16-bit integer, 64-bit integer, 16-bit floating-point, and vectors of these types in group operations with subgroup scope, if the implementation supports the types.
+            /// </summary>
             public vulkan.VkBool32 shaderSubgroupExtendedTypes;
             
+            /// <summary>
+            /// Indicates whether the implementation supports a <see cref="T:VkImageMemoryBarrier"/> for a depth/stencil image with only one of <see cref="T:VK_IMAGE_ASPECT_DEPTH_BIT"/> or <see cref="T:VK_IMAGE_ASPECT_STENCIL_BIT"/> set, and whether <see cref="T:VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL"/>, <see cref="T:VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL"/>, <see cref="T:VK_IMAGE_LAYOUT_STENCIL_ATTACHMENT_OPTIMAL"/>, or <see cref="T:VK_IMAGE_LAYOUT_STENCIL_READ_ONLY_OPTIMAL"/> can be used.
+            /// </summary>
             public vulkan.VkBool32 separateDepthStencilLayouts;
             
+            /// <summary>
+            /// Indicates that the implementation supports resetting queries from the host with <see cref="M:vkResetQueryPool"/>.
+            /// </summary>
             public vulkan.VkBool32 hostQueryReset;
             
+            /// <summary>
+            /// Indicates whether semaphores created with a <see cref="T:VkSemaphoreType"/> of <see cref="T:VK_SEMAPHORE_TYPE_TIMELINE"/> are supported.
+            /// </summary>
             public vulkan.VkBool32 timelineSemaphore;
             
+            /// <summary>
+            /// Indicates that the implementation supports accessing buffer memory in shaders as storage buffers via an address queried from <see cref="M:vkGetBufferDeviceAddress"/>.
+            /// </summary>
             public vulkan.VkBool32 bufferDeviceAddress;
             
+            /// <summary>
+            /// Indicates that the implementation supports saving and reusing buffer and device addresses, e.g. for trace capture and replay.
+            /// </summary>
             public vulkan.VkBool32 bufferDeviceAddressCaptureReplay;
             
+            /// <summary>
+            /// Indicates that the implementation supports the <see cref="M:bufferDeviceAddress"/> , <see cref="M:rayTracingPipeline"/> and <see cref="M:rayQuery"/> features for logical devices created with multiple physical devices. If this feature is not supported, buffer and acceleration structure addresses must not be queried on a logical device created with more than one physical device.
+            /// </summary>
             public vulkan.VkBool32 bufferDeviceAddressMultiDevice;
             
+            /// <summary>
+            /// Indicates whether shader modules can declare the <c>VulkanMemoryModel</c> capability.
+            /// </summary>
             public vulkan.VkBool32 vulkanMemoryModel;
             
+            /// <summary>
+            /// Indicates whether the Vulkan Memory Model can use <c>Device</c> scope synchronization. This also indicates whether shader modules can declare the <c>VulkanMemoryModelDeviceScope</c> capability.
+            /// </summary>
             public vulkan.VkBool32 vulkanMemoryModelDeviceScope;
             
+            /// <summary>
+            /// Indicates whether the Vulkan Memory Model can use availability and visibility chains with more than one element.
+            /// </summary>
             public vulkan.VkBool32 vulkanMemoryModelAvailabilityVisibilityChains;
             
             /// <summary>
@@ -46053,106 +46254,259 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// A unique identifier for the driver of the physical device.
+            /// </summary>
             public vulkan.VkDriverId driverID;
             
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_DRIVER_NAME_SIZE"/> <c>char</c> containing a null-terminated UTF-8 string which is the name of the driver.
+            /// </summary>
             public fixed byte driverName[256];
             
+            /// <summary>
+            /// An array of <see cref="T:VK_MAX_DRIVER_INFO_SIZE"/> <c>char</c> containing a null-terminated UTF-8 string with additional information about the driver.
+            /// </summary>
             public fixed byte driverInfo[256];
             
+            /// <summary>
+            /// The latest version of the Vulkan conformance test that the implementor has successfully tested this driver against prior to release (see <see cref="T:VkConformanceVersion"/>).
+            /// </summary>
             public vulkan.VkConformanceVersion conformanceVersion;
             
+            /// <summary>
+            /// A <see cref="T:VkShaderFloatControlsIndependence"/> value indicating whether, and how, denorm behavior can be set independently for different bit widths.
+            /// </summary>
             public vulkan.VkShaderFloatControlsIndependence denormBehaviorIndependence;
             
+            /// <summary>
+            /// A <see cref="T:VkShaderFloatControlsIndependence"/> value indicating whether, and how, rounding modes can be set independently for different bit widths.
+            /// </summary>
             public vulkan.VkShaderFloatControlsIndependence roundingModeIndependence;
             
+            /// <summary>
+            /// A boolean value indicating whether sign of a zero, Nans and <c>\pm\infty</c> can be preserved in 16-bit floating-point computations. It also indicates whether the <c>SignedZeroInfNanPreserve</c> execution mode can be used for 16-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderSignedZeroInfNanPreserveFloat16;
             
+            /// <summary>
+            /// A boolean value indicating whether sign of a zero, Nans and <c>\pm\infty</c> can be preserved in 32-bit floating-point computations. It also indicates whether the <c>SignedZeroInfNanPreserve</c> execution mode can be used for 32-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderSignedZeroInfNanPreserveFloat32;
             
+            /// <summary>
+            /// A boolean value indicating whether sign of a zero, Nans and <c>\pm\infty</c> can be preserved in 64-bit floating-point computations. It also indicates whether the <c>SignedZeroInfNanPreserve</c> execution mode can be used for 64-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderSignedZeroInfNanPreserveFloat64;
             
+            /// <summary>
+            /// A boolean value indicating whether denormals can be preserved in 16-bit floating-point computations. It also indicates whether the <c>DenormPreserve</c> execution mode can be used for 16-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderDenormPreserveFloat16;
             
+            /// <summary>
+            /// A boolean value indicating whether denormals can be preserved in 32-bit floating-point computations. It also indicates whether the <c>DenormPreserve</c> execution mode can be used for 32-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderDenormPreserveFloat32;
             
+            /// <summary>
+            /// A boolean value indicating whether denormals can be preserved in 64-bit floating-point computations. It also indicates whether the <c>DenormPreserve</c> execution mode can be used for 64-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderDenormPreserveFloat64;
             
+            /// <summary>
+            /// A boolean value indicating whether denormals can be flushed to zero in 16-bit floating-point computations. It also indicates whether the <c>DenormFlushToZero</c> execution mode can be used for 16-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderDenormFlushToZeroFloat16;
             
+            /// <summary>
+            /// A boolean value indicating whether denormals can be flushed to zero in 32-bit floating-point computations. It also indicates whether the <c>DenormFlushToZero</c> execution mode can be used for 32-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderDenormFlushToZeroFloat32;
             
+            /// <summary>
+            /// A boolean value indicating whether denormals can be flushed to zero in 64-bit floating-point computations. It also indicates whether the <c>DenormFlushToZero</c> execution mode can be used for 64-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderDenormFlushToZeroFloat64;
             
+            /// <summary>
+            /// A boolean value indicating whether an implementation supports the round-to-nearest-even rounding mode for 16-bit floating-point arithmetic and conversion instructions. It also indicates whether the <c>RoundingModeRTE</c> execution mode can be used for 16-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderRoundingModeRTEFloat16;
             
+            /// <summary>
+            /// A boolean value indicating whether an implementation supports the round-to-nearest-even rounding mode for 32-bit floating-point arithmetic and conversion instructions. It also indicates whether the <c>RoundingModeRTE</c> execution mode can be used for 32-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderRoundingModeRTEFloat32;
             
+            /// <summary>
+            /// A boolean value indicating whether an implementation supports the round-to-nearest-even rounding mode for 64-bit floating-point arithmetic and conversion instructions. It also indicates whether the <c>RoundingModeRTE</c> execution mode can be used for 64-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderRoundingModeRTEFloat64;
             
+            /// <summary>
+            /// A boolean value indicating whether an implementation supports the round-towards-zero rounding mode for 16-bit floating-point arithmetic and conversion instructions. It also indicates whether the <c>RoundingModeRTZ</c> execution mode can be used for 16-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderRoundingModeRTZFloat16;
             
+            /// <summary>
+            /// A boolean value indicating whether an implementation supports the round-towards-zero rounding mode for 32-bit floating-point arithmetic and conversion instructions. It also indicates whether the <c>RoundingModeRTZ</c> execution mode can be used for 32-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderRoundingModeRTZFloat32;
             
+            /// <summary>
+            /// A boolean value indicating whether an implementation supports the round-towards-zero rounding mode for 64-bit floating-point arithmetic and conversion instructions. It also indicates whether the <c>RoundingModeRTZ</c> execution mode can be used for 64-bit floating-point types.
+            /// </summary>
             public vulkan.VkBool32 shaderRoundingModeRTZFloat64;
             
+            /// <summary>
+            /// The maximum number of descriptors (summed over all descriptor types) that can be created across all pools that are created with the <see cref="T:VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"/> bit set. Pool creation may fail when this limit is exceeded, or when the space this limit represents is unable to satisfy a pool creation due to fragmentation.
+            /// </summary>
             public uint maxUpdateAfterBindDescriptorsInAllPools;
             
+            /// <summary>
+            /// A boolean value indicating whether uniform buffer descriptors natively support non-uniform indexing. If this is <see cref="T:VK_FALSE"/>, then a single dynamic instance of an instruction that non-uniformly indexes an array of uniform buffers may execute multiple times in order to access all the descriptors.
+            /// </summary>
             public vulkan.VkBool32 shaderUniformBufferArrayNonUniformIndexingNative;
             
+            /// <summary>
+            /// A boolean value indicating whether sampler and image descriptors natively support non-uniform indexing. If this is <see cref="T:VK_FALSE"/>, then a single dynamic instance of an instruction that non-uniformly indexes an array of samplers or images may execute multiple times in order to access all the descriptors.
+            /// </summary>
             public vulkan.VkBool32 shaderSampledImageArrayNonUniformIndexingNative;
             
+            /// <summary>
+            /// A boolean value indicating whether storage buffer descriptors natively support non-uniform indexing. If this is <see cref="T:VK_FALSE"/>, then a single dynamic instance of an instruction that non-uniformly indexes an array of storage buffers may execute multiple times in order to access all the descriptors.
+            /// </summary>
             public vulkan.VkBool32 shaderStorageBufferArrayNonUniformIndexingNative;
             
+            /// <summary>
+            /// A boolean value indicating whether storage image descriptors natively support non-uniform indexing. If this is <see cref="T:VK_FALSE"/>, then a single dynamic instance of an instruction that non-uniformly indexes an array of storage images may execute multiple times in order to access all the descriptors.
+            /// </summary>
             public vulkan.VkBool32 shaderStorageImageArrayNonUniformIndexingNative;
             
+            /// <summary>
+            /// A boolean value indicating whether input attachment descriptors natively support non-uniform indexing. If this is <see cref="T:VK_FALSE"/>, then a single dynamic instance of an instruction that non-uniformly indexes an array of input attachments may execute multiple times in order to access all the descriptors.
+            /// </summary>
             public vulkan.VkBool32 shaderInputAttachmentArrayNonUniformIndexingNative;
             
+            /// <summary>
+            /// A boolean value indicating whether <see cref="M:robustBufferAccess"/> can be enabled on a device simultaneously with <see cref="M:descriptorBindingUniformBufferUpdateAfterBind"/>, <see cref="M:descriptorBindingStorageBufferUpdateAfterBind"/>, <see cref="M:descriptorBindingUniformTexelBufferUpdateAfterBind"/>, and/or <see cref="M:descriptorBindingStorageTexelBufferUpdateAfterBind"/>. If this is <see cref="T:VK_FALSE"/>, then either <see cref="M:robustBufferAccess"/> must be disabled or all of these update-after-bind features must be disabled. Similarly, if this property is <see cref="T:VK_FALSE"/>, robustness must not be enabled through the <see cref="T:VkPipelineRobustnessCreateInfo"/> mechanism.
+            /// </summary>
             public vulkan.VkBool32 robustBufferAccessUpdateAfterBind;
             
+            /// <summary>
+            /// A boolean value indicating whether implicit LOD calculations for image operations have well-defined results when the image and/or sampler objects used for the instruction are not uniform within a quad. See Derivative Image Operations.
+            /// </summary>
             public vulkan.VkBool32 quadDivergentImplicitLod;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageDescriptorSamplers"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageDescriptorUpdateAfterBindSamplers;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageDescriptorUniformBuffers"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageDescriptorUpdateAfterBindUniformBuffers;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageDescriptorStorageBuffers"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageDescriptorUpdateAfterBindStorageBuffers;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageDescriptorSampledImages"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageDescriptorUpdateAfterBindSampledImages;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageDescriptorStorageImages"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageDescriptorUpdateAfterBindStorageImages;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageDescriptorInputAttachments"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageDescriptorUpdateAfterBindInputAttachments;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageResources"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageUpdateAfterBindResources;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetSamplers"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindSamplers;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetUniformBuffers"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindUniformBuffers;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetUniformBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. While an application can allocate dynamic uniform buffer descriptors from a pool created with <see cref="T:VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"/>, and can include dynamic uniform buffer descriptors in descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/>, bindings for these descriptors must not be present in any descriptor set layout that includes bindings created with <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/>. Therefore this limit has no practical effect and may be zero.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindUniformBuffersDynamic;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetStorageBuffers"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindStorageBuffers;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetStorageBuffersDynamic"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. While an application can allocate dynamic storage buffer descriptors from a pool created with <see cref="T:VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"/>, and can include dynamic storage buffer descriptors in descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/>, bindings for these descriptors must not be present in any descriptor set layout that includes bindings created with <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/>. Therefore this limit has no practical effect and may be zero.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindStorageBuffersDynamic;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetSampledImages"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindSampledImages;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetStorageImages"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindStorageImages;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetInputAttachments"/> but counts descriptors from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set. While an application can allocate input attachment descriptors from a pool created with <see cref="T:VK_DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT"/>, and can include dynamic uniform buffer descriptors in descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/>, bindings for these descriptors must not be created with <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/>. Therefore this limit only exists to allow implementations exposing a higher limit for input attachment descriptors in a pipeline layout including any descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> than in a pipeline layout not including any descriptor set layouts created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> and may be zero to indicate that only the <see cref="M:maxDescriptorSetInputAttachments"/> applies.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindInputAttachments;
             
+            /// <summary>
+            /// A bitmask of <see cref="T:VkResolveModeFlagBits"/> indicating the set of supported depth resolve modes. <see cref="T:VK_RESOLVE_MODE_SAMPLE_ZERO_BIT"/> must be included in the set but implementations may support additional modes.
+            /// </summary>
             public vulkan.VkResolveModeFlags supportedDepthResolveModes;
             
+            /// <summary>
+            /// A bitmask of <see cref="T:VkResolveModeFlagBits"/> indicating the set of supported stencil resolve modes. <see cref="T:VK_RESOLVE_MODE_SAMPLE_ZERO_BIT"/> must be included in the set but implementations may support additional modes. <see cref="T:VK_RESOLVE_MODE_AVERAGE_BIT"/> must not be included in the set.
+            /// </summary>
             public vulkan.VkResolveModeFlags supportedStencilResolveModes;
             
+            /// <summary>
+            /// <see cref="T:VK_TRUE"/> if the implementation supports setting the depth and stencil resolve modes to different values when one of those modes is <see cref="T:VK_RESOLVE_MODE_NONE"/>. Otherwise the implementation only supports setting both modes to the same value.
+            /// </summary>
             public vulkan.VkBool32 independentResolveNone;
             
+            /// <summary>
+            /// <see cref="T:VK_TRUE"/> if the implementation supports all combinations of the supported depth and stencil resolve modes, including setting either depth or stencil resolve mode to <see cref="T:VK_RESOLVE_MODE_NONE"/>. An implementation that supports <see cref="M:independentResolve"/> must also support <see cref="M:independentResolveNone"/>.
+            /// </summary>
             public vulkan.VkBool32 independentResolve;
             
+            /// <summary>
+            /// A boolean value indicating whether a minimum set of required formats support min/max filtering.
+            /// </summary>
             public vulkan.VkBool32 filterMinmaxSingleComponentFormats;
             
+            /// <summary>
+            /// A boolean value indicating whether the implementation supports non-identity component mapping of the image when doing min/max filtering.
+            /// </summary>
             public vulkan.VkBool32 filterMinmaxImageComponentMapping;
             
+            /// <summary>
+            /// Indicates the maximum difference allowed by the implementation between the current value of a timeline semaphore and any pending signal or wait operations.
+            /// </summary>
             public ulong maxTimelineSemaphoreValueDifference;
             
             /// <summary>
@@ -47935,34 +48289,79 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Enables Robust Image Access guarantees for shader image accesses.
+            /// </summary>
             public vulkan.VkBool32 robustImageAccess;
             
+            /// <summary>
+            /// Indicates whether the implementation supports inline uniform block descriptors. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> must not be used.
+            /// </summary>
             public vulkan.VkBool32 inlineUniformBlock;
             
+            /// <summary>
+            /// Indicates whether the implementation supports updating inline uniform block descriptors after a set is bound. If this feature is not enabled, <see cref="T:VK_DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT"/> must not be used with <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/>.
+            /// </summary>
             public vulkan.VkBool32 descriptorBindingInlineUniformBlockUpdateAfterBind;
             
+            /// <summary>
+            /// Indicates that the implementation supports:<list type="bullet"><item><description>The following can be used in <c>Vk*PipelineCreateInfo</c>::<see cref="M:flags"/>:</description></item><item><description><see cref="T:VK_PIPELINE_CREATE_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT"/></description></item><item><description><see cref="T:VK_PIPELINE_CREATE_EARLY_RETURN_ON_FAILURE_BIT"/></description></item><item><description>The following can be used in <see cref="T:VkPipelineCacheCreateInfo.flags"/>:</description></item><item><description><see cref="T:VK_PIPELINE_CACHE_CREATE_EXTERNALLY_SYNCHRONIZED_BIT"/></description></item></list>
+            /// </summary>
             public vulkan.VkBool32 pipelineCreationCacheControl;
             
+            /// <summary>
+            /// Indicates whether the implementation supports private data. See Private Data.
+            /// </summary>
             public vulkan.VkBool32 privateData;
             
+            /// <summary>
+            /// Indicates whether the implementation supports the SPIR-V <c>DemoteToHelperInvocationEXT</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderDemoteToHelperInvocation;
             
+            /// <summary>
+            /// Specifies whether the implementation supports SPIR-V modules that use the <c>SPV_KHR_terminate_invocation</c> extension.
+            /// </summary>
             public vulkan.VkBool32 shaderTerminateInvocation;
             
+            /// <summary>
+            /// Indicates whether the implementation supports controlling shader subgroup sizes via the <see cref="T:VK_PIPELINE_SHADER_STAGE_CREATE_ALLOW_VARYING_SUBGROUP_SIZE_BIT"/> flag and the <see cref="T:VkPipelineShaderStageRequiredSubgroupSizeCreateInfo"/> structure.
+            /// </summary>
             public vulkan.VkBool32 subgroupSizeControl;
             
+            /// <summary>
+            /// Indicates whether the implementation supports requiring full subgroups in compute , mesh, or task shaders via the <see cref="T:VK_PIPELINE_SHADER_STAGE_CREATE_REQUIRE_FULL_SUBGROUPS_BIT"/> flag.
+            /// </summary>
             public vulkan.VkBool32 computeFullSubgroups;
             
+            /// <summary>
+            /// Indicates whether the implementation supports the new set of synchronization commands introduced in <c>VK_KHR_synchronization2</c>.
+            /// </summary>
             public vulkan.VkBool32 synchronization2;
             
+            /// <summary>
+            /// Indicates whether all of the ASTC HDR compressed texture formats are supported. If this feature is enabled, then the <see cref="T:VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT"/>, <see cref="T:VK_FORMAT_FEATURE_BLIT_SRC_BIT"/> and <see cref="T:VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT"/> features must be supported in <see cref="M:optimalTilingFeatures"/> for the following formats:<list type="bullet"><item><description><see cref="T:VK_FORMAT_ASTC_4x4_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_5x4_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_5x5_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_6x5_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_6x6_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_8x5_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_8x6_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_8x8_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_10x5_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_10x6_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_10x8_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_10x10_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_12x10_SFLOAT_BLOCK"/></description></item><item><description><see cref="T:VK_FORMAT_ASTC_12x12_SFLOAT_BLOCK"/> To query for additional properties, or if the feature is not enabled, <see cref="M:vkGetPhysicalDeviceFormatProperties"/> and <see cref="M:vkGetPhysicalDeviceImageFormatProperties"/> can be used to check for supported properties of individual formats as normal.</description></item></list>
+            /// </summary>
             public vulkan.VkBool32 textureCompressionASTC_HDR;
             
+            /// <summary>
+            /// Specifies whether the implementation supports initializing a variable in Workgroup storage class.
+            /// </summary>
             public vulkan.VkBool32 shaderZeroInitializeWorkgroupMemory;
             
+            /// <summary>
+            /// Specifies that the implementation supports dynamic render pass instances using the <see cref="M:vkCmdBeginRendering"/> command.
+            /// </summary>
             public vulkan.VkBool32 dynamicRendering;
             
+            /// <summary>
+            /// Specifies whether shader modules can declare the <c>DotProductInputAllKHR</c>, <c>DotProductInput4x8BitKHR</c>, <c>DotProductInput4x8BitPackedKHR</c> and <c>DotProductKHR</c> capabilities.
+            /// </summary>
             public vulkan.VkBool32 shaderIntegerDotProduct;
             
+            /// <summary>
+            /// Indicates that the implementation supports the following:<list type="bullet"><item><description>The application may destroy a <see cref="T:VkPipelineLayout"/> object immediately after using it to create another object.</description></item><item><description><c>LocalSizeId</c> can be used as an alternative to <c>LocalSize</c> to specify the local workgroup size with specialization constants.</description></item><item><description>Images created with identical creation parameters will always have the same alignment requirements.</description></item><item><description>The size memory requirement of a buffer or image is never greater than that of another buffer or image created with a greater or equal size.</description></item><item><description>Push constants do not have to be initialized before they are dynamically accessed.</description></item><item><description>The interface matching rules allow a larger output vector to match with a smaller input vector, with additional values being discarded.</description></item></list>
+            /// </summary>
             public vulkan.VkBool32 maintenance4;
         }
         
@@ -47985,22 +48384,49 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// The minimum subgroup size supported by this device. <see cref="M:minSubgroupSize"/> is at least one if any of the physical device's queues support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>. <see cref="M:minSubgroupSize"/> is a power-of-two. <see cref="M:minSubgroupSize"/> is less than or equal to <see cref="M:maxSubgroupSize"/>. <see cref="M:minSubgroupSize"/> is less than or equal to <see cref="M:subgroupSize"/>.
+            /// </summary>
             public uint minSubgroupSize;
             
+            /// <summary>
+            /// The maximum subgroup size supported by this device. <see cref="M:maxSubgroupSize"/> is at least one if any of the physical device's queues support <see cref="T:VK_QUEUE_GRAPHICS_BIT"/> or <see cref="T:VK_QUEUE_COMPUTE_BIT"/>. <see cref="M:maxSubgroupSize"/> is a power-of-two. <see cref="M:maxSubgroupSize"/> is greater than or equal to <see cref="M:minSubgroupSize"/>. <see cref="M:maxSubgroupSize"/> is greater than or equal to <see cref="M:subgroupSize"/>.
+            /// </summary>
             public uint maxSubgroupSize;
             
+            /// <summary>
+            /// The maximum number of subgroups supported by the implementation within a workgroup.
+            /// </summary>
             public uint maxComputeWorkgroupSubgroups;
             
+            /// <summary>
+            /// A bitfield of what shader stages support having a required subgroup size specified.
+            /// </summary>
             public vulkan.VkShaderStageFlags requiredSubgroupSizeStages;
             
+            /// <summary>
+            /// The maximum size in bytes of an inline uniform block binding.
+            /// </summary>
             public uint maxInlineUniformBlockSize;
             
+            /// <summary>
+            /// The maximum number of inline uniform block bindings that can be accessible to a single shader stage in a pipeline layout. Descriptor bindings with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> count against this limit. Only descriptor bindings in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit.
+            /// </summary>
             public uint maxPerStageDescriptorInlineUniformBlocks;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxPerStageDescriptorInlineUniformBlocks"/> but counts descriptor bindings from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks;
             
+            /// <summary>
+            /// The maximum number of inline uniform block bindings that can be included in descriptor bindings in a pipeline layout across all pipeline shader stages and descriptor set numbers. Descriptor bindings with a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> count against this limit. Only descriptor bindings in descriptor set layouts created without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set count against this limit.
+            /// </summary>
             public uint maxDescriptorSetInlineUniformBlocks;
             
+            /// <summary>
+            /// Similar to <see cref="M:maxDescriptorSetInlineUniformBlocks"/> but counts descriptor bindings from descriptor sets created with or without the <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT"/> bit set.
+            /// </summary>
             public uint maxDescriptorSetUpdateAfterBindInlineUniformBlocks;
             
             /// <summary>
@@ -48008,74 +48434,179 @@ namespace XenoAtom.Interop
             /// </summary>
             public uint maxInlineUniformTotalSize;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct8BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct8BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct8BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned dot product operations from operands packed into 32-bit integers using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct4x8BitPackedUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed dot product operations from operands packed into 32-bit integers using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct4x8BitPackedSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness dot product operations from operands packed into 32-bit integers using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct4x8BitPackedMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct16BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct16BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct16BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct32BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct32BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct32BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit unsigned dot product operations using the <c>OpUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct64BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit signed dot product operations using the <c>OpSDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct64BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit mixed signedness dot product operations using the <c>OpSUDotKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProduct64BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating8BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating8BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit unsigned accumulating saturating dot product operations from operands packed into 32-bit integers using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit signed accumulating saturating dot product operations from operands packed into 32-bit integers using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 8-bit mixed signedness accumulating saturating dot product operations from operands packed into 32-bit integers using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating16BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating16BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 16-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating32BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating32BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 32-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit unsigned accumulating saturating dot product operations using the <c>OpUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating64BitUnsignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit signed accumulating saturating dot product operations using the <c>OpSDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating64BitSignedAccelerated;
             
+            /// <summary>
+            /// A boolean that will be <see cref="T:VK_TRUE"/> if the support for 64-bit mixed signedness accumulating saturating dot product operations using the <c>OpSUDotAccSatKHR</c> SPIR-V instruction is accelerated as defined below.
+            /// </summary>
             public vulkan.VkBool32 integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated;
             
+            /// <summary>
+            /// A byte alignment that is sufficient for a storage texel buffer of any format. The value must be a power of two.
+            /// </summary>
             public vulkan.VkDeviceSize storageTexelBufferOffsetAlignmentBytes;
             
+            /// <summary>
+            /// Indicates whether single texel alignment is sufficient for a storage texel buffer of any format.
+            /// </summary>
             public vulkan.VkBool32 storageTexelBufferOffsetSingleTexelAlignment;
             
+            /// <summary>
+            /// A byte alignment that is sufficient for a uniform texel buffer of any format. The value must be a power of two.
+            /// </summary>
             public vulkan.VkDeviceSize uniformTexelBufferOffsetAlignmentBytes;
             
+            /// <summary>
+            /// Indicates whether single texel alignment is sufficient for a uniform texel buffer of any format.
+            /// </summary>
             public vulkan.VkBool32 uniformTexelBufferOffsetSingleTexelAlignment;
             
+            /// <summary>
+            /// The maximum size <see cref="T:VkBuffer"/> that can be created.
+            /// </summary>
             public vulkan.VkDeviceSize maxBufferSize;
         }
         
@@ -50138,44 +50669,104 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Indicates whether the implementation supports the ability to query global queue priorities.
+            /// </summary>
             public vulkan.VkBool32 globalPriorityQuery;
             
+            /// <summary>
+            /// Specifies whether shader modules can declare the <c>GroupNonUniformRotateKHR</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderSubgroupRotate;
             
+            /// <summary>
+            /// Specifies whether shader modules can use the <c>ClusterSize</c> operand to <c>OpGroupNonUniformRotateKHR</c>.
+            /// </summary>
             public vulkan.VkBool32 shaderSubgroupRotateClustered;
             
+            /// <summary>
+            /// Specifies whether shader modules can declare the <c>FloatControls2</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderFloatControls2;
             
+            /// <summary>
+            /// Specifies whether shader modules can declare the <c>ExpectAssumeKHR</c> capability.
+            /// </summary>
             public vulkan.VkBool32 shaderExpectAssume;
             
+            /// <summary>
+            /// Indicates whether the implementation supports rectangular line rasterization.
+            /// </summary>
             public vulkan.VkBool32 rectangularLines;
             
+            /// <summary>
+            /// Indicates whether the implementation supports Bresenham-style line rasterization.
+            /// </summary>
             public vulkan.VkBool32 bresenhamLines;
             
+            /// <summary>
+            /// Indicates whether the implementation supports smooth line rasterization.
+            /// </summary>
             public vulkan.VkBool32 smoothLines;
             
+            /// <summary>
+            /// Indicates whether the implementation supports stippled line rasterization with <see cref="T:VK_LINE_RASTERIZATION_MODE_RECTANGULAR"/> lines.
+            /// </summary>
             public vulkan.VkBool32 stippledRectangularLines;
             
+            /// <summary>
+            /// Indicates whether the implementation supports stippled line rasterization with <see cref="T:VK_LINE_RASTERIZATION_MODE_BRESENHAM"/> lines.
+            /// </summary>
             public vulkan.VkBool32 stippledBresenhamLines;
             
+            /// <summary>
+            /// Indicates whether the implementation supports stippled line rasterization with <see cref="T:VK_LINE_RASTERIZATION_MODE_RECTANGULAR_SMOOTH"/> lines.
+            /// </summary>
             public vulkan.VkBool32 stippledSmoothLines;
             
+            /// <summary>
+            /// Specifies whether vertex attribute fetching may be repeated in the case of instanced rendering.
+            /// </summary>
             public vulkan.VkBool32 vertexAttributeInstanceRateDivisor;
             
+            /// <summary>
+            /// Specifies whether a zero value for <see cref="T:VkVertexInputBindingDivisorDescription.divisor"/> is supported.
+            /// </summary>
             public vulkan.VkBool32 vertexAttributeInstanceRateZeroDivisor;
             
+            /// <summary>
+            /// Indicates that <see cref="T:VK_INDEX_TYPE_UINT8"/> can be used with <see cref="M:vkCmdBindIndexBuffer2"/> and <see cref="M:vkCmdBindIndexBuffer"/>.
+            /// </summary>
             public vulkan.VkBool32 indexTypeUint8;
             
+            /// <summary>
+            /// Specifies that the implementation supports local reads inside dynamic render pass instances using the <see cref="M:vkCmdBeginRendering"/> command.
+            /// </summary>
             public vulkan.VkBool32 dynamicRenderingLocalRead;
             
+            /// <summary>
+            /// Indicates that the implementation supports the following:<list type="bullet"><item><description>The ability to expose support for the optional format <see cref="T:VK_FORMAT_A1B5G5R5_UNORM_PACK16"/>.</description></item><item><description>The ability to expose support for the optional format <see cref="T:VK_FORMAT_A8_UNORM"/>.</description></item><item><description>A property to indicate that multisample coverage operations are performed after sample counting in EarlyFragmentTests mode.</description></item><item><description>Creating a <see cref="T:VkBufferView"/> with a subset of the associated <see cref="T:VkBuffer"/> usage using <see cref="T:VkBufferUsageFlags2CreateInfo"/>.</description></item><item><description>A new function <see cref="M:vkCmdBindIndexBuffer2"/>, allowing a range of memory to be bound as an index buffer.</description></item><item><description><see cref="M:vkGetDeviceProcAddr"/> will return <c>NULL</c> for function pointers of core functions for versions higher than the version requested by the application.</description></item><item><description><see cref="M:vkCmdBindVertexBuffers2"/> supports using <see cref="T:VK_WHOLE_SIZE"/> in the <see cref="M:pSizes"/> parameter.</description></item><item><description>If <c>PointSize</c> is not written, a default value of <c>1.0</c> is used for the size of points.</description></item><item><description><see cref="T:VkShaderModuleCreateInfo"/> can be added as a chained structure to pipeline creation via <see cref="T:VkPipelineShaderStageCreateInfo"/>, rather than having to create a shader module.</description></item><item><description>A function <see cref="M:vkGetRenderingAreaGranularity"/> to query the optimal render area for a dynamic rendering instance.</description></item><item><description>A property to indicate that depth/stencil texturing operations with <see cref="T:VK_COMPONENT_SWIZZLE_ONE"/> have defined behavior.</description></item><item><description><see cref="M:vkGetDeviceImageSubresourceLayout"/> allows an application to perform a <see cref="M:vkGetImageSubresourceLayout"/> query without having to create an image.</description></item><item><description><see cref="T:VK_REMAINING_ARRAY_LAYERS"/> as the <see cref="M:layerCount"/> member of <see cref="T:VkImageSubresourceLayers"/>.</description></item><item><description>A property to indicate whether <c>PointSize</c> controls the final rasterization of polygons if polygon mode is <see cref="T:VK_POLYGON_MODE_POINT"/>.</description></item><item><description>Two properties to indicate the non-strict line rasterization algorithm used.</description></item><item><description>Two new flags words <see cref="T:VkPipelineCreateFlagBits2"/> and <see cref="T:VkBufferUsageFlagBits2"/>.</description></item><item><description>Physical-device-level functions can now be called with any value in the valid range for a type beyond the defined enumerants, such that applications can avoid checking individual features, extensions, or versions before querying supported properties of a particular enumerant.</description></item><item><description>Copies between images of any type are allowed, with 1D images treated as 2D images with a height of <c>1</c>.</description></item></list>
+            /// </summary>
             public vulkan.VkBool32 maintenance5;
             
+            /// <summary>
+            /// Indicates that the implementation supports the following:<list type="bullet"><item><description><see cref="T:VK_NULL_HANDLE"/> can be used when binding an index buffer</description></item><item><description><see cref="T:VkBindMemoryStatus"/> can be included in the <see cref="M:pNext"/> chain of the <see cref="T:VkBindBufferMemoryInfo"/> and <see cref="T:VkBindImageMemoryInfo"/> structures, enabling applications to retrieve <see cref="T:VkResult"/> values for individual memory binding operations.</description></item><item><description><see cref="T:VkPhysicalDeviceMaintenance6Properties.blockTexelViewCompatibleMultipleLayers"/> property to indicate that the implementation supports creating image views with <see cref="T:VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT"/> where the <see cref="M:layerCount"/> member of <see cref="M:subresourceRange"/> is greater than <c>1</c>.</description></item><item><description><see cref="T:VkPhysicalDeviceMaintenance6Properties.maxCombinedImageSamplerDescriptorCount"/> property which indicates the maximum descriptor size required for any format that requires a sampler Y′CBCR conversion supported by the implementation.</description></item><item><description>A <see cref="T:VkPhysicalDeviceMaintenance6Properties.fragmentShadingRateClampCombinerInputs"/> property which indicates whether the implementation clamps the inputs to fragment shading rate combiner operations.</description></item></list>
+            /// </summary>
             public vulkan.VkBool32 maintenance6;
             
+            /// <summary>
+            /// Indicates whether the implementation supports specifying protected access on individual pipelines.
+            /// </summary>
             public vulkan.VkBool32 pipelineProtectedAccess;
             
+            /// <summary>
+            /// Indicates that robustness can be requested on a per-pipeline-stage granularity.
+            /// </summary>
             public vulkan.VkBool32 pipelineRobustness;
             
+            /// <summary>
+            /// Indicates that the implementation supports copying from host memory to images using the <see cref="M:vkCopyMemoryToImage"/> command, copying from images to host memory using the <see cref="M:vkCopyImageToMemory"/> command, and copying between images using the <see cref="M:vkCopyImageToImage"/> command.
+            /// </summary>
             public vulkan.VkBool32 hostImageCopy;
             
             /// <summary>
@@ -50203,12 +50794,24 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// The number of bits of subpixel precision in framebuffer coordinates x_f and y_f when rasterizing line segments.
+            /// </summary>
             public uint lineSubPixelPrecisionBits;
             
+            /// <summary>
+            /// The maximum value of the number of instances that will repeat the value of vertex attribute data when instanced rendering is enabled.
+            /// </summary>
             public uint maxVertexAttribDivisor;
             
+            /// <summary>
+            /// Specifies whether a non-zero value for the <see cref="M:firstInstance"/> parameter of drawing commands is supported when <see cref="T:VkVertexInputBindingDivisorDescription.divisor"/> is not <c>1</c>.
+            /// </summary>
             public vulkan.VkBool32 supportsNonZeroFirstInstance;
             
+            /// <summary>
+            /// The maximum number of descriptors that can be used in a descriptor set layout created with <see cref="T:VK_DESCRIPTOR_SET_LAYOUT_CREATE_PUSH_DESCRIPTOR_BIT"/> set.
+            /// </summary>
             public uint maxPushDescriptors;
             
             /// <summary>
@@ -50221,42 +50824,99 @@ namespace XenoAtom.Interop
             /// </summary>
             public vulkan.VkBool32 dynamicRenderingLocalReadMultisampledAttachments;
             
+            /// <summary>
+            /// A boolean value indicating whether the fragment shading and multisample coverage operations are performed after sample counting for fragment shaders with <c>EarlyFragmentTests</c> execution mode.
+            /// </summary>
             public vulkan.VkBool32 earlyFragmentMultisampleCoverageAfterSampleCounting;
             
+            /// <summary>
+            /// A boolean value indicating whether the sample mask test operation is performed before sample counting for fragment shaders using the <c>EarlyFragmentTests</c> execution mode.
+            /// </summary>
             public vulkan.VkBool32 earlyFragmentSampleMaskTestBeforeSampleCounting;
             
+            /// <summary>
+            /// A boolean indicating that depth/stencil texturing operations with <see cref="T:VK_COMPONENT_SWIZZLE_ONE"/> have defined behavior.
+            /// </summary>
             public vulkan.VkBool32 depthStencilSwizzleOneSupport;
             
+            /// <summary>
+            /// A boolean value indicating whether the point size of the final rasterization of polygons with <see cref="T:VK_POLYGON_MODE_POINT"/> is controlled by <c>PointSize</c>.
+            /// </summary>
             public vulkan.VkBool32 polygonModePointSize;
             
+            /// <summary>
+            /// A boolean value indicating whether non-strict lines with a width of 1.0 are rasterized as parallelograms or using Bresenham's algorithm.
+            /// </summary>
             public vulkan.VkBool32 nonStrictSinglePixelWideLinesUseParallelogram;
             
+            /// <summary>
+            /// A boolean value indicating whether non-strict lines with a width greater than 1.0 are rasterized as parallelograms or using Bresenham's algorithm.
+            /// </summary>
             public vulkan.VkBool32 nonStrictWideLinesUseParallelogram;
             
+            /// <summary>
+            /// A boolean value indicating that an implementation supports creating image views with <see cref="T:VK_IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT"/> where the <see cref="M:layerCount"/> member of <see cref="M:subresourceRange"/> is greater than <c>1</c>.
+            /// </summary>
             public vulkan.VkBool32 blockTexelViewCompatibleMultipleLayers;
             
+            /// <summary>
+            /// The maximum number of combined image sampler descriptors that the implementation uses to access any of the formats that require a sampler Y′CBCR conversion supported by the implementation.
+            /// </summary>
             public uint maxCombinedImageSamplerDescriptorCount;
             
+            /// <summary>
+            /// A boolean value indicating that an implementation clamps the inputs to combiner operations.
+            /// </summary>
             public vulkan.VkBool32 fragmentShadingRateClampCombinerInputs;
             
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to storage buffers when no robustness features are enabled
+            /// </summary>
             public vulkan.VkPipelineRobustnessBufferBehavior defaultRobustnessStorageBuffers;
             
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to uniform buffers when no robustness features are enabled
+            /// </summary>
             public vulkan.VkPipelineRobustnessBufferBehavior defaultRobustnessUniformBuffers;
             
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to vertex input attributes when no robustness features are enabled
+            /// </summary>
             public vulkan.VkPipelineRobustnessBufferBehavior defaultRobustnessVertexInputs;
             
+            /// <summary>
+            /// Describes the behavior of out of bounds accesses made to images when no robustness features are enabled
+            /// </summary>
             public vulkan.VkPipelineRobustnessImageBehavior defaultRobustnessImages;
             
+            /// <summary>
+            /// An integer related to the number of image layouts for host copies from images available or queried, as described below.
+            /// </summary>
             public uint copySrcLayoutCount;
             
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageLayout"/> in which supported image layouts for use with host copy operations from images are returned.
+            /// </summary>
             public vulkan.VkImageLayout* pCopySrcLayouts;
             
+            /// <summary>
+            /// An integer related to the number of image layouts for host copies to images available or queried, as described below.
+            /// </summary>
             public uint copyDstLayoutCount;
             
+            /// <summary>
+            /// A pointer to an array of <see cref="T:VkImageLayout"/> in which supported image layouts for use with host copy operations to images are returned.
+            /// </summary>
             public vulkan.VkImageLayout* pCopyDstLayouts;
             
+            /// <summary>
+            /// An array of <see cref="T:VK_UUID_SIZE"/> <c>uint8_t</c> values representing a universally unique identifier for the implementation's swizzling layout of images created with <see cref="T:VK_IMAGE_TILING_OPTIMAL"/>.
+            /// </summary>
             public fixed byte optimalTilingLayoutUUID[16];
             
+            /// <summary>
+            /// Indicates that specifying the <see cref="T:VK_IMAGE_USAGE_HOST_TRANSFER_BIT"/> flag in <see cref="T:VkImageCreateInfo.usage"/> does not affect the memory type requirements of the image.
+            /// </summary>
             public vulkan.VkBool32 identicalMemoryTypeRequirements;
         }
         
@@ -63395,24 +64055,54 @@ namespace XenoAtom.Interop
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// The minimum number of images the specified device supports for a swapchain created for the surface, and will be at least one.
+            /// </summary>
             public uint minImageCount;
             
+            /// <summary>
+            /// The maximum number of images the specified device supports for a swapchain created for the surface, and will be either 0, or greater than or equal to <see cref="M:minImageCount"/>. A value of 0 means that there is no limit on the number of images, though there may be limits related to the total amount of memory used by presentable images.
+            /// </summary>
             public uint maxImageCount;
             
+            /// <summary>
+            /// The current width and height of the surface, or the special value (0xFFFFFFFF, 0xFFFFFFFF) indicating that the surface size will be determined by the extent of a swapchain targeting the surface.
+            /// </summary>
             public vulkan.VkExtent2D currentExtent;
             
+            /// <summary>
+            /// Contains the smallest valid swapchain extent for the surface on the specified device. The <see cref="M:width"/> and <see cref="M:height"/> of the extent will each be less than or equal to the corresponding <see cref="M:width"/> and <see cref="M:height"/> of <see cref="M:currentExtent"/>, unless <see cref="M:currentExtent"/> has the special value described above.
+            /// </summary>
             public vulkan.VkExtent2D minImageExtent;
             
+            /// <summary>
+            /// Contains the largest valid swapchain extent for the surface on the specified device. The <see cref="M:width"/> and <see cref="M:height"/> of the extent will each be greater than or equal to the corresponding <see cref="M:width"/> and <see cref="M:height"/> of <see cref="M:minImageExtent"/>. The <see cref="M:width"/> and <see cref="M:height"/> of the extent will each be greater than or equal to the corresponding <see cref="M:width"/> and <see cref="M:height"/> of <see cref="M:currentExtent"/>, unless <see cref="M:currentExtent"/> has the special value described above.
+            /// </summary>
             public vulkan.VkExtent2D maxImageExtent;
             
+            /// <summary>
+            /// The maximum number of layers presentable images can have for a swapchain created for this device and surface, and will be at least one.
+            /// </summary>
             public uint maxImageArrayLayers;
             
+            /// <summary>
+            /// A bitmask of <see cref="T:VkSurfaceTransformFlagBitsKHR"/> indicating the presentation transforms supported for the surface on the specified device. At least one bit will be set.
+            /// </summary>
             public vulkan.VkSurfaceTransformFlagsKHR supportedTransforms;
             
+            /// <summary>
+            /// <see cref="T:VkSurfaceTransformFlagBitsKHR"/> value indicating the surface's current transform relative to the presentation engine's natural orientation.
+            /// </summary>
             public vulkan.VkSurfaceTransformFlagsKHR currentTransform;
             
+            /// <summary>
+            /// A bitmask of <see cref="T:VkCompositeAlphaFlagBitsKHR"/>, representing the alpha compositing modes supported by the presentation engine for the surface on the specified device, and at least one bit will be set. Opaque composition can be achieved in any alpha compositing mode by either using an image format that has no alpha component, or by ensuring that all pixels in the presentable images have an alpha value of 1.0.
+            /// </summary>
             public vulkan.VkCompositeAlphaFlagsKHR supportedCompositeAlpha;
             
+            /// <summary>
+            /// A bitmask of <see cref="T:VkImageUsageFlagBits"/> representing the ways the application can use the presentable images of a swapchain created with <see cref="T:VkPresentModeKHR"/> set to <see cref="T:VK_PRESENT_MODE_FIFO_LATEST_READY_KHR"/>, <see cref="T:VK_PRESENT_MODE_IMMEDIATE_KHR"/>, <see cref="T:VK_PRESENT_MODE_MAILBOX_KHR"/>, <see cref="T:VK_PRESENT_MODE_FIFO_KHR"/> or <see cref="T:VK_PRESENT_MODE_FIFO_RELAXED_KHR"/> for the surface on the specified device. <see cref="T:VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT"/> must be included in the set. Implementations may support additional usages.
+            /// </summary>
             public vulkan.VkImageUsageFlags supportedUsageFlags;
             
             /// <summary>
