@@ -69,8 +69,17 @@ public unsafe class VulkanDeferredOperationTests
         var exception = Assert.ThrowsExactly<ArgumentException>(() => GetSafeOverload(name)(NonNullOperation));
 
         Assert.AreEqual("deferredOperation", exception.ParamName);
-        Assert.Contains($"{name}.Invoke with pointers", exception.Message);
-        Assert.Contains("stays pinned until the operation completes", exception.Message);
+        if (name == nameof(PFN_vkCreateDataGraphPipelinesARM))
+        {
+            // Vulkan doesn't support a deferred operation for this command, so the overload with pointers is not a solution
+            Assert.Contains("Vulkan requires 'deferredOperation' to be null for vkCreateDataGraphPipelinesARM.", exception.Message);
+            Assert.DoesNotContain("pointers", exception.Message);
+        }
+        else
+        {
+            Assert.Contains($"{name}.Invoke with pointers", exception.Message);
+            Assert.Contains("stays pinned until the operation completes", exception.Message);
+        }
         Assert.AreEqual(0, _callCount);
     }
 

@@ -137691,13 +137691,13 @@ namespace XenoAtom.Interop
             /// Create data graph pipeline objects
             /// </summary>
             /// <param name="device">The logical device that creates the data graph pipelines.</param>
-            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): Vulkan doesn't support deferring this command.</param>
             /// <param name="pipelineCache">Either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled; or the handle of a valid pipeline cache object, in which case use of that cache is enabled for the duration of the command. This parameter is optional.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkDataGraphPipelineCreateInfoARM"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting data graph pipelines objects are returned.</param>
             /// <exception cref="ArgumentException">
-            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// <paramref name="deferredOperation"/> is not null. Vulkan requires it to be null for this command.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
@@ -137712,7 +137712,7 @@ namespace XenoAtom.Interop
             {
                 if (deferredOperation != default)
                 {
-                    throw new ArgumentException("The memory of 'pCreateInfos' and 'pPipelines' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCreateDataGraphPipelinesARM.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                    throw new ArgumentException("Vulkan requires 'deferredOperation' to be null for vkCreateDataGraphPipelinesARM.", nameof(deferredOperation));
                 }
                 uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
                 if (pPipelines.Length != (int)__createInfoCount_local)

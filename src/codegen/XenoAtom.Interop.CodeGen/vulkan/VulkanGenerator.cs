@@ -833,6 +833,9 @@ typedef unsigned long uint64_t;
         var fullComment = CreateOverloadComment(csFunction, newMethod, paramsToProcess);
         newMethod.Comment = fullComment;
 
+        // Some commands have the parameter but don't support a deferred operation, even with pointers
+        var isDeferralSupported = command.ReturnSuccessCodes?.Contains("VK_OPERATION_DEFERRED_KHR") == true;
+
         if (deferredOperationParameter is not null)
         {
             // The operation can't be deferred with this overload
@@ -842,7 +845,7 @@ typedef unsigned long uint64_t;
             [
                 new CSharpTextComment("Must be null ("),
                 new CSharpXmlComment("c") { IsInline = true, Children = { new CSharpTextComment("default") } },
-                new CSharpTextComment("): this overload doesn't support deferring the command.")
+                new CSharpTextComment(isDeferralSupported ? "): this overload doesn't support deferring the command." : "): Vulkan doesn't support deferring this command.")
             ]);
             RemoveReturnCodes(fullComment, "VK_OPERATION_DEFERRED_KHR", "VK_OPERATION_NOT_DEFERRED_KHR");
 
@@ -852,7 +855,9 @@ typedef unsigned long uint64_t;
                 Children =
                 {
                     new CSharpXmlComment("paramref") { IsInline = true, IsSelfClosing = true, Attributes = { new CSharpXmlAttribute("name", deferredOperationParameter.Name) } },
-                    new CSharpTextComment(" is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.")
+                    new CSharpTextComment(isDeferralSupported
+                        ? " is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes."
+                        : " is not null. Vulkan requires it to be null for this command.")
                 }
             };
             var remarksIndex = fullComment.Children.FindIndex(x => x is CSharpXmlComment { TagName: "remarks" });
@@ -863,9 +868,12 @@ typedef unsigned long uint64_t;
         {
             if (deferredOperationParameter is not null)
             {
+                var message = isDeferralSupported
+                    ? $"The memory of {string.Join(" and ", pinnedParameterNames.Select(x => $"'{x}'"))} is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of {pfn.Name}.Invoke with pointers, with memory that stays pinned until the operation completes."
+                    : $"Vulkan requires '{deferredOperationParameter.Name}' to be null for {cppFunction.Name}.";
                 writer.WriteLine($"if ({deferredOperationParameter.Name} != default)");
                 writer.OpenBraceBlock();
-                writer.WriteLine($"throw new ArgumentException(\"The memory of {string.Join(" and ", pinnedParameterNames.Select(x => $"'{x}'"))} is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of {pfn.Name}.Invoke with pointers, with memory that stays pinned until the operation completes.\", nameof({deferredOperationParameter.Name}));");
+                writer.WriteLine($"throw new ArgumentException(\"{message}\", nameof({deferredOperationParameter.Name}));");
                 writer.CloseBraceBlock();
             }
 
