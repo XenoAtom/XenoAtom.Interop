@@ -42,10 +42,13 @@ namespace XenoAtom.Interop
             public vulkan.VkWaylandSurfaceCreateFlagsKHR flags;
             
             /// <summary>
-            /// And <see cref="M:surface"/> are pointers to the Wayland <c>wl_display</c> and <c>wl_surface</c> to associate the surface with.
+            /// <see cref="M:display"/> and <see cref="M:surface"/> are pointers to the Wayland <c>wl_display</c> and <c>wl_surface</c> to associate the surface with.
             /// </summary>
             public vulkan.wl_display display;
             
+            /// <summary>
+            /// <see cref="M:display"/> and <see cref="M:surface"/> are pointers to the Wayland <c>wl_display</c> and <c>wl_surface</c> to associate the surface with.
+            /// </summary>
             public vulkan.wl_surface surface;
         }
         

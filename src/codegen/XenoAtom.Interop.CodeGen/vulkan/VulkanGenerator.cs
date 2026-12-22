@@ -1861,8 +1861,12 @@ typedef unsigned long uint64_t;
 
     // A parameter can have an anchor (e.g. `  * [[limits-maxImageDimension1D]] pname:maxImageDimension1D is ...`), but the ones
     // starting with VUID are the rules of the valid usage. The description of a long name can start on the next line
-    [GeneratedRegex(@"^\s+\*\s+(\[\[(?!VUID-)[^\]]+\]\]\s*)?(pname|ename):(?<name>\w+)(\[\d+\])?(\s+(?<content>.+)|\s*$)")]
+    [GeneratedRegex(@"^\s+\*\s+(\[\[(?!VUID-)[^\]]+\]\]\s*)?(?<content>(pname|ename):\w+(\[\d+\])?([\s,].*)?)$")]
     private static partial Regex RegexParseParam();
+
+    // The names described by an item, e.g. "pname:width, pname:height and pname:layers define the dimensions of the framebuffer"
+    [GeneratedRegex(@"^(?<macro>pname|ename):(?<name>\w+)(\[\d+\])?((,\s+(and\s+)?|\s+and\s+)\k<macro>:(?<name>\w+)(\[\d+\])?(?![\w.:\[-]))*")]
+    private static partial Regex RegexParseParamNames();
 
     [GeneratedRegex(@"^\s+\*\s+\[\[(?!VUID-)[^\]]+\]\]\s*$")]
     private static partial Regex RegexParseAnchorOnly();
@@ -1942,7 +1946,7 @@ typedef unsigned long uint64_t;
                 // Each specified range in pname:pRanges is cleared to the value specified by
                 // pname:pColor.
 
-                string? currentParameterName = null;
+                var isInParameter = false;
                 while ((line = reader.ReadLine()) != null)
                 {
                     // End of section
@@ -1953,12 +1957,12 @@ typedef unsigned long uint64_t;
 
                     if (string.IsNullOrWhiteSpace(line))
                     {
-                        if (currentParameterName != null)
+                        if (isInParameter)
                         {
-                            AddVkParameter(command, currentParameterName, definition, isFunction);
+                            AddVkParameters(command, definition, isFunction);
                         }
 
-                        currentParameterName = null;
+                        isInParameter = false;
                         paramDocBuilder.Clear();
                         continue;
                     }
@@ -1972,7 +1976,7 @@ typedef unsigned long uint64_t;
                     var match = RegexParseParam().Match(line);
                     if (!match.Success)
                     {
-                        if (currentParameterName != null)
+                        if (isInParameter)
                         {
                             VulkanDocMarkup.AppendLine(paramDocBuilder, line);
                         }
@@ -1980,19 +1984,19 @@ typedef unsigned long uint64_t;
                         continue;
                     }
 
-                    if (currentParameterName != null)
+                    if (isInParameter)
                     {
-                        AddVkParameter(command, currentParameterName, definition, isFunction);
+                        AddVkParameters(command, definition, isFunction);
                     }
 
-                    currentParameterName = match.Groups["name"].Value;
+                    isInParameter = true;
                     paramDocBuilder.Clear();
                     paramDocBuilder.Append(match.Groups["content"].Value);
                 }
 
-                if (currentParameterName != null)
+                if (isInParameter)
                 {
-                    AddVkParameter(command, currentParameterName, definition, isFunction);
+                    AddVkParameters(command, definition, isFunction);
                 }
 
                 if (isFunction && command != null)
@@ -2014,30 +2018,35 @@ typedef unsigned long uint64_t;
             }
         }
 
-        void AddVkParameter(VulkanCommand? command, string currentParameterName, VulkanDocDefinition definition, bool isFunction)
+        void AddVkParameters(VulkanCommand? command, VulkanDocDefinition definition, bool isFunction)
         {
-            var paramDesc = paramDocBuilder.ToString().Trim();
+            var text = paramDocBuilder.ToString().Trim();
+            var match = RegexParseParamNames().Match(text);
+            var names = match.Groups["name"].Captures;
 
-            // The first description is the definition: the lists after it can name the same element for another purpose
-            if (paramDesc.Length == 0 || definition.Parameters.Any(x => x.Name == currentParameterName))
+            // The description of one name starts after it (e.g. "pname:flags is reserved"). The sentence is complete if it describes
+            // several names, or if it continues with a comma (e.g. "pname:count, if it is not 0, is the number of items")
+            var content = text[match.Length..];
+            var description = names.Count > 1 || content.StartsWith(',') ? text : content.Trim();
+
+            foreach (Capture name in names)
             {
-                return;
-            }
-
-            if (command != null)
-            {
-                var parameterIndex = command.Parameters.FindIndex(p => p.Name == currentParameterName);
-
-                if (parameterIndex >= 0)
+                // The first description is the definition: the lists after it can name the same element for another purpose
+                if (description.Length == 0 || definition.Parameters.Any(x => x.Name == name.Value))
                 {
-                    var vkParameter = command.Parameters[parameterIndex];
-                    if (vkParameter.Optional == VulkanCommandOptional.True)
-                    {
-                        paramDesc = VulkanDocMarkup.AppendSentence(paramDesc, "This parameter is optional.");
-                    }
+                    continue;
                 }
+
+                // The names of an item of a command can be the members of a structure instead of its parameters
+                var parameter = command?.Parameters.Find(p => p.Name == name.Value);
+                if (names.Count > 1 && command != null && parameter is null)
+                {
+                    continue;
+                }
+
+                var paramDesc = parameter?.Optional == VulkanCommandOptional.True ? VulkanDocMarkup.AppendSentence(description, "This parameter is optional.") : description;
+                definition.Parameters.Add(new VulkanDocParameter(name.Value, markup.ToComment(paramDesc, isFunction)));
             }
-            definition.Parameters.Add(new VulkanDocParameter(currentParameterName, markup.ToComment(paramDesc, isFunction)));
         }
 
         void AddReturnCodes(CSharpXmlComment remarks, string context, string[]? codes)

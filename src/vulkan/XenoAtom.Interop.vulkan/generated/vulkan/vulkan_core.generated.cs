@@ -19045,20 +19045,26 @@ namespace XenoAtom.Interop
         public enum VkPipelineLayoutCreateFlags : uint
         {
             /// <summary>
-            /// Specifies that implementations must ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets.<list type="bullet"><item><description><see cref="T:VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR"/>, when used in combination with <see cref="T:VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT"/>, specifies that this pipeline layout will only be used to draw with shader objects created with <see cref="T:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT"/>.</description></item></list>
+            /// Specifies that implementations must ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets.
             /// </summary>
             VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT = unchecked((uint)2),
             
+            /// <summary>
+            /// <see cref="T:VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR"/>, when used in combination with <see cref="T:VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT"/>, specifies that this pipeline layout will only be used to draw with shader objects created with <see cref="T:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT"/>.
+            /// </summary>
             VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR = unchecked((uint)4),
             
             VK_PIPELINE_LAYOUT_CREATE_FLAG_BITS_MAX_ENUM = unchecked((uint)2147483647),
         }
         
         /// <summary>
-        /// Specifies that implementations must ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets.<list type="bullet"><item><description><see cref="T:VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR"/>, when used in combination with <see cref="T:VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT"/>, specifies that this pipeline layout will only be used to draw with shader objects created with <see cref="T:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT"/>.</description></item></list>
+        /// Specifies that implementations must ensure that the properties and/or absence of a particular descriptor set do not influence any other properties of the pipeline layout. This allows pipelines libraries linked without <see cref="T:VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"/> to be created with a subset of the total descriptor sets.
         /// </summary>
         public const vulkan.VkPipelineLayoutCreateFlags VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT = VkPipelineLayoutCreateFlags.VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT;
         
+        /// <summary>
+        /// <see cref="T:VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR"/>, when used in combination with <see cref="T:VK_PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT"/>, specifies that this pipeline layout will only be used to draw with shader objects created with <see cref="T:VK_SHADER_CREATE_NO_TASK_SHADER_BIT_EXT"/>.
+        /// </summary>
         public const vulkan.VkPipelineLayoutCreateFlags VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR = VkPipelineLayoutCreateFlags.VK_PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR;
         
         public const vulkan.VkPipelineLayoutCreateFlags VK_PIPELINE_LAYOUT_CREATE_FLAG_BITS_MAX_ENUM = VkPipelineLayoutCreateFlags.VK_PIPELINE_LAYOUT_CREATE_FLAG_BITS_MAX_ENUM;
@@ -40905,10 +40911,13 @@ namespace XenoAtom.Interop
             public uint mipLevel;
             
             /// <summary>
-            /// And <see cref="M:layerCount"/> are the starting layer and number of layers to copy.
+            /// <see cref="M:baseArrayLayer"/> and <see cref="M:layerCount"/> are the starting layer and number of layers to copy.
             /// </summary>
             public uint baseArrayLayer;
             
+            /// <summary>
+            /// <see cref="M:baseArrayLayer"/> and <see cref="M:layerCount"/> are the starting layer and number of layers to copy.
+            /// </summary>
             public uint layerCount;
         }
         
@@ -40927,10 +40936,13 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceSize bufferOffset;
             
             /// <summary>
-            /// And <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferRowLength;
             
+            /// <summary>
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint bufferImageHeight;
             
             /// <summary>
@@ -40959,17 +40971,23 @@ namespace XenoAtom.Interop
         public partial struct VkImageCopy
         {
             /// <summary>
-            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
             /// </summary>
             public vulkan.VkImageSubresourceLayers srcSubresource;
             
             /// <summary>
-            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
             /// </summary>
             public vulkan.VkOffset3D srcOffset;
             
+            /// <summary>
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// </summary>
             public vulkan.VkImageSubresourceLayers dstSubresource;
             
+            /// <summary>
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
             public vulkan.VkOffset3D dstOffset;
             
             /// <summary>
@@ -41586,10 +41604,13 @@ namespace XenoAtom.Interop
             public vulkan.VkShaderStageFlags stageFlags;
             
             /// <summary>
-            /// And <see cref="M:size"/> are the start offset and size, respectively, consumed by the range. Both <see cref="M:offset"/> and <see cref="M:size"/> are in units of bytes and must be a multiple of 4. The layout of the push constant variables is specified in the shader.
+            /// <see cref="M:offset"/> and <see cref="M:size"/> are the start offset and size, respectively, consumed by the range. Both <see cref="M:offset"/> and <see cref="M:size"/> are in units of bytes and must be a multiple of 4. The layout of the push constant variables is specified in the shader.
             /// </summary>
             public uint offset;
             
+            /// <summary>
+            /// <see cref="M:offset"/> and <see cref="M:size"/> are the start offset and size, respectively, consumed by the range. Both <see cref="M:offset"/> and <see cref="M:size"/> are in units of bytes and must be a multiple of 4. The layout of the push constant variables is specified in the shader.
+            /// </summary>
             public uint size;
         }
         
@@ -41780,20 +41801,38 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_DESCRIPTOR_SET;
             
             /// <summary>
-            /// <c>NULL</c> or a pointer to a structure extending this structure.<list type="bullet"><item><description><see cref="M:srcSet"/>, <see cref="M:srcBinding"/>, and <see cref="M:srcArrayElement"/> are the source set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:srcSet"/> and <see cref="M:srcBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:srcArrayElement"/> specifies the starting byte offset within the binding to copy from.</description></item><item><description><see cref="M:dstSet"/>, <see cref="M:dstBinding"/>, and <see cref="M:dstArrayElement"/> are the destination set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:dstSet"/> and <see cref="M:dstBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:dstArrayElement"/> specifies the starting byte offset within the binding to copy to.</description></item></list>
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// <see cref="M:srcSet"/>, <see cref="M:srcBinding"/>, and <see cref="M:srcArrayElement"/> are the source set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:srcSet"/> and <see cref="M:srcBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:srcArrayElement"/> specifies the starting byte offset within the binding to copy from.
+            /// </summary>
             public vulkan.VkDescriptorSet srcSet;
             
+            /// <summary>
+            /// <see cref="M:srcSet"/>, <see cref="M:srcBinding"/>, and <see cref="M:srcArrayElement"/> are the source set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:srcSet"/> and <see cref="M:srcBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:srcArrayElement"/> specifies the starting byte offset within the binding to copy from.
+            /// </summary>
             public uint srcBinding;
             
+            /// <summary>
+            /// <see cref="M:srcSet"/>, <see cref="M:srcBinding"/>, and <see cref="M:srcArrayElement"/> are the source set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:srcSet"/> and <see cref="M:srcBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:srcArrayElement"/> specifies the starting byte offset within the binding to copy from.
+            /// </summary>
             public uint srcArrayElement;
             
+            /// <summary>
+            /// <see cref="M:dstSet"/>, <see cref="M:dstBinding"/>, and <see cref="M:dstArrayElement"/> are the destination set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:dstSet"/> and <see cref="M:dstBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:dstArrayElement"/> specifies the starting byte offset within the binding to copy to.
+            /// </summary>
             public vulkan.VkDescriptorSet dstSet;
             
+            /// <summary>
+            /// <see cref="M:dstSet"/>, <see cref="M:dstBinding"/>, and <see cref="M:dstArrayElement"/> are the destination set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:dstSet"/> and <see cref="M:dstBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:dstArrayElement"/> specifies the starting byte offset within the binding to copy to.
+            /// </summary>
             public uint dstBinding;
             
+            /// <summary>
+            /// <see cref="M:dstSet"/>, <see cref="M:dstBinding"/>, and <see cref="M:dstArrayElement"/> are the destination set, binding, and array element, respectively. If the descriptor binding identified by <see cref="M:dstSet"/> and <see cref="M:dstBinding"/> has a descriptor type of <see cref="T:VK_DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK"/> then <see cref="M:dstArrayElement"/> specifies the starting byte offset within the binding to copy to.
+            /// </summary>
             public uint dstArrayElement;
             
             /// <summary>
@@ -42416,24 +42455,33 @@ namespace XenoAtom.Interop
         public partial struct VkViewport
         {
             /// <summary>
-            /// And <see cref="M:y"/> are the viewport's upper left corner (x,y).
+            /// <see cref="M:x"/> and <see cref="M:y"/> are the viewport's upper left corner (x,y).
             /// </summary>
             public float x;
             
+            /// <summary>
+            /// <see cref="M:x"/> and <see cref="M:y"/> are the viewport's upper left corner (x,y).
+            /// </summary>
             public float y;
             
             /// <summary>
-            /// And <see cref="M:height"/> are the viewport's width and height, respectively.
+            /// <see cref="M:width"/> and <see cref="M:height"/> are the viewport's width and height, respectively.
             /// </summary>
             public float width;
             
+            /// <summary>
+            /// <see cref="M:width"/> and <see cref="M:height"/> are the viewport's width and height, respectively.
+            /// </summary>
             public float height;
             
             /// <summary>
-            /// And <see cref="M:maxDepth"/> are the depth range for the viewport.
+            /// <see cref="M:minDepth"/> and <see cref="M:maxDepth"/> are the depth range for the viewport.
             /// </summary>
             public float minDepth;
             
+            /// <summary>
+            /// <see cref="M:minDepth"/> and <see cref="M:maxDepth"/> are the depth range for the viewport.
+            /// </summary>
             public float maxDepth;
         }
         
@@ -42587,10 +42635,13 @@ namespace XenoAtom.Interop
             public vulkan.VkBool32 stencilTestEnable;
             
             /// <summary>
-            /// And <see cref="M:back"/> are <see cref="T:VkStencilOpState"/> values controlling the corresponding parameters of the stencil test.
+            /// <see cref="M:front"/> and <see cref="M:back"/> are <see cref="T:VkStencilOpState"/> values controlling the corresponding parameters of the stencil test.
             /// </summary>
             public vulkan.VkStencilOpState front;
             
+            /// <summary>
+            /// <see cref="M:front"/> and <see cref="M:back"/> are <see cref="T:VkStencilOpState"/> values controlling the corresponding parameters of the stencil test.
+            /// </summary>
             public vulkan.VkStencilOpState back;
             
             /// <summary>
@@ -43227,14 +43278,23 @@ namespace XenoAtom.Interop
             public uint attachmentCount;
             
             /// <summary>
-            /// A pointer to an array of <see cref="T:VkImageView"/> handles, each of which will be used as the corresponding attachment in a render pass instance. If <see cref="M:flags"/> includes <see cref="T:VK_FRAMEBUFFER_CREATE_IMAGELESS_BIT"/>, this parameter is ignored.<list type="bullet"><item><description><see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:layers"/> define the dimensions of the framebuffer. If the render pass uses multiview, then <see cref="M:layers"/> must be one and each attachment requires a number of layers that is greater than the maximum bit index set in the view mask in the subpasses in which it is used.</description></item></list>
+            /// A pointer to an array of <see cref="T:VkImageView"/> handles, each of which will be used as the corresponding attachment in a render pass instance. If <see cref="M:flags"/> includes <see cref="T:VK_FRAMEBUFFER_CREATE_IMAGELESS_BIT"/>, this parameter is ignored.
             /// </summary>
             public vulkan.VkImageView* pAttachments;
             
+            /// <summary>
+            /// <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:layers"/> define the dimensions of the framebuffer. If the render pass uses multiview, then <see cref="M:layers"/> must be one and each attachment requires a number of layers that is greater than the maximum bit index set in the view mask in the subpasses in which it is used.
+            /// </summary>
             public uint width;
             
+            /// <summary>
+            /// <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:layers"/> define the dimensions of the framebuffer. If the render pass uses multiview, then <see cref="M:layers"/> must be one and each attachment requires a number of layers that is greater than the maximum bit index set in the view mask in the subpasses in which it is used.
+            /// </summary>
             public uint height;
             
+            /// <summary>
+            /// <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:layers"/> define the dimensions of the framebuffer. If the render pass uses multiview, then <see cref="M:layers"/> must be one and each attachment requires a number of layers that is greater than the maximum bit index set in the view mask in the subpasses in which it is used.
+            /// </summary>
             public uint layers;
         }
         
@@ -43531,17 +43591,23 @@ namespace XenoAtom.Interop
         public partial struct VkImageResolve
         {
             /// <summary>
-            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively. Resolve of depth/stencil images is not supported. <see cref="T:VkImageResolve2"/> can support resolve of depth/stencil images with <see cref="M:maintenance10"/> instead.
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively. Resolve of depth/stencil images is not supported. <see cref="T:VkImageResolve2"/> can support resolve of depth/stencil images with <see cref="M:maintenance10"/> instead.
             /// </summary>
             public vulkan.VkImageSubresourceLayers srcSubresource;
             
             /// <summary>
-            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
             /// </summary>
             public vulkan.VkOffset3D srcOffset;
             
+            /// <summary>
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively. Resolve of depth/stencil images is not supported. <see cref="T:VkImageResolve2"/> can support resolve of depth/stencil images with <see cref="M:maintenance10"/> instead.
+            /// </summary>
             public vulkan.VkImageSubresourceLayers dstSubresource;
             
+            /// <summary>
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
             public vulkan.VkOffset3D dstOffset;
             
             /// <summary>
@@ -49216,17 +49282,23 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             /// <summary>
-            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
             /// </summary>
             public vulkan.VkImageSubresourceLayers srcSubresource;
             
             /// <summary>
-            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
             /// </summary>
             public vulkan.VkOffset3D srcOffset;
             
+            /// <summary>
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// </summary>
             public vulkan.VkImageSubresourceLayers dstSubresource;
             
+            /// <summary>
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
             public vulkan.VkOffset3D dstOffset;
             
             /// <summary>
@@ -49310,10 +49382,13 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceSize bufferOffset;
             
             /// <summary>
-            /// And <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferRowLength;
             
+            /// <summary>
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint bufferImageHeight;
             
             /// <summary>
@@ -50336,17 +50411,23 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             /// <summary>
-            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
             /// </summary>
             public vulkan.VkImageSubresourceLayers srcSubresource;
             
             /// <summary>
-            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
             /// </summary>
             public vulkan.VkOffset3D srcOffset;
             
+            /// <summary>
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// </summary>
             public vulkan.VkImageSubresourceLayers dstSubresource;
             
+            /// <summary>
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
             public vulkan.VkOffset3D dstOffset;
             
             /// <summary>
@@ -51460,10 +51541,13 @@ namespace XenoAtom.Interop
             public void* pHostPointer;
             
             /// <summary>
-            /// And <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint memoryRowLength;
             
+            /// <summary>
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint memoryImageHeight;
             
             /// <summary>
@@ -51507,10 +51591,13 @@ namespace XenoAtom.Interop
             public void* pHostPointer;
             
             /// <summary>
-            /// And <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint memoryRowLength;
             
+            /// <summary>
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint memoryImageHeight;
             
             /// <summary>
@@ -53247,16 +53334,28 @@ namespace XenoAtom.Interop
             public vulkan.VkExtent2D minSrcExtent;
             
             /// <summary>
-            /// The maximum source rectangle size supported by this plane using the specified mode.<list type="bullet"><item><description><see cref="M:minDstPosition"/>, <see cref="M:maxDstPosition"/>, <see cref="M:minDstExtent"/>, <see cref="M:maxDstExtent"/> all have similar semantics to their corresponding <c>*Src*</c> equivalents, but apply to the output region within the mode rather than the input region within the source image. Unlike the <c>*Src*</c> offsets, <see cref="M:minDstPosition"/> and <see cref="M:maxDstPosition"/> may contain negative values.</description></item></list>
+            /// The maximum source rectangle size supported by this plane using the specified mode.
             /// </summary>
             public vulkan.VkExtent2D maxSrcExtent;
             
+            /// <summary>
+            /// <see cref="M:minDstPosition"/>, <see cref="M:maxDstPosition"/>, <see cref="M:minDstExtent"/>, <see cref="M:maxDstExtent"/> all have similar semantics to their corresponding <c>*Src*</c> equivalents, but apply to the output region within the mode rather than the input region within the source image. Unlike the <c>*Src*</c> offsets, <see cref="M:minDstPosition"/> and <see cref="M:maxDstPosition"/> may contain negative values.
+            /// </summary>
             public vulkan.VkOffset2D minDstPosition;
             
+            /// <summary>
+            /// <see cref="M:minDstPosition"/>, <see cref="M:maxDstPosition"/>, <see cref="M:minDstExtent"/>, <see cref="M:maxDstExtent"/> all have similar semantics to their corresponding <c>*Src*</c> equivalents, but apply to the output region within the mode rather than the input region within the source image. Unlike the <c>*Src*</c> offsets, <see cref="M:minDstPosition"/> and <see cref="M:maxDstPosition"/> may contain negative values.
+            /// </summary>
             public vulkan.VkOffset2D maxDstPosition;
             
+            /// <summary>
+            /// <see cref="M:minDstPosition"/>, <see cref="M:maxDstPosition"/>, <see cref="M:minDstExtent"/>, <see cref="M:maxDstExtent"/> all have similar semantics to their corresponding <c>*Src*</c> equivalents, but apply to the output region within the mode rather than the input region within the source image. Unlike the <c>*Src*</c> offsets, <see cref="M:minDstPosition"/> and <see cref="M:maxDstPosition"/> may contain negative values.
+            /// </summary>
             public vulkan.VkExtent2D minDstExtent;
             
+            /// <summary>
+            /// <see cref="M:minDstPosition"/>, <see cref="M:maxDstPosition"/>, <see cref="M:minDstExtent"/>, <see cref="M:maxDstExtent"/> all have similar semantics to their corresponding <c>*Src*</c> equivalents, but apply to the output region within the mode rather than the input region within the source image. Unlike the <c>*Src*</c> offsets, <see cref="M:minDstPosition"/> and <see cref="M:maxDstPosition"/> may contain negative values.
+            /// </summary>
             public vulkan.VkExtent2D maxDstExtent;
         }
         
@@ -60974,10 +61073,13 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceAddress srcAddress;
             
             /// <summary>
-            /// And <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferRowLength;
             
+            /// <summary>
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint bufferImageHeight;
             
             /// <summary>
@@ -63996,10 +64098,13 @@ namespace XenoAtom.Interop
         public partial struct VkViewportWScalingNV
         {
             /// <summary>
-            /// And <see cref="M:ycoeff"/> are the viewport's W scaling factor for x and y respectively.
+            /// <see cref="M:xcoeff"/> and <see cref="M:ycoeff"/> are the viewport's W scaling factor for x and y respectively.
             /// </summary>
             public float xcoeff;
             
+            /// <summary>
+            /// <see cref="M:xcoeff"/> and <see cref="M:ycoeff"/> are the viewport's W scaling factor for x and y respectively.
+            /// </summary>
             public float ycoeff;
         }
         
@@ -75898,10 +76003,19 @@ namespace XenoAtom.Interop
             
             public void* pNext;
             
+            /// <summary>
+            /// <see cref="M:workGroupBatchSize"/>, if it is not 0, is the number of workgroups in each batch distributed to shader cores. Otherwise, the implementation selects the number of workgroups in each batch.
+            /// </summary>
             public uint workGroupBatchSize;
             
+            /// <summary>
+            /// <see cref="M:maxQueuedWorkGroupBatches"/>, if it is not 0, is the maximum number of workgroup batches that shader cores may queue. Otherwise, the implementation selects the maximum number of workgroup batches that shader cores may queue.
+            /// </summary>
             public uint maxQueuedWorkGroupBatches;
             
+            /// <summary>
+            /// <see cref="M:maxWarpsPerShaderCore"/>, if it is not 0, is the maximum number of warps that may run concurrently on individual shader cores. Otherwise, the implementation selects the maximum number of warps that may run concurrently on individual shader cores.
+            /// </summary>
             public uint maxWarpsPerShaderCore;
         }
         
@@ -113271,17 +113385,23 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             /// <summary>
-            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
             /// </summary>
             public vulkan.VkImageSubresourceLayers srcSubresource;
             
             /// <summary>
-            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
             /// </summary>
             public vulkan.VkOffset3D srcOffset;
             
+            /// <summary>
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// </summary>
             public vulkan.VkImageSubresourceLayers dstSubresource;
             
+            /// <summary>
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
             public vulkan.VkOffset3D dstOffset;
             
             /// <summary>
@@ -113369,10 +113489,13 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceSize bufferOffset;
             
             /// <summary>
-            /// And <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferRowLength;
             
+            /// <summary>
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint bufferImageHeight;
             
             /// <summary>
@@ -113418,17 +113541,23 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             /// <summary>
-            /// And <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
             /// </summary>
             public vulkan.VkImageSubresourceLayers srcSubresource;
             
             /// <summary>
-            /// And <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
             /// </summary>
             public vulkan.VkOffset3D srcOffset;
             
+            /// <summary>
+            /// <see cref="M:srcSubresource"/> and <see cref="M:dstSubresource"/> are <see cref="T:VkImageSubresourceLayers"/> structures specifying the image subresources of the images used for the source and destination image data, respectively.
+            /// </summary>
             public vulkan.VkImageSubresourceLayers dstSubresource;
             
+            /// <summary>
+            /// <see cref="M:srcOffset"/> and <see cref="M:dstOffset"/> select the initial <see cref="M:x"/>, <see cref="M:y"/>, and <see cref="M:z"/> offsets in texels of the sub-regions of the source and destination image data.
+            /// </summary>
             public vulkan.VkOffset3D dstOffset;
             
             /// <summary>
@@ -127653,10 +127782,13 @@ namespace XenoAtom.Interop
             public void* pHostPointer;
             
             /// <summary>
-            /// And <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint memoryRowLength;
             
+            /// <summary>
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint memoryImageHeight;
             
             /// <summary>
@@ -127707,10 +127839,13 @@ namespace XenoAtom.Interop
             public void* pHostPointer;
             
             /// <summary>
-            /// And <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint memoryRowLength;
             
+            /// <summary>
+            /// <see cref="M:memoryRowLength"/> and <see cref="M:memoryImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in host memory, and control the addressing calculations. If either of these values is zero, that aspect of the host memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint memoryImageHeight;
             
             /// <summary>
@@ -133944,10 +134079,13 @@ namespace XenoAtom.Interop
             public vulkan.VkDeviceAddress srcAddress;
             
             /// <summary>
-            /// And <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferRowLength;
             
+            /// <summary>
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
+            /// </summary>
             public uint bufferImageHeight;
             
             /// <summary>
@@ -141432,7 +141570,6 @@ namespace XenoAtom.Interop
             /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
             /// <param name="pProperties">Either <c>NULL</c> or a pointer to an array of <see cref="T:VkCooperativeMatrixProperties2EXT"/> structures. This parameter is optional.</param>
             /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is <c>0</c></param>
-            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_FLOAT32_KHR"/></param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -141458,7 +141595,6 @@ namespace XenoAtom.Interop
             /// <param name="pCooperativeMatrixInfo">A pointer to a <see cref="T:VkPhysicalDeviceCooperativeMatrixInfo2EXT"/> structure describing which cooperative matrix properties to query.</param>
             /// <param name="pProperties">Either <c>NULL</c> or a pointer to an array of <see cref="T:VkCooperativeMatrixProperties2EXT"/> structures. This parameter is optional.</param>
             /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is <c>0</c></param>
-            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_FLOAT32_KHR"/></param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -141483,7 +141619,6 @@ namespace XenoAtom.Interop
             /// <param name="pCooperativeMatrixInfo">A pointer to a <see cref="T:VkPhysicalDeviceCooperativeMatrixInfo2EXT"/> structure describing which cooperative matrix properties to query.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
             /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is <c>0</c></param>
-            /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_FLOAT32_KHR"/></param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>

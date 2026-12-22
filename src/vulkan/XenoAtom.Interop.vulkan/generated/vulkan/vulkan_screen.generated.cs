@@ -42,10 +42,13 @@ namespace XenoAtom.Interop
             public vulkan.VkScreenSurfaceCreateFlagsQNX flags;
             
             /// <summary>
-            /// And <see cref="M:window"/> are QNX Screen <c>context</c> and <c>window</c> to associate the surface with.
+            /// <see cref="M:context"/> and <see cref="M:window"/> are QNX Screen <c>context</c> and <c>window</c> to associate the surface with.
             /// </summary>
             public vulkan._screen_context context;
             
+            /// <summary>
+            /// <see cref="M:context"/> and <see cref="M:window"/> are QNX Screen <c>context</c> and <c>window</c> to associate the surface with.
+            /// </summary>
             public vulkan._screen_window window;
         }
         

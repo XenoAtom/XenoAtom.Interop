@@ -56,6 +56,13 @@ public class VulkanDocumentationTests
     [DataRow("F:XenoAtom.Interop.vulkan.VkPhysicalDeviceVulkan12Features.scalarBlockLayout", "supports the layout of resource blocks in shaders using scalar alignment")]
     [DataRow("F:XenoAtom.Interop.vulkan.VkPhysicalDeviceVulkan11Properties.subgroupSupportedStages", "subgroupSupportedStages will have the VK_SHADER_STAGE_COMPUTE_BIT bit set")]
     [DataRow("F:XenoAtom.Interop.vulkan.VkSurfaceCapabilities2EXT.minImageCount", "The minimum number of images the specified device supports")]
+    // An item describing several members, or with a comma after the name of its member
+    [DataRow("F:XenoAtom.Interop.vulkan.VkViewport.width", "width and height are the viewport's width and height, respectively.")]
+    [DataRow("F:XenoAtom.Interop.vulkan.VkViewport.height", "width and height are the viewport's width and height, respectively.")]
+    [DataRow("F:XenoAtom.Interop.vulkan.VkFramebufferCreateInfo.width", "width, height and layers define the dimensions of the framebuffer.")]
+    [DataRow("F:XenoAtom.Interop.vulkan.VkFramebufferCreateInfo.height", "width, height and layers define the dimensions of the framebuffer.")]
+    [DataRow("F:XenoAtom.Interop.vulkan.VkFramebufferCreateInfo.layers", "width, height and layers define the dimensions of the framebuffer.")]
+    [DataRow("F:XenoAtom.Interop.vulkan.VkDispatchParametersARM.workGroupBatchSize", "workGroupBatchSize, if it is not 0, is the number of workgroups in each batch")]
     public void Description_IsConverted(string member, string expected)
     {
         var element = LoadMembers().Single(x => x.Attribute("name")!.Value == member);
