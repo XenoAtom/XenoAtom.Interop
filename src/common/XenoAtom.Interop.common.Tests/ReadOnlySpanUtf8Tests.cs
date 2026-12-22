@@ -181,6 +181,16 @@ public class ReadOnlySpanUtf8Tests
     }
 
     [TestMethod]
+    public void EqualsWithObjectIsNotSupported()
+    {
+        // Same behavior as ReadOnlySpan<T>: a ref struct can't be boxed, so there is no object to compare with
+#pragma warning disable CS0618 // Type or member is obsolete
+        Assert.ThrowsExactly<NotSupportedException>(() => ((ReadOnlySpanUtf8)"abc"u8).Equals(null));
+        Assert.ThrowsExactly<NotSupportedException>(() => ((ReadOnlySpanUtf8)"abc"u8).Equals("abc"));
+#pragma warning restore CS0618
+    }
+
+    [TestMethod]
     public unsafe void SlicingIndexingAndPinnedPointerAddress()
     {
         byte[] raw = Encoding.UTF8.GetBytes("prefix:café:suffix");

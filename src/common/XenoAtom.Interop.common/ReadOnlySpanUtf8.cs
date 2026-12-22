@@ -3,6 +3,7 @@
 // See license.txt file in the project root for full license information.
 
 using System;
+using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -28,6 +29,17 @@ public readonly ref struct ReadOnlySpanUtf8(ReadOnlySpan<byte> span)
     /// </summary>
     public ReadOnlySpan<byte> Bytes => _span;
 
+#pragma warning disable CS0809 // Obsolete member overrides a non-obsolete member: the same as ReadOnlySpan<T>.Equals
+    /// <summary>
+    /// This method is not supported as a <see cref="ReadOnlySpanUtf8"/> cannot be boxed. Use the equality operator instead.
+    /// </summary>
+    /// <exception cref="NotSupportedException">Always thrown.</exception>
+    [Obsolete("Equals() on ReadOnlySpanUtf8 will always throw an exception. Use the equality operator instead.")]
+    [EditorBrowsable(EditorBrowsableState.Never)]
+    public override bool Equals(object? obj) => throw new NotSupportedException("Equals() on ReadOnlySpanUtf8 is not supported. Use the equality operator instead.");
+#pragma warning restore CS0809
+
+    /// <inheritdoc />
     public override int GetHashCode()
     {
         var hash = new HashCode();
