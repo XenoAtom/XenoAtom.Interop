@@ -21,6 +21,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying Metal object types that can be exported from a Vulkan object
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_metal_objects</para>
+        /// </remarks>
         [Flags]
         public enum VkExportMetalObjectTypeFlagsEXT : uint
         {

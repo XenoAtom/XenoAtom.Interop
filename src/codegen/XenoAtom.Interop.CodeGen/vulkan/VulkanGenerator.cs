@@ -413,6 +413,7 @@ typedef unsigned long uint64_t;
     private void ProcessVulkanEnum(CSharpEnum csEnum)
     {
         ApplyDocumentation(csEnum);
+        AddVulkanVersionAndExtensionInfoToCSharpElement(csEnum);
         ApplyApiVersion(csEnum);
     }
 
@@ -691,6 +692,58 @@ typedef unsigned long uint64_t;
 
     }
 
+    /// <summary>
+    /// Creates the comment of an overload from the comment of the function, without the parameters that the overload doesn't have.
+    /// </summary>
+    private static CSharpFullComment CreateOverloadComment(CSharpMethod csFunction, CSharpMethod newMethod, ParamToProcess?[] paramsToProcess)
+    {
+        var newParameterNames = newMethod.Parameters.Select(x => x.Name).ToHashSet();
+
+        // What to write instead of a reference to a removed parameter: a length is the length of its span
+        var removedParameters = new Dictionary<string, string>();
+        for (var i = 0; i < csFunction.Parameters.Count; i++)
+        {
+            var name = csFunction.Parameters[i].Name;
+            if (!newParameterNames.Contains(name))
+            {
+                var spanName = paramsToProcess[i]?.SupportedArrayParameters?.Select(x => csFunction.Parameters[x].Name).FirstOrDefault(newParameterNames.Contains);
+                removedParameters.Add(name, spanName is null ? name : $"{spanName}.Length");
+            }
+        }
+
+        var fullComment = (CSharpFullComment?)csFunction.Comment?.Clone() ?? new CSharpFullComment();
+        fullComment.Children.RemoveAll(x => x is CSharpParamComment paramComment && removedParameters.ContainsKey(paramComment.Name));
+        ReplaceReferences(fullComment);
+        return fullComment;
+
+        void ReplaceReferences(CSharpComment comment)
+        {
+            for (var i = 0; i < comment.Children.Count; i++)
+            {
+                var child = comment.Children[i];
+                if (child is CSharpXmlComment { TagName: "paramref" } paramRef && removedParameters.TryGetValue(paramRef.Attributes[0].Value, out var replacement))
+                {
+                    comment.Children[i] = new CSharpXmlComment("c") { IsInline = true, Children = { new CSharpTextComment(replacement) } };
+                }
+                else
+                {
+                    ReplaceReferences(child);
+                }
+            }
+        }
+    }
+
+    private static void RemoveReturnCodes(CSharpComment comment, params string[] codes)
+    {
+        comment.Children.RemoveAll(x => x is CSharpXmlComment { TagName: "item" } && codes.Contains(GetText(x)));
+        foreach (var child in comment.Children)
+        {
+            RemoveReturnCodes(child, codes);
+        }
+
+        static string GetText(CSharpComment comment) => comment is CSharpTextComment textComment ? textComment.Text : string.Concat(comment.Children.Select(GetText));
+    }
+
     private void CreateNewFunctionOverload(CSharpMethod csFunction, VulkanCommand command, ParamToProcess?[] paramsToProcess, bool makeLengthOut)
     {
         var cppFunction = (CppFunction)csFunction.CppElement!;
@@ -777,17 +830,22 @@ typedef unsigned long uint64_t;
         var deferredOperationParameter = csFunction.Parameters.FirstOrDefault(x => x.ParameterType is CSharpStruct { Name: "VkDeferredOperationKHR" });
         var pinnedParameterNames = newMethod.Parameters.Where(x => x.ParameterType is CSharpRefType or CSharpGenericTypeReference).Select(x => x.Name).ToList();
 
-        // The overload has the comment of the function, without the parameters that it doesn't have (e.g. the length of a span)
-        var removedParameterNames = csFunction.Parameters.Select(x => x.Name).Except(newMethod.Parameters.Select(x => x.Name)).ToHashSet();
-        var fullComment = new CSharpFullComment();
-        if (csFunction.Comment is not null)
-        {
-            fullComment.Children.AddRange(csFunction.Comment.Children.Where(x => x is not CSharpParamComment paramComment || !removedParameterNames.Contains(paramComment.Name)));
-        }
+        var fullComment = CreateOverloadComment(csFunction, newMethod, paramsToProcess);
         newMethod.Comment = fullComment;
 
         if (deferredOperationParameter is not null)
         {
+            // The operation can't be deferred with this overload
+            var deferredOperationComment = fullComment.Children.OfType<CSharpParamComment>().First(x => x.Name == deferredOperationParameter.Name);
+            deferredOperationComment.Children.Clear();
+            deferredOperationComment.Children.AddRange(
+            [
+                new CSharpTextComment("Must be null ("),
+                new CSharpXmlComment("c") { IsInline = true, Children = { new CSharpTextComment("default") } },
+                new CSharpTextComment("): this overload doesn't support deferring the command.")
+            ]);
+            RemoveReturnCodes(fullComment, "VK_OPERATION_DEFERRED_KHR", "VK_OPERATION_NOT_DEFERRED_KHR");
+
             var exceptionComment = new CSharpXmlComment("exception")
             {
                 Attributes = { new CSharpXmlAttribute("cref", "ArgumentException") },
@@ -1369,8 +1427,14 @@ typedef unsigned long uint64_t;
         var cppElement = (ICppMember)element.CppElement!;
         var csElementComments = (ICSharpWithComment)element;
 
-        if (_vulkanElementInfos.TryGetValue(cppElement.Name, out var info))
+        // The registry has 2 types for the flags (e.g. VkAccessFlagBits and VkAccessFlags), generated as a single enum
+        string[] names = element is CSharpEnum csEnum && csEnum.Name != cppElement.Name ? [cppElement.Name, csEnum.Name] : [cppElement.Name];
+        var infos = names.Select(x => _vulkanElementInfos.GetValueOrDefault(x)).OfType<VulkanElementInfo>().ToList();
+        if (infos.Count > 0)
         {
+            var apiVersion = infos.Select(x => x.ApiVersion).FirstOrDefault(x => x != null);
+            var extensions = infos.SelectMany(x => x.Extensions).Distinct().ToList();
+
             var fullComment = csElementComments.Comment as CSharpFullComment;
             if (fullComment == null)
             {
@@ -1385,26 +1449,26 @@ typedef unsigned long uint64_t;
                 fullComment.Children.Add(remarks);
             }
 
-            if (info.ApiVersion != null)
+            if (apiVersion != null)
             {
                 remarks.Children.Add(new CSharpXmlComment("para")
                 {
                     IsInline = true,
                     Children =
                     {
-                        new CSharpTextComment($"API Version: {info.ApiVersion}")
+                        new CSharpTextComment($"API Version: {apiVersion}")
                     }
                 });
             }
 
-            if (info.Extensions.Count > 0)
+            if (extensions.Count > 0)
             {
                 remarks.Children.Add(new CSharpXmlComment("para")
                 {
                     IsInline = true,
                     Children =
                     {
-                        new CSharpTextComment($"{(info.Extensions.Count == 1 ? "Extension" : "Extensions")}: {string.Join(", ", info.Extensions)}")
+                        new CSharpTextComment($"{(extensions.Count == 1 ? "Extension" : "Extensions")}: {string.Join(", ", extensions)}")
                     }
                 });
             }
@@ -1521,9 +1585,9 @@ typedef unsigned long uint64_t;
                 if (_vulkanElementInfos.TryGetValue(alias, out var aliasInfo))
                 {
                     aliasInfo.ExtensionKind = info.ExtensionKind;
-                    if (aliasInfo.Extensions.Count == 0)
+                    foreach (var extensionName in info.Extensions)
                     {
-                        aliasInfo.Extensions.AddRange(info.Extensions);
+                        aliasInfo.AddExtension(extensionName);
                     }
 
                     // If the alias has no api version, we use the one from the original extension
@@ -1839,6 +1903,7 @@ typedef unsigned long uint64_t;
         void AddVkParameter(VulkanCommand? command, string currentParameterName, VulkanDocDefinition definition, bool isFunction)
         {
             var paramDesc = paramDocBuilder.ToString();
+
 
             if (command != null)
             {

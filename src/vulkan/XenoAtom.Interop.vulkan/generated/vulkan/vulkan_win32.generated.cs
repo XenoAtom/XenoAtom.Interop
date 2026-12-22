@@ -21,6 +21,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Hint values an application can specify affecting full-screen transition behavior
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_full_screen_exclusive</para>
+        /// </remarks>
         public enum VkFullScreenExclusiveEXT : uint
         {
             /// <summary>

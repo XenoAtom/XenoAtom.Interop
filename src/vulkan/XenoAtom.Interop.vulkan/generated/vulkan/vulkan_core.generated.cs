@@ -21,6 +21,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Vulkan command return codes
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkResult : int
         {
@@ -588,6 +591,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Vulkan structure types (<see cref="M:sType"/>)
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkStructureType : uint
         {
@@ -8133,6 +8139,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify an enumeration to track object handle types
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkObjectType : uint
         {
@@ -8396,6 +8405,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Khronos vendor IDs
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkVendorId : uint
         {
@@ -8443,6 +8455,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Allocation scope
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkSystemAllocationScope : uint
         {
@@ -8504,6 +8519,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Allocation type
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkInternalAllocationType : uint
         {
@@ -8525,6 +8543,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Available image formats
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkFormat : uint
         {
@@ -11768,6 +11789,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies the tiling arrangement of data in an image
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkImageTiling : uint
         {
@@ -11809,6 +11833,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies the type of an image object
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkImageType : uint
         {
@@ -11850,6 +11877,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported physical device types
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkPhysicalDeviceType : uint
         {
@@ -11911,6 +11941,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the type of queries managed by a query pool
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkQueryType : uint
         {
@@ -12090,6 +12123,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Buffer and image sharing modes
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkSharingMode : uint
         {
@@ -12121,6 +12157,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Layout of image and image subresources
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkImageLayout : uint
         {
@@ -12480,6 +12519,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify how a component is swizzled
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkComponentSwizzle : uint
         {
@@ -12561,6 +12603,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Image view types
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkImageViewType : uint
         {
@@ -12600,6 +12645,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumerant specifying a command buffer level
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkCommandBufferLevel : uint
         {
@@ -12631,6 +12679,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Type of index buffer indices
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkIndexType : uint
         {
@@ -12694,6 +12745,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Encode pipeline cache version
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkPipelineCacheHeaderVersion : uint
         {
@@ -12725,6 +12779,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify border color used for texture lookups
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkBorderColor : uint
         {
@@ -12816,6 +12873,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify filters used for texture lookups
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkFilter : uint
         {
@@ -12861,6 +12921,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify behavior of sampling with texture coordinates outside an image
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkSamplerAddressMode : uint
         {
@@ -12938,6 +13001,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Comparison operator for depth, stencil, and sampler operations
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkCompareOp : uint
         {
@@ -13029,6 +13095,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify mipmap mode used for texture lookups
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkSamplerMipmapMode : uint
         {
@@ -13060,6 +13129,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies the type of a descriptor in a descriptor set
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkDescriptorType : uint
         {
@@ -13269,6 +13341,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the bind point of a pipeline object to a command buffer
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkPipelineBindPoint : uint
         {
@@ -13338,6 +13413,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Framebuffer blending factors
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkBlendFactor : uint
         {
@@ -13425,6 +13503,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Framebuffer blending operations
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkBlendOp : uint
         {
@@ -13640,6 +13721,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Indicate which dynamic state is taken from dynamic state commands
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkDynamicState : uint
         {
@@ -14449,6 +14533,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Interpret polygon front-facing orientation
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkFrontFace : uint
         {
@@ -14480,6 +14567,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Framebuffer logical operations
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkLogicOp : uint
         {
@@ -14555,6 +14645,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Stencil comparison function
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkStencilOp : uint
         {
@@ -14646,6 +14739,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify rate at which vertex attributes are pulled from buffers
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkVertexInputRate : uint
         {
@@ -14677,6 +14773,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported primitive topologies
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkPrimitiveTopology : uint
         {
@@ -14798,6 +14897,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Control polygon rasterization mode
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkPolygonMode : uint
         {
@@ -14849,6 +14951,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify how contents of an attachment are treated at the beginning of the subpass where it is first used
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkAttachmentLoadOp : uint
         {
@@ -14908,6 +15013,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify how contents of an attachment are treated at the end of the subpass where it is last used
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkAttachmentStoreOp : uint
         {
@@ -14961,6 +15069,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify how commands in the first subpass of a render pass are provided
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         public enum VkSubpassContents : uint
         {
@@ -15000,6 +15111,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying features supported by a buffer
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkFormatFeatureFlags : uint
@@ -15330,6 +15444,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of an image
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkImageCreateFlags : uint
@@ -15572,6 +15689,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying sample counts supported for an image used for storage operations
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkSampleCountFlags : uint
@@ -15654,6 +15774,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying intended usage of an image
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkImageUsageFlags : uint
@@ -15912,6 +16035,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying behavior of the instance
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkInstanceCreateFlags : uint
@@ -15934,6 +16060,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying attribute flags for a heap
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkMemoryHeapFlags : uint
@@ -15980,6 +16109,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying properties for a memory type
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkMemoryPropertyFlags : uint
@@ -16076,6 +16208,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying capabilities of queues in a queue family
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkQueueFlags : uint
@@ -16178,6 +16313,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying a pipeline stage
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkShaderStageFlags : uint
@@ -16396,6 +16534,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying behavior of the queue
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkDeviceQueueCreateFlags : uint
@@ -16428,6 +16569,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying pipeline stages
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineStageFlags : uint
@@ -16732,6 +16876,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of a memory map
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkMemoryMapFlags : uint
@@ -16754,6 +16901,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying which aspects of an image are included in a view
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkImageAspectFlags : uint
@@ -16902,6 +17052,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional information about a sparse image resource
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkSparseImageFormatFlags : uint
@@ -16944,6 +17097,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying usage of a sparse memory binding operation
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkSparseMemoryBindFlags : uint
@@ -16966,6 +17122,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying initial state and behavior of a fence
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkFenceCreateFlags : uint
@@ -16988,6 +17147,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying query pool properties
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkQueryPoolCreateFlags : uint
@@ -17010,6 +17172,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying queried pipeline statistics
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkQueryPipelineStatisticFlags : uint
@@ -17096,6 +17261,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying how and when query results are returned
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkQueryResultFlags : uint
@@ -17158,6 +17326,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of a buffer
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkBufferCreateFlags : uint
@@ -17242,6 +17413,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying allowed usage of a buffer
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkBufferUsageFlags : uint
@@ -17534,6 +17708,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of an image view
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkImageViewCreateFlags : uint
@@ -17558,6 +17735,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying memory access types that will participate in a memory dependency
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkAccessFlags : uint
@@ -17902,6 +18082,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying how execution and memory dependencies are formed
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkDependencyFlags : uint
@@ -17976,6 +18159,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying usage behavior for a command pool
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkCommandPoolCreateFlags : uint
@@ -18018,6 +18204,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling behavior of a command pool reset
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkCommandPoolResetFlags : uint
@@ -18034,6 +18223,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying constraints on a query
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkQueryControlFlags : uint
@@ -18056,6 +18248,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying usage behavior for command buffer
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkCommandBufferUsageFlags : uint
@@ -18098,6 +18293,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling behavior of a command buffer reset
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkCommandBufferResetFlags : uint
@@ -18120,6 +18318,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Event creation flag bits
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkEventCreateFlags : uint
@@ -18146,6 +18347,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying the behavior of the pipeline cache
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineCacheCreateFlags : uint
@@ -18176,6 +18380,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling how a pipeline is created
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineCreateFlags : uint
@@ -18536,6 +18743,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Pipeline layout creation flag bits
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineLayoutCreateFlags : uint
@@ -18562,6 +18772,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling how a pipeline shader stage is created
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineShaderStageCreateFlags : uint
@@ -18590,6 +18803,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of sampler
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkSamplerCreateFlags : uint
@@ -18628,6 +18844,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying certain supported operations on a descriptor pool
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkDescriptorPoolCreateFlags : uint
@@ -18686,6 +18905,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying descriptor set layout properties
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkDescriptorSetLayoutCreateFlags : uint
@@ -18762,6 +18984,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling which components are written to the framebuffer
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkColorComponentFlags : uint
@@ -18814,6 +19039,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling triangle culling
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkCullModeFlags : uint
@@ -18866,6 +19094,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of an image
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineColorBlendStateCreateFlags : uint
@@ -18886,6 +19117,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional depth/stencil state information.
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkPipelineDepthStencilStateCreateFlags : uint
@@ -18914,6 +19148,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional properties of an attachment
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkAttachmentDescriptionFlags : uint
@@ -18944,6 +19181,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying framebuffer properties
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkFramebufferCreateFlags : uint
@@ -18970,6 +19210,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional properties of a render pass
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkRenderPassCreateFlags : uint
@@ -18996,6 +19239,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying usage of a subpass
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkSubpassDescriptionFlags : uint
@@ -19100,6 +19346,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying sets of stencil state for which to update the compare mask
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.0</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
         public enum VkStencilFaceFlags : uint
@@ -19158,6 +19407,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying the point clipping behavior
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         public enum VkPointClippingBehavior : uint
         {
@@ -19197,6 +19449,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Indicates the valid usage of the descriptor update template
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         public enum VkDescriptorUpdateTemplateType : uint
         {
@@ -19236,6 +19491,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Color model component of a color space
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         public enum VkSamplerYcbcrModelConversion : uint
         {
@@ -19317,6 +19575,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Range of encoded values in a color space
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         public enum VkSamplerYcbcrRange : uint
         {
@@ -19356,6 +19617,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Position of downsampled chroma samples
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         public enum VkChromaLocation : uint
         {
@@ -19395,6 +19659,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum describing tessellation domain origin
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         public enum VkTessellationDomainOrigin : uint
         {
@@ -19434,6 +19701,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask describing what group operations are supported with subgroup scope
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkSubgroupFeatureFlags : uint
@@ -19502,6 +19772,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying supported peer memory features
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkPeerMemoryFeatureFlags : uint
@@ -19570,6 +19843,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying flags for a device memory allocation
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkMemoryAllocateFlags : uint
@@ -19634,6 +19910,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bit specifying external memory handle types
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkExternalMemoryHandleTypeFlags : uint
@@ -19836,6 +20115,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying features of an external memory handle type
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkExternalMemoryFeatureFlags : uint
@@ -19890,6 +20172,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask of valid external fence handle types
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkExternalFenceHandleTypeFlags : uint
@@ -19958,6 +20243,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitfield describing features of an external fence handle type
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkExternalFenceFeatureFlags : uint
@@ -19998,6 +20286,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of fence payload import
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkFenceImportFlags : uint
@@ -20024,6 +20315,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of semaphore payload import
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkSemaphoreImportFlags : uint
@@ -20050,6 +20344,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask of valid external semaphore handle types
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkExternalSemaphoreHandleTypeFlags : uint
@@ -20146,6 +20443,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitfield describing features of an external semaphore handle type
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.1</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_1)]
         [Flags]
         public enum VkExternalSemaphoreFeatureFlags : uint
@@ -20186,6 +20486,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Khronos driver IDs
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.2</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         public enum VkDriverId : uint
         {
@@ -20369,6 +20672,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying whether, and how, shader float controls can be set separately
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.2</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         public enum VkShaderFloatControlsIndependence : uint
         {
@@ -20422,6 +20728,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies the type of a semaphore object
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.2</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         public enum VkSemaphoreType : uint
         {
@@ -20461,6 +20770,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify reduction mode for texture filtering
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.2</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         public enum VkSamplerReductionMode : uint
         {
@@ -20518,6 +20830,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask indicating supported depth and stencil resolve modes
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.2</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         [Flags]
         public enum VkResolveModeFlags : uint
@@ -20636,6 +20951,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of a semaphore wait operation
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.2</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         [Flags]
         public enum VkSemaphoreWaitFlags : uint
@@ -20662,6 +20980,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying descriptor set layout binding properties
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.2</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         [Flags]
         public enum VkDescriptorBindingFlags : uint
@@ -20730,6 +21051,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying the purposes of an active tool
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.3</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         [Flags]
         public enum VkToolPurposeFlags : uint
@@ -20832,6 +21156,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying behavior of a submission
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.3</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         [Flags]
         public enum VkSubmitFlags : uint
@@ -20858,6 +21185,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying pipeline or pipeline stage creation feedback
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.3</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         [Flags]
         public enum VkPipelineCreationFeedbackFlags : uint
@@ -20900,6 +21230,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional properties of a dynamic render pass instance
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.3</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         [Flags]
         public enum VkRenderingFlags : uint
@@ -21012,6 +21345,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum controlling the robustness of buffer accesses in a pipeline stage
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         public enum VkPipelineRobustnessBufferBehavior : uint
         {
@@ -21067,6 +21403,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum controlling the robustness of image accesses in a pipeline stage
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         public enum VkPipelineRobustnessImageBehavior : uint
         {
@@ -21122,6 +21461,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Values specifying a system-wide queue priority
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         public enum VkQueueGlobalPriority : uint
         {
@@ -21205,6 +21547,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Line rasterization modes
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         public enum VkLineRasterizationMode : uint
         {
@@ -21288,6 +21633,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of a memory unmap
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         [Flags]
         public enum VkMemoryUnmapFlags : uint
@@ -21310,6 +21658,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional copy parameters
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         [Flags]
         public enum VkHostImageCopyFlags : uint
@@ -21368,6 +21719,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Presentation mode supported for a surface
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_surface</para>
+        /// </remarks>
         public enum VkPresentModeKHR : uint
         {
             /// <summary>
@@ -21452,6 +21806,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported color space of the presentation engine
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_surface</para>
+        /// </remarks>
         public enum VkColorSpaceKHR : uint
         {
             /// <summary>
@@ -21648,6 +22005,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Presentation transforms supported on a device
         /// </summary>
+        /// <remarks>
+        /// <para>Extensions: VK_KHR_surface, VK_KHR_display</para>
+        /// </remarks>
         [Flags]
         public enum VkSurfaceTransformFlagsKHR : uint
         {
@@ -21737,6 +22097,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Alpha compositing modes supported on a device
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_surface</para>
+        /// </remarks>
         [Flags]
         public enum VkCompositeAlphaFlagsKHR : uint
         {
@@ -21764,6 +22127,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling swapchain creation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_swapchain</para>
+        /// </remarks>
         [Flags]
         public enum VkSwapchainCreateFlagsKHR : uint
         {
@@ -21853,6 +22219,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying supported device group present modes
         /// </summary>
+        /// <remarks>
+        /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
+        /// </remarks>
         [Flags]
         public enum VkDeviceGroupPresentModeFlagsKHR : uint
         {
@@ -21904,6 +22273,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Alpha blending type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_display</para>
+        /// </remarks>
         [Flags]
         public enum VkDisplayPlaneAlphaFlagsKHR : uint
         {
@@ -21955,6 +22327,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specific status codes for operations
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         public enum VkQueryResultStatusKHR : int
         {
             /// <summary>
@@ -21999,6 +22374,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video codec operation bits
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoCodecOperationFlagsKHR : uint
         {
@@ -22090,6 +22468,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video format chroma subsampling bits
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoChromaSubsamplingFlagsKHR : uint
         {
@@ -22145,6 +22526,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video format component bit depth
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoComponentBitDepthFlagsKHR : uint
         {
@@ -22190,6 +22574,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video decode and encode capability bits
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoCapabilityFlagsKHR : uint
         {
@@ -22215,6 +22602,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video session creation flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoSessionCreateFlagsKHR : uint
         {
@@ -22262,6 +22652,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video session parameters creation flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoSessionParametersCreateFlagsKHR : uint
         {
@@ -22277,6 +22670,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video coding control flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoCodingControlFlagsKHR : uint
         {
@@ -22318,6 +22714,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video decode capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_decode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoDecodeCapabilityFlagsKHR : uint
         {
@@ -22337,6 +22736,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video decode usage flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_decode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoDecodeUsageFlagsKHR : uint
         {
@@ -22382,6 +22784,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// H.264 encode capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h264</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH264CapabilityFlagsKHR : uint
         {
@@ -22443,6 +22848,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode H.264 syntax capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h264</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH264StdFlagsKHR : uint
         {
@@ -22558,6 +22966,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// H.264 encode rate control bits
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h264</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH264RateControlFlagsKHR : uint
         {
@@ -22595,6 +23006,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode H.265 capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h265</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH265CapabilityFlagsKHR : uint
         {
@@ -22660,6 +23074,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode H.265 syntax capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h265</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH265StdFlagsKHR : uint
         {
@@ -22779,6 +23196,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported CTB sizes for H.265 video encode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h265</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH265CtbSizeFlagsKHR : uint
         {
@@ -22820,6 +23240,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported transform block sizes for H.265 video encode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h265</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH265TransformBlockSizeFlagsKHR : uint
         {
@@ -22871,6 +23294,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// H.265 encode rate control bits
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_h265</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeH265RateControlFlagsKHR : uint
         {
@@ -22908,6 +23334,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// H.264 video decode picture layout flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_decode_h264</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoDecodeH264PictureLayoutFlagsKHR : uint
         {
@@ -22937,6 +23366,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported counter unit types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_performance_query</para>
+        /// </remarks>
         public enum VkPerformanceCounterUnitKHR : uint
         {
             /// <summary>
@@ -23057,6 +23489,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported counter scope types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_performance_query</para>
+        /// </remarks>
         public enum VkPerformanceCounterScopeKHR : uint
         {
             /// <summary>
@@ -23133,6 +23568,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported counter storage types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_performance_query</para>
+        /// </remarks>
         public enum VkPerformanceCounterStorageKHR : uint
         {
             /// <summary>
@@ -23203,6 +23641,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying usage behavior for a counter
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_performance_query</para>
+        /// </remarks>
         [Flags]
         public enum VkPerformanceCounterDescriptionFlagsKHR : uint
         {
@@ -23248,6 +23689,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Reserved for future use
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_performance_query</para>
+        /// </remarks>
         [Flags]
         public enum VkAcquireProfilingLockFlagsKHR : uint
         {
@@ -23259,6 +23703,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Control how fragment shading rates are combined
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_fragment_shading_rate</para>
+        /// </remarks>
         public enum VkFragmentShadingRateCombinerOpKHR : uint
         {
             /// <summary>
@@ -23319,6 +23766,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum describing a pipeline executable statistic
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_pipeline_executable_properties</para>
+        /// </remarks>
         public enum VkPipelineExecutableStatisticFormatKHR : uint
         {
             /// <summary>
@@ -23369,6 +23819,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode tuning mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// </remarks>
         public enum VkVideoEncodeTuningModeKHR : uint
         {
             /// <summary>
@@ -23429,6 +23882,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeFlagsKHR : uint
         {
@@ -23470,6 +23926,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeCapabilityFlagsKHR : uint
         {
@@ -23497,6 +23956,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode rate control modes
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeRateControlModeFlagsKHR : uint
         {
@@ -23548,6 +24010,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying queried video encode feedback values
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeFeedbackFlagsKHR : uint
         {
@@ -23659,6 +24124,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode usage flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeUsageFlagsKHR : uint
         {
@@ -23714,6 +24182,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode content flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeContentFlagsKHR : uint
         {
@@ -23759,6 +24230,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Type of acceleration structure
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         public enum VkAccelerationStructureTypeKHR : uint
         {
             /// <summary>
@@ -23817,6 +24291,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying address copy parameters
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_device_address_commands</para>
+        /// </remarks>
         [Flags]
         public enum VkAddressCommandFlagsKHR : uint
         {
@@ -23876,6 +24353,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the behavior of conditional rendering
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_conditional_rendering</para>
+        /// </remarks>
         [Flags]
         public enum VkConditionalRenderingFlagsEXT : uint
         {
@@ -23897,6 +24377,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional creation parameters for acceleration structure
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkAccelerationStructureCreateFlagsKHR : uint
         {
@@ -23926,6 +24409,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying presentation scaling methods
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_surface_maintenance1</para>
+        /// </remarks>
         [Flags]
         public enum VkPresentScalingFlagsKHR : uint
         {
@@ -23979,6 +24465,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying presentation pixel gravity on either the x or y axis
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_surface_maintenance1</para>
+        /// </remarks>
         [Flags]
         public enum VkPresentGravityFlagsKHR : uint
         {
@@ -24032,6 +24521,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify SPIR-V cooperative matrix component type
         /// </summary>
+        /// <remarks>
+        /// <para>Extensions: VK_NV_cooperative_vector, VK_KHR_cooperative_matrix</para>
+        /// </remarks>
         public enum VkComponentTypeKHR : uint
         {
             /// <summary>
@@ -24316,6 +24808,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify SPIR-V scope
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_cooperative_matrix</para>
+        /// </remarks>
         public enum VkScopeKHR : uint
         {
             /// <summary>
@@ -24382,6 +24877,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// AV1 encode prediction mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_av1</para>
+        /// </remarks>
         public enum VkVideoEncodeAV1PredictionModeKHR : uint
         {
             /// <summary>
@@ -24420,6 +24918,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// AV1 encode rate control group
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_av1</para>
+        /// </remarks>
         public enum VkVideoEncodeAV1RateControlGroupKHR : uint
         {
             /// <summary>
@@ -24460,6 +24961,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// AV1 encode capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_av1</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeAV1CapabilityFlagsKHR : uint
         {
@@ -24495,6 +24999,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode AV1 syntax capability flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_av1</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeAV1StdFlagsKHR : uint
         {
@@ -24540,6 +25047,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported superblock sizes for AV1 video encode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_av1</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeAV1SuperblockSizeFlagsKHR : uint
         {
@@ -24571,6 +25081,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// AV1 encode rate control bits
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_av1</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeAV1RateControlFlagsKHR : uint
         {
@@ -24604,6 +25117,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Supported time domains
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_calibrated_timestamps</para>
+        /// </remarks>
         public enum VkTimeDomainKHR : uint
         {
             /// <summary>
@@ -24678,6 +25194,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying address copy parameters
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_copy_memory_indirect</para>
+        /// </remarks>
         [Flags]
         public enum VkAddressCopyFlagsKHR : uint
         {
@@ -24719,6 +25238,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Video encode intra refresh modes
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_intra_refresh</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeIntraRefreshModeFlagsKHR : uint
         {
@@ -24762,6 +25284,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// API implemented by the layered implementation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_maintenance7</para>
+        /// </remarks>
         public enum VkPhysicalDeviceLayeredApiKHR : uint
         {
             /// <summary>
@@ -24822,6 +25347,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Page fault access types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_device_fault</para>
+        /// </remarks>
         public enum VkDeviceFaultAddressTypeKHR : uint
         {
             /// <summary>
@@ -24912,6 +25440,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Encode vendor binary crash dump version
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_device_fault</para>
+        /// </remarks>
         public enum VkDeviceFaultVendorBinaryHeaderVersionKHR : uint
         {
             /// <summary>
@@ -24936,6 +25467,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits which may be set in a VkDeviceFaultFlagsKHR bitmask
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_device_fault</para>
+        /// </remarks>
         [Flags]
         public enum VkDeviceFaultFlagsKHR : uint
         {
@@ -25007,6 +25541,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Values returned for unbound vertex attributes
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_maintenance9</para>
+        /// </remarks>
         public enum VkDefaultVertexAttributeValueKHR : uint
         {
             /// <summary>
@@ -25037,6 +25574,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying queried per picture partition video encode feedback values
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_video_encode_feedback2</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodePerPartitionFeedbackFlagsKHR : uint
         {
@@ -25066,6 +25606,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Format enum for opacity micromaps
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
         public enum VkOpacityMicromapFormatKHR : uint
         {
             /// <summary>
@@ -25104,6 +25647,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum for special indices in the opacity micromap
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
         public enum VkOpacityMicromapSpecialIndexKHR : int
         {
             /// <summary>
@@ -25162,6 +25708,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum for block types in a serialized acceleration structure
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_opacity_micromap</para>
+        /// </remarks>
         public enum VkAccelerationStructureSerializedBlockTypeKHR : uint
         {
             VK_ACCELERATION_STRUCTURE_SERIALIZED_BLOCK_TYPE_OPACITY_MICROMAP_KHR = unchecked((uint)0),
@@ -25176,6 +25725,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional properties of a rendering attachment
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_maintenance10</para>
+        /// </remarks>
         [Flags]
         public enum VkRenderingAttachmentFlagsKHR : uint
         {
@@ -25199,6 +25751,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional properties of a resolve image operation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_maintenance10</para>
+        /// </remarks>
         [Flags]
         public enum VkResolveImageFlagsKHR : uint
         {
@@ -25230,6 +25785,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the type of an object handle
         /// </summary>
+        /// <remarks>
+        /// <para>Extensions: VK_EXT_debug_report, VK_EXT_debug_marker</para>
+        /// </remarks>
         public enum VkDebugReportObjectTypeEXT : uint
         {
             VK_DEBUG_REPORT_OBJECT_TYPE_UNKNOWN_EXT = unchecked((uint)0),
@@ -25450,6 +26008,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying events which cause a debug report callback
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_debug_report</para>
+        /// </remarks>
         [Flags]
         public enum VkDebugReportFlagsEXT : uint
         {
@@ -25511,6 +26072,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify rasterization order for a graphics pipeline
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_rasterization_order</para>
+        /// </remarks>
         public enum VkRasterizationOrderAMD : uint
         {
             /// <summary>
@@ -25541,6 +26105,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying which type of shader information to query
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_shader_info</para>
+        /// </remarks>
         public enum VkShaderInfoTypeAMD : uint
         {
             /// <summary>
@@ -25581,6 +26148,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying external memory handle types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_external_memory_capabilities</para>
+        /// </remarks>
         [Flags]
         public enum VkExternalMemoryHandleTypeFlagsNV : uint
         {
@@ -25632,6 +26202,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying external memory features
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_external_memory_capabilities</para>
+        /// </remarks>
         [Flags]
         public enum VkExternalMemoryFeatureFlagsNV : uint
         {
@@ -25673,6 +26246,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify validation checks to disable
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_validation_flags</para>
+        /// </remarks>
         public enum VkValidationCheckEXT : uint
         {
             /// <summary>
@@ -25703,6 +26279,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Surface-relative counter types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_display_surface_counter</para>
+        /// </remarks>
         [Flags]
         public enum VkSurfaceCounterFlagsEXT : uint
         {
@@ -25740,6 +26319,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Possible power states for a display
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_display_control</para>
+        /// </remarks>
         public enum VkDisplayPowerStateEXT : uint
         {
             /// <summary>
@@ -25780,6 +26362,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Events that can occur on a device object
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_display_control</para>
+        /// </remarks>
         public enum VkDeviceEventTypeEXT : uint
         {
             /// <summary>
@@ -25800,6 +26385,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Events that can occur on a display object
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_display_control</para>
+        /// </remarks>
         public enum VkDisplayEventTypeEXT : uint
         {
             /// <summary>
@@ -25820,6 +26408,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify how a viewport coordinate is swizzled
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_viewport_swizzle</para>
+        /// </remarks>
         public enum VkViewportCoordinateSwizzleNV : uint
         {
             VK_VIEWPORT_COORDINATE_SWIZZLE_POSITIVE_X_NV = unchecked((uint)0),
@@ -25862,6 +26453,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the discard rectangle mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_discard_rectangles</para>
+        /// </remarks>
         public enum VkDiscardRectangleModeEXT : uint
         {
             /// <summary>
@@ -25892,6 +26486,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the conservative rasterization mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_conservative_rasterization</para>
+        /// </remarks>
         public enum VkConservativeRasterizationModeEXT : uint
         {
             /// <summary>
@@ -25932,6 +26529,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying which severities of events cause a debug messenger callback
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_debug_utils</para>
+        /// </remarks>
         [Flags]
         public enum VkDebugUtilsMessageSeverityFlagsEXT : uint
         {
@@ -25983,6 +26583,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying which types of events cause a debug messenger callback
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_debug_utils</para>
+        /// </remarks>
         [Flags]
         public enum VkDebugUtilsMessageTypeFlagsEXT : uint
         {
@@ -26028,6 +26631,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing performance counter types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
         public enum VkGpaPerfBlockAMD : uint
         {
             VK_GPA_PERF_BLOCK_CPF_AMD = unchecked((uint)0),
@@ -26274,6 +26880,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing the sample type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
         public enum VkGpaSampleTypeAMD : uint
         {
             /// <summary>
@@ -26314,6 +26923,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing the clock mode or query
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
         public enum VkGpaDeviceClockModeAMD : uint
         {
             /// <summary>
@@ -26384,6 +26996,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying GPU shader stage to sample
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_gpa_interface</para>
+        /// </remarks>
         [Flags]
         public enum VkGpaSqShaderStageFlagsAMD : uint
         {
@@ -26465,6 +27080,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies the mapping source for a shader binding
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_descriptor_heap</para>
+        /// </remarks>
         public enum VkDescriptorMappingSourceEXT : uint
         {
             VK_DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_CONSTANT_OFFSET_EXT = unchecked((uint)0),
@@ -26561,6 +27179,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying different SPIR-V resource declarations
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_descriptor_heap</para>
+        /// </remarks>
         [Flags]
         public enum VkSpirvResourceTypeFlagsEXT : uint
         {
@@ -26682,6 +27303,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumerant specifying the blend overlap parameter
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_blend_operation_advanced</para>
+        /// </remarks>
         public enum VkBlendOverlapEXT : uint
         {
             /// <summary>
@@ -26722,6 +27346,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the coverage modulation mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_framebuffer_mixed_samples</para>
+        /// </remarks>
         public enum VkCoverageModulationModeNV : uint
         {
             /// <summary>
@@ -26772,6 +27399,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Encode validation cache version
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_validation_cache</para>
+        /// </remarks>
         public enum VkValidationCacheHeaderVersionEXT : uint
         {
             /// <summary>
@@ -26792,6 +27422,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Shading rate image palette entry types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_shading_rate_image</para>
+        /// </remarks>
         public enum VkShadingRatePaletteEntryNV : uint
         {
             VK_SHADING_RATE_PALETTE_ENTRY_NO_INVOCATIONS_NV = unchecked((uint)0),
@@ -26850,6 +27483,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Shading rate image sample ordering types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_shading_rate_image</para>
+        /// </remarks>
         public enum VkCoarseSampleOrderTypeNV : uint
         {
             /// <summary>
@@ -26900,6 +27536,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Shader group types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_ray_tracing_pipeline</para>
+        /// </remarks>
         public enum VkRayTracingShaderGroupTypeKHR : uint
         {
             /// <summary>
@@ -26946,6 +27585,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying which type of geometry is provided
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         public enum VkGeometryTypeKHR : uint
         {
             /// <summary>
@@ -27028,6 +27670,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Acceleration structure copy mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         public enum VkCopyAccelerationStructureModeKHR : uint
         {
             /// <summary>
@@ -27086,6 +27731,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Acceleration structure memory requirement type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_ray_tracing</para>
+        /// </remarks>
         public enum VkAccelerationStructureMemoryRequirementsTypeNV : uint
         {
             VK_ACCELERATION_STRUCTURE_MEMORY_REQUIREMENTS_TYPE_OBJECT_NV = unchecked((uint)0),
@@ -27108,6 +27756,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters for a geometry
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkGeometryFlagsKHR : uint
         {
@@ -27147,6 +27798,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Instance flag bits
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkGeometryInstanceFlagsKHR : uint
         {
@@ -27278,6 +27932,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters for acceleration structure builds
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkBuildAccelerationStructureFlagsKHR : uint
         {
@@ -27455,6 +28112,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying available compilation control flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_pipeline_compiler_control</para>
+        /// </remarks>
         [Flags]
         public enum VkPipelineCompilerControlFlagsAMD : uint
         {
@@ -27466,6 +28126,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify memory overallocation behavior
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_memory_overallocation_behavior</para>
+        /// </remarks>
         public enum VkMemoryOverallocationBehaviorAMD : uint
         {
             /// <summary>
@@ -27506,6 +28169,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying stages of the image presentation process
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_present_timing</para>
+        /// </remarks>
         [Flags]
         public enum VkPresentStageFlagsEXT : uint
         {
@@ -27557,6 +28223,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying past presentation timing query flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_present_timing</para>
+        /// </remarks>
         [Flags]
         public enum VkPastPresentationTimingFlagsEXT : uint
         {
@@ -27576,6 +28245,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying present timing info flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_present_timing</para>
+        /// </remarks>
         [Flags]
         public enum VkPresentTimingInfoFlagsEXT : uint
         {
@@ -27601,6 +28273,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Type of performance configuration
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_INTEL_performance_query</para>
+        /// </remarks>
         public enum VkPerformanceConfigurationTypeINTEL : uint
         {
             VK_PERFORMANCE_CONFIGURATION_TYPE_COMMAND_QUEUE_METRICS_DISCOVERY_ACTIVATED_INTEL = unchecked((uint)0),
@@ -27615,6 +28290,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying how performance queries should be captured
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_INTEL_performance_query</para>
+        /// </remarks>
         public enum VkQueryPoolSamplingModeINTEL : uint
         {
             /// <summary>
@@ -27635,6 +28313,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Performance override type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_INTEL_performance_query</para>
+        /// </remarks>
         public enum VkPerformanceOverrideTypeINTEL : uint
         {
             /// <summary>
@@ -27665,6 +28346,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Parameters that can be queried
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_INTEL_performance_query</para>
+        /// </remarks>
         public enum VkPerformanceParameterTypeINTEL : uint
         {
             /// <summary>
@@ -27695,6 +28379,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Type of the parameters that can be queried
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_INTEL_performance_query</para>
+        /// </remarks>
         public enum VkPerformanceValueTypeINTEL : uint
         {
             /// <summary>
@@ -27755,6 +28442,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying shader core properties
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_shader_core_properties2</para>
+        /// </remarks>
         [Flags]
         public enum VkShaderCorePropertiesFlagsAMD : uint
         {
@@ -27766,6 +28456,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify validation features to enable
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_validation_features</para>
+        /// </remarks>
         public enum VkValidationFeatureEnableEXT : uint
         {
             /// <summary>
@@ -27814,6 +28507,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify validation features to disable
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_validation_features</para>
+        /// </remarks>
         public enum VkValidationFeatureDisableEXT : uint
         {
             /// <summary>
@@ -27898,6 +28594,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the coverage reduction mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_coverage_reduction_mode</para>
+        /// </remarks>
         public enum VkCoverageReductionModeNV : uint
         {
             /// <summary>
@@ -27928,6 +28627,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify which vertex in a primitive is the provoking vertex
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_provoking_vertex</para>
+        /// </remarks>
         public enum VkProvokingVertexModeEXT : uint
         {
             /// <summary>
@@ -27958,6 +28660,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying token commands
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_device_generated_commands</para>
+        /// </remarks>
         public enum VkIndirectCommandsTokenTypeNV : uint
         {
             VK_INDIRECT_COMMANDS_TOKEN_TYPE_SHADER_GROUP_NV = unchecked((uint)0),
@@ -28016,6 +28721,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying state that can be altered on the device
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_device_generated_commands</para>
+        /// </remarks>
         [Flags]
         public enum VkIndirectStateFlagsNV : uint
         {
@@ -28037,6 +28745,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying allowed usage of an indirect commands layout
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_device_generated_commands</para>
+        /// </remarks>
         [Flags]
         public enum VkIndirectCommandsLayoutUsageFlagsNV : uint
         {
@@ -28060,6 +28771,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify the depth bias representation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_depth_bias_control</para>
+        /// </remarks>
         public enum VkDepthBiasRepresentationEXT : uint
         {
             VK_DEPTH_BIAS_REPRESENTATION_LEAST_REPRESENTABLE_VALUE_FORMAT_EXT = unchecked((uint)0),
@@ -28088,6 +28802,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Events that can occur on a device memory object
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_device_memory_report</para>
+        /// </remarks>
         public enum VkDeviceMemoryReportEventTypeEXT : uint
         {
             /// <summary>
@@ -28148,6 +28865,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying diagnostics flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_device_diagnostics_config</para>
+        /// </remarks>
         [Flags]
         public enum VkDeviceDiagnosticsConfigFlagsNV : uint
         {
@@ -28175,6 +28895,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies the performance hint type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_queue_perf_hint</para>
+        /// </remarks>
         public enum VkPerfHintTypeQCOM : uint
         {
             /// <summary>
@@ -28225,6 +28948,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying flags for tile shading
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_tile_shading</para>
+        /// </remarks>
         [Flags]
         public enum VkTileShadingRenderPassFlagsQCOM : uint
         {
@@ -28256,6 +28982,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying the subset of a graphics pipeline to compile
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_graphics_pipeline_library</para>
+        /// </remarks>
         [Flags]
         public enum VkGraphicsPipelineLibraryFlagsEXT : uint
         {
@@ -28289,6 +29018,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration with fragment shading rate types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_fragment_shading_rate_enums</para>
+        /// </remarks>
         public enum VkFragmentShadingRateTypeNV : uint
         {
             /// <summary>
@@ -28319,6 +29051,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration with fragment shading rates
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_fragment_shading_rate_enums</para>
+        /// </remarks>
         public enum VkFragmentShadingRateNV : uint
         {
             /// <summary>
@@ -28449,6 +29184,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying a type of acceleration structure motion instance data for building into an acceleration structure geometry
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_ray_tracing_motion_blur</para>
+        /// </remarks>
         public enum VkAccelerationStructureMotionInstanceTypeNV : uint
         {
             /// <summary>
@@ -28477,6 +29215,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying image compression controls
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_image_compression_control</para>
+        /// </remarks>
         [Flags]
         public enum VkImageCompressionFlagsEXT : uint
         {
@@ -28528,6 +29269,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying fixed rate image compression rates
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_image_compression_control</para>
+        /// </remarks>
         [Flags]
         public enum VkImageCompressionFixedRateFlagsEXT : uint
         {
@@ -28717,6 +29461,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum describing a change in device address bindings
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_device_address_binding_report</para>
+        /// </remarks>
         public enum VkDeviceAddressBindingTypeEXT : uint
         {
             /// <summary>
@@ -28747,6 +29494,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying the additional information about a binding event
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_device_address_binding_report</para>
+        /// </remarks>
         [Flags]
         public enum VkDeviceAddressBindingFlagsEXT : uint
         {
@@ -28768,6 +29518,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying whether a queue submission is the last one for a given frame
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_frame_boundary</para>
+        /// </remarks>
         [Flags]
         public enum VkFrameBoundaryFlagsEXT : uint
         {
@@ -28789,6 +29542,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Color model conversions for encode RGB conversion
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_VALVE_video_encode_rgb_conversion</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeRgbModelConversionFlagsVALVE : uint
         {
@@ -28832,6 +29588,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Range compression operation to perform for encode rgb conversion
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_VALVE_video_encode_rgb_conversion</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeRgbRangeCompressionFlagsVALVE : uint
         {
@@ -28851,6 +29610,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Position of downsampled chroma samples for encode RGB conversion
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_VALVE_video_encode_rgb_conversion</para>
+        /// </remarks>
         [Flags]
         public enum VkVideoEncodeRgbChromaOffsetFlagsVALVE : uint
         {
@@ -28882,6 +29644,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Type of micromap
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
         public enum VkMicromapTypeEXT : uint
         {
             /// <summary>
@@ -28912,6 +29677,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying the type of build operation to perform
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
         public enum VkBuildMicromapModeEXT : uint
         {
             /// <summary>
@@ -28932,6 +29700,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Micromap copy mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
         public enum VkCopyMicromapModeEXT : uint
         {
             /// <summary>
@@ -28982,6 +29753,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Acceleration structure compatibility
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         public enum VkAccelerationStructureCompatibilityKHR : uint
         {
             /// <summary>
@@ -29012,6 +29786,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Acceleration structure build type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         public enum VkAccelerationStructureBuildTypeKHR : uint
         {
             /// <summary>
@@ -29052,6 +29829,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters for micromap builds
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
         [Flags]
         public enum VkBuildMicromapFlagsEXT : uint
         {
@@ -29093,6 +29873,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional creation parameters for micromap
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_opacity_micromap</para>
+        /// </remarks>
         [Flags]
         public enum VkMicromapCreateFlagsEXT : uint
         {
@@ -29114,6 +29897,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// LSS indexing mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_ray_tracing_linear_swept_spheres</para>
+        /// </remarks>
         public enum VkRayTracingLssIndexingModeNV : uint
         {
             /// <summary>
@@ -29144,6 +29930,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// LSS endcaps mode
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_ray_tracing_linear_swept_spheres</para>
+        /// </remarks>
         public enum VkRayTracingLssPrimitiveEndCapsModeNV : uint
         {
             /// <summary>
@@ -29174,6 +29963,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify a subpass merging status
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_subpass_merge_feedback</para>
+        /// </remarks>
         public enum VkSubpassMergeStatusEXT : uint
         {
             /// <summary>
@@ -29294,6 +30086,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify loader behavior of added drivers
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_LUNARG_direct_driver_loading</para>
+        /// </remarks>
         public enum VkDirectDriverLoadingModeLUNARG : uint
         {
             /// <summary>
@@ -29324,6 +30119,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies the tiling arrangement of data in an tensor
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_tensors</para>
+        /// </remarks>
         public enum VkTensorTilingARM : uint
         {
             /// <summary>
@@ -29404,6 +30202,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Optical flow performance level types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_optical_flow</para>
+        /// </remarks>
         public enum VkOpticalFlowPerformanceLevelNV : uint
         {
             VK_OPTICAL_FLOW_PERFORMANCE_LEVEL_UNKNOWN_NV = unchecked((uint)0),
@@ -29448,6 +30249,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Binding points of an optical flow session
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_optical_flow</para>
+        /// </remarks>
         public enum VkOpticalFlowSessionBindingPointNV : uint
         {
             VK_OPTICAL_FLOW_SESSION_BINDING_POINT_UNKNOWN_NV = unchecked((uint)0),
@@ -29536,6 +30340,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying grid sizes for optical flow operations
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkOpticalFlowGridSizeFlagsNV : uint
         {
@@ -29591,6 +30398,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying usage for optical flow operations
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkOpticalFlowUsageFlagsNV : uint
         {
@@ -29656,6 +30466,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying flags for optical flow session
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkOpticalFlowSessionCreateFlagsNV : uint
         {
@@ -29717,6 +30530,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying flags for an optical flow vector calculation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkOpticalFlowExecuteFlagsNV : uint
         {
@@ -29738,6 +30554,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Set the status of the anti-lag feature
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_anti_lag</para>
+        /// </remarks>
         public enum VkAntiLagModeAMD : uint
         {
             /// <summary>
@@ -29778,6 +30597,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Report the application stage
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMD_anti_lag</para>
+        /// </remarks>
         public enum VkAntiLagStageAMD : uint
         {
             /// <summary>
@@ -29808,6 +30630,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Indicate a shader code type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_shader_object</para>
+        /// </remarks>
         public enum VkShaderCodeTypeEXT : uint
         {
             /// <summary>
@@ -29838,6 +30663,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Modes that determine the depth clamp range
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_depth_clamp_control</para>
+        /// </remarks>
         public enum VkDepthClampModeEXT : uint
         {
             /// <summary>
@@ -29868,6 +30696,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling how a shader object is created
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_shader_object</para>
+        /// </remarks>
         [Flags]
         public enum VkShaderCreateFlagsEXT : uint
         {
@@ -29991,6 +30822,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing a hint on how the application may: reorder
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_ray_tracing_invocation_reorder</para>
+        /// </remarks>
         public enum VkRayTracingInvocationReorderModeEXT : uint
         {
             /// <summary>
@@ -30029,6 +30863,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify cooperative vector matrix layout
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cooperative_vector</para>
+        /// </remarks>
         public enum VkCooperativeVectorMatrixLayoutNV : uint
         {
             /// <summary>
@@ -30067,6 +30904,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Type of the values that can be passed to a layer
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_layer_settings</para>
+        /// </remarks>
         public enum VkLayerSettingTypeEXT : uint
         {
             /// <summary>
@@ -30157,6 +30997,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Structure used to mark different points in latency
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_low_latency2</para>
+        /// </remarks>
         public enum VkLatencyMarkerNV : uint
         {
             /// <summary>
@@ -30263,6 +31106,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Type of out of band queue
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_low_latency2</para>
+        /// </remarks>
         public enum VkOutOfBandQueueTypeNV : uint
         {
             /// <summary>
@@ -30293,6 +31139,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration describing the bind points of a data graph pipeline session
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph</para>
+        /// </remarks>
         public enum VkDataGraphPipelineSessionBindPointARM : uint
         {
             VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TRANSIENT_ARM = unchecked((uint)0),
@@ -30315,6 +31164,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration describing the type of bind points of a data graph pipeline session
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph</para>
+        /// </remarks>
         public enum VkDataGraphPipelineSessionBindPointTypeARM : uint
         {
             VK_DATA_GRAPH_PIPELINE_SESSION_BIND_POINT_TYPE_MEMORY_ARM = unchecked((uint)0),
@@ -30329,6 +31181,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration describing the properties of a data graph pipeline that can be queried
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph</para>
+        /// </remarks>
         public enum VkDataGraphPipelinePropertyARM : uint
         {
             /// <summary>
@@ -30367,6 +31222,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration describing data graph processing engines
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph</para>
+        /// </remarks>
         public enum VkPhysicalDeviceDataGraphProcessingEngineTypeARM : uint
         {
             VK_PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_DEFAULT_ARM = unchecked((uint)0),
@@ -30389,6 +31247,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration describing data graph operations
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph</para>
+        /// </remarks>
         public enum VkPhysicalDeviceDataGraphOperationTypeARM : uint
         {
             VK_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_TYPE_SPIRV_EXTENDED_INSTRUCTION_SET_ARM = unchecked((uint)0),
@@ -30415,6 +31276,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration describing a data graph TOSA level
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_instruction_set_tosa</para>
+        /// </remarks>
         public enum VkDataGraphTOSALevelARM : uint
         {
             /// <summary>
@@ -30445,6 +31309,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying quality properties for a TOSA profile or extension
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_instruction_set_tosa</para>
+        /// </remarks>
         [Flags]
         public enum VkDataGraphTOSAQualityFlagsARM : uint
         {
@@ -30496,6 +31363,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Block match window compare modes
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_image_processing2</para>
+        /// </remarks>
         public enum VkBlockMatchWindowCompareModeQCOM : uint
         {
             /// <summary>
@@ -30526,6 +31396,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specify cubic weights for texture filtering
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_filter_cubic_weights</para>
+        /// </remarks>
         public enum VkCubicFilterWeightsQCOM : uint
         {
             /// <summary>
@@ -30576,6 +31449,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Layered driver underlying APIs
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_MSFT_layered_driver</para>
+        /// </remarks>
         public enum VkLayeredDriverUnderlyingApiMSFT : uint
         {
             VK_LAYERED_DRIVER_UNDERLYING_API_NONE_MSFT = unchecked((uint)0),
@@ -30594,6 +31470,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// 3D Stereo type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_display_stereo</para>
+        /// </remarks>
         public enum VkDisplaySurfaceStereoTypeNV : uint
         {
             /// <summary>
@@ -30644,6 +31523,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing the type of cluster acceleration structure
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cluster_acceleration_structure</para>
+        /// </remarks>
         public enum VkClusterAccelerationStructureTypeNV : uint
         {
             VK_CLUSTER_ACCELERATION_STRUCTURE_TYPE_CLUSTERS_BOTTOM_LEVEL_NV = unchecked((uint)0),
@@ -30666,6 +31548,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing the type of operation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cluster_acceleration_structure</para>
+        /// </remarks>
         public enum VkClusterAccelerationStructureOpTypeNV : uint
         {
             VK_CLUSTER_ACCELERATION_STRUCTURE_OP_TYPE_MOVE_OBJECTS_NV = unchecked((uint)0),
@@ -30700,6 +31585,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing the mode of operation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cluster_acceleration_structure</para>
+        /// </remarks>
         public enum VkClusterAccelerationStructureOpModeNV : uint
         {
             VK_CLUSTER_ACCELERATION_STRUCTURE_OP_MODE_IMPLICIT_DESTINATIONS_NV = unchecked((uint)0),
@@ -30722,6 +31610,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying address resolution flags in cluster acceleration structure
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cluster_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkClusterAccelerationStructureAddressResolutionFlagsNV : uint
         {
@@ -30761,6 +31652,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying cluster acceleration structure flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cluster_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkClusterAccelerationStructureClusterFlagsNV : uint
         {
@@ -30776,6 +31670,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying geometry flags for cluster acceleration structure
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cluster_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkClusterAccelerationStructureGeometryFlagsNV : uint
         {
@@ -30805,6 +31702,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying the index type in the index buffer
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_cluster_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkClusterAccelerationStructureIndexFormatFlagsNV : uint
         {
@@ -30846,6 +31746,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum providing the type of PTLAS operation to perform
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_partitioned_acceleration_structure</para>
+        /// </remarks>
         public enum VkPartitionedAccelerationStructureOpTypeNV : uint
         {
             /// <summary>
@@ -30874,6 +31777,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying flags for PTLAS instances
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_partitioned_acceleration_structure</para>
+        /// </remarks>
         [Flags]
         public enum VkPartitionedAccelerationStructureInstanceFlagsNV : uint
         {
@@ -30905,6 +31811,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying allowed usage of an indirect execution set
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_device_generated_commands</para>
+        /// </remarks>
         public enum VkIndirectExecutionSetInfoTypeEXT : uint
         {
             /// <summary>
@@ -30935,6 +31844,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying token commands
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_device_generated_commands</para>
+        /// </remarks>
         public enum VkIndirectCommandsTokenTypeEXT : uint
         {
             VK_INDIRECT_COMMANDS_TOKEN_TYPE_EXECUTION_SET_EXT = unchecked((uint)0),
@@ -31013,6 +31925,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying allowed usage of an indirect commands layout
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_device_generated_commands</para>
+        /// </remarks>
         [Flags]
         public enum VkIndirectCommandsInputModeFlagsEXT : uint
         {
@@ -31044,6 +31959,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying allowed usage of an indirect commands layout
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_device_generated_commands</para>
+        /// </remarks>
         [Flags]
         public enum VkIndirectCommandsLayoutUsageFlagsEXT : uint
         {
@@ -31063,6 +31981,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Encode pipeline data graph cache type
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_QCOM_data_graph_model</para>
+        /// </remarks>
         public enum VkDataGraphModelCacheTypeQCOM : uint
         {
             /// <summary>
@@ -31083,6 +32004,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Optical flow performance level types
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
         public enum VkDataGraphOpticalFlowPerformanceLevelARM : uint
         {
             VK_DATA_GRAPH_OPTICAL_FLOW_PERFORMANCE_LEVEL_UNKNOWN_ARM = unchecked((uint)0),
@@ -31127,6 +32051,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enumeration describing the type of a data graph pipeline node
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
         public enum VkDataGraphPipelineNodeTypeARM : uint
         {
             /// <summary>
@@ -31147,6 +32074,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Connection points for a fixed-function data graph node
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
         public enum VkDataGraphPipelineNodeConnectionTypeARM : uint
         {
             VK_DATA_GRAPH_PIPELINE_NODE_CONNECTION_TYPE_OPTICAL_FLOW_INPUT_ARM = unchecked((uint)1000631000),
@@ -31177,6 +32107,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying grid sizes for optical flow operations
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkDataGraphOpticalFlowGridSizeFlagsARM : uint
         {
@@ -31232,6 +32165,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying flags for newly created optical flow data graph node
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkDataGraphOpticalFlowCreateFlagsARM : uint
         {
@@ -31267,6 +32203,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying image usage for optical flow operations
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkDataGraphOpticalFlowImageUsageFlagsARM : uint
         {
@@ -31322,6 +32261,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bits specifying flags for a optical flow vector calculation
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+        /// </remarks>
         [Flags]
         public enum VkDataGraphOpticalFlowExecuteFlagsARM : uint
         {
@@ -31353,6 +32295,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying which class of cooperative matrix properties to query
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_cooperative_matrix_maintenance1</para>
+        /// </remarks>
         [Flags]
         public enum VkCooperativeMatrixFlagsEXT : uint
         {
@@ -31371,6 +32316,9 @@ namespace XenoAtom.Interop
         
         public const vulkan.VkCooperativeMatrixFlagsEXT VK_COOPERATIVE_MATRIX_FLAG_BITS_MAX_ENUM_EXT = VkCooperativeMatrixFlagsEXT.VK_COOPERATIVE_MATRIX_FLAG_BITS_MAX_ENUM_EXT;
         
+        /// <remarks>
+        /// <para>Extension: VK_SEC_throttle_hint</para>
+        /// </remarks>
         public enum VkThrottleHintTypeSEC : uint
         {
             VK_THROTTLE_HINT_TYPE_DEFAULT_SEC = unchecked((uint)0),
@@ -31393,6 +32341,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying the mode of operation for neural accelerator statistics
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph_neural_accelerator_statistics</para>
+        /// </remarks>
         public enum VkNeuralAcceleratorStatisticsModeARM : uint
         {
             /// <summary>
@@ -31433,6 +32384,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Specifies image tiling arrangement
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_image_tiling_control</para>
+        /// </remarks>
         public enum VkImageTilingControlEXT : uint
         {
             /// <summary>
@@ -31473,6 +32427,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Enum specifying the type of build operation to perform
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_acceleration_structure</para>
+        /// </remarks>
         public enum VkBuildAccelerationStructureModeKHR : uint
         {
             /// <summary>
@@ -31503,6 +32460,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Shader group shaders
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_ray_tracing_pipeline</para>
+        /// </remarks>
         public enum VkShaderGroupShaderKHR : uint
         {
             /// <summary>
@@ -31553,6 +32513,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Pipeline stage flags for VkPipelineStageFlags2
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.3</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         [Flags]
         public enum VkPipelineStageFlags2 : ulong
@@ -32139,6 +33102,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Access flags for VkAccessFlags2
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.3</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         [Flags]
         public enum VkAccessFlags2 : ulong
@@ -32767,6 +33733,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying features supported by a buffer
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.3</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         [Flags]
         public enum VkFormatFeatureFlags2 : ulong
@@ -33381,6 +34350,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling how a pipeline is created
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         [Flags]
         public enum VkBufferUsageFlags2 : ulong
@@ -33741,6 +34713,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask controlling how a pipeline is created
         /// </summary>
+        /// <remarks>
+        /// <para>API Version: 1.4</para>
+        /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         [Flags]
         public enum VkPipelineCreateFlags2 : ulong
@@ -34105,6 +35080,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Access flags for VkAccessFlags3KHR
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_maintenance8</para>
+        /// </remarks>
         [Flags]
         public enum VkAccessFlags3KHR : ulong
         {
@@ -34122,6 +35100,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying intended use of an image
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
         [Flags]
         public enum VkImageUsageFlags2KHR : ulong
         {
@@ -34349,6 +35330,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of an image
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// </remarks>
         [Flags]
         public enum VkImageCreateFlags2KHR : ulong
         {
@@ -34542,6 +35526,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of an tensor view
         /// </summary>
+        /// <remarks>
+        /// <para>Extensions: VK_ARM_tensors, VK_EXT_descriptor_heap</para>
+        /// </remarks>
         [Flags]
         public enum VkTensorViewCreateFlagsARM : ulong
         {
@@ -34553,6 +35540,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying scheduling controls supported by a physical device
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_scheduling_controls</para>
+        /// </remarks>
         [Flags]
         public enum VkPhysicalDeviceSchedulingControlsFlagsARM : ulong
         {
@@ -34568,6 +35558,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// List the supported memory decompression methods
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_EXT_memory_decompression</para>
+        /// </remarks>
         [Flags]
         public enum VkMemoryDecompressionMethodFlagsEXT : ulong
         {
@@ -34589,6 +35582,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of a tensor
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_tensors</para>
+        /// </remarks>
         [Flags]
         public enum VkTensorCreateFlagsARM : ulong
         {
@@ -34624,6 +35620,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying allowed usage of a tensor
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_tensors</para>
+        /// </remarks>
         [Flags]
         public enum VkTensorUsageFlagsARM : ulong
         {
@@ -34681,6 +35680,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying additional parameters of a data graph pipeline session
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_ARM_data_graph</para>
+        /// </remarks>
         [Flags]
         public enum VkDataGraphPipelineSessionCreateFlagsARM : ulong
         {
@@ -88198,7 +89200,7 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that the buffer was created on.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkBufferDeviceAddressInfo"/> structure specifying the buffer to retrieve an address for.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_buffer_device_address</para>
+            /// <para>API Version: 1.2</para><para>Extensions: VK_KHR_buffer_device_address, VK_EXT_buffer_device_address</para>
             /// </remarks>
             public vulkan.VkDeviceAddress Invoke(vulkan.VkDevice device, vulkan.VkBufferDeviceAddressInfo* pInfo)
             {
@@ -88338,7 +89340,7 @@ namespace XenoAtom.Interop
             /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
             /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
+            /// <para>API Version: 1.2</para><para>Extensions: VK_KHR_draw_indirect_count, VK_AMD_draw_indirect_count</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset, vulkan.VkBuffer countBuffer, vulkan.VkDeviceSize countBufferOffset, uint maxDrawCount, uint stride)
             {
@@ -88388,7 +89390,7 @@ namespace XenoAtom.Interop
             /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
             /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
             /// <remarks>
-            /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
+            /// <para>API Version: 1.2</para><para>Extensions: VK_KHR_draw_indirect_count, VK_AMD_draw_indirect_count</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBuffer buffer, vulkan.VkDeviceSize offset, vulkan.VkBuffer countBuffer, vulkan.VkDeviceSize countBufferOffset, uint maxDrawCount, uint stride)
             {
@@ -90524,7 +91526,7 @@ namespace XenoAtom.Interop
             /// <param name="pSubresource">A pointer to a <see cref="T:VkImageSubresource2"/> structure selecting a specific image for the image subresource.</param>
             /// <param name="pLayout">A pointer to a <see cref="T:VkSubresourceLayout2"/> structure in which the layout is returned.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance5</para>
+            /// <para>API Version: 1.4</para><para>Extensions: VK_KHR_maintenance5, VK_EXT_host_image_copy, VK_EXT_image_compression_control</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkImage image, vulkan.VkImageSubresource2* pSubresource, vulkan.VkSubresourceLayout2* pLayout)
             {
@@ -91052,7 +92054,7 @@ namespace XenoAtom.Interop
             /// <param name="lineStippleFactor">The repeat factor used in stippled line rasterization.</param>
             /// <param name="lineStipplePattern">The bit pattern used in stippled line rasterization.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_line_rasterization</para>
+            /// <para>API Version: 1.4</para><para>Extensions: VK_KHR_line_rasterization, VK_EXT_line_rasterization</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint lineStippleFactor, ushort lineStipplePattern)
             {
@@ -93441,7 +94443,7 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that owns the video session.</param>
             /// <param name="videoSession">The video session to be bound with device memory.</param>
-            /// <param name="pBindSessionMemoryInfos">A pointer to an array of <paramref name="bindSessionMemoryInfoCount"/> <see cref="T:VkBindVideoSessionMemoryInfoKHR"/> structures specifying memory regions to be bound to specific memory bindings of the video session.</param>
+            /// <param name="pBindSessionMemoryInfos">A pointer to an array of <c>pBindSessionMemoryInfos.Length</c> <see cref="T:VkBindVideoSessionMemoryInfoKHR"/> structures specifying memory regions to be bound to specific memory bindings of the video session.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -107885,7 +108887,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_swapchain_maintenance1</para>
+            /// <para>Extensions: VK_KHR_swapchain_maintenance1, VK_EXT_swapchain_maintenance1</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkReleaseSwapchainImagesInfoKHR* pReleaseInfo)
             {
@@ -107908,7 +108910,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_swapchain_maintenance1</para>
+            /// <para>Extensions: VK_KHR_swapchain_maintenance1, VK_EXT_swapchain_maintenance1</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkReleaseSwapchainImagesInfoKHR pReleaseInfo)
             {
@@ -108400,7 +109402,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_calibrated_timestamps</para>
+            /// <para>Extensions: VK_KHR_calibrated_timestamps, VK_EXT_calibrated_timestamps</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint* pTimeDomainCount, vulkan.VkTimeDomainKHR* pTimeDomains)
             {
@@ -108423,7 +109425,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_calibrated_timestamps</para>
+            /// <para>Extensions: VK_KHR_calibrated_timestamps, VK_EXT_calibrated_timestamps</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, Span<vulkan.VkTimeDomainKHR> pTimeDomains)
             {
@@ -108444,7 +109446,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_calibrated_timestamps</para>
+            /// <para>Extensions: VK_KHR_calibrated_timestamps, VK_EXT_calibrated_timestamps</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, out uint pTimeDomainCount)
             {
@@ -108496,7 +109498,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_calibrated_timestamps</para>
+            /// <para>Extensions: VK_KHR_calibrated_timestamps, VK_EXT_calibrated_timestamps</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, uint timestampCount, vulkan.VkCalibratedTimestampInfoKHR* pTimestampInfos, ulong* pTimestamps, ulong* pMaxDeviation)
             {
@@ -108511,8 +109513,8 @@ namespace XenoAtom.Interop
             /// Query calibrated timestamps
             /// </summary>
             /// <param name="device">The logical device used to perform the query.</param>
-            /// <param name="pTimestampInfos">A pointer to an array of <paramref name="timestampCount"/> <see cref="T:VkCalibratedTimestampInfoKHR"/> structures, describing the time domains the calibrated timestamps should be captured from.</param>
-            /// <param name="pTimestamps">A pointer to an array of <paramref name="timestampCount"/> 64-bit unsigned integer values in which the requested calibrated timestamp values are returned.</param>
+            /// <param name="pTimestampInfos">A pointer to an array of <c>pTimestampInfos.Length</c> <see cref="T:VkCalibratedTimestampInfoKHR"/> structures, describing the time domains the calibrated timestamps should be captured from.</param>
+            /// <param name="pTimestamps">A pointer to an array of <c>pTimestampInfos.Length</c> 64-bit unsigned integer values in which the requested calibrated timestamp values are returned.</param>
             /// <param name="pMaxDeviation">A pointer to a 64-bit unsigned integer value in which the strictly positive maximum deviation, in nanoseconds, of the calibrated timestamp values is returned.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -108521,7 +109523,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_calibrated_timestamps</para>
+            /// <para>Extensions: VK_KHR_calibrated_timestamps, VK_EXT_calibrated_timestamps</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ReadOnlySpan<vulkan.VkCalibratedTimestampInfoKHR> pTimestampInfos, Span<ulong> pTimestamps, out ulong pMaxDeviation)
             {
@@ -109518,7 +110520,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer in which to record the command.</param>
             /// <param name="pRenderingEndInfo">`NULL` or a pointer to a <see cref="T:VkRenderingEndInfoKHR"/> structure containing information about how the render pass will be ended. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_KHR_maintenance10</para>
+            /// <para>Extensions: VK_KHR_maintenance10, VK_EXT_fragment_density_map_offset</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkRenderingEndInfoKHR* pRenderingEndInfo)
             {
@@ -112264,8 +113266,8 @@ namespace XenoAtom.Interop
             /// Set HDR metadata
             /// </summary>
             /// <param name="device">The logical device where the swapchain(s) were created.</param>
-            /// <param name="pSwapchains">A pointer to an array of <paramref name="swapchainCount"/> <see cref="T:VkSwapchainKHR"/> handles.</param>
-            /// <param name="pMetadata">A pointer to an array of <paramref name="swapchainCount"/> <see cref="T:VkHdrMetadataEXT"/> structures.</param>
+            /// <param name="pSwapchains">A pointer to an array of <c>pSwapchains.Length</c> <see cref="T:VkSwapchainKHR"/> handles.</param>
+            /// <param name="pMetadata">A pointer to an array of <c>pSwapchains.Length</c> <see cref="T:VkHdrMetadataEXT"/> structures.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_hdr_metadata</para>
             /// </remarks>
@@ -116244,7 +117246,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_ray_tracing_pipeline</para>
+            /// <para>Extensions: VK_KHR_ray_tracing_pipeline, VK_NV_ray_tracing</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkPipeline pipeline, uint firstGroup, uint groupCount, nuint dataSize, void* pData)
             {
@@ -116404,7 +117406,7 @@ namespace XenoAtom.Interop
             /// <param name="pAccelerationStructures">A pointer to an array of existing previously built acceleration structures.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the type of queries managed by the pool.</param>
             /// <param name="queryPool">The query pool that will manage the results of the query.</param>
-            /// <param name="firstQuery">The first query index within the query pool that will contain the <paramref name="accelerationStructureCount"/> number of results.</param>
+            /// <param name="firstQuery">The first query index within the query pool that will contain the <c>pAccelerationStructures.Length</c> number of results.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_ray_tracing</para>
             /// </remarks>
@@ -125058,7 +126060,7 @@ namespace XenoAtom.Interop
             /// Build a micromap
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkMicromapBuildInfoEXT"/> structures defining the data used to build each micromap.</param>
+            /// <param name="pInfos">A pointer to an array of <c>pInfos.Length</c> <see cref="T:VkMicromapBuildInfoEXT"/> structures defining the data used to build each micromap.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_opacity_micromap</para>
             /// </remarks>
@@ -125126,14 +126128,14 @@ namespace XenoAtom.Interop
             /// Build a micromap on the host
             /// </summary>
             /// <param name="device">The <see cref="T:VkDevice"/> for which the micromaps are being built.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
-            /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkMicromapBuildInfoEXT"/> structures defining the geometry used to build each micromap.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
+            /// <param name="pInfos">A pointer to an array of <c>pInfos.Length</c> <see cref="T:VkMicromapBuildInfoEXT"/> structures defining the geometry used to build each micromap.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -125207,14 +126209,14 @@ namespace XenoAtom.Interop
             /// Copy a micromap on the host
             /// </summary>
             /// <param name="device">The device which owns the micromaps.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMicromapInfoEXT"/> structure defining the copy operation.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -125287,14 +126289,14 @@ namespace XenoAtom.Interop
             /// Serialize a micromap on the host
             /// </summary>
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;src.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMicromapToMemoryInfoEXT"/> structure defining the copy operation.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -125367,14 +126369,14 @@ namespace XenoAtom.Interop
             /// Deserialize a micromap on the host
             /// </summary>
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;dst.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMemoryToMicromapInfoEXT"/> structure defining the copy operation.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -125709,7 +126711,7 @@ namespace XenoAtom.Interop
             /// <param name="pMicromaps">A pointer to an array of existing previously built micromaps.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the type of queries managed by the pool.</param>
             /// <param name="queryPool">The query pool that will manage the results of the query.</param>
-            /// <param name="firstQuery">The first query index within the query pool that will contain the <paramref name="micromapCount"/> number of results.</param>
+            /// <param name="firstQuery">The first query index within the query pool that will contain the <c>pMicromaps.Length</c> number of results.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_opacity_micromap</para>
             /// </remarks>
@@ -126480,7 +127482,7 @@ namespace XenoAtom.Interop
             /// <param name="stride">The byte stride between successive sets of copy parameters.</param>
             /// <param name="dstImage">The destination image.</param>
             /// <param name="dstImageLayout">The layout of the destination image subresources for the copy.</param>
-            /// <param name="pImageSubresources">A pointer to an array of <paramref name="copyCount"/> <see cref="T:VkImageSubresourceLayers"/> structures, specifying the image subresources of the destination image data for the copy operation.</param>
+            /// <param name="pImageSubresources">A pointer to an array of <c>pImageSubresources.Length</c> <see cref="T:VkImageSubresourceLayers"/> structures, specifying the image subresources of the destination image data for the copy operation.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_copy_memory_indirect</para>
             /// </remarks>
@@ -126627,7 +127629,7 @@ namespace XenoAtom.Interop
             /// Decompress memory containing compressed data
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="pDecompressMemoryRegions">A pointer to an array of <paramref name="decompressRegionCount"/> <see cref="T:VkDecompressMemoryRegionNV"/> structures specifying decompression parameters.</param>
+            /// <param name="pDecompressMemoryRegions">A pointer to an array of <c>pDecompressMemoryRegions.Length</c> <see cref="T:VkDecompressMemoryRegionNV"/> structures specifying decompression parameters.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_memory_decompression</para>
             /// </remarks>
@@ -129264,7 +130266,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query image formats for optical flow
             /// </summary>
-            /// <param name="physicalDevice">The physical device being queried. * [[opticalflow-getimageformat-pOpticalFlowImageFormatInfo]] <paramref name="pOpticalFlowImageFormatInfo"/> is a pointer to a <see cref="T:VkOpticalFlowImageFormatInfoNV"/> structure specifying the optical flow usage for which information is returned. * [[opticalflow-getimageformat-pFormatCount]] <paramref name="pFormatCount"/> is a pointer to an integer related to the number of optical flow properties available or queried, as described below. * [[opticalflow-getimageformat-pImageFormatProperties]] <paramref name="pImageFormatProperties"/> is a pointer to an array of <see cref="T:VkOpticalFlowImageFormatPropertiesNV"/> structures in which supported formats and image parameters are returned.</param>
+            /// <param name="physicalDevice">The physical device being queried. * [[opticalflow-getimageformat-pOpticalFlowImageFormatInfo]] <paramref name="pOpticalFlowImageFormatInfo"/> is a pointer to a <see cref="T:VkOpticalFlowImageFormatInfoNV"/> structure specifying the optical flow usage for which information is returned. * [[opticalflow-getimageformat-pFormatCount]] <c>pImageFormatProperties.Length</c> is a pointer to an integer related to the number of optical flow properties available or queried, as described below. * [[opticalflow-getimageformat-pImageFormatProperties]] <paramref name="pImageFormatProperties"/> is a pointer to an array of <see cref="T:VkOpticalFlowImageFormatPropertiesNV"/> structures in which supported formats and image parameters are returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -129285,7 +130287,7 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Query image formats for optical flow
             /// </summary>
-            /// <param name="physicalDevice">The physical device being queried. * [[opticalflow-getimageformat-pOpticalFlowImageFormatInfo]] <paramref name="pOpticalFlowImageFormatInfo"/> is a pointer to a <see cref="T:VkOpticalFlowImageFormatInfoNV"/> structure specifying the optical flow usage for which information is returned. * [[opticalflow-getimageformat-pFormatCount]] <paramref name="pFormatCount"/> is a pointer to an integer related to the number of optical flow properties available or queried, as described below. * [[opticalflow-getimageformat-pImageFormatProperties]] <paramref name="pImageFormatProperties"/> is a pointer to an array of <see cref="T:VkOpticalFlowImageFormatPropertiesNV"/> structures in which supported formats and image parameters are returned.</param>
+            /// <param name="physicalDevice">The physical device being queried. * [[opticalflow-getimageformat-pOpticalFlowImageFormatInfo]] <paramref name="pOpticalFlowImageFormatInfo"/> is a pointer to a <see cref="T:VkOpticalFlowImageFormatInfoNV"/> structure specifying the optical flow usage for which information is returned. * [[opticalflow-getimageformat-pFormatCount]] <paramref name="pFormatCount"/> is a pointer to an integer related to the number of optical flow properties available or queried, as described below. * [[opticalflow-getimageformat-pImageFormatProperties]] <c>pImageFormatProperties</c> is a pointer to an array of <see cref="T:VkOpticalFlowImageFormatPropertiesNV"/> structures in which supported formats and image parameters are returned.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -130762,7 +131764,7 @@ namespace XenoAtom.Interop
             /// Create data graph pipeline objects
             /// </summary>
             /// <param name="device">The logical device that creates the data graph pipelines.</param>
-            /// <param name="deferredOperation">Dlink:VK_NULL_HANDLE or the handle of a valid <see cref="T:VkDeferredOperationKHR"/> request deferral object for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pipelineCache">Either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled; or the handle of a valid pipeline cache object, in which case use of that cache is enabled for the duration of the command. This parameter is optional.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkDataGraphPipelineCreateInfoARM"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
@@ -134085,8 +135087,8 @@ namespace XenoAtom.Interop
             /// Build an acceleration structure
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
-            /// <param name="ppBuildRangeInfos">A pointer to an array of <paramref name="infoCount"/> pointers to arrays of <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures. Each <paramref name="ppBuildRangeInfos"/>[i] is a pointer to an array of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
+            /// <param name="pInfos">A pointer to an array of <c>pInfos.Length</c> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
+            /// <param name="ppBuildRangeInfos">A pointer to an array of <c>pInfos.Length</c> pointers to arrays of <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures. Each <paramref name="ppBuildRangeInfos"/>[i] is a pointer to an array of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
             /// <remarks>
             /// <para>Extension: VK_KHR_acceleration_structure</para>
             /// </remarks>
@@ -134150,10 +135152,10 @@ namespace XenoAtom.Interop
             /// Build an acceleration structure with some parameters provided on the device
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
-            /// <param name="pIndirectDeviceAddresses">A pointer to an array of <paramref name="infoCount"/> buffer device addresses which point to <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
-            /// <param name="pIndirectStrides">A pointer to an array of <paramref name="infoCount"/> byte strides between elements of <paramref name="pIndirectDeviceAddresses"/>.</param>
-            /// <param name="ppMaxPrimitiveCounts">A pointer to an array of <paramref name="infoCount"/> pointers to arrays of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> values indicating the maximum number of primitives that will be built by this command for each geometry.</param>
+            /// <param name="pInfos">A pointer to an array of <c>pInfos.Length</c> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
+            /// <param name="pIndirectDeviceAddresses">A pointer to an array of <c>pInfos.Length</c> buffer device addresses which point to <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
+            /// <param name="pIndirectStrides">A pointer to an array of <c>pInfos.Length</c> byte strides between elements of <paramref name="pIndirectDeviceAddresses"/>.</param>
+            /// <param name="ppMaxPrimitiveCounts">A pointer to an array of <c>pInfos.Length</c> pointers to arrays of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> values indicating the maximum number of primitives that will be built by this command for each geometry.</param>
             /// <remarks>
             /// <para>Extension: VK_KHR_acceleration_structure</para>
             /// </remarks>
@@ -134232,15 +135234,15 @@ namespace XenoAtom.Interop
             /// Build an acceleration structure on the host
             /// </summary>
             /// <param name="device">The <see cref="T:VkDevice"/> for which the acceleration structures are being built.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
-            /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
-            /// <param name="ppBuildRangeInfos">A pointer to an array of <paramref name="infoCount"/> pointers to arrays of <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures. Each <paramref name="ppBuildRangeInfos"/>[i] is a pointer to an array of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
+            /// <param name="pInfos">A pointer to an array of <c>pInfos.Length</c> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
+            /// <param name="ppBuildRangeInfos">A pointer to an array of <c>pInfos.Length</c> pointers to arrays of <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures. Each <paramref name="ppBuildRangeInfos"/>[i] is a pointer to an array of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -134314,14 +135316,14 @@ namespace XenoAtom.Interop
             /// Copy an acceleration structure on the host
             /// </summary>
             /// <param name="device">The device which owns the acceleration structures.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyAccelerationStructureInfoKHR"/> structure defining the copy operation.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -134394,14 +135396,14 @@ namespace XenoAtom.Interop
             /// Serialize an acceleration structure on the host
             /// </summary>
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;src.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyAccelerationStructureToMemoryInfoKHR"/> structure defining the copy operation.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -134474,14 +135476,14 @@ namespace XenoAtom.Interop
             /// Deserialize an acceleration structure on the host
             /// </summary>
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;dst.</param>
-            /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMemoryToAccelerationStructureInfoKHR"/> structure defining the copy operation.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -134875,7 +135877,7 @@ namespace XenoAtom.Interop
             /// <param name="pAccelerationStructures">A pointer to an array of existing previously built acceleration structures.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the type of queries managed by the pool.</param>
             /// <param name="queryPool">The query pool that will manage the results of the query.</param>
-            /// <param name="firstQuery">The first query index within the query pool that will contain the <paramref name="accelerationStructureCount"/> number of results.</param>
+            /// <param name="firstQuery">The first query index within the query pool that will contain the <c>pAccelerationStructures.Length</c> number of results.</param>
             /// <remarks>
             /// <para>Extension: VK_KHR_acceleration_structure</para>
             /// </remarks>
@@ -135148,7 +136150,7 @@ namespace XenoAtom.Interop
             /// Creates a new ray tracing pipeline object
             /// </summary>
             /// <param name="device">The logical device that creates the ray tracing pipelines.</param>
-            /// <param name="deferredOperation">Dlink:VK_NULL_HANDLE or the handle of a valid <see cref="T:VkDeferredOperationKHR"/> request deferral object for this command. This parameter is optional.</param>
+            /// <param name="deferredOperation">Must be null (<c>default</c>): this overload doesn't support deferring the command.</param>
             /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoKHR"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
@@ -135158,7 +136160,7 @@ namespace XenoAtom.Interop
             /// </exception>
             /// <remarks>
             /// <list type="bullet">
-            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
+            /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
             /// </list>
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
@@ -139751,7 +140753,7 @@ namespace XenoAtom.Interop
         /// Wait for one or more fences to become signaled
         /// </summary>
         /// <param name="device">The logical device that owns the fences.</param>
-        /// <param name="pFences">A pointer to an array of <paramref name="fenceCount"/> fence handles.</param>
+        /// <param name="pFences">A pointer to an array of <c>pFences.Length</c> fence handles.</param>
         /// <param name="waitAll">The condition that must: be satisfied to successfully unblock the wait. If <paramref name="waitAll"/> is <see cref="T:VK_TRUE"/>, then the condition is that all fences in <paramref name="pFences"/> are signaled. Otherwise, the condition is that at least one fence in <paramref name="pFences"/> is signaled.</param>
         /// <param name="timeout">The timeout period in units of nanoseconds. <paramref name="timeout"/> is adjusted to the closest value allowed by the implementation-dependent timeout accuracy, which may: be substantially longer than one nanosecond, and may: be longer than the requested period.</param>
         /// <remarks>
@@ -140672,7 +141674,7 @@ namespace XenoAtom.Interop
         /// Execute a secondary command buffer from a primary command buffer
         /// </summary>
         /// <param name="commandBuffer">A handle to a primary command buffer that the secondary command buffers are executed in.</param>
-        /// <param name="pCommandBuffers">A pointer to an array of <paramref name="commandBufferCount"/> secondary command buffer handles, which are recorded to execute in the primary command buffer in the order they are listed in the array.</param>
+        /// <param name="pCommandBuffers">A pointer to an array of <c>pCommandBuffers.Length</c> secondary command buffer handles, which are recorded to execute in the primary command buffer in the order they are listed in the array.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
         /// </remarks>
@@ -142449,7 +143451,7 @@ namespace XenoAtom.Interop
         /// Bind device memory to buffer objects
         /// </summary>
         /// <param name="device">The logical device that owns the buffers and memory.</param>
-        /// <param name="pBindInfos">A pointer to an array of <paramref name="bindInfoCount"/> <see cref="T:VkBindBufferMemoryInfo"/> structures describing buffers and memory to bind.</param>
+        /// <param name="pBindInfos">A pointer to an array of <c>pBindInfos.Length</c> <see cref="T:VkBindBufferMemoryInfo"/> structures describing buffers and memory to bind.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item>
@@ -143452,7 +144454,7 @@ namespace XenoAtom.Interop
         /// <param name="device">The logical device that the buffer was created on.</param>
         /// <param name="pInfo">A pointer to a <see cref="T:VkBufferDeviceAddressInfo"/> structure specifying the buffer to retrieve an address for.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_buffer_device_address</para>
+        /// <para>API Version: 1.2</para><para>Extensions: VK_KHR_buffer_device_address, VK_EXT_buffer_device_address</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetBufferDeviceAddress")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -143465,7 +144467,7 @@ namespace XenoAtom.Interop
         /// <param name="device">The logical device that the buffer was created on.</param>
         /// <param name="pInfo">A pointer to a <see cref="T:VkBufferDeviceAddressInfo"/> structure specifying the buffer to retrieve an address for.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_buffer_device_address</para>
+        /// <para>API Version: 1.2</para><para>Extensions: VK_KHR_buffer_device_address, VK_EXT_buffer_device_address</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_2)]
         public static vulkan.VkDeviceAddress vkGetBufferDeviceAddress(vulkan.VkDevice device, in vulkan.VkBufferDeviceAddressInfo pInfo)
@@ -143541,7 +144543,7 @@ namespace XenoAtom.Interop
         /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
         /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
+        /// <para>API Version: 1.2</para><para>Extensions: VK_KHR_draw_indirect_count, VK_AMD_draw_indirect_count</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdDrawIndirectCount")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -143559,7 +144561,7 @@ namespace XenoAtom.Interop
         /// <param name="maxDrawCount">Specifies the maximum number of draws that will be executed. The actual number of executed draw calls is the minimum of the count specified in <paramref name="countBuffer"/> and <paramref name="maxDrawCount"/>.</param>
         /// <param name="stride">The byte stride between successive sets of draw parameters.</param>
         /// <remarks>
-        /// <para>API Version: 1.2</para><para>Extension: VK_KHR_draw_indirect_count</para>
+        /// <para>API Version: 1.2</para><para>Extensions: VK_KHR_draw_indirect_count, VK_AMD_draw_indirect_count</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdDrawIndexedIndirectCount")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144259,8 +145261,8 @@ namespace XenoAtom.Interop
         /// Wait for one or more events
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
-        /// <param name="pEvents">A pointer to an array of <paramref name="eventCount"/> events to wait on.</param>
-        /// <param name="pDependencyInfos">A pointer to an array of <paramref name="eventCount"/> <see cref="T:VkDependencyInfo"/> structures, defining the second synchronization scope.</param>
+        /// <param name="pEvents">A pointer to an array of <c>pEvents.Length</c> events to wait on.</param>
+        /// <param name="pDependencyInfos">A pointer to an array of <c>pEvents.Length</c> <see cref="T:VkDependencyInfo"/> structures, defining the second synchronization scope.</param>
         /// <remarks>
         /// <para>API Version: 1.3</para><para>Extension: VK_KHR_synchronization2</para>
         /// </remarks>
@@ -144767,7 +145769,7 @@ namespace XenoAtom.Interop
         /// <param name="pSubresource">A pointer to a <see cref="T:VkImageSubresource2"/> structure selecting a specific image for the image subresource.</param>
         /// <param name="pLayout">A pointer to a <see cref="T:VkSubresourceLayout2"/> structure in which the layout is returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance5</para>
+        /// <para>API Version: 1.4</para><para>Extensions: VK_KHR_maintenance5, VK_EXT_host_image_copy, VK_EXT_image_compression_control</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkGetImageSubresourceLayout2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144782,7 +145784,7 @@ namespace XenoAtom.Interop
         /// <param name="pSubresource">A pointer to a <see cref="T:VkImageSubresource2"/> structure selecting a specific image for the image subresource.</param>
         /// <param name="pLayout">A pointer to a <see cref="T:VkSubresourceLayout2"/> structure in which the layout is returned.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_maintenance5</para>
+        /// <para>API Version: 1.4</para><para>Extensions: VK_KHR_maintenance5, VK_EXT_host_image_copy, VK_EXT_image_compression_control</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_4)]
         public static void vkGetImageSubresourceLayout2(vulkan.VkDevice device, vulkan.VkImage image, in vulkan.VkImageSubresource2 pSubresource, ref vulkan.VkSubresourceLayout2 pLayout)
@@ -145125,7 +146127,7 @@ namespace XenoAtom.Interop
         /// <param name="lineStippleFactor">The repeat factor used in stippled line rasterization.</param>
         /// <param name="lineStipplePattern">The bit pattern used in stippled line rasterization.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_line_rasterization</para>
+        /// <para>API Version: 1.4</para><para>Extensions: VK_KHR_line_rasterization, VK_EXT_line_rasterization</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetLineStipple")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]

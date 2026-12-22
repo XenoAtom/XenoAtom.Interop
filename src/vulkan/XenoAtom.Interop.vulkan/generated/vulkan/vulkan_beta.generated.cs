@@ -21,6 +21,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Format enum for displacement micromaps
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_NV_displacement_micromap</para>
+        /// </remarks>
         public enum VkDisplacementMicromapFormatNV : uint
         {
             /// <summary>
@@ -49,6 +52,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Available compressed triangle formats
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_AMDX_dense_geometry_format</para>
+        /// </remarks>
         public enum VkCompressedTriangleFormatAMDX : uint
         {
             /// <summary>

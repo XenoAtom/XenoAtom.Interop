@@ -21,6 +21,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Bitmask specifying image constraints flags
         /// </summary>
+        /// <remarks>
+        /// <para>Extension: VK_FUCHSIA_buffer_collection</para>
+        /// </remarks>
         [Flags]
         public enum VkImageConstraintsInfoFlagsFUCHSIA : uint
         {
