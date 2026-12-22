@@ -1436,8 +1436,10 @@ typedef unsigned long uint64_t;
         var csElementComments = (ICSharpWithComment)element;
 
         // The registry has 2 types for the flags (e.g. VkAccessFlagBits and VkAccessFlags), generated as a single enum
-        string[] names = element is CSharpEnum csEnum && csEnum.Name != cppElement.Name ? [cppElement.Name, csEnum.Name] : [cppElement.Name];
-        var infos = names.Select(x => _vulkanElementInfos.GetValueOrDefault(x)).OfType<VulkanElementInfo>().ToList();
+        string[] names = element is CSharpEnum { IsFlags: true } csEnum
+            ? [cppElement.Name, csEnum.Name, csEnum.Name.Replace("Flags", "FlagBits", StringComparison.Ordinal)]
+            : [cppElement.Name];
+        var infos = names.Distinct().Select(x => _vulkanElementInfos.GetValueOrDefault(x)).OfType<VulkanElementInfo>().ToList();
         if (infos.Count > 0)
         {
             var apiVersion = infos.Select(x => x.ApiVersion).FirstOrDefault(x => x != null);

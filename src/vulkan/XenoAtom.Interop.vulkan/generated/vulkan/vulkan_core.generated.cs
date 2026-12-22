@@ -18564,7 +18564,7 @@ namespace XenoAtom.Interop
         /// Bitmask specifying the behavior of the pipeline cache
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para>
+        /// <para>API Version: 1.0</para><para>Extensions: VK_EXT_pipeline_creation_cache_control, VK_KHR_maintenance8</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
@@ -19038,7 +19038,7 @@ namespace XenoAtom.Interop
         /// Pipeline layout creation flag bits
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para>
+        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_graphics_pipeline_library</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
@@ -19455,7 +19455,7 @@ namespace XenoAtom.Interop
         /// Bitmask specifying additional parameters of an image
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para>
+        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_rasterization_order_attachment_access</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
@@ -19484,7 +19484,7 @@ namespace XenoAtom.Interop
         /// Bitmask specifying additional depth/stencil state information.
         /// </summary>
         /// <remarks>
-        /// <para>API Version: 1.0</para>
+        /// <para>API Version: 1.0</para><para>Extension: VK_EXT_rasterization_order_attachment_access</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_0)]
         [Flags]
@@ -23253,7 +23253,7 @@ namespace XenoAtom.Interop
         /// Video session parameters creation flags
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_video_queue</para>
+        /// <para>Extensions: VK_KHR_video_queue, VK_KHR_video_encode_quantization_map</para>
         /// </remarks>
         [Flags]
         public enum VkVideoSessionParametersCreateFlagsKHR : uint
@@ -24897,7 +24897,7 @@ namespace XenoAtom.Interop
         /// Video encode flags
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_video_encode_queue</para>
+        /// <para>Extensions: VK_KHR_video_encode_queue, VK_KHR_video_encode_quantization_map</para>
         /// </remarks>
         [Flags]
         public enum VkVideoEncodeFlagsKHR : uint
