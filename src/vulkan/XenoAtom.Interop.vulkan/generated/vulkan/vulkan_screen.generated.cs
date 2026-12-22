@@ -227,6 +227,9 @@ namespace XenoAtom.Interop
             
             public void* pNext;
             
+            /// <summary>
+            /// Indicates whether QNX Screen buffer import functionality is supported. If <see cref="M:screenBufferImport"/> is <see cref="T:VK_TRUE"/>, <see cref="T:VkDeviceMemory"/> supports importing <c>_screen_buffer</c> from applications. In this case, the application is responsible for the resource management of the <c>_screen_buffer</c>.
+            /// </summary>
             public vulkan.VkBool32 screenBufferImport;
         }
         

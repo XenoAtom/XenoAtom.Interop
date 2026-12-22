@@ -330,10 +330,13 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_FEATURES_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-externalFormatResolve]] <see cref="M:externalFormatResolve"/> specifies whether external format resolves are supported.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Specifies whether external format resolves are supported.
+            /// </summary>
             public vulkan.VkBool32 externalFormatResolve;
         }
         
@@ -351,14 +354,23 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_FORMAT_RESOLVE_PROPERTIES_ANDROID;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[limits-nullColorAttachmentWithExternalFormatResolve]] <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> indicates that there must: be no color attachment image when performing external format resolves if it is <see cref="T:VK_TRUE"/>. * [[limits-externalFormatResolveChromaOffsetX]] <see cref="M:externalFormatResolveChromaOffsetX"/> indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the X axis for accesses to an external format image as a resolve attachment. This must: be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>. * [[limits-externalFormatResolveChromaOffsetY]] <see cref="M:externalFormatResolveChromaOffsetY"/> indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the Y axis for accesses to an external format image as a resolve attachment. This must: be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Indicates that there must: be no color attachment image when performing external format resolves if it is <see cref="T:VK_TRUE"/>.
+            /// </summary>
             public vulkan.VkBool32 nullColorAttachmentWithExternalFormatResolve;
             
+            /// <summary>
+            /// Indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the X axis for accesses to an external format image as a resolve attachment. This must: be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>.
+            /// </summary>
             public vulkan.VkChromaLocation externalFormatResolveChromaOffsetX;
             
+            /// <summary>
+            /// Indicates the <see cref="T:VkChromaLocation"/> that an implementation uses in the Y axis for accesses to an external format image as a resolve attachment. This must: be consistent between external format resolves and load operations from external format resolve attachments to color attachments when <see cref="M:nullColorAttachmentWithExternalFormatResolve"/> is <see cref="T:VK_TRUE"/>.
+            /// </summary>
             public vulkan.VkChromaLocation externalFormatResolveChromaOffsetY;
         }
         
@@ -381,7 +393,7 @@ namespace XenoAtom.Interop
             public void* pNext;
             
             /// <summary>
-            /// Must: be a format that supports <see cref="T:VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT"/> in <see cref="T:VkFormatProperties.optimalTilingFeatures"/>.
+            /// A <see cref="T:VkFormat"/> specifying the format of color attachment images that must: be used for color attachments when resolving to the specified external format. If the implementation supports external format resolves for the specified external format, this value will be a color format supporting the <see cref="T:VK_FORMAT_FEATURE_COLOR_ATTACHMENT_BIT"/> in <see cref="T:VkFormatProperties.optimalTilingFeatures"/> as returned by <see cref="M:vkGetPhysicalDeviceFormatProperties"/> with <see cref="M:format"/> equal to <see cref="M:colorAttachmentFormat"/> If external format resolves are not supported, this value will be <see cref="T:VK_FORMAT_UNDEFINED"/>.
             /// </summary>
             public vulkan.VkFormat colorAttachmentFormat;
         }

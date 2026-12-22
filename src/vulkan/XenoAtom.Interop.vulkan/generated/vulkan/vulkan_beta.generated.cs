@@ -27,24 +27,36 @@ namespace XenoAtom.Interop
         public enum VkDisplacementMicromapFormatNV : uint
         {
             /// <summary>
-            /// Specifies that the given micromap format encodes 64 micro-triangles worth of displacements in 64 bytes as described in Displacement Micromap Encoding. * <see cref="T:VK_DISPLACEMENT_MICROMAP_FORMAT_256_TRIANGLES_128_BYTES_NV"/> specifies that the given micromap format encodes 256 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding. * <see cref="T:VK_DISPLACEMENT_MICROMAP_FORMAT_1024_TRIANGLES_128_BYTES_NV"/> specifies that the given micromap format encodes 1024 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding.
+            /// Specifies that the given micromap format encodes 64 micro-triangles worth of displacements in 64 bytes as described in Displacement Micromap Encoding.
             /// </summary>
             VK_DISPLACEMENT_MICROMAP_FORMAT_64_TRIANGLES_64_BYTES_NV = unchecked((uint)1),
             
+            /// <summary>
+            /// Specifies that the given micromap format encodes 256 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding.
+            /// </summary>
             VK_DISPLACEMENT_MICROMAP_FORMAT_256_TRIANGLES_128_BYTES_NV = unchecked((uint)2),
             
+            /// <summary>
+            /// Specifies that the given micromap format encodes 1024 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding.
+            /// </summary>
             VK_DISPLACEMENT_MICROMAP_FORMAT_1024_TRIANGLES_128_BYTES_NV = unchecked((uint)3),
             
             VK_DISPLACEMENT_MICROMAP_FORMAT_MAX_ENUM_NV = unchecked((uint)2147483647),
         }
         
         /// <summary>
-        /// Specifies that the given micromap format encodes 64 micro-triangles worth of displacements in 64 bytes as described in Displacement Micromap Encoding. * <see cref="T:VK_DISPLACEMENT_MICROMAP_FORMAT_256_TRIANGLES_128_BYTES_NV"/> specifies that the given micromap format encodes 256 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding. * <see cref="T:VK_DISPLACEMENT_MICROMAP_FORMAT_1024_TRIANGLES_128_BYTES_NV"/> specifies that the given micromap format encodes 1024 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding.
+        /// Specifies that the given micromap format encodes 64 micro-triangles worth of displacements in 64 bytes as described in Displacement Micromap Encoding.
         /// </summary>
         public const vulkan.VkDisplacementMicromapFormatNV VK_DISPLACEMENT_MICROMAP_FORMAT_64_TRIANGLES_64_BYTES_NV = VkDisplacementMicromapFormatNV.VK_DISPLACEMENT_MICROMAP_FORMAT_64_TRIANGLES_64_BYTES_NV;
         
+        /// <summary>
+        /// Specifies that the given micromap format encodes 256 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding.
+        /// </summary>
         public const vulkan.VkDisplacementMicromapFormatNV VK_DISPLACEMENT_MICROMAP_FORMAT_256_TRIANGLES_128_BYTES_NV = VkDisplacementMicromapFormatNV.VK_DISPLACEMENT_MICROMAP_FORMAT_256_TRIANGLES_128_BYTES_NV;
         
+        /// <summary>
+        /// Specifies that the given micromap format encodes 1024 micro-triangles worth of displacements in 128 bytes as described in Displacement Micromap Encoding.
+        /// </summary>
         public const vulkan.VkDisplacementMicromapFormatNV VK_DISPLACEMENT_MICROMAP_FORMAT_1024_TRIANGLES_128_BYTES_NV = VkDisplacementMicromapFormatNV.VK_DISPLACEMENT_MICROMAP_FORMAT_1024_TRIANGLES_128_BYTES_NV;
         
         public const vulkan.VkDisplacementMicromapFormatNV VK_DISPLACEMENT_MICROMAP_FORMAT_MAX_ENUM_NV = VkDisplacementMicromapFormatNV.VK_DISPLACEMENT_MICROMAP_FORMAT_MAX_ENUM_NV;
@@ -86,38 +98,83 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_FEATURES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-constantAlphaColorBlendFactors]] <see cref="M:constantAlphaColorBlendFactors"/> indicates whether this implementation supports constant _alpha_ or a different number of bits in each component, than the texel format of the underlying <see cref="T:VkImage"/>. * [[features-imageViewFormatSwizzle]] <see cref="M:imageViewFormatSwizzle"/> indicates whether this implementation supports remapping format components using <see cref="T:VkImageViewCreateInfo.components"/>. * [[features-imageView2DOn3DImage]] <see cref="M:imageView2DOn3DImage"/> indicates whether this implementation supports a <see cref="T:VkImage"/> being created with the <see cref="T:VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT"/> flag set, permitting a 2D or 2D array image view to be created on a 3D <see cref="T:VkImage"/>. * [[features-multisampleArrayImage]] <see cref="M:multisampleArrayImage"/> indicates whether this implementation supports a <see cref="T:VkImage"/> being created as a 2D array with multiple samples per texel. * [[features-mutableComparisonSamplers]] <see cref="M:mutableComparisonSamplers"/> indicates whether this implementation allows descriptors with comparison samplers to be &lt;&lt;descriptors-sets-updates, updated. * [[features-pointPolygons]] <see cref="M:pointPolygons"/> indicates whether this implementation supports mipmap LOD bias value when creating a sampler. * [[features-separateStencilMaskRef]] <see cref="M:separateStencilMaskRef"/> indicates whether this implementation supports separate front and back <c>InterpolationFunction</c> capability and the extended instructions <c>InterpolateAtCentroid</c>, <c>InterpolateAtOffset</c>, and <c>InterpolateAtSample</c> from the `GLSL.std.450` extended instruction set. This member is only meaningful if the <see cref="M:sampleRateShading"/> feature is supported. * [[features-tessellationIsolines]] <see cref="M:tessellationIsolines"/> indicates whether this implementation supports isoline output from the <see cref="M:tessellationShader"/> feature is supported. * [[features-tessellationPointMode]] <see cref="M:tessellationPointMode"/> indicates whether this implementation supports point output from the <see cref="M:tessellationShader"/> feature is supported. * [[features-triangleFans]] <see cref="M:triangleFans"/> indicates whether this implementation supports &lt;&lt;drawing-triangle-fans&gt;&gt; primitive topology. * [[features-vertexAttributeAccessBeyondStride]] <see cref="M:vertexAttributeAccessBeyondStride"/> indicates whether this implementation supports accessing a vertex input attribute beyond the stride of the corresponding vertex input binding.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Indicates whether this implementation supports constant _alpha_ &lt;&lt;framebuffer-blendfactors&gt;&gt; used as source or destination _color_ &lt;&lt;framebuffer-blending&gt;&gt;.
+            /// </summary>
             public vulkan.VkBool32 constantAlphaColorBlendFactors;
             
+            /// <summary>
+            /// Indicates whether this implementation supports synchronization using &lt;&lt;synchronization-events&gt;&gt;.
+            /// </summary>
             public vulkan.VkBool32 events;
             
+            /// <summary>
+            /// Indicates whether this implementation supports a <see cref="T:VkImageView"/> being created with a texel format containing a different number of components, or a different number of bits in each component, than the texel format of the underlying <see cref="T:VkImage"/>.
+            /// </summary>
             public vulkan.VkBool32 imageViewFormatReinterpretation;
             
+            /// <summary>
+            /// Indicates whether this implementation supports remapping format components using <see cref="T:VkImageViewCreateInfo.components"/>.
+            /// </summary>
             public vulkan.VkBool32 imageViewFormatSwizzle;
             
+            /// <summary>
+            /// Indicates whether this implementation supports a <see cref="T:VkImage"/> being created with the <see cref="T:VK_IMAGE_CREATE_2D_ARRAY_COMPATIBLE_BIT"/> flag set, permitting a 2D or 2D array image view to be created on a 3D <see cref="T:VkImage"/>.
+            /// </summary>
             public vulkan.VkBool32 imageView2DOn3DImage;
             
+            /// <summary>
+            /// Indicates whether this implementation supports a <see cref="T:VkImage"/> being created as a 2D array with multiple samples per texel.
+            /// </summary>
             public vulkan.VkBool32 multisampleArrayImage;
             
+            /// <summary>
+            /// Indicates whether this implementation allows descriptors with comparison samplers to be updated.
+            /// </summary>
             public vulkan.VkBool32 mutableComparisonSamplers;
             
+            /// <summary>
+            /// Indicates whether this implementation supports &lt;&lt;primsrast&gt;&gt; using a _point_ &lt;&lt;primsrast-polygonmode&gt;&gt;.
+            /// </summary>
             public vulkan.VkBool32 pointPolygons;
             
+            /// <summary>
+            /// Indicates whether this implementation supports setting a mipmap LOD bias value when creating a sampler.
+            /// </summary>
             public vulkan.VkBool32 samplerMipLodBias;
             
+            /// <summary>
+            /// Indicates whether this implementation supports separate front and back &lt;&lt;fragops-stencil&gt;&gt; reference values.
+            /// </summary>
             public vulkan.VkBool32 separateStencilMaskRef;
             
+            /// <summary>
+            /// Indicates whether this implementation supports fragment shaders which use the <c>InterpolationFunction</c> capability and the extended instructions <c>InterpolateAtCentroid</c>, <c>InterpolateAtOffset</c>, and <c>InterpolateAtSample</c> from the `GLSL.std.450` extended instruction set. This member is only meaningful if the <see cref="M:sampleRateShading"/> feature is supported.
+            /// </summary>
             public vulkan.VkBool32 shaderSampleRateInterpolationFunctions;
             
+            /// <summary>
+            /// Indicates whether this implementation supports isoline output from the <see cref="M:tessellationShader"/> feature is supported.
+            /// </summary>
             public vulkan.VkBool32 tessellationIsolines;
             
+            /// <summary>
+            /// Indicates whether this implementation supports point output from the <see cref="M:tessellationShader"/> feature is supported.
+            /// </summary>
             public vulkan.VkBool32 tessellationPointMode;
             
+            /// <summary>
+            /// Indicates whether this implementation supports &lt;&lt;drawing-triangle-fans&gt;&gt; primitive topology.
+            /// </summary>
             public vulkan.VkBool32 triangleFans;
             
+            /// <summary>
+            /// Indicates whether this implementation supports accessing a vertex input attribute beyond the stride of the corresponding vertex input binding.
+            /// </summary>
             public vulkan.VkBool32 vertexAttributeAccessBeyondStride;
         }
         
@@ -135,10 +192,13 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PORTABILITY_SUBSET_PROPERTIES_KHR;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[limits-minVertexInputBindingStrideAlignment]] <see cref="M:minVertexInputBindingStrideAlignment"/> indicates the minimum alignment for vertex input strides. <see cref="T:VkVertexInputBindingDescription.stride"/> must: be a multiple of, and at least as large as, this value. The value must: be a power of two.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Indicates the minimum alignment for vertex input strides. <see cref="T:VkVertexInputBindingDescription.stride"/> must: be a multiple of, and at least as large as, this value. The value must: be a power of two.
+            /// </summary>
             public uint minVertexInputBindingStrideAlignment;
         }
         
@@ -154,8 +214,14 @@ namespace XenoAtom.Interop
             
             public void* pNext;
             
+            /// <summary>
+            /// Indicates whether the implementation supports execution graphs.
+            /// </summary>
             public vulkan.VkBool32 shaderEnqueue;
             
+            /// <summary>
+            /// Indicates whether the implementation supports mesh nodes in execution graphs.
+            /// </summary>
             public vulkan.VkBool32 shaderMeshEnqueue;
         }
         
@@ -173,22 +239,43 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_ENQUEUE_PROPERTIES_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[limits-maxExecutionGraphDepth]] <see cref="M:maxExecutionGraphDepth"/> defines the maximum node chain depth in the graph. The dispatched node is at depth 1 and the node enqueued by it is at depth 2, and so on. If a node enqueues itself, each recursive enqueue increases the depth by 1 as well. * [[limits-maxExecutionGraphShaderOutputNodes]] <see cref="M:maxExecutionGraphShaderOutputNodes"/> specifies the maximum number of unique nodes that can be dispatched from a single shader, and must: be at least 256. * [[limits-maxExecutionGraphShaderPayloadSize]] <see cref="M:maxExecutionGraphShaderPayloadSize"/> specifies the maximum total size of payload declarations in a shader. For any payload declarations that share resources, indicated by <c>NodeSharesPayloadLimitsWithAMDX</c> decorations, the maximum size of each set of shared payload declarations is taken. The sum of each shared set's maximum size and the size of each unshared payload is counted against this limit. * [[limits-maxExecutionGraphShaderPayloadCount]] <see cref="M:maxExecutionGraphShaderPayloadCount"/> specifies the maximum number of output payloads that can be initialized in a single workgroup. * [[limits-executionGraphDispatchAddressAlignment]] <see cref="M:executionGraphDispatchAddressAlignment"/> specifies the alignment of non-scratch basetype:VkDeviceAddress arguments consumed by graph dispatch commands. * [[limits-maxExecutionGraphWorkgroupCount]] <see cref="M:maxExecutionGraphWorkgroupCount"/>[3] is the maximum number of local workgroups that a shader can: be dispatched with in X, Y, and Z dimensions, respectively. * [[limits-maxExecutionGraphWorkgroups]] <see cref="M:maxExecutionGraphWorkgroups"/> is the total number of local workgroups that a shader can: be dispatched with.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Defines the maximum node chain depth in the graph. The dispatched node is at depth 1 and the node enqueued by it is at depth 2, and so on. If a node enqueues itself, each recursive enqueue increases the depth by 1 as well.
+            /// </summary>
             public uint maxExecutionGraphDepth;
             
+            /// <summary>
+            /// Specifies the maximum number of unique nodes that can be dispatched from a single shader, and must: be at least 256.
+            /// </summary>
             public uint maxExecutionGraphShaderOutputNodes;
             
+            /// <summary>
+            /// Specifies the maximum total size of payload declarations in a shader. For any payload declarations that share resources, indicated by <c>NodeSharesPayloadLimitsWithAMDX</c> decorations, the maximum size of each set of shared payload declarations is taken. The sum of each shared set's maximum size and the size of each unshared payload is counted against this limit.
+            /// </summary>
             public uint maxExecutionGraphShaderPayloadSize;
             
+            /// <summary>
+            /// Specifies the maximum number of output payloads that can be initialized in a single workgroup.
+            /// </summary>
             public uint maxExecutionGraphShaderPayloadCount;
             
+            /// <summary>
+            /// Specifies the alignment of non-scratch basetype:VkDeviceAddress arguments consumed by graph dispatch commands.
+            /// </summary>
             public uint executionGraphDispatchAddressAlignment;
             
+            /// <summary>
+            /// The maximum number of local workgroups that a shader can: be dispatched with in X, Y, and Z dimensions, respectively.
+            /// </summary>
             public fixed uint maxExecutionGraphWorkgroupCount[3];
             
+            /// <summary>
+            /// The total number of local workgroups that a shader can: be dispatched with.
+            /// </summary>
             public uint maxExecutionGraphWorkgroups;
         }
         
@@ -595,6 +682,9 @@ namespace XenoAtom.Interop
             
             public void* pNext;
             
+            /// <summary>
+            /// Non-zero if cuda kernel launch is supported.
+            /// </summary>
             public vulkan.VkBool32 cudaKernelLaunchFeatures;
         }
         
@@ -610,8 +700,14 @@ namespace XenoAtom.Interop
             
             public void* pNext;
             
+            /// <summary>
+            /// Indicates the minor version number of the compute code.
+            /// </summary>
             public uint computeCapabilityMinor;
             
+            /// <summary>
+            /// Indicates the major version number of the compute code.
+            /// </summary>
             public uint computeCapabilityMajor;
         }
         
@@ -629,10 +725,13 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DISPLACEMENT_MICROMAP_FEATURES_NV;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-displacementMicromap]] <see cref="M:displacementMicromap"/> indicates whether the implementation supports the displacement micromap feature.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Indicates whether the implementation supports the displacement micromap feature.
+            /// </summary>
             public vulkan.VkBool32 displacementMicromap;
         }
         
@@ -773,10 +872,13 @@ namespace XenoAtom.Interop
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DENSE_GEOMETRY_FORMAT_FEATURES_AMDX;
             
             /// <summary>
-            /// `NULL` or a pointer to a structure extending this structure. * [[features-denseGeometryFormat]] <see cref="M:denseGeometryFormat"/> specifies whether the implementation supports DGF1 compressed geometry data.
+            /// `NULL` or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
+            /// <summary>
+            /// Specifies whether the implementation supports DGF1 compressed geometry data.
+            /// </summary>
             public vulkan.VkBool32 denseGeometryFormat;
         }
         

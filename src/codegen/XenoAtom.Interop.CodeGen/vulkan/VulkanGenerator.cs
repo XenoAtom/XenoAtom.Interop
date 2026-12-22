@@ -1752,8 +1752,13 @@ typedef unsigned long uint64_t;
         }
     }
 
-    [GeneratedRegex(@"^\s+\*\s+(pname|ename):(?<name>\w+)\s+(?<content>.+)")]
+    // A parameter can have an anchor (e.g. `  * [[limits-maxImageDimension1D]] pname:maxImageDimension1D is ...`), but the ones
+    // starting with VUID are the rules of the valid usage. The description of a long name can start on the next line
+    [GeneratedRegex(@"^\s+\*\s+(\[\[(?!VUID-)[^\]]+\]\]\s*)?(pname|ename):(?<name>\w+)(\[\d+\])?(\s+(?<content>.+)|\s*$)")]
     private static partial Regex RegexParseParam();
+
+    [GeneratedRegex(@"^\s+\*\s+\[\[(?!VUID-)[^\]]+\]\]\s*$")]
+    private static partial Regex RegexParseAnchorOnly();
 
     private void ProcessVulkanDoc(StreamReader reader)
     {
@@ -1851,6 +1856,12 @@ typedef unsigned long uint64_t;
                         continue;
                     }
 
+                    // The parameter is on the next line if its anchor is too long
+                    if (RegexParseAnchorOnly().IsMatch(line))
+                    {
+                        line = $"{line} {reader.ReadLine()?.Trim()}";
+                    }
+
                     var match = RegexParseParam().Match(line);
                     if (!match.Success)
                     {
@@ -1902,8 +1913,13 @@ typedef unsigned long uint64_t;
 
         void AddVkParameter(VulkanCommand? command, string currentParameterName, VulkanDocDefinition definition, bool isFunction)
         {
-            var paramDesc = paramDocBuilder.ToString();
+            var paramDesc = paramDocBuilder.ToString().Trim();
 
+            // The first description is the definition: the lists after it can name the same element for another purpose
+            if (paramDesc.Length == 0 || definition.Parameters.Any(x => x.Name == currentParameterName))
+            {
+                return;
+            }
 
             if (command != null)
             {
