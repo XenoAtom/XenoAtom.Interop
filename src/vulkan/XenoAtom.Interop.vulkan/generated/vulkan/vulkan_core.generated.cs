@@ -49367,42 +49367,42 @@ namespace XenoAtom.Interop
         public partial struct VkBufferImageCopy2()
         {
             /// <summary>
-            /// Tristique senectus et netus et malesuada.
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
             /// </summary>
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_IMAGE_COPY_2;
             
             /// <summary>
-            /// Tempor commodo ullamcorper a lacus vestibulum sed arcu.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Tellus in metus vulputate eu scelerisque. Lectus sit amet est placerat in.
+            /// The offset in bytes from the start of the buffer object where the image data is copied from or to.
             /// </summary>
             public vulkan.VkDeviceSize bufferOffset;
             
             /// <summary>
-            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferRowLength;
             
             /// <summary>
-            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferImageHeight;
             
             /// <summary>
-            /// Sociis natoque penatibus et magnis dis parturient montes nascetur.
+            /// A <see cref="T:VkImageSubresourceLayers"/> used to specify the specific image subresources of the image used for the source or destination image data.
             /// </summary>
             public vulkan.VkImageSubresourceLayers imageSubresource;
             
             /// <summary>
-            /// Lobortis mattis aliquam faucibus purus in massa tempor nec.
+            /// Selects the initial <see cref="M:x"/>, <see cref="M:y"/>, <see cref="M:z"/> offsets in texels of the sub-region of the source or destination image data.
             /// </summary>
             public vulkan.VkOffset3D imageOffset;
             
             /// <summary>
-            /// Ut ornare lectus sit amet est placerat in.
+            /// The size in texels of the image to copy in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
             /// </summary>
             public vulkan.VkExtent3D imageExtent;
         }
@@ -49417,37 +49417,37 @@ namespace XenoAtom.Interop
         public partial struct VkCopyBufferToImageInfo2()
         {
             /// <summary>
-            /// Natoque penatibus et magnis dis parturient montes nascetur.
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
             /// </summary>
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_BUFFER_TO_IMAGE_INFO_2;
             
             /// <summary>
-            /// Iaculis eu non diam phasellus vestibulum.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Consequat nisl vel pretium lectus quam.
+            /// The source buffer.
             /// </summary>
             public vulkan.VkBuffer srcBuffer;
             
             /// <summary>
-            /// Euismod in pellentesque massa placerat duis ultricies lacus sed turpis.
+            /// The destination image.
             /// </summary>
             public vulkan.VkImage dstImage;
             
             /// <summary>
-            /// Ullamcorper eget nulla facilisi etiam dignissim diam quis enim.
+            /// The layout of the destination image subresources for the copy.
             /// </summary>
             public vulkan.VkImageLayout dstImageLayout;
             
             /// <summary>
-            /// Vel facilisis volutpat est velit egestas dui.
+            /// The number of regions to copy.
             /// </summary>
             public uint regionCount;
             
             /// <summary>
-            /// Consequat id porta nibh venenatis cras sed felis.
+            /// A pointer to an array of <see cref="T:VkBufferImageCopy2"/> structures specifying the regions to copy.
             /// </summary>
             public vulkan.VkBufferImageCopy2* pRegions;
         }
@@ -96295,8 +96295,8 @@ namespace XenoAtom.Interop
             /// <summary>
             /// Copy data from a buffer into an image
             /// </summary>
-            /// <param name="commandBuffer">Mauris commodo quis imperdiet massa tincidunt nunc pulvinar.</param>
-            /// <param name="pCopyBufferToImageInfo">Odio morbi quis commodo odio aenean sed <see cref="T:VkCopyBufferToImageInfo2"/>.</param>
+            /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+            /// <param name="pCopyBufferToImageInfo">A pointer to a <see cref="T:VkCopyBufferToImageInfo2"/> structure describing the copy parameters.</param>
             /// <remarks>
             /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
             /// </remarks>
@@ -113110,37 +113110,37 @@ namespace XenoAtom.Interop
         public partial struct VkCopyBufferToImageInfo2KHR()
         {
             /// <summary>
-            /// Natoque penatibus et magnis dis parturient montes nascetur.
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
             /// </summary>
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_COPY_BUFFER_TO_IMAGE_INFO_2;
             
             /// <summary>
-            /// Iaculis eu non diam phasellus vestibulum.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Consequat nisl vel pretium lectus quam.
+            /// The source buffer.
             /// </summary>
             public vulkan.VkBuffer srcBuffer;
             
             /// <summary>
-            /// Euismod in pellentesque massa placerat duis ultricies lacus sed turpis.
+            /// The destination image.
             /// </summary>
             public vulkan.VkImage dstImage;
             
             /// <summary>
-            /// Ullamcorper eget nulla facilisi etiam dignissim diam quis enim.
+            /// The layout of the destination image subresources for the copy.
             /// </summary>
             public vulkan.VkImageLayout dstImageLayout;
             
             /// <summary>
-            /// Vel facilisis volutpat est velit egestas dui.
+            /// The number of regions to copy.
             /// </summary>
             public uint regionCount;
             
             /// <summary>
-            /// Consequat id porta nibh venenatis cras sed felis.
+            /// A pointer to an array of <see cref="T:VkBufferImageCopy2"/> structures specifying the regions to copy.
             /// </summary>
             public vulkan.VkBufferImageCopy2* pRegions;
             
@@ -113474,42 +113474,42 @@ namespace XenoAtom.Interop
         public partial struct VkBufferImageCopy2KHR()
         {
             /// <summary>
-            /// Tristique senectus et netus et malesuada.
+            /// A <see cref="T:VkStructureType"/> value identifying this structure.
             /// </summary>
             public vulkan.VkStructureType sType = VK_STRUCTURE_TYPE_BUFFER_IMAGE_COPY_2;
             
             /// <summary>
-            /// Tempor commodo ullamcorper a lacus vestibulum sed arcu.
+            /// <c>NULL</c> or a pointer to a structure extending this structure.
             /// </summary>
             public void* pNext;
             
             /// <summary>
-            /// Tellus in metus vulputate eu scelerisque. Lectus sit amet est placerat in.
+            /// The offset in bytes from the start of the buffer object where the image data is copied from or to.
             /// </summary>
             public vulkan.VkDeviceSize bufferOffset;
             
             /// <summary>
-            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferRowLength;
             
             /// <summary>
-            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> Quam adipiscing vitae proin sagittis. Mattis pellentesque id nibh tortor id aliquet lectus proin nibh <see cref="M:imageExtent"/>.
+            /// <see cref="M:bufferRowLength"/> and <see cref="M:bufferImageHeight"/> specify in texels a subregion of a larger two- or three-dimensional image in buffer memory, and control the addressing calculations. If either of these values is zero, that aspect of the buffer memory is considered to be tightly packed according to the <see cref="M:imageExtent"/>.
             /// </summary>
             public uint bufferImageHeight;
             
             /// <summary>
-            /// Sociis natoque penatibus et magnis dis parturient montes nascetur.
+            /// A <see cref="T:VkImageSubresourceLayers"/> used to specify the specific image subresources of the image used for the source or destination image data.
             /// </summary>
             public vulkan.VkImageSubresourceLayers imageSubresource;
             
             /// <summary>
-            /// Lobortis mattis aliquam faucibus purus in massa tempor nec.
+            /// Selects the initial <see cref="M:x"/>, <see cref="M:y"/>, <see cref="M:z"/> offsets in texels of the sub-region of the source or destination image data.
             /// </summary>
             public vulkan.VkOffset3D imageOffset;
             
             /// <summary>
-            /// Ut ornare lectus sit amet est placerat in.
+            /// The size in texels of the image to copy in <see cref="M:width"/>, <see cref="M:height"/> and <see cref="M:depth"/>.
             /// </summary>
             public vulkan.VkExtent3D imageExtent;
             
@@ -128245,11 +128245,6 @@ namespace XenoAtom.Interop
             /// </summary>
             public static ReadOnlyMemoryUtf8 Name => "vkCopyMemoryToImageEXT"u8;
             
-            /// <summary>
-            /// Copy data from host memory into an image
-            /// </summary>
-            /// <param name="device">Quis viverra nibh cras pulvinar mattis nunc <paramref name="pCopyMemoryToImageInfo"/>-&gt;dstImage.</param>
-            /// <param name="pCopyMemoryToImageInfo">Est velit egestas dui id ornare. Tristique nulla aliquet enim tortor at <see cref="T:VkCopyMemoryToImageInfoEXT"/> structure.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_host_image_copy</para>
             /// </remarks>
@@ -128262,11 +128257,6 @@ namespace XenoAtom.Interop
             
             public bool IsNull => (nint)Value == 0;
             
-            /// <summary>
-            /// Copy data from host memory into an image
-            /// </summary>
-            /// <param name="device">Quis viverra nibh cras pulvinar mattis nunc <paramref name="pCopyMemoryToImageInfo"/>-&gt;dstImage.</param>
-            /// <param name="pCopyMemoryToImageInfo">Est velit egestas dui id ornare. Tristique nulla aliquet enim tortor at <see cref="T:VkCopyMemoryToImageInfoEXT"/> structure.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_host_image_copy</para>
             /// </remarks>
@@ -151794,8 +151784,8 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Copy data from a buffer into an image
         /// </summary>
-        /// <param name="commandBuffer">Mauris commodo quis imperdiet massa tincidunt nunc pulvinar.</param>
-        /// <param name="pCopyBufferToImageInfo">Odio morbi quis commodo odio aenean sed <see cref="T:VkCopyBufferToImageInfo2"/>.</param>
+        /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+        /// <param name="pCopyBufferToImageInfo">A pointer to a <see cref="T:VkCopyBufferToImageInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
         /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>
@@ -151807,8 +151797,8 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Copy data from a buffer into an image
         /// </summary>
-        /// <param name="commandBuffer">Mauris commodo quis imperdiet massa tincidunt nunc pulvinar.</param>
-        /// <param name="pCopyBufferToImageInfo">Odio morbi quis commodo odio aenean sed <see cref="T:VkCopyBufferToImageInfo2"/>.</param>
+        /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
+        /// <param name="pCopyBufferToImageInfo">A pointer to a <see cref="T:VkCopyBufferToImageInfo2"/> structure describing the copy parameters.</param>
         /// <remarks>
         /// <para>API Version: 1.3</para><para>Extension: VK_KHR_copy_commands2</para>
         /// </remarks>

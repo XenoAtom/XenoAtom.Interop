@@ -1789,10 +1789,10 @@ typedef unsigned long uint64_t;
     private void ProcessVulkanDocsZip(string zipFilePath)
     {
         using var zipStream = new ZipArchive(File.OpenRead(zipFilePath));
-        var chapters = ReadLines("/chapters/").ToDictionary(x => x.Path, x => x.Lines);
+        var chapters = ReadLines("chapters/").ToDictionary(x => x.Path, x => x.Lines);
         var markup = new VulkanDocMarkup(_generatedVersionsAndExtensions, (path, tag) => GetIncludedDocLines(chapters, path, tag));
-        markup.LoadAttributes(ReadLines("/config/attribs.adoc").Single().Lines);
-        foreach (var lines in chapters.Values.Concat(ReadLines("/appendices/").Select(x => x.Lines)))
+        markup.LoadAttributes(ReadLines("config/attribs.adoc").Single().Lines);
+        foreach (var lines in chapters.Values.Concat(ReadLines("appendices/").Select(x => x.Lines)))
         {
             markup.LoadTitles(lines);
         }
@@ -1803,15 +1803,17 @@ typedef unsigned long uint64_t;
             ProcessVulkanDoc(reader, markup);
         }
 
-        // The path of a file is relative to the root folder of the archive (e.g. `chapters/features.adoc`)
+        // The path of a file is relative to the root folder of the archive (e.g. `chapters/features.adoc`). The other folders can have the
+        // same files with a placeholder text (e.g. `build_tests/chapters`)
         IEnumerable<(string Path, string[] Lines)> ReadLines(string path)
         {
             foreach (var entry in zipStream.Entries)
             {
-                if (entry.FullName.Contains(path) && entry.FullName.EndsWith(".adoc", StringComparison.Ordinal))
+                var entryPath = entry.FullName[(entry.FullName.IndexOf('/') + 1)..];
+                if (entryPath.StartsWith(path, StringComparison.Ordinal) && entryPath.EndsWith(".adoc", StringComparison.Ordinal))
                 {
                     using var reader = new StreamReader(entry.Open());
-                    yield return (entry.FullName[(entry.FullName.IndexOf('/') + 1)..], reader.ReadToEnd().ReplaceLineEndings("\n").Split('\n'));
+                    yield return (entryPath, reader.ReadToEnd().ReplaceLineEndings("\n").Split('\n'));
                 }
             }
         }

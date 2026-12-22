@@ -63,6 +63,8 @@ public class VulkanDocumentationTests
     [DataRow("F:XenoAtom.Interop.vulkan.VkFramebufferCreateInfo.height", "width, height and layers define the dimensions of the framebuffer.")]
     [DataRow("F:XenoAtom.Interop.vulkan.VkFramebufferCreateInfo.layers", "width, height and layers define the dimensions of the framebuffer.")]
     [DataRow("F:XenoAtom.Interop.vulkan.VkDispatchParametersARM.workGroupBatchSize", "workGroupBatchSize, if it is not 0, is the number of workgroups in each batch")]
+    // The specification has another page with a placeholder text in its build_tests folder
+    [DataRow("F:XenoAtom.Interop.vulkan.VkBufferImageCopy2.bufferOffset", "The offset in bytes from the start of the buffer object")]
     public void Description_IsConverted(string member, string expected)
     {
         var element = LoadMembers().Single(x => x.Attribute("name")!.Value == member);
