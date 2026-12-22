@@ -773,8 +773,41 @@ typedef unsigned long uint64_t;
             }
         }
 
+        // A deferred operation can access its arguments after the call, while this overload pins them only during the call
+        var deferredOperationParameter = csFunction.Parameters.FirstOrDefault(x => x.ParameterType is CSharpStruct { Name: "VkDeferredOperationKHR" });
+        var pinnedParameterNames = newMethod.Parameters.Where(x => x.ParameterType is CSharpRefType or CSharpGenericTypeReference).Select(x => x.Name).ToList();
+        if (deferredOperationParameter is not null)
+        {
+            var fullComment = new CSharpFullComment();
+            if (csFunction.Comment is not null)
+            {
+                fullComment.Children.AddRange(csFunction.Comment.Children);
+            }
+
+            var exceptionComment = new CSharpXmlComment("exception")
+            {
+                Attributes = { new CSharpXmlAttribute("cref", "ArgumentException") },
+                Children =
+                {
+                    new CSharpXmlComment("paramref") { IsInline = true, IsSelfClosing = true, Attributes = { new CSharpXmlAttribute("name", deferredOperationParameter.Name) } },
+                    new CSharpTextComment(" is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.")
+                }
+            };
+            var remarksIndex = fullComment.Children.FindIndex(x => x is CSharpXmlComment { TagName: "remarks" });
+            fullComment.Children.Insert(remarksIndex < 0 ? fullComment.Children.Count : remarksIndex, exceptionComment);
+            newMethod.Comment = fullComment;
+        }
+
         newMethod.Body = (writer, _) =>
         {
+            if (deferredOperationParameter is not null)
+            {
+                writer.WriteLine($"if ({deferredOperationParameter.Name} != default)");
+                writer.OpenBraceBlock();
+                writer.WriteLine($"throw new ArgumentException(\"The memory of {string.Join(" and ", pinnedParameterNames.Select(x => $"'{x}'"))} is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of {pfn.Name}.Invoke with pointers, with memory that stays pinned until the operation completes.\", nameof({deferredOperationParameter.Name}));");
+                writer.CloseBraceBlock();
+            }
+
             bool hasReturnType = newMethod.ReturnType is not CSharpPrimitiveType primitiveType || primitiveType.Kind != CSharpPrimitiveKind.Void;
             bool hasStrings = false;
 

@@ -125215,6 +125215,9 @@ namespace XenoAtom.Interop
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
             /// <param name="infoCount">The number of micromaps to build. It specifies the number of the <paramref name="pInfos"/> that must: be provided.</param>
             /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkMicromapBuildInfoEXT"/> structures defining the geometry used to build each micromap.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -125226,6 +125229,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, ReadOnlySpan<vulkan.VkMicromapBuildInfoEXT> pInfos)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfos' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkBuildMicromapsEXT.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 uint __infoCount_local = checked((uint)pInfos.Length);
                 fixed (vulkan.VkMicromapBuildInfoEXT* __pInfos_local = pInfos)
                 return this.Invoke(device, deferredOperation, __infoCount_local, __pInfos_local);
@@ -125289,6 +125296,9 @@ namespace XenoAtom.Interop
             /// <param name="device">The device which owns the micromaps.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMicromapInfoEXT"/> structure defining the copy operation.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -125300,6 +125310,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, in vulkan.VkCopyMicromapInfoEXT pInfo)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfo' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCopyMicromapEXT.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 fixed (vulkan.VkCopyMicromapInfoEXT* __pInfo_local = &pInfo)
                 return this.Invoke(device, deferredOperation, __pInfo_local);
             }
@@ -125362,6 +125376,9 @@ namespace XenoAtom.Interop
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;src.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMicromapToMemoryInfoEXT"/> structure defining the copy operation.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -125373,6 +125390,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, in vulkan.VkCopyMicromapToMemoryInfoEXT pInfo)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfo' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCopyMicromapToMemoryEXT.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 fixed (vulkan.VkCopyMicromapToMemoryInfoEXT* __pInfo_local = &pInfo)
                 return this.Invoke(device, deferredOperation, __pInfo_local);
             }
@@ -125435,6 +125456,9 @@ namespace XenoAtom.Interop
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;dst.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMemoryToMicromapInfoEXT"/> structure defining the copy operation.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -125446,6 +125470,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, in vulkan.VkCopyMemoryToMicromapInfoEXT pInfo)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfo' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCopyMemoryToMicromapEXT.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 fixed (vulkan.VkCopyMemoryToMicromapInfoEXT* __pInfo_local = &pInfo)
                 return this.Invoke(device, deferredOperation, __pInfo_local);
             }
@@ -130845,6 +130873,9 @@ namespace XenoAtom.Interop
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkDataGraphPipelineCreateInfoARM"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting data graph pipelines objects are returned.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
@@ -130856,6 +130887,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkDataGraphPipelineCreateInfoARM> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pCreateInfos' and 'pPipelines' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCreateDataGraphPipelinesARM.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
                 if (pPipelines.Length != (int)__createInfoCount_local)
                 {
@@ -134330,6 +134365,9 @@ namespace XenoAtom.Interop
             /// <param name="infoCount">The number of acceleration structures to build. It specifies the number of the <paramref name="pInfos"/> structures and <paramref name="ppBuildRangeInfos"/> pointers that must: be provided.</param>
             /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
             /// <param name="ppBuildRangeInfos">A pointer to an array of <paramref name="infoCount"/> pointers to arrays of <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures. Each <paramref name="ppBuildRangeInfos"/>[i] is a pointer to an array of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -134341,6 +134379,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, ReadOnlySpan<vulkan.VkAccelerationStructureBuildGeometryInfoKHR> pInfos, vulkan.VkAccelerationStructureBuildRangeInfoKHR** ppBuildRangeInfos)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfos' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkBuildAccelerationStructuresKHR.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 uint __infoCount_local = checked((uint)pInfos.Length);
                 fixed (vulkan.VkAccelerationStructureBuildGeometryInfoKHR* __pInfos_local = pInfos)
                 return this.Invoke(device, deferredOperation, __infoCount_local, __pInfos_local, ppBuildRangeInfos);
@@ -134404,6 +134446,9 @@ namespace XenoAtom.Interop
             /// <param name="device">The device which owns the acceleration structures.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyAccelerationStructureInfoKHR"/> structure defining the copy operation.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -134415,6 +134460,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, in vulkan.VkCopyAccelerationStructureInfoKHR pInfo)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfo' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCopyAccelerationStructureKHR.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 fixed (vulkan.VkCopyAccelerationStructureInfoKHR* __pInfo_local = &pInfo)
                 return this.Invoke(device, deferredOperation, __pInfo_local);
             }
@@ -134477,6 +134526,9 @@ namespace XenoAtom.Interop
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;src.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyAccelerationStructureToMemoryInfoKHR"/> structure defining the copy operation.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -134488,6 +134540,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, in vulkan.VkCopyAccelerationStructureToMemoryInfoKHR pInfo)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfo' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCopyAccelerationStructureToMemoryKHR.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 fixed (vulkan.VkCopyAccelerationStructureToMemoryInfoKHR* __pInfo_local = &pInfo)
                 return this.Invoke(device, deferredOperation, __pInfo_local);
             }
@@ -134550,6 +134606,9 @@ namespace XenoAtom.Interop
             /// <param name="device">The device which owns <paramref name="pInfo"/>-&gt;dst.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkCopyMemoryToAccelerationStructureInfoKHR"/> structure defining the copy operation.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item>
@@ -134561,6 +134620,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, in vulkan.VkCopyMemoryToAccelerationStructureInfoKHR pInfo)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pInfo' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCopyMemoryToAccelerationStructureKHR.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 fixed (vulkan.VkCopyMemoryToAccelerationStructureInfoKHR* __pInfo_local = &pInfo)
                 return this.Invoke(device, deferredOperation, __pInfo_local);
             }
@@ -135223,6 +135286,9 @@ namespace XenoAtom.Interop
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoKHR"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array in which the resulting ray tracing pipeline objects are returned.</param>
+            /// <exception cref="ArgumentException">
+            /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
+            /// </exception>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_OPERATION_DEFERRED_KHR</c></description></item><item><description><c>VK_OPERATION_NOT_DEFERRED_KHR</c></description></item><item><description><c>VK_PIPELINE_COMPILE_REQUIRED_EXT</c></description></item>
@@ -135234,6 +135300,10 @@ namespace XenoAtom.Interop
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeferredOperationKHR deferredOperation, vulkan.VkPipelineCache pipelineCache, ReadOnlySpan<vulkan.VkRayTracingPipelineCreateInfoKHR> pCreateInfos, vulkan.VkAllocationCallbacks* pAllocator, Span<vulkan.VkPipeline> pPipelines)
             {
+                if (deferredOperation != default)
+                {
+                    throw new ArgumentException("The memory of 'pCreateInfos' and 'pPipelines' is pinned only during this call, but a deferred operation can access it until it completes. Use the overload of PFN_vkCreateRayTracingPipelinesKHR.Invoke with pointers, with memory that stays pinned until the operation completes.", nameof(deferredOperation));
+                }
                 uint __createInfoCount_local = checked((uint)pCreateInfos.Length);
                 if (pPipelines.Length != (int)__createInfoCount_local)
                 {
