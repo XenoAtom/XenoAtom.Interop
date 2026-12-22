@@ -1397,14 +1397,14 @@ typedef unsigned long uint64_t;
                 });
             }
 
-            if (info.Extension != null)
+            if (info.Extensions.Count > 0)
             {
                 remarks.Children.Add(new CSharpXmlComment("para")
                 {
                     IsInline = true,
                     Children =
                     {
-                        new CSharpTextComment($"Extension: {info.Extension}")
+                        new CSharpTextComment($"{(info.Extensions.Count == 1 ? "Extension" : "Extensions")}: {string.Join(", ", info.Extensions)}")
                     }
                 });
             }
@@ -1472,7 +1472,7 @@ typedef unsigned long uint64_t;
                     var name = type.Attribute("name")!.Value!;
                     var info = GetOrCreateVulkanElementInfo(name);
                     info.ExtensionKind = extensionKind;
-                    info.Extension = extensionName;
+                    info.AddExtension(extensionName);
                 }
 
                 foreach (var command in extension.Elements("require").Elements("command"))
@@ -1481,7 +1481,7 @@ typedef unsigned long uint64_t;
                     var info = GetOrCreateVulkanElementInfo(name);
 
                     info.ExtensionKind = extensionKind;
-                    info.Extension = extensionName;
+                    info.AddExtension(extensionName);
                 }
             }
         }
@@ -1521,7 +1521,10 @@ typedef unsigned long uint64_t;
                 if (_vulkanElementInfos.TryGetValue(alias, out var aliasInfo))
                 {
                     aliasInfo.ExtensionKind = info.ExtensionKind;
-                    aliasInfo.Extension ??= info.Extension;
+                    if (aliasInfo.Extensions.Count == 0)
+                    {
+                        aliasInfo.Extensions.AddRange(info.Extensions);
+                    }
 
                     // If the alias has no api version, we use the one from the original extension
                     aliasInfo.ApiVersion ??= info.ApiVersion;
@@ -2294,7 +2297,19 @@ typedef unsigned long uint64_t;
 
         public VulkanExtensionKind ExtensionKind { get; set; }
 
-        public string? Extension { get; set; }
+        /// <summary>
+        /// Gets the extensions requiring this element, in the order of the registry.
+        /// </summary>
+        public List<string> Extensions { get; } = new();
+
+        public void AddExtension(string name)
+        {
+            // An extension can require the same element several times, with different dependencies
+            if (!Extensions.Contains(name))
+            {
+                Extensions.Add(name);
+            }
+        }
     }
 
     private enum VulkanExtensionKind

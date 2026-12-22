@@ -48038,7 +48038,7 @@ namespace XenoAtom.Interop
         /// Specify that an image will be bound to swapchain memory
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_group</para>
+        /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
         /// </remarks>
         public partial struct VkImageSwapchainCreateInfoKHR()
         {
@@ -48062,7 +48062,7 @@ namespace XenoAtom.Interop
         /// Structure specifying swapchain image memory to bind to
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_group</para>
+        /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
         /// </remarks>
         public partial struct VkBindImageMemorySwapchainInfoKHR()
         {
@@ -48091,7 +48091,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of the acquire
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_group</para>
+        /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
         /// </remarks>
         public partial struct VkAcquireNextImageInfoKHR()
         {
@@ -48162,7 +48162,7 @@ namespace XenoAtom.Interop
         /// Present capabilities from other physical devices
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_group</para>
+        /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
         /// </remarks>
         public unsafe partial struct VkDeviceGroupPresentCapabilitiesKHR()
         {
@@ -48191,7 +48191,7 @@ namespace XenoAtom.Interop
         /// Mode and mask controlling which physical devices' images are presented
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_group</para>
+        /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
         /// </remarks>
         public partial struct VkDeviceGroupPresentInfoKHR()
         {
@@ -48225,7 +48225,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a newly created swapchain object
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_device_group</para>
+        /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
         /// </remarks>
         public partial struct VkDeviceGroupSwapchainCreateInfoKHR()
         {
@@ -52947,7 +52947,7 @@ namespace XenoAtom.Interop
         /// Structure specifying a device address range with a stride
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_copy_memory_indirect</para>
+        /// <para>Extensions: VK_KHR_device_address_commands, VK_KHR_copy_memory_indirect</para>
         /// </remarks>
         public partial struct VkStridedDeviceAddressRangeKHR
         {
@@ -60259,7 +60259,7 @@ namespace XenoAtom.Interop
         /// Structure specifying parameters of a newly created tensor view
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
+        /// <para>Extensions: VK_EXT_descriptor_heap, VK_ARM_tensors</para>
         /// </remarks>
         public partial struct VkTensorViewCreateInfoARM()
         {
@@ -60290,7 +60290,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_ARM_tensors</para>
+        /// <para>Extensions: VK_EXT_descriptor_heap, VK_ARM_tensors</para>
         /// </remarks>
         public readonly partial struct VkTensorARM : IEquatable<VkTensorARM>
         {
@@ -67132,7 +67132,7 @@ namespace XenoAtom.Interop
         /// Union specifying a const device or host address
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_NV_cooperative_vector</para>
+        /// <para>Extensions: VK_KHR_acceleration_structure, VK_NV_cooperative_vector</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.StructLayout(LayoutKind.Explicit)]
         public partial struct VkDeviceOrHostAddressConstKHR
@@ -67990,7 +67990,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the extended vertex input binding description
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_EXT_shader_object</para>
+        /// <para>Extensions: VK_EXT_vertex_input_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         public partial struct VkVertexInputBindingDescription2EXT()
         {
@@ -68029,7 +68029,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the extended vertex input attribute description
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_EXT_shader_object</para>
+        /// <para>Extensions: VK_EXT_vertex_input_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         public partial struct VkVertexInputAttributeDescription2EXT()
         {
@@ -69049,7 +69049,7 @@ namespace XenoAtom.Interop
         /// Union specifying a device or host address
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_NV_cooperative_vector</para>
+        /// <para>Extensions: VK_KHR_acceleration_structure, VK_NV_cooperative_vector</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.StructLayout(LayoutKind.Explicit)]
         public partial struct VkDeviceOrHostAddressKHR
@@ -70718,7 +70718,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the color blend factors and operations for an attachment
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_EXT_shader_object</para>
+        /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
         /// </remarks>
         public partial struct VkColorBlendEquationEXT
         {
@@ -70757,7 +70757,7 @@ namespace XenoAtom.Interop
         /// Structure specifying the advanced blend operation parameters for an attachment
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_EXT_shader_object</para>
+        /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
         /// </remarks>
         public partial struct VkColorBlendAdvancedEXT
         {
@@ -89687,7 +89687,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="cullMode">Specifies the cull mode property to use for drawing. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCullModeFlags cullMode = default)
             {
@@ -89732,7 +89732,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="frontFace">A <see cref="T:VkFrontFace"/> value specifying the front-facing triangle orientation to be used for culling.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkFrontFace frontFace)
             {
@@ -89777,7 +89777,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="primitiveTopology">Specifies the primitive topology to use for drawing.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPrimitiveTopology primitiveTopology)
             {
@@ -89823,7 +89823,7 @@ namespace XenoAtom.Interop
             /// <param name="viewportCount">Specifies the viewport count.</param>
             /// <param name="pViewports">Specifies the viewports to use for drawing.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint viewportCount, vulkan.VkViewport* pViewports)
             {
@@ -89869,7 +89869,7 @@ namespace XenoAtom.Interop
             /// <param name="scissorCount">Specifies the scissor count.</param>
             /// <param name="pScissors">Specifies the scissors to use for drawing.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint scissorCount, vulkan.VkRect2D* pScissors)
             {
@@ -89919,7 +89919,7 @@ namespace XenoAtom.Interop
             /// <param name="pSizes">`NULL` or a pointer to an array of the size in bytes of vertex data bound from <paramref name="pBuffers"/>. This parameter is optional.</param>
             /// <param name="pStrides">`NULL` or a pointer to an array of buffer strides. This parameter is optional.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, uint bindingCount, vulkan.VkBuffer* pBuffers, vulkan.VkDeviceSize* pOffsets, vulkan.VkDeviceSize* pSizes, vulkan.VkDeviceSize* pStrides)
             {
@@ -89964,7 +89964,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="depthTestEnable">Specifies if the depth test is enabled.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthTestEnable)
             {
@@ -90009,7 +90009,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="depthWriteEnable">Specifies if depth writes are enabled.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthWriteEnable)
             {
@@ -90054,7 +90054,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="depthCompareOp">A <see cref="T:VkCompareOp"/> value specifying the comparison operator used for the Depth Comparison step of the depth test.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCompareOp depthCompareOp)
             {
@@ -90099,7 +90099,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="depthBoundsTestEnable">Specifies if the depth bounds test is enabled.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthBoundsTestEnable)
             {
@@ -90144,7 +90144,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="stencilTestEnable">Specifies if the stencil test is enabled.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 stencilTestEnable)
             {
@@ -90193,7 +90193,7 @@ namespace XenoAtom.Interop
             /// <param name="depthFailOp">A <see cref="T:VkStencilOp"/> value specifying the action performed on samples that pass the stencil test and fail the depth test.</param>
             /// <param name="compareOp">A <see cref="T:VkCompareOp"/> value specifying the comparison operator used in the stencil test.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkStencilFaceFlags faceMask, vulkan.VkStencilOp failOp, vulkan.VkStencilOp passOp, vulkan.VkStencilOp depthFailOp, vulkan.VkCompareOp compareOp)
             {
@@ -90238,7 +90238,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="rasterizerDiscardEnable">Controls whether primitives are discarded immediately before the rasterization stage.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 rasterizerDiscardEnable)
             {
@@ -90283,7 +90283,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="depthBiasEnable">Controls whether to bias fragment depth values.</param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthBiasEnable)
             {
@@ -90328,7 +90328,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="primitiveRestartEnable">Controls whether a special vertex index value is treated as restarting the assembly of primitives. It behaves in the same way as <see cref="T:VkPipelineInputAssemblyStateCreateInfo.primitiveRestartEnable"/></param>
             /// <remarks>
-            /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+            /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 primitiveRestartEnable)
             {
@@ -90826,7 +90826,7 @@ namespace XenoAtom.Interop
             /// <param name="set">The set number of the descriptor set in the pipeline layout that will be updated. This must: be the same number used to create the <paramref name="descriptorUpdateTemplate"/> handle.</param>
             /// <param name="pData">A pointer to memory containing descriptors for the templated update.</param>
             /// <remarks>
-            /// <para>API Version: 1.4</para><para>Extension: VK_KHR_descriptor_update_template</para>
+            /// <para>API Version: 1.4</para><para>Extensions: VK_KHR_push_descriptor, VK_KHR_descriptor_update_template</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkDescriptorUpdateTemplate descriptorUpdateTemplate, vulkan.VkPipelineLayout layout, uint set, void* pData)
             {
@@ -92044,7 +92044,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkDeviceGroupPresentCapabilitiesKHR* pDeviceGroupPresentCapabilities)
             {
@@ -92067,7 +92067,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, ref vulkan.VkDeviceGroupPresentCapabilitiesKHR pDeviceGroupPresentCapabilities)
             {
@@ -92116,7 +92116,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkSurfaceKHR surface, vulkan.VkDeviceGroupPresentModeFlagsKHR* pModes)
             {
@@ -92169,7 +92169,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, uint* pRectCount, vulkan.VkRect2D* pRects)
             {
@@ -92193,7 +92193,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, Span<vulkan.VkRect2D> pRects)
             {
@@ -92215,7 +92215,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, vulkan.VkSurfaceKHR surface, out uint pRectCount)
             {
@@ -92265,7 +92265,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_OUT_OF_DATE_KHR</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, vulkan.VkAcquireNextImageInfoKHR* pAcquireInfo, uint* pImageIndex)
             {
@@ -92289,7 +92289,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_DEVICE_LOST</c></description></item><item><description><c>VK_ERROR_OUT_OF_DATE_KHR</c></description></item><item><description><c>VK_ERROR_SURFACE_LOST_KHR</c></description></item><item><description><c>VK_ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_KHR_device_group</para>
+            /// <para>Extensions: VK_KHR_swapchain, VK_KHR_device_group</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkDevice device, in vulkan.VkAcquireNextImageInfoKHR pAcquireInfo, out uint pImageIndex)
             {
@@ -93914,7 +93914,7 @@ namespace XenoAtom.Interop
         /// Alias of <see cref="VkRenderingInfo"/>, with the same fields and implicitly convertible from/to it.
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_QCOM_tile_properties</para>
+        /// <para>Extensions: VK_KHR_dynamic_rendering, VK_QCOM_tile_properties</para>
         /// </remarks>
         public partial struct VkRenderingInfoKHR()
         {
@@ -95954,7 +95954,7 @@ namespace XenoAtom.Interop
         /// Alias of <see cref="VkPhysicalDeviceIDProperties"/>, with the same fields and implicitly convertible from/to it.
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_external_fence_capabilities</para>
+        /// <para>Extensions: VK_KHR_external_memory_capabilities, VK_KHR_external_semaphore_capabilities, VK_KHR_external_fence_capabilities</para>
         /// </remarks>
         public unsafe partial struct VkPhysicalDeviceIDPropertiesKHR()
         {
@@ -96765,7 +96765,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdPushDescriptorSetWithTemplateKHR"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_KHR_descriptor_update_template</para>
+            /// <para>Extensions: VK_KHR_push_descriptor, VK_KHR_descriptor_update_template</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkDescriptorUpdateTemplate descriptorUpdateTemplate, vulkan.VkPipelineLayout layout, uint set, void* pData)
             {
@@ -99547,7 +99547,7 @@ namespace XenoAtom.Interop
         /// Alias of <see cref="VkMemoryRequirements2"/>, with the same fields and implicitly convertible from/to it.
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_NV_ray_tracing</para>
+        /// <para>Extensions: VK_KHR_get_memory_requirements2, VK_NV_ray_tracing</para>
         /// </remarks>
         public partial struct VkMemoryRequirements2KHR()
         {
@@ -106895,7 +106895,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// <para>Extensions: VK_KHR_maintenance5, VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkPipelineCreateFlags2KHR(vulkan.VkPipelineCreateFlags2 Value)
         {
@@ -106905,7 +106905,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// <para>Extensions: VK_KHR_maintenance5, VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkPipelineCreateFlagBits2KHR(vulkan.VkPipelineCreateFlags2 Value)
         {
@@ -106915,7 +106915,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// <para>Extensions: VK_KHR_maintenance5, VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkBufferUsageFlags2KHR(vulkan.VkBufferUsageFlags2 Value)
         {
@@ -106925,7 +106925,7 @@ namespace XenoAtom.Interop
         }
         
         /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// <para>Extensions: VK_KHR_maintenance5, VK_KHR_extended_flags</para>
         /// </remarks>
         public readonly partial record struct VkBufferUsageFlagBits2KHR(vulkan.VkBufferUsageFlags2 Value)
         {
@@ -107177,7 +107177,7 @@ namespace XenoAtom.Interop
         /// Alias of <see cref="VkPipelineCreateFlags2CreateInfo"/>, with the same fields and implicitly convertible from/to it.
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// <para>Extensions: VK_KHR_maintenance5, VK_KHR_extended_flags</para>
         /// </remarks>
         public partial struct VkPipelineCreateFlags2CreateInfoKHR()
         {
@@ -107209,7 +107209,7 @@ namespace XenoAtom.Interop
         /// Alias of <see cref="VkBufferUsageFlags2CreateInfo"/>, with the same fields and implicitly convertible from/to it.
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_KHR_extended_flags</para>
+        /// <para>Extensions: VK_KHR_maintenance5, VK_KHR_extended_flags</para>
         /// </remarks>
         public partial struct VkBufferUsageFlags2CreateInfoKHR()
         {
@@ -119463,7 +119463,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetCullModeEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCullModeFlags cullMode = default)
             {
@@ -119503,7 +119503,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetFrontFaceEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkFrontFace frontFace)
             {
@@ -119543,7 +119543,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetPrimitiveTopologyEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPrimitiveTopology primitiveTopology)
             {
@@ -119583,7 +119583,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetViewportWithCountEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint viewportCount, vulkan.VkViewport* pViewports)
             {
@@ -119595,7 +119595,7 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkViewport> pViewports)
             {
@@ -119633,7 +119633,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetScissorWithCountEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint scissorCount, vulkan.VkRect2D* pScissors)
             {
@@ -119645,7 +119645,7 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkRect2D> pScissors)
             {
@@ -119683,7 +119683,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdBindVertexBuffers2EXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, uint bindingCount, vulkan.VkBuffer* pBuffers, vulkan.VkDeviceSize* pOffsets, vulkan.VkDeviceSize* pSizes, vulkan.VkDeviceSize* pStrides)
             {
@@ -119695,7 +119695,7 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, ReadOnlySpan<vulkan.VkBuffer> pBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets, ReadOnlySpan<vulkan.VkDeviceSize> pSizes, ReadOnlySpan<vulkan.VkDeviceSize> pStrides)
             {
@@ -119748,7 +119748,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetDepthTestEnableEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthTestEnable)
             {
@@ -119788,7 +119788,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetDepthWriteEnableEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthWriteEnable)
             {
@@ -119828,7 +119828,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetDepthCompareOpEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCompareOp depthCompareOp)
             {
@@ -119868,7 +119868,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetDepthBoundsTestEnableEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthBoundsTestEnable)
             {
@@ -119908,7 +119908,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetStencilTestEnableEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 stencilTestEnable)
             {
@@ -119948,7 +119948,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetStencilOpEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkStencilFaceFlags faceMask, vulkan.VkStencilOp failOp, vulkan.VkStencilOp passOp, vulkan.VkStencilOp depthFailOp, vulkan.VkCompareOp compareOp)
             {
@@ -120460,7 +120460,7 @@ namespace XenoAtom.Interop
         /// Alias of <see cref="VkSubresourceLayout2"/>, with the same fields and implicitly convertible from/to it.
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_EXT_image_compression_control</para>
+        /// <para>Extensions: VK_EXT_host_image_copy, VK_EXT_image_compression_control</para>
         /// </remarks>
         public partial struct VkSubresourceLayout2EXT()
         {
@@ -120492,7 +120492,7 @@ namespace XenoAtom.Interop
         /// Alias of <see cref="VkImageSubresource2"/>, with the same fields and implicitly convertible from/to it.
         /// </summary>
         /// <remarks>
-        /// <para>Extension: VK_EXT_image_compression_control</para>
+        /// <para>Extensions: VK_EXT_host_image_copy, VK_EXT_image_compression_control</para>
         /// </remarks>
         public partial struct VkImageSubresource2EXT()
         {
@@ -120755,7 +120755,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkGetImageSubresourceLayout2EXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_image_compression_control</para>
+            /// <para>Extensions: VK_EXT_host_image_copy, VK_EXT_image_compression_control</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkImage image, vulkan.VkImageSubresource2* pSubresource, vulkan.VkSubresourceLayout2* pLayout)
             {
@@ -120767,7 +120767,7 @@ namespace XenoAtom.Interop
             public bool IsNull => (nint)Value == 0;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_image_compression_control</para>
+            /// <para>Extensions: VK_EXT_host_image_copy, VK_EXT_image_compression_control</para>
             /// </remarks>
             public void Invoke(vulkan.VkDevice device, vulkan.VkImage image, in vulkan.VkImageSubresource2 pSubresource, ref vulkan.VkSubresourceLayout2 pLayout)
             {
@@ -123934,7 +123934,7 @@ namespace XenoAtom.Interop
             /// <param name="vertexAttributeDescriptionCount">The number of vertex attribute descriptions provided in <paramref name="pVertexAttributeDescriptions"/>. This parameter is optional.</param>
             /// <param name="pVertexAttributeDescriptions">A pointer to an array of <see cref="T:VkVertexInputAttributeDescription2EXT"/> structures.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_vertex_input_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint vertexBindingDescriptionCount, vulkan.VkVertexInputBindingDescription2EXT* pVertexBindingDescriptions, uint vertexAttributeDescriptionCount, vulkan.VkVertexInputAttributeDescription2EXT* pVertexAttributeDescriptions)
             {
@@ -123952,7 +123952,7 @@ namespace XenoAtom.Interop
             /// <param name="pVertexBindingDescriptions">A pointer to an array of <see cref="T:VkVertexInputBindingDescription2EXT"/> structures.</param>
             /// <param name="pVertexAttributeDescriptions">A pointer to an array of <see cref="T:VkVertexInputAttributeDescription2EXT"/> structures.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_vertex_input_dynamic_state, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkVertexInputBindingDescription2EXT> pVertexBindingDescriptions, ReadOnlySpan<vulkan.VkVertexInputAttributeDescription2EXT> pVertexAttributeDescriptions)
             {
@@ -124395,7 +124395,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="patchControlPoints">Specifies the number of control points per patch.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint patchControlPoints)
             {
@@ -124435,7 +124435,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetRasterizerDiscardEnableEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 rasterizerDiscardEnable)
             {
@@ -124475,7 +124475,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetDepthBiasEnableEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthBiasEnable)
             {
@@ -124520,7 +124520,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="logicOp">Specifies the logical operation to apply for blend state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkLogicOp logicOp)
             {
@@ -124560,7 +124560,7 @@ namespace XenoAtom.Interop
             public static ReadOnlyMemoryUtf8 Name => "vkCmdSetPrimitiveRestartEnableEXT"u8;
             
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 primitiveRestartEnable)
             {
@@ -126886,7 +126886,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="depthClampEnable">Specifies whether depth clamping is enabled.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthClampEnable)
             {
@@ -126931,7 +126931,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="polygonMode">Specifies polygon mode.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkPolygonMode polygonMode)
             {
@@ -126976,7 +126976,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="rasterizationSamples">Specifies <paramref name="rasterizationSamples"/>.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSampleCountFlags rasterizationSamples)
             {
@@ -127022,7 +127022,7 @@ namespace XenoAtom.Interop
             /// <param name="samples">Specifies the number of sample bits in the <paramref name="pSampleMask"/>.</param>
             /// <param name="pSampleMask">A pointer to an array of basetype:VkSampleMask values, where the array size is based on the <paramref name="samples"/> parameter. If the <paramref name="maintenance10"/> feature is enabled, and this parameter is set to `NULL`, it is treated as if the mask has all bits set to `1`. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkSampleCountFlags samples, vulkan.VkSampleMask* pSampleMask)
             {
@@ -127067,7 +127067,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="alphaToCoverageEnable">Specifies the <paramref name="alphaToCoverageEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 alphaToCoverageEnable)
             {
@@ -127112,7 +127112,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="alphaToOneEnable">Specifies the <paramref name="alphaToOneEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 alphaToOneEnable)
             {
@@ -127157,7 +127157,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="logicOpEnable">Specifies whether logical operations are enabled.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 logicOpEnable)
             {
@@ -127204,7 +127204,7 @@ namespace XenoAtom.Interop
             /// <param name="attachmentCount">The number of color blending enables in the <paramref name="pColorBlendEnables"/> array.</param>
             /// <param name="pColorBlendEnables">An array of booleans to indicate whether color blending is enabled for the corresponding attachment.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, uint attachmentCount, vulkan.VkBool32* pColorBlendEnables)
             {
@@ -127222,7 +127222,7 @@ namespace XenoAtom.Interop
             /// <param name="firstAttachment">The first color attachment the color blending enable applies.</param>
             /// <param name="pColorBlendEnables">An array of booleans to indicate whether color blending is enabled for the corresponding attachment.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, ReadOnlySpan<vulkan.VkBool32> pColorBlendEnables)
             {
@@ -127267,7 +127267,7 @@ namespace XenoAtom.Interop
             /// <param name="attachmentCount">The number of <see cref="T:VkColorBlendEquationEXT"/> elements in the <paramref name="pColorBlendEquations"/> array.</param>
             /// <param name="pColorBlendEquations">An array of <see cref="T:VkColorBlendEquationEXT"/> structs that specify the color blend factors and operations for the corresponding attachments.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, uint attachmentCount, vulkan.VkColorBlendEquationEXT* pColorBlendEquations)
             {
@@ -127285,7 +127285,7 @@ namespace XenoAtom.Interop
             /// <param name="firstAttachment">The first color attachment the color blend factors and operations apply to.</param>
             /// <param name="pColorBlendEquations">An array of <see cref="T:VkColorBlendEquationEXT"/> structs that specify the color blend factors and operations for the corresponding attachments.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, ReadOnlySpan<vulkan.VkColorBlendEquationEXT> pColorBlendEquations)
             {
@@ -127330,7 +127330,7 @@ namespace XenoAtom.Interop
             /// <param name="attachmentCount">The number of tlink:VkColorComponentFlags values in the <paramref name="pColorWriteMasks"/> array.</param>
             /// <param name="pColorWriteMasks">An array of tlink:VkColorComponentFlags values that specify the color write masks of the corresponding attachments.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, uint attachmentCount, vulkan.VkColorComponentFlags* pColorWriteMasks)
             {
@@ -127348,7 +127348,7 @@ namespace XenoAtom.Interop
             /// <param name="firstAttachment">The first color attachment the color write masks apply to.</param>
             /// <param name="pColorWriteMasks">An array of tlink:VkColorComponentFlags values that specify the color write masks of the corresponding attachments.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, ReadOnlySpan<vulkan.VkColorComponentFlags> pColorWriteMasks)
             {
@@ -127391,7 +127391,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="domainOrigin">Specifies the origin of the tessellation domain space.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkTessellationDomainOrigin domainOrigin)
             {
@@ -127436,7 +127436,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="rasterizationStream">Specifies the <paramref name="rasterizationStream"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint rasterizationStream)
             {
@@ -127481,7 +127481,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="conservativeRasterizationMode">Specifies the <paramref name="conservativeRasterizationMode"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkConservativeRasterizationModeEXT conservativeRasterizationMode)
             {
@@ -127526,7 +127526,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="extraPrimitiveOverestimationSize">Specifies the <paramref name="extraPrimitiveOverestimationSize"/>.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, float extraPrimitiveOverestimationSize)
             {
@@ -127571,7 +127571,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="depthClipEnable">Specifies whether depth clipping is enabled.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 depthClipEnable)
             {
@@ -127616,7 +127616,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="sampleLocationsEnable">Specifies the <paramref name="sampleLocationsEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 sampleLocationsEnable)
             {
@@ -127663,7 +127663,7 @@ namespace XenoAtom.Interop
             /// <param name="attachmentCount">The number of <see cref="T:VkColorBlendAdvancedEXT"/> elements in the <paramref name="pColorBlendAdvanced"/> array.</param>
             /// <param name="pColorBlendAdvanced">An array of <see cref="T:VkColorBlendAdvancedEXT"/> structs that specify the advanced color blend parameters for the corresponding attachments.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, uint attachmentCount, vulkan.VkColorBlendAdvancedEXT* pColorBlendAdvanced)
             {
@@ -127681,7 +127681,7 @@ namespace XenoAtom.Interop
             /// <param name="firstAttachment">The first color attachment the advanced blend parameters apply to.</param>
             /// <param name="pColorBlendAdvanced">An array of <see cref="T:VkColorBlendAdvancedEXT"/> structs that specify the advanced color blend parameters for the corresponding attachments.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstAttachment, ReadOnlySpan<vulkan.VkColorBlendAdvancedEXT> pColorBlendAdvanced)
             {
@@ -127724,7 +127724,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="provokingVertexMode">Specifies the <paramref name="provokingVertexMode"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkProvokingVertexModeEXT provokingVertexMode)
             {
@@ -127769,7 +127769,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="lineRasterizationMode">Specifies the <paramref name="lineRasterizationMode"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkLineRasterizationModeEXT lineRasterizationMode)
             {
@@ -127814,7 +127814,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="stippledLineEnable">Specifies the <paramref name="stippledLineEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 stippledLineEnable)
             {
@@ -127859,7 +127859,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="negativeOneToOne">Specifies the <paramref name="negativeOneToOne"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 negativeOneToOne)
             {
@@ -127904,7 +127904,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="viewportWScalingEnable">Specifies the <paramref name="viewportWScalingEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 viewportWScalingEnable)
             {
@@ -127951,7 +127951,7 @@ namespace XenoAtom.Interop
             /// <param name="viewportCount">The number of viewports whose parameters are updated by the command.</param>
             /// <param name="pViewportSwizzles">A pointer to an array of <see cref="T:VkViewportSwizzleNV"/> structures specifying viewport swizzles.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstViewport, uint viewportCount, vulkan.VkViewportSwizzleNV* pViewportSwizzles)
             {
@@ -127969,7 +127969,7 @@ namespace XenoAtom.Interop
             /// <param name="firstViewport">The index of the first viewport whose parameters are updated by the command.</param>
             /// <param name="pViewportSwizzles">A pointer to an array of <see cref="T:VkViewportSwizzleNV"/> structures specifying viewport swizzles.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint firstViewport, ReadOnlySpan<vulkan.VkViewportSwizzleNV> pViewportSwizzles)
             {
@@ -128012,7 +128012,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="coverageToColorEnable">Specifies the <paramref name="coverageToColorEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 coverageToColorEnable)
             {
@@ -128057,7 +128057,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="coverageToColorLocation">Specifies the <paramref name="coverageToColorLocation"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint coverageToColorLocation)
             {
@@ -128102,7 +128102,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="coverageModulationMode">Specifies the <paramref name="coverageModulationMode"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCoverageModulationModeNV coverageModulationMode)
             {
@@ -128147,7 +128147,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="coverageModulationTableEnable">Specifies the <paramref name="coverageModulationTableEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 coverageModulationTableEnable)
             {
@@ -128193,7 +128193,7 @@ namespace XenoAtom.Interop
             /// <param name="coverageModulationTableCount">Specifies the number of elements in <paramref name="pCoverageModulationTable"/>.</param>
             /// <param name="pCoverageModulationTable">Specifies the table of modulation factors containing a value for each number of covered samples.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, uint coverageModulationTableCount, float* pCoverageModulationTable)
             {
@@ -128210,7 +128210,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="pCoverageModulationTable">Specifies the table of modulation factors containing a value for each number of covered samples.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<float> pCoverageModulationTable)
             {
@@ -128253,7 +128253,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="shadingRateImageEnable">Specifies the <paramref name="shadingRateImageEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 shadingRateImageEnable)
             {
@@ -128298,7 +128298,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="representativeFragmentTestEnable">Specifies the <paramref name="representativeFragmentTestEnable"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkBool32 representativeFragmentTestEnable)
             {
@@ -128343,7 +128343,7 @@ namespace XenoAtom.Interop
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="coverageReductionMode">Specifies the <paramref name="coverageReductionMode"/> state.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_shader_object</para>
+            /// <para>Extensions: VK_EXT_extended_dynamic_state3, VK_EXT_shader_object</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkCoverageReductionModeNV coverageReductionMode)
             {
@@ -129944,7 +129944,7 @@ namespace XenoAtom.Interop
             /// <param name="depthClampMode">Determines how the clamp range is determined for each viewport.</param>
             /// <param name="pDepthClampRange">Sets the depth clamp range for all viewports if <paramref name="depthClampMode"/> is <see cref="T:VK_DEPTH_CLAMP_MODE_USER_DEFINED_RANGE_EXT"/>. This parameter is optional.</param>
             /// <remarks>
-            /// <para>Extension: VK_EXT_depth_clamp_control</para>
+            /// <para>Extensions: VK_EXT_shader_object, VK_EXT_depth_clamp_control</para>
             /// </remarks>
             public void Invoke(vulkan.VkCommandBuffer commandBuffer, vulkan.VkDepthClampModeEXT depthClampMode, vulkan.VkDepthClampRangeEXT* pDepthClampRange)
             {
@@ -131573,7 +131573,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+            /// <para>Extensions: VK_ARM_data_graph_instruction_set_tosa, VK_ARM_data_graph_optical_flow</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, vulkan.VkQueueFamilyDataGraphPropertiesARM* pQueueFamilyDataGraphProperties, vulkan.VkBaseOutStructure* pProperties)
             {
@@ -131598,7 +131598,7 @@ namespace XenoAtom.Interop
             /// <list type="bullet">
             /// <listheader><description>On failure, this command returns: </description></listheader><item><description><c>VK_ERROR_OUT_OF_HOST_MEMORY</c></description></item><item><description><c>VK_ERROR_OUT_OF_DEVICE_MEMORY</c></description></item><item><description><c>VK_ERROR_UNKNOWN</c></description></item><item><description><c>VK_ERROR_VALIDATION_FAILED</c></description></item>
             /// </list>
-            /// <para>Extension: VK_ARM_data_graph_optical_flow</para>
+            /// <para>Extensions: VK_ARM_data_graph_instruction_set_tosa, VK_ARM_data_graph_optical_flow</para>
             /// </remarks>
             public vulkan.VkResult Invoke(vulkan.VkPhysicalDevice physicalDevice, uint queueFamilyIndex, in vulkan.VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, ref vulkan.VkBaseOutStructure pProperties)
             {
@@ -144379,7 +144379,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="cullMode">Specifies the cull mode property to use for drawing. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetCullMode")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144392,7 +144392,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="frontFace">A <see cref="T:VkFrontFace"/> value specifying the front-facing triangle orientation to be used for culling.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetFrontFace")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144405,7 +144405,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="primitiveTopology">Specifies the primitive topology to use for drawing.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetPrimitiveTopology")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144419,7 +144419,7 @@ namespace XenoAtom.Interop
         /// <param name="viewportCount">Specifies the viewport count.</param>
         /// <param name="pViewports">Specifies the viewports to use for drawing.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetViewportWithCount")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144432,7 +144432,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pViewports">Specifies the viewports to use for drawing.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public static void vkCmdSetViewportWithCount(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkViewport> pViewports)
@@ -144449,7 +144449,7 @@ namespace XenoAtom.Interop
         /// <param name="scissorCount">Specifies the scissor count.</param>
         /// <param name="pScissors">Specifies the scissors to use for drawing.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetScissorWithCount")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144462,7 +144462,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="pScissors">Specifies the scissors to use for drawing.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public static void vkCmdSetScissorWithCount(vulkan.VkCommandBuffer commandBuffer, ReadOnlySpan<vulkan.VkRect2D> pScissors)
@@ -144483,7 +144483,7 @@ namespace XenoAtom.Interop
         /// <param name="pSizes">`NULL` or a pointer to an array of the size in bytes of vertex data bound from <paramref name="pBuffers"/>. This parameter is optional.</param>
         /// <param name="pStrides">`NULL` or a pointer to an array of buffer strides. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdBindVertexBuffers2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144500,7 +144500,7 @@ namespace XenoAtom.Interop
         /// <param name="pSizes">`NULL` or a pointer to an array of the size in bytes of vertex data bound from <paramref name="pBuffers"/>. This parameter is optional.</param>
         /// <param name="pStrides">`NULL` or a pointer to an array of buffer strides. This parameter is optional.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [VkVersion(VK_API_VERSION_1_3)]
         public static void vkCmdBindVertexBuffers2(vulkan.VkCommandBuffer commandBuffer, uint firstBinding, ReadOnlySpan<vulkan.VkBuffer> pBuffers, ReadOnlySpan<vulkan.VkDeviceSize> pOffsets, ReadOnlySpan<vulkan.VkDeviceSize> pSizes, ReadOnlySpan<vulkan.VkDeviceSize> pStrides)
@@ -144531,7 +144531,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="depthTestEnable">Specifies if the depth test is enabled.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetDepthTestEnable")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144544,7 +144544,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="depthWriteEnable">Specifies if depth writes are enabled.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetDepthWriteEnable")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144557,7 +144557,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="depthCompareOp">A <see cref="T:VkCompareOp"/> value specifying the comparison operator used for the Depth Comparison step of the depth test.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetDepthCompareOp")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144570,7 +144570,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="depthBoundsTestEnable">Specifies if the depth bounds test is enabled.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetDepthBoundsTestEnable")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144583,7 +144583,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="stencilTestEnable">Specifies if the stencil test is enabled.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetStencilTestEnable")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144600,7 +144600,7 @@ namespace XenoAtom.Interop
         /// <param name="depthFailOp">A <see cref="T:VkStencilOp"/> value specifying the action performed on samples that pass the stencil test and fail the depth test.</param>
         /// <param name="compareOp">A <see cref="T:VkCompareOp"/> value specifying the comparison operator used in the stencil test.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetStencilOp")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144613,7 +144613,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="rasterizerDiscardEnable">Controls whether primitives are discarded immediately before the rasterization stage.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetRasterizerDiscardEnable")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144626,7 +144626,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="depthBiasEnable">Controls whether to bias fragment depth values.</param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetDepthBiasEnable")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144639,7 +144639,7 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="primitiveRestartEnable">Controls whether a special vertex index value is treated as restarting the assembly of primitives. It behaves in the same way as <see cref="T:VkPipelineInputAssemblyStateCreateInfo.primitiveRestartEnable"/></param>
         /// <remarks>
-        /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
+        /// <para>API Version: 1.3</para><para>Extensions: VK_EXT_extended_dynamic_state2, VK_EXT_shader_object</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdSetPrimitiveRestartEnable")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
@@ -144999,7 +144999,7 @@ namespace XenoAtom.Interop
         /// <param name="set">The set number of the descriptor set in the pipeline layout that will be updated. This must: be the same number used to create the <paramref name="descriptorUpdateTemplate"/> handle.</param>
         /// <param name="pData">A pointer to memory containing descriptors for the templated update.</param>
         /// <remarks>
-        /// <para>API Version: 1.4</para><para>Extension: VK_KHR_descriptor_update_template</para>
+        /// <para>API Version: 1.4</para><para>Extensions: VK_KHR_push_descriptor, VK_KHR_descriptor_update_template</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "vkCmdPushDescriptorSetWithTemplate")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvStdcall) })]
