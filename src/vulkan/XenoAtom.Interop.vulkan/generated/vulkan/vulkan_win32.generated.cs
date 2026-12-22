@@ -1416,7 +1416,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
-            /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
             /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -1441,7 +1440,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
-            /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>

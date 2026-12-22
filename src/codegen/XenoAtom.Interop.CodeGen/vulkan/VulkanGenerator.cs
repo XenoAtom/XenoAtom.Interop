@@ -776,14 +776,18 @@ typedef unsigned long uint64_t;
         // A deferred operation can access its arguments after the call, while this overload pins them only during the call
         var deferredOperationParameter = csFunction.Parameters.FirstOrDefault(x => x.ParameterType is CSharpStruct { Name: "VkDeferredOperationKHR" });
         var pinnedParameterNames = newMethod.Parameters.Where(x => x.ParameterType is CSharpRefType or CSharpGenericTypeReference).Select(x => x.Name).ToList();
+
+        // The overload has the comment of the function, without the parameters that it doesn't have (e.g. the length of a span)
+        var removedParameterNames = csFunction.Parameters.Select(x => x.Name).Except(newMethod.Parameters.Select(x => x.Name)).ToHashSet();
+        var fullComment = new CSharpFullComment();
+        if (csFunction.Comment is not null)
+        {
+            fullComment.Children.AddRange(csFunction.Comment.Children.Where(x => x is not CSharpParamComment paramComment || !removedParameterNames.Contains(paramComment.Name)));
+        }
+        newMethod.Comment = fullComment;
+
         if (deferredOperationParameter is not null)
         {
-            var fullComment = new CSharpFullComment();
-            if (csFunction.Comment is not null)
-            {
-                fullComment.Children.AddRange(csFunction.Comment.Children);
-            }
-
             var exceptionComment = new CSharpXmlComment("exception")
             {
                 Attributes = { new CSharpXmlAttribute("cref", "ArgumentException") },
@@ -795,7 +799,6 @@ typedef unsigned long uint64_t;
             };
             var remarksIndex = fullComment.Children.FindIndex(x => x is CSharpXmlComment { TagName: "remarks" });
             fullComment.Children.Insert(remarksIndex < 0 ? fullComment.Children.Count : remarksIndex, exceptionComment);
-            newMethod.Comment = fullComment;
         }
 
         newMethod.Body = (writer, _) =>

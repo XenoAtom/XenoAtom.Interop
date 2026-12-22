@@ -91499,7 +91499,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
-            /// <param name="pSurfaceFormatCount">A pointer to an integer related to the number of format pairs available or queried, as described below.</param>
             /// <param name="pSurfaceFormats">Either `NULL` or a pointer to an array of <see cref="T:VkSurfaceFormatKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -91523,7 +91522,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pSurfaceFormatCount">A pointer to an integer related to the number of format pairs available or queried, as described below.</param>
-            /// <param name="pSurfaceFormats">Either `NULL` or a pointer to an array of <see cref="T:VkSurfaceFormatKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -91598,7 +91596,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
-            /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
             /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -91622,7 +91619,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created. See <see cref="M:vkCreateSwapchainKHR"/> for details of swapchain creation.</param>
             /// <param name="surface">The surface that will be associated with the swapchain. This parameter is optional.</param>
             /// <param name="pPresentModeCount">A pointer to an integer related to the number of presentation modes available or queried, as described below.</param>
-            /// <param name="pPresentModes">Either `NULL` or a pointer to an array of <see cref="T:VkPresentModeKHR"/> values, indicating the supported presentation modes. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -91819,7 +91815,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The device associated with <paramref name="swapchain"/>.</param>
             /// <param name="swapchain">The swapchain to query.</param>
-            /// <param name="pSwapchainImageCount">A pointer to an integer related to the number of presentable images available or queried, as described below.</param>
             /// <param name="pSwapchainImages">Either `NULL` or a pointer to an array of <see cref="T:VkImage"/> handles. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -91843,7 +91838,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The device associated with <paramref name="swapchain"/>.</param>
             /// <param name="swapchain">The swapchain to query.</param>
             /// <param name="pSwapchainImageCount">A pointer to an integer related to the number of presentable images available or queried, as described below.</param>
-            /// <param name="pSwapchainImages">Either `NULL` or a pointer to an array of <see cref="T:VkImage"/> handles. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -92191,7 +92185,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="surface">The surface.</param>
-            /// <param name="pRectCount">A pointer to an integer related to the number of rectangles available or queried, as described below.</param>
             /// <param name="pRects">Either `NULL` or a pointer to an array of <see cref="T:VkRect2D"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -92215,7 +92208,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="surface">The surface.</param>
             /// <param name="pRectCount">A pointer to an integer related to the number of rectangles available or queried, as described below.</param>
-            /// <param name="pRects">Either `NULL` or a pointer to an array of <see cref="T:VkRect2D"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -92362,7 +92354,6 @@ namespace XenoAtom.Interop
             /// Query information about the available displays
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of display devices available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayPropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -92385,7 +92376,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of display devices available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayPropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -92458,7 +92448,6 @@ namespace XenoAtom.Interop
             /// Query the plane properties
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of display planes available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayPlanePropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -92481,7 +92470,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of display planes available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayPlanePropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -92556,7 +92544,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
             /// <param name="planeIndex">The plane which the application wishes to use, and must: be in the range [eq]#[0, physical device plane count - 1]#.</param>
-            /// <param name="pDisplayCount">A pointer to an integer related to the number of displays available or queried, as described below.</param>
             /// <param name="pDisplays">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayKHR"/> handles. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -92580,7 +92567,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">A physical device.</param>
             /// <param name="planeIndex">The plane which the application wishes to use, and must: be in the range [eq]#[0, physical device plane count - 1]#.</param>
             /// <param name="pDisplayCount">A pointer to an integer related to the number of displays available or queried, as described below.</param>
-            /// <param name="pDisplays">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayKHR"/> handles. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -92655,7 +92641,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device associated with <paramref name="display"/>.</param>
             /// <param name="display">The display to query.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of display modes available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayModePropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -92679,7 +92664,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device associated with <paramref name="display"/>.</param>
             /// <param name="display">The display to query.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of display modes available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayModePropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -92983,7 +92967,6 @@ namespace XenoAtom.Interop
             /// Create multiple swapchains that share presentable images
             /// </summary>
             /// <param name="device">The device to create the swapchains for.</param>
-            /// <param name="swapchainCount">The number of swapchains to create.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkSwapchainCreateInfoKHR"/> structures specifying the parameters of the created swapchains.</param>
             /// <param name="pAllocator">The allocator used for host memory allocated for the swapchain objects when there is no more specific allocator available (see Memory Allocation). This parameter is optional.</param>
             /// <param name="pSwapchains">A pointer to an array of <see cref="T:VkSwapchainKHR"/> handles in which the created swapchain objects will be returned.</param>
@@ -93140,7 +93123,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device from which to query the video format properties.</param>
             /// <param name="pVideoFormatInfo">A pointer to a <see cref="T:VkPhysicalDeviceVideoFormatInfoKHR"/> structure specifying the usage and video profiles for which supported image formats and capabilities are returned.</param>
-            /// <param name="pVideoFormatPropertyCount">A pointer to an integer related to the number of video format properties available or queried, as described below.</param>
             /// <param name="pVideoFormatProperties">A pointer to an array of <see cref="T:VkVideoFormatPropertiesKHR"/> structures in which supported image formats and capabilities are returned. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -93165,7 +93147,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device from which to query the video format properties.</param>
             /// <param name="pVideoFormatInfo">A pointer to a <see cref="T:VkPhysicalDeviceVideoFormatInfoKHR"/> structure specifying the usage and video profiles for which supported image formats and capabilities are returned.</param>
             /// <param name="pVideoFormatPropertyCount">A pointer to an integer related to the number of video format properties available or queried, as described below.</param>
-            /// <param name="pVideoFormatProperties">A pointer to an array of <see cref="T:VkVideoFormatPropertiesKHR"/> structures in which supported image formats and capabilities are returned. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -93363,7 +93344,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that owns the video session.</param>
             /// <param name="videoSession">The video session to query.</param>
-            /// <param name="pMemoryRequirementsCount">A pointer to an integer related to the number of memory binding requirements available or queried, as described below.</param>
             /// <param name="pMemoryRequirements">`NULL` or a pointer to an array of <see cref="T:VkVideoSessionMemoryRequirementsKHR"/> structures in which the memory binding requirements of the video session are returned. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -93387,7 +93367,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that owns the video session.</param>
             /// <param name="videoSession">The video session to query.</param>
             /// <param name="pMemoryRequirementsCount">A pointer to an integer related to the number of memory binding requirements available or queried, as described below.</param>
-            /// <param name="pMemoryRequirements">`NULL` or a pointer to an array of <see cref="T:VkVideoSessionMemoryRequirementsKHR"/> structures in which the memory binding requirements of the video session are returned. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -93462,7 +93441,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that owns the video session.</param>
             /// <param name="videoSession">The video session to be bound with device memory.</param>
-            /// <param name="bindSessionMemoryInfoCount">The number of elements in <paramref name="pBindSessionMemoryInfos"/>.</param>
             /// <param name="pBindSessionMemoryInfos">A pointer to an array of <paramref name="bindSessionMemoryInfoCount"/> <see cref="T:VkBindVideoSessionMemoryInfoKHR"/> structures specifying memory regions to be bound to specific memory bindings of the video session.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -98392,7 +98370,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The handle to the physical device whose queue family performance query counter properties will be queried.</param>
             /// <param name="queueFamilyIndex">The index into the queue family of the physical device we want to get properties for.</param>
-            /// <param name="pCounterCount">A pointer to an integer related to the number of counters available or queried, as described below.</param>
             /// <param name="pCounters">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterKHR"/> structures. This parameter is optional.</param>
             /// <param name="pCounterDescriptions">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterDescriptionKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
@@ -98426,8 +98403,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The handle to the physical device whose queue family performance query counter properties will be queried.</param>
             /// <param name="queueFamilyIndex">The index into the queue family of the physical device we want to get properties for.</param>
             /// <param name="pCounterCount">A pointer to an integer related to the number of counters available or queried, as described below.</param>
-            /// <param name="pCounters">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterKHR"/> structures. This parameter is optional.</param>
-            /// <param name="pCounterDescriptions">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterDescriptionKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -98935,7 +98910,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
-            /// <param name="pSurfaceFormatCount">A pointer to an integer related to the number of format tuples available or queried, as described below.</param>
             /// <param name="pSurfaceFormats">Either `NULL` or a pointer to an array of <see cref="T:VkSurfaceFormat2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -98960,7 +98934,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device that will be associated with the swapchain to be created, as described for <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pSurfaceInfo">A pointer to a <see cref="T:VkPhysicalDeviceSurfaceInfo2KHR"/> structure describing the surface and other fixed parameters that would be consumed by <see cref="M:vkCreateSwapchainKHR"/>.</param>
             /// <param name="pSurfaceFormatCount">A pointer to an integer related to the number of format tuples available or queried, as described below.</param>
-            /// <param name="pSurfaceFormats">Either `NULL` or a pointer to an array of <see cref="T:VkSurfaceFormat2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -99096,7 +99069,6 @@ namespace XenoAtom.Interop
             /// Query information about the available displays
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of display devices available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayProperties2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -99119,7 +99091,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of display devices available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayProperties2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -99192,7 +99163,6 @@ namespace XenoAtom.Interop
             /// Query information about the available display planes.
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of display planes available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayPlaneProperties2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -99215,7 +99185,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">A physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of display planes available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayPlaneProperties2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -99290,7 +99259,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device associated with <paramref name="display"/>.</param>
             /// <param name="display">The display to query.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of display modes available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayModeProperties2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -99314,7 +99282,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device associated with <paramref name="display"/>.</param>
             /// <param name="display">The display to query.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of display modes available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDisplayModeProperties2KHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -101553,7 +101520,6 @@ namespace XenoAtom.Interop
             /// Get available shading rates for a physical device
             /// </summary>
             /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
-            /// <param name="pFragmentShadingRateCount">A pointer to an integer related to the number of fragment shading rates available or queried, as described below.</param>
             /// <param name="pFragmentShadingRates">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDeviceFragmentShadingRateKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -101576,7 +101542,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
             /// <param name="pFragmentShadingRateCount">A pointer to an integer related to the number of fragment shading rates available or queried, as described below.</param>
-            /// <param name="pFragmentShadingRates">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDeviceFragmentShadingRateKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -102703,7 +102668,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The device that created the pipeline.</param>
             /// <param name="pPipelineInfo">Describes the pipeline being queried.</param>
-            /// <param name="pExecutableCount">A pointer to an integer related to the number of pipeline executables available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkPipelineExecutablePropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -102728,7 +102692,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The device that created the pipeline.</param>
             /// <param name="pPipelineInfo">Describes the pipeline being queried.</param>
             /// <param name="pExecutableCount">A pointer to an integer related to the number of pipeline executables available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkPipelineExecutablePropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -102804,7 +102767,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The device that created the pipeline.</param>
             /// <param name="pExecutableInfo">Describes the pipeline executable being queried.</param>
-            /// <param name="pStatisticCount">A pointer to an integer related to the number of statistics available or queried, as described below.</param>
             /// <param name="pStatistics">Either `NULL` or a pointer to an array of <see cref="T:VkPipelineExecutableStatisticKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -102829,7 +102791,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The device that created the pipeline.</param>
             /// <param name="pExecutableInfo">Describes the pipeline executable being queried.</param>
             /// <param name="pStatisticCount">A pointer to an integer related to the number of statistics available or queried, as described below.</param>
-            /// <param name="pStatistics">Either `NULL` or a pointer to an array of <see cref="T:VkPipelineExecutableStatisticKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -102905,7 +102866,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The device that created the pipeline.</param>
             /// <param name="pExecutableInfo">Describes the pipeline executable being queried.</param>
-            /// <param name="pInternalRepresentationCount">A pointer to an integer related to the number of internal representations available or queried, as described below.</param>
             /// <param name="pInternalRepresentations">Either `NULL` or a pointer to an array of <see cref="T:VkPipelineExecutableInternalRepresentationKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -102930,7 +102890,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The device that created the pipeline.</param>
             /// <param name="pExecutableInfo">Describes the pipeline executable being queried.</param>
             /// <param name="pInternalRepresentationCount">A pointer to an integer related to the number of internal representations available or queried, as described below.</param>
-            /// <param name="pInternalRepresentations">Either `NULL` or a pointer to an array of <see cref="T:VkPipelineExecutableInternalRepresentationKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -104422,7 +104381,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
             /// <param name="firstBinding">The index of the first vertex input binding whose state is updated by the command.</param>
-            /// <param name="bindingCount">The number of vertex input bindings whose state is updated by the command.</param>
             /// <param name="pInfos">A pointer to an array of <see cref="T:VkBindVertexBuffer3InfoKHR"/> structures defining address ranges to bind as vertex buffers.</param>
             /// <remarks>
             /// <para>Extension: VK_KHR_device_address_commands</para>
@@ -105172,7 +105130,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
             /// <param name="firstBinding">The index of the first transform feedback binding whose state is updated by the command.</param>
-            /// <param name="bindingCount">The number of transform feedback bindings whose state is updated by the command.</param>
             /// <param name="pBindingInfos">A pointer to an array of <see cref="T:VkBindTransformFeedbackBuffer2InfoEXT"/> structures specifying the ranges of memory to be used to capture transform feedback data. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_KHR_device_address_commands</para>
@@ -105236,7 +105193,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
             /// <param name="firstCounterRange">The index of the first transform feedback buffer corresponding to <paramref name="pCounterInfos"/>[0].</param>
-            /// <param name="counterRangeCount">The size of the <paramref name="pCounterRanges"/> array. This parameter is optional.</param>
             /// <param name="pCounterInfos">`NULL` or a pointer to an array of <see cref="T:VkBindTransformFeedbackBuffer2InfoEXT"/> structures defining memory ranges containing counters used to resume transform feedback from a previous location. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_KHR_device_address_commands</para>
@@ -105300,7 +105256,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
             /// <param name="firstCounterBuffer">The index of the first transform feedback buffer corresponding to <paramref name="pCounterInfos"/>[0].</param>
-            /// <param name="counterRangeCount">The size of the <paramref name="pCounterInfos"/> array. This parameter is optional.</param>
             /// <param name="pCounterInfos">`NULL` or a pointer to an array of <see cref="T:VkBindTransformFeedbackBuffer2InfoEXT"/> structures defining memory ranges used to write counters used to later resume transform feedback. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_KHR_device_address_commands</para>
@@ -108017,7 +107972,6 @@ namespace XenoAtom.Interop
             /// Returns properties describing what cooperative matrix types are supported
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixPropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -108040,7 +107994,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixPropertiesKHR"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -108462,7 +108415,6 @@ namespace XenoAtom.Interop
             /// Query calibrateable time domains
             /// </summary>
             /// <param name="physicalDevice">The physical device from which to query the set of calibrateable time domains.</param>
-            /// <param name="pTimeDomainCount">A pointer to an integer related to the number of calibrateable time domains available or queried, as described below.</param>
             /// <param name="pTimeDomains">Either `NULL` or a pointer to an array of <see cref="T:VkTimeDomainKHR"/> values, indicating the supported calibrateable time domains. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -108485,7 +108437,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device from which to query the set of calibrateable time domains.</param>
             /// <param name="pTimeDomainCount">A pointer to an integer related to the number of calibrateable time domains available or queried, as described below.</param>
-            /// <param name="pTimeDomains">Either `NULL` or a pointer to an array of <see cref="T:VkTimeDomainKHR"/> values, indicating the supported calibrateable time domains. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -108560,7 +108511,6 @@ namespace XenoAtom.Interop
             /// Query calibrated timestamps
             /// </summary>
             /// <param name="device">The logical device used to perform the query.</param>
-            /// <param name="timestampCount">The number of timestamps to query.</param>
             /// <param name="pTimestampInfos">A pointer to an array of <paramref name="timestampCount"/> <see cref="T:VkCalibratedTimestampInfoKHR"/> structures, describing the time domains the calibrated timestamps should be captured from.</param>
             /// <param name="pTimestamps">A pointer to an array of <paramref name="timestampCount"/> 64-bit unsigned integer values in which the requested calibrated timestamp values are returned.</param>
             /// <param name="pMaxDeviation">A pointer to a 64-bit unsigned integer value in which the strictly positive maximum deviation, in nanoseconds, of the calibrated timestamp values is returned.</param>
@@ -110184,7 +110134,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
             /// <param name="firstBinding">The index of the first transform feedback binding whose state is updated by the command.</param>
-            /// <param name="bindingCount">The number of transform feedback bindings whose state is updated by the command.</param>
             /// <param name="pBuffers">A pointer to an array of buffer handles.</param>
             /// <param name="pOffsets">A pointer to an array of buffer offsets.</param>
             /// <param name="pSizes">`NULL` or a pointer to an array of basetype:VkDeviceSize buffer sizes, specifying the maximum number of bytes to capture to the corresponding transform feedback buffer. If <paramref name="pSizes"/> is `NULL`, it is equivalent to setting a <paramref name="pSizes"/> array where every element is <see cref="T:VK_WHOLE_SIZE"/>. This parameter is optional.</param>
@@ -110261,7 +110210,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
             /// <param name="firstCounterBuffer">The index of the first transform feedback buffer corresponding to <paramref name="pCounterBuffers"/>[0] and <paramref name="pCounterBufferOffsets"/>[0].</param>
-            /// <param name="counterBufferCount">The size of the <paramref name="pCounterBuffers"/> and <paramref name="pCounterBufferOffsets"/> arrays. This parameter is optional.</param>
             /// <param name="pCounterBuffers">`NULL` or a pointer to an array of <see cref="T:VkBuffer"/> handles to counter buffers. Each buffer contains a 4 byte integer value representing the byte offset from the start of the corresponding transform feedback buffer from where to start capturing vertex data. If the byte offset stored to the counter buffer location was done using <see cref="M:vkCmdEndTransformFeedbackEXT"/> it can be used to resume transform feedback from the previous location. In that case, a pipeline barrier is required between the calls to <see cref="M:vkCmdEndTransformFeedbackEXT"/> and <see cref="M:vkCmdBeginTransformFeedbackEXT"/>, with <see cref="T:VK_PIPELINE_STAGE_TRANSFORM_FEEDBACK_BIT_EXT"/> as the source and destination stages, <see cref="T:VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT"/> as the source access and <see cref="T:VK_ACCESS_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT"/> as the destination access. If <paramref name="pCounterBuffers"/> is `NULL`, then transform feedback will start capturing vertex data to byte offset zero in all bound transform feedback buffers. For each element of <paramref name="pCounterBuffers"/> that is dlink:VK_NULL_HANDLE, transform feedback will start capturing vertex data to byte zero in the corresponding bound transform feedback buffer.</param>
             /// <param name="pCounterBufferOffsets">`NULL` or a pointer to an array of basetype:VkDeviceSize values specifying offsets within each of the <paramref name="pCounterBuffers"/> where the counter values were previously written. The location in each counter buffer at these offsets must: be large enough to contain 4 bytes of data. This data is the number of bytes captured by the previous transform feedback to this buffer. If <paramref name="pCounterBufferOffsets"/> is `NULL`, then it is assumed the offsets are zero. This parameter is optional.</param>
             /// <remarks>
@@ -110332,7 +110280,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
             /// <param name="firstCounterBuffer">The index of the first transform feedback buffer corresponding to <paramref name="pCounterBuffers"/>[0] and <paramref name="pCounterBufferOffsets"/>[0].</param>
-            /// <param name="counterBufferCount">The size of the <paramref name="pCounterBuffers"/> and <paramref name="pCounterBufferOffsets"/> arrays. This parameter is optional.</param>
             /// <param name="pCounterBuffers">`NULL` or a pointer to an array of <see cref="T:VkBuffer"/> handles to counter buffers. The counter buffers are used to record the current byte positions of each transform feedback buffer where the next vertex output data would be captured. This can: be used by a subsequent <see cref="M:vkCmdBeginTransformFeedbackEXT"/> call to resume transform feedback capture from this position. It can also be used by <see cref="M:vkCmdDrawIndirectByteCountEXT"/> to determine the vertex count of the draw call.</param>
             /// <param name="pCounterBufferOffsets">`NULL` or a pointer to an array of basetype:VkDeviceSize values specifying offsets within each of the <paramref name="pCounterBuffers"/> where the counter values can be written. The location in each counter buffer at these offsets must: be large enough to contain 4 bytes of data. The data stored at this location is the byte offset from the start of the transform feedback buffer binding where the next vertex data would be written. If <paramref name="pCounterBufferOffsets"/> is `NULL`, then it is assumed the offsets are zero. This parameter is optional.</param>
             /// <remarks>
@@ -111506,7 +111453,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstViewport">The index of the first viewport whose parameters are updated by the command.</param>
-            /// <param name="viewportCount">The number of viewports whose parameters are updated by the command.</param>
             /// <param name="pViewportWScalings">A pointer to an array of <see cref="T:VkViewportWScalingNV"/> structures specifying viewport parameters.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_clip_space_w_scaling</para>
@@ -112075,7 +112021,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The device associated with <paramref name="swapchain"/>.</param>
             /// <param name="swapchain">The swapchain to obtain presentation timing information duration for.</param>
-            /// <param name="pPresentationTimingCount">A pointer to an integer related to the number of <see cref="T:VkPastPresentationTimingGOOGLE"/> structures to query, as described below.</param>
             /// <param name="pPresentationTimings">Either `NULL` or a pointer to an array of <see cref="T:VkPastPresentationTimingGOOGLE"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -112099,7 +112044,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The device associated with <paramref name="swapchain"/>.</param>
             /// <param name="swapchain">The swapchain to obtain presentation timing information duration for.</param>
             /// <param name="pPresentationTimingCount">A pointer to an integer related to the number of <see cref="T:VkPastPresentationTimingGOOGLE"/> structures to query, as described below.</param>
-            /// <param name="pPresentationTimings">Either `NULL` or a pointer to an array of <see cref="T:VkPastPresentationTimingGOOGLE"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -112168,7 +112112,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstDiscardRectangle">The index of the first discard rectangle whose state is updated by the command.</param>
-            /// <param name="discardRectangleCount">The number of discard rectangles whose state are updated by the command.</param>
             /// <param name="pDiscardRectangles">A pointer to an array of <see cref="T:VkRect2D"/> structures specifying discard rectangles.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_discard_rectangles</para>
@@ -112321,7 +112264,6 @@ namespace XenoAtom.Interop
             /// Set HDR metadata
             /// </summary>
             /// <param name="device">The logical device where the swapchain(s) were created.</param>
-            /// <param name="swapchainCount">The number of swapchains included in <paramref name="pSwapchains"/>.</param>
             /// <param name="pSwapchains">A pointer to an array of <paramref name="swapchainCount"/> <see cref="T:VkSwapchainKHR"/> handles.</param>
             /// <param name="pMetadata">A pointer to an array of <paramref name="swapchainCount"/> <see cref="T:VkHdrMetadataEXT"/> structures.</param>
             /// <remarks>
@@ -113835,7 +113777,6 @@ namespace XenoAtom.Interop
             /// Write sampler descriptors to memory
             /// </summary>
             /// <param name="device">The logical device that the descriptors are for.</param>
-            /// <param name="samplerCount">The number of elements in <paramref name="pSamplers"/> and <paramref name="pDescriptors"/>.</param>
             /// <param name="pSamplers">A pointer to an array of <see cref="T:VkSamplerCreateInfo"/> structures defining properties of the sampler descriptors that will be written.</param>
             /// <param name="pDescriptors">A pointer to an array of <see cref="T:VkHostAddressRangeEXT"/> structures defining the host address ranges that will be written to for each descriptor.</param>
             /// <remarks>
@@ -113916,7 +113857,6 @@ namespace XenoAtom.Interop
             /// Write resource descriptors to memory
             /// </summary>
             /// <param name="device">The logical device that the descriptors are for.</param>
-            /// <param name="resourceCount">The number of elements in <paramref name="pResources"/> and <paramref name="pDescriptors"/>.</param>
             /// <param name="pResources">A pointer to an array of <see cref="T:VkResourceDescriptorInfoEXT"/> structures defining properties of the resource descriptors that will be written.</param>
             /// <param name="pDescriptors">A pointer to an array of <see cref="T:VkHostAddressRangeEXT"/> structures defining the host address ranges that will be written to for each descriptor.</param>
             /// <remarks>
@@ -114174,7 +114114,6 @@ namespace XenoAtom.Interop
             /// Get image opaque capture descriptor data for descriptor heap replay
             /// </summary>
             /// <param name="device">The logical device that gets the data.</param>
-            /// <param name="imageCount">The number of images to retrieve data from.</param>
             /// <param name="pImages">A pointer to an array of <see cref="T:VkImage"/> objects to retrieve the opaque capture data from.</param>
             /// <param name="pDatas">A pointer to an array of <see cref="T:VkHostAddressRangeEXT"/> structures defining the host address ranges where each image's opaque capture data will be written.</param>
             /// <remarks>
@@ -114421,7 +114360,6 @@ namespace XenoAtom.Interop
             /// Get tensor opaque capture descriptor data for descriptor heap replay
             /// </summary>
             /// <param name="device">The logical device that gets the data.</param>
-            /// <param name="tensorCount">The number of tensors to retrieve data from.</param>
             /// <param name="pTensors">A pointer to an array of <see cref="T:VkTensorARM"/> objects to retrieve the opaque capture data from.</param>
             /// <param name="pDatas">A pointer to an array of <see cref="T:VkHostAddressRangeEXT"/> structures defining the host address ranges where each tensor's opaque capture data will be written.</param>
             /// <remarks>
@@ -114997,7 +114935,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that owns the validation cache objects.</param>
             /// <param name="dstCache">The handle of the validation cache to merge results into.</param>
-            /// <param name="srcCacheCount">The length of the <paramref name="pSrcCaches"/> array.</param>
             /// <param name="pSrcCaches">A pointer to an array of validation cache handles, which will be merged into <paramref name="dstCache"/>. The previous contents of <paramref name="dstCache"/> are included after the merge.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -115432,7 +115369,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstViewport">The index of the first viewport whose shading rate palette is updated by the command.</param>
-            /// <param name="viewportCount">The number of viewports whose shading rate palettes are updated by the command.</param>
             /// <param name="pShadingRatePalettes">A pointer to an array of <see cref="T:VkShadingRatePaletteNV"/> structures defining the palette for each viewport.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_shading_rate_image</para>
@@ -115496,7 +115432,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="sampleOrderType">Specifies the mechanism used to order coverage samples in fragments larger than one pixel.</param>
-            /// <param name="customSampleOrderCount">Specifies the number of custom sample orderings to use when ordering coverage samples. This parameter is optional.</param>
             /// <param name="pCustomSampleOrders">A pointer to an array of <see cref="T:VkCoarseSampleOrderCustomNV"/> structures, each structure specifying the coverage sample order for a single combination of fragment area and coverage sample count.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_shading_rate_image</para>
@@ -115986,7 +115921,6 @@ namespace XenoAtom.Interop
             /// Bind acceleration structure memory
             /// </summary>
             /// <param name="device">The logical device that owns the acceleration structures and memory.</param>
-            /// <param name="bindInfoCount">The number of elements in <paramref name="pBindInfos"/>.</param>
             /// <param name="pBindInfos">A pointer to an array of <see cref="T:VkBindAccelerationStructureMemoryInfoNV"/> structures describing acceleration structures and memory to bind.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -116242,7 +116176,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that creates the ray tracing pipelines.</param>
             /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
-            /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoNV"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array in which the resulting ray tracing pipeline objects are returned.</param>
@@ -116468,7 +116401,6 @@ namespace XenoAtom.Interop
             /// Write acceleration structure result parameters to query results.
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="accelerationStructureCount">The count of acceleration structures for which to query the property.</param>
             /// <param name="pAccelerationStructures">A pointer to an array of existing previously built acceleration structures.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the type of queries managed by the pool.</param>
             /// <param name="queryPool">The query pool that will manage the results of the query.</param>
@@ -117346,7 +117278,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstExclusiveScissor">The index of the first exclusive scissor rectangle whose state is updated by the command.</param>
-            /// <param name="exclusiveScissorCount">The number of exclusive scissor rectangles updated by the command.</param>
             /// <param name="pExclusiveScissorEnables">A pointer to an array of basetype:VkBool32 values defining whether the exclusive scissor is enabled.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_scissor_exclusive</para>
@@ -117410,7 +117341,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstExclusiveScissor">The index of the first exclusive scissor rectangle whose state is updated by the command.</param>
-            /// <param name="exclusiveScissorCount">The number of exclusive scissor rectangles updated by the command.</param>
             /// <param name="pExclusiveScissors">A pointer to an array of <see cref="T:VkRect2D"/> structures defining exclusive scissor rectangles.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_scissor_exclusive</para>
@@ -117517,7 +117447,6 @@ namespace XenoAtom.Interop
             /// Retrieve diagnostic checkpoint data
             /// </summary>
             /// <param name="queue">The <see cref="T:VkQueue"/> object the caller would like to retrieve checkpoint data for</param>
-            /// <param name="pCheckpointDataCount">A pointer to an integer related to the number of checkpoint markers available or queried, as described below.</param>
             /// <param name="pCheckpointData">Either `NULL` or a pointer to an array of <see cref="T:VkCheckpointDataNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_device_diagnostic_checkpoints</para>
@@ -117534,7 +117463,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="queue">The <see cref="T:VkQueue"/> object the caller would like to retrieve checkpoint data for</param>
             /// <param name="pCheckpointDataCount">A pointer to an integer related to the number of checkpoint markers available or queried, as described below.</param>
-            /// <param name="pCheckpointData">Either `NULL` or a pointer to an array of <see cref="T:VkCheckpointDataNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_device_diagnostic_checkpoints</para>
             /// </remarks>
@@ -117595,7 +117523,6 @@ namespace XenoAtom.Interop
             /// Retrieve diagnostic checkpoint data
             /// </summary>
             /// <param name="queue">The <see cref="T:VkQueue"/> object the caller would like to retrieve checkpoint data for</param>
-            /// <param name="pCheckpointDataCount">A pointer to an integer related to the number of checkpoint markers available or queried, as described below.</param>
             /// <param name="pCheckpointData">Either `NULL` or a pointer to an array of <see cref="T:VkCheckpointData2NV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_device_diagnostic_checkpoints</para>
@@ -117612,7 +117539,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="queue">The <see cref="T:VkQueue"/> object the caller would like to retrieve checkpoint data for</param>
             /// <param name="pCheckpointDataCount">A pointer to an integer related to the number of checkpoint markers available or queried, as described below.</param>
-            /// <param name="pCheckpointData">Either `NULL` or a pointer to an array of <see cref="T:VkCheckpointData2NV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_device_diagnostic_checkpoints</para>
             /// </remarks>
@@ -119037,7 +118963,6 @@ namespace XenoAtom.Interop
             /// Returns properties describing what cooperative matrix types are supported
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixPropertiesNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -119060,7 +118985,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixPropertiesNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -119133,7 +119057,6 @@ namespace XenoAtom.Interop
             /// Query supported sample count combinations
             /// </summary>
             /// <param name="physicalDevice">The physical device from which to query the set of combinations.</param>
-            /// <param name="pCombinationCount">A pointer to an integer related to the number of combinations available or queried, as described below.</param>
             /// <param name="pCombinations">Either `NULL` or a pointer to an array of <see cref="T:VkFramebufferMixedSamplesCombinationNV"/> values, indicating the supported combinations of coverage reduction mode, rasterization samples, and color, depth, stencil attachment sample counts. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -119156,7 +119079,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device from which to query the set of combinations.</param>
             /// <param name="pCombinationCount">A pointer to an integer related to the number of combinations available or queried, as described below.</param>
-            /// <param name="pCombinations">Either `NULL` or a pointer to an array of <see cref="T:VkFramebufferMixedSamplesCombinationNV"/> values, indicating the supported combinations of coverage reduction mode, rasterization samples, and color, depth, stencil attachment sample counts. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -123048,7 +122970,6 @@ namespace XenoAtom.Interop
             /// Binding descriptor buffers to a command buffer
             /// </summary>
             /// <param name="commandBuffer">The command buffer that the descriptor buffers will be bound to.</param>
-            /// <param name="bufferCount">The number of elements in the <paramref name="pBindingInfos"/> array.</param>
             /// <param name="pBindingInfos">A pointer to an array of <see cref="T:VkDescriptorBufferBindingInfoEXT"/> structures.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_descriptor_buffer</para>
@@ -123117,7 +123038,6 @@ namespace XenoAtom.Interop
             /// <param name="pipelineBindPoint">A <see cref="T:VkPipelineBindPoint"/> indicating the type of the pipeline that will use the descriptors.</param>
             /// <param name="layout">A <see cref="T:VkPipelineLayout"/> object used to program the bindings.</param>
             /// <param name="firstSet">The number of the first set to be bound.</param>
-            /// <param name="setCount">The number of elements in the <paramref name="pBufferIndices"/> and <paramref name="pOffsets"/> arrays.</param>
             /// <param name="pBufferIndices">A pointer to an array of indices into the descriptor buffer binding points set by <see cref="M:vkCmdBindDescriptorBuffersEXT"/>.</param>
             /// <param name="pOffsets">A pointer to an array of basetype:VkDeviceSize offsets to apply to the bound descriptor buffers.</param>
             /// <remarks>
@@ -124029,9 +123949,7 @@ namespace XenoAtom.Interop
             /// Set the vertex input state dynamically for a command buffer
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="vertexBindingDescriptionCount">The number of vertex binding descriptions provided in <paramref name="pVertexBindingDescriptions"/>. This parameter is optional.</param>
             /// <param name="pVertexBindingDescriptions">A pointer to an array of <see cref="T:VkVertexInputBindingDescription2EXT"/> structures.</param>
-            /// <param name="vertexAttributeDescriptionCount">The number of vertex attribute descriptions provided in <paramref name="pVertexAttributeDescriptions"/>. This parameter is optional.</param>
             /// <param name="pVertexAttributeDescriptions">A pointer to an array of <see cref="T:VkVertexInputAttributeDescription2EXT"/> structures.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
@@ -124703,7 +124621,6 @@ namespace XenoAtom.Interop
             /// Enable or disable writes to a color attachment dynamically for a command buffer
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="attachmentCount">The number of basetype:VkBool32 elements in <paramref name="pColorWriteEnables"/>.</param>
             /// <param name="pColorWriteEnables">A pointer to an array of per target attachment boolean values specifying whether color writes are enabled for the given attachment.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_color_write_enable</para>
@@ -124834,7 +124751,6 @@ namespace XenoAtom.Interop
             /// Draw primitives
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
-            /// <param name="drawCount">The number of draws to execute, and can: be zero. This parameter is optional.</param>
             /// <param name="pVertexInfo">A pointer to an array of <see cref="T:VkMultiDrawInfoEXT"/> with vertex information to be drawn.</param>
             /// <param name="instanceCount">The number of instances per draw.</param>
             /// <param name="firstInstance">The instance ID of the first instance in each draw.</param>
@@ -124903,7 +124819,6 @@ namespace XenoAtom.Interop
             /// Draw primitives
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
-            /// <param name="drawCount">The number of draws to execute, and can: be zero. This parameter is optional.</param>
             /// <param name="pIndexInfo">A pointer to an array of <see cref="T:VkMultiDrawIndexedInfoEXT"/> with index information to be drawn.</param>
             /// <param name="instanceCount">The number of instances per draw.</param>
             /// <param name="firstInstance">The instance ID of the first instance in each draw.</param>
@@ -125143,7 +125058,6 @@ namespace XenoAtom.Interop
             /// Build a micromap
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="infoCount">The number of micromaps to build. It specifies the number of the <paramref name="pInfos"/> structures that must: be provided.</param>
             /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkMicromapBuildInfoEXT"/> structures defining the data used to build each micromap.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_opacity_micromap</para>
@@ -125213,7 +125127,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The <see cref="T:VkDevice"/> for which the micromaps are being built.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
-            /// <param name="infoCount">The number of micromaps to build. It specifies the number of the <paramref name="pInfos"/> that must: be provided.</param>
             /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkMicromapBuildInfoEXT"/> structures defining the geometry used to build each micromap.</param>
             /// <exception cref="ArgumentException">
             /// <paramref name="deferredOperation"/> is not null. This overload pins its arguments only during the call: use the overload with pointers, with memory that stays pinned until the operation completes.
@@ -125538,7 +125451,6 @@ namespace XenoAtom.Interop
             /// Query micromap meta-data on the host
             /// </summary>
             /// <param name="device">The device which owns the micromaps in <paramref name="pMicromaps"/>.</param>
-            /// <param name="micromapCount">The count of micromaps for which to query the property.</param>
             /// <param name="pMicromaps">A pointer to an array of existing previously built micromaps.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the property to be queried.</param>
             /// <param name="dataSize">The size in bytes of the buffer pointed to by <paramref name="pData"/>.</param>
@@ -125794,7 +125706,6 @@ namespace XenoAtom.Interop
             /// Write micromap result parameters to query results.
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="micromapCount">The count of micromaps for which to query the property.</param>
             /// <param name="pMicromaps">A pointer to an array of existing previously built micromaps.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the type of queries managed by the pool.</param>
             /// <param name="queryPool">The query pool that will manage the results of the query.</param>
@@ -126566,7 +126477,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="copyBufferAddress">The address specifying the copy parameters which are laid out in memory as an array of <see cref="T:VkCopyMemoryToImageIndirectCommandNV"/> structures.</param>
-            /// <param name="copyCount">The number of copies to execute, and can: be zero.</param>
             /// <param name="stride">The byte stride between successive sets of copy parameters.</param>
             /// <param name="dstImage">The destination image.</param>
             /// <param name="dstImageLayout">The layout of the destination image subresources for the copy.</param>
@@ -126717,7 +126627,6 @@ namespace XenoAtom.Interop
             /// Decompress memory containing compressed data
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="decompressRegionCount">The number of memory regions to decompress.</param>
             /// <param name="pDecompressMemoryRegions">A pointer to an array of <paramref name="decompressRegionCount"/> <see cref="T:VkDecompressMemoryRegionNV"/> structures specifying decompression parameters.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_memory_decompression</para>
@@ -127311,7 +127220,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstAttachment">The first color attachment the color blending enable applies.</param>
-            /// <param name="attachmentCount">The number of color blending enables in the <paramref name="pColorBlendEnables"/> array.</param>
             /// <param name="pColorBlendEnables">An array of booleans to indicate whether color blending is enabled for the corresponding attachment.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
@@ -127375,7 +127283,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstAttachment">The first color attachment the color blend factors and operations apply to.</param>
-            /// <param name="attachmentCount">The number of <see cref="T:VkColorBlendEquationEXT"/> elements in the <paramref name="pColorBlendEquations"/> array.</param>
             /// <param name="pColorBlendEquations">An array of <see cref="T:VkColorBlendEquationEXT"/> structs that specify the color blend factors and operations for the corresponding attachments.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
@@ -127439,7 +127346,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstAttachment">The first color attachment the color write masks apply to.</param>
-            /// <param name="attachmentCount">The number of tlink:VkColorComponentFlags values in the <paramref name="pColorWriteMasks"/> array.</param>
             /// <param name="pColorWriteMasks">An array of tlink:VkColorComponentFlags values that specify the color write masks of the corresponding attachments.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
@@ -127773,7 +127679,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstAttachment">The first color attachment the advanced blend parameters apply to.</param>
-            /// <param name="attachmentCount">The number of <see cref="T:VkColorBlendAdvancedEXT"/> elements in the <paramref name="pColorBlendAdvanced"/> array.</param>
             /// <param name="pColorBlendAdvanced">An array of <see cref="T:VkColorBlendAdvancedEXT"/> structs that specify the advanced color blend parameters for the corresponding attachments.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
@@ -128062,7 +127967,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
             /// <param name="firstViewport">The index of the first viewport whose parameters are updated by the command.</param>
-            /// <param name="viewportCount">The number of viewports whose parameters are updated by the command.</param>
             /// <param name="pViewportSwizzles">A pointer to an array of <see cref="T:VkViewportSwizzleNV"/> structures specifying viewport swizzles.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
@@ -128304,7 +128208,6 @@ namespace XenoAtom.Interop
             /// Specify the coverage modulation table dynamically for a command buffer
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="coverageModulationTableCount">Specifies the number of elements in <paramref name="pCoverageModulationTable"/>.</param>
             /// <param name="pCoverageModulationTable">Specifies the table of modulation factors containing a value for each number of covered samples.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_shader_object</para>
@@ -128813,7 +128716,6 @@ namespace XenoAtom.Interop
             /// Bind device memory to tensor objects
             /// </summary>
             /// <param name="device">The logical device that owns the buffers and memory.</param>
-            /// <param name="bindInfoCount">The number of elements in <paramref name="pBindInfos"/>.</param>
             /// <param name="pBindInfos">A pointer to an array of structures of type <see cref="T:VkBindTensorMemoryInfoARM"/>, describing tensors and memory to bind.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -129816,7 +129718,6 @@ namespace XenoAtom.Interop
             /// Create one or more new shaders
             /// </summary>
             /// <param name="device">The logical device that creates the shader objects.</param>
-            /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pShaders"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkShaderCreateInfoEXT"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pShaders">A pointer to an array of <see cref="T:VkShaderEXT"/> handles in which the resulting shader objects are returned.</param>
@@ -129991,7 +129892,6 @@ namespace XenoAtom.Interop
             /// Bind shader objects to a command buffer
             /// </summary>
             /// <param name="commandBuffer">The command buffer that the shader object will be bound to.</param>
-            /// <param name="stageCount">The length of the <paramref name="pStages"/> and <paramref name="pShaders"/> arrays.</param>
             /// <param name="pStages">A pointer to an array of <see cref="T:VkShaderStageFlagBits"/> values specifying one stage per array index that is affected by the corresponding value in the <paramref name="pShaders"/> array.</param>
             /// <param name="pShaders">A pointer to an array of <see cref="T:VkShaderEXT"/> handles and/or dlink:VK_NULL_HANDLE values describing the shader binding operations to be performed on each stage in <paramref name="pStages"/>. This parameter is optional.</param>
             /// <remarks>
@@ -130113,7 +130013,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">A logical device associated with the framebuffer.</param>
             /// <param name="framebuffer">A handle of the framebuffer to query.</param>
-            /// <param name="pPropertiesCount">A pointer to an integer related to the number of tile properties available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkTilePropertiesQCOM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -130137,7 +130036,6 @@ namespace XenoAtom.Interop
             /// <param name="device">A logical device associated with the framebuffer.</param>
             /// <param name="framebuffer">A handle of the framebuffer to query.</param>
             /// <param name="pPropertiesCount">A pointer to an integer related to the number of tile properties available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkTilePropertiesQCOM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -130294,7 +130192,6 @@ namespace XenoAtom.Interop
             /// Returns properties describing what cooperative vector types are supported
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative vector properties available or queried.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeVectorPropertiesNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -130317,7 +130214,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative vector properties available or queried.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeVectorPropertiesNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -130455,7 +130351,6 @@ namespace XenoAtom.Interop
             /// Convert a cooperative vector matrix from one layout and type to another
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="infoCount">The number of layout conversions to perform.</param>
             /// <param name="pInfos">A pointer to an array of <see cref="T:VkConvertCooperativeVectorMatrixInfoNV"/> structures containing information about the layout conversion.</param>
             /// <remarks>
             /// <para>Extension: VK_NV_cooperative_vector</para>
@@ -130869,7 +130764,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that creates the data graph pipelines.</param>
             /// <param name="deferredOperation">Dlink:VK_NULL_HANDLE or the handle of a valid <see cref="T:VkDeferredOperationKHR"/> request deferral object for this command. This parameter is optional.</param>
             /// <param name="pipelineCache">Either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled; or the handle of a valid pipeline cache object, in which case use of that cache is enabled for the duration of the command. This parameter is optional.</param>
-            /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkDataGraphPipelineCreateInfoARM"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting data graph pipelines objects are returned.</param>
@@ -131035,7 +130929,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that owns the data graph pipeline session.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkDataGraphPipelineSessionBindPointRequirementsInfoARM"/> structure containing parameters for the bind point requirements query.</param>
-            /// <param name="pBindPointRequirementCount">A pointer to an integer related to the number of bind point available or queried, as described below.</param>
             /// <param name="pBindPointRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkDataGraphPipelineSessionBindPointRequirementARM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -131060,7 +130953,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that owns the data graph pipeline session.</param>
             /// <param name="pInfo">A pointer to a <see cref="T:VkDataGraphPipelineSessionBindPointRequirementsInfoARM"/> structure containing parameters for the bind point requirements query.</param>
             /// <param name="pBindPointRequirementCount">A pointer to an integer related to the number of bind point available or queried, as described below.</param>
-            /// <param name="pBindPointRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkDataGraphPipelineSessionBindPointRequirementARM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -131196,7 +131088,6 @@ namespace XenoAtom.Interop
             /// Bind device memory to a data graph pipeline session object
             /// </summary>
             /// <param name="device">The logical device that owns the data graph pipeline session and memory.</param>
-            /// <param name="bindInfoCount">The length of the <paramref name="pBindInfos"/> array.</param>
             /// <param name="pBindInfos">A pointer to an array of <see cref="T:VkBindDataGraphPipelineSessionMemoryInfoARM"/> structures describing graph pipeline sessions and memory to bind.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -131364,7 +131255,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that created the data graph pipeline.</param>
             /// <param name="pPipelineInfo">A <see cref="T:VkDataGraphPipelineInfoARM"/> that describes the <see cref="T:VkPipeline"/> being queried.</param>
-            /// <param name="pPropertiesCount">A pointer to an integer related to the number of properties available or queried, as described below.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDataGraphPipelinePropertyARM"/> enums. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -131389,7 +131279,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that created the data graph pipeline.</param>
             /// <param name="pPipelineInfo">A <see cref="T:VkDataGraphPipelineInfoARM"/> that describes the <see cref="T:VkPipeline"/> being queried.</param>
             /// <param name="pPropertiesCount">A pointer to an integer related to the number of properties available or queried, as described below.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkDataGraphPipelinePropertyARM"/> enums. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -131465,7 +131354,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that created the data graph pipeline.</param>
             /// <param name="pPipelineInfo">A <see cref="T:VkDataGraphPipelineInfoARM"/> that describes the <see cref="T:VkPipeline"/> being queried.</param>
-            /// <param name="propertiesCount">The length of the <paramref name="pProperties"/> array.</param>
             /// <param name="pProperties">A pointer to an array of <see cref="T:VkDataGraphPipelinePropertyQueryResultARM"/> structures.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -131542,7 +131430,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device to query.</param>
             /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
-            /// <param name="pQueueFamilyDataGraphPropertyCount">A pointer to an integer related to the number of properties available or queried.</param>
             /// <param name="pQueueFamilyDataGraphProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -131566,7 +131453,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device to query.</param>
             /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
             /// <param name="pQueueFamilyDataGraphPropertyCount">A pointer to an integer related to the number of properties available or queried.</param>
-            /// <param name="pQueueFamilyDataGraphProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -132850,7 +132736,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that owns the indirect execution set.</param>
             /// <param name="indirectExecutionSet">The indirect execution set being updated.</param>
-            /// <param name="executionSetWriteCount">The number of elements in the <paramref name="pExecutionSetWrites"/> array.</param>
             /// <param name="pExecutionSetWrites">A pointer to an array of <see cref="T:VkWriteIndirectExecutionSetPipelineEXT"/> structures describing the elements to update.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_device_generated_commands</para>
@@ -132914,7 +132799,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The logical device that owns the indirect execution set.</param>
             /// <param name="indirectExecutionSet">The indirect execution set being updated.</param>
-            /// <param name="executionSetWriteCount">The number of elements in the <paramref name="pExecutionSetWrites"/> array.</param>
             /// <param name="pExecutionSetWrites">A pointer to an array of <see cref="T:VkWriteIndirectExecutionSetShaderEXT"/> structures describing the elements to update.</param>
             /// <remarks>
             /// <para>Extension: VK_EXT_device_generated_commands</para>
@@ -132982,7 +132866,6 @@ namespace XenoAtom.Interop
             /// Returns properties describing what cooperative matrix types are supported
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixFlexibleDimensionsPropertiesNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -133005,7 +132888,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixFlexibleDimensionsPropertiesNV"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -133081,7 +132963,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The handle to the physical device whose queue family by region performance counter properties will be queried.</param>
             /// <param name="queueFamilyIndex">The index into the queue family of the physical device we want to get properties for.</param>
-            /// <param name="pCounterCount">A pointer to an integer related to the number of counters available or queried, as described below.</param>
             /// <param name="pCounters">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterARM"/> structures. This parameter is optional.</param>
             /// <param name="pCounterDescriptions">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterDescriptionARM"/> structures. This parameter is optional.</param>
             /// <remarks>
@@ -133115,8 +132996,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The handle to the physical device whose queue family by region performance counter properties will be queried.</param>
             /// <param name="queueFamilyIndex">The index into the queue family of the physical device we want to get properties for.</param>
             /// <param name="pCounterCount">A pointer to an integer related to the number of counters available or queried, as described below.</param>
-            /// <param name="pCounters">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterARM"/> structures. This parameter is optional.</param>
-            /// <param name="pCounterDescriptions">Either `NULL` or a pointer to an array of <see cref="T:VkPerformanceCounterDescriptionARM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -133225,7 +133104,6 @@ namespace XenoAtom.Interop
             /// Returns properties describing what shader instrumentation metrics are supported
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
-            /// <param name="pDescriptionCount">A pointer to an integer related to the number of shader instrumentation metrics available or queried.</param>
             /// <param name="pDescriptions">Either `NULL` or a pointer to an array of <see cref="T:VkShaderInstrumentationMetricDescriptionARM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -133248,7 +133126,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="pDescriptionCount">A pointer to an integer related to the number of shader instrumentation metrics available or queried.</param>
-            /// <param name="pDescriptions">Either `NULL` or a pointer to an array of <see cref="T:VkShaderInstrumentationMetricDescriptionARM"/> structures. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -133772,7 +133649,6 @@ namespace XenoAtom.Interop
             /// <param name="queueFamilyIndex">The index of the queue family being queried.</param>
             /// <param name="pQueueFamilyDataGraphProperties">A pointer to a <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structure that selects the processing engine and operation set for which the properties are queried.</param>
             /// <param name="pOpticalFlowImageFormatInfo">A pointer to a <see cref="T:VkDataGraphOpticalFlowImageFormatInfoARM"/> structure specifying the optical flow usage for which information is returned.</param>
-            /// <param name="pFormatCount">A pointer to an integer related to the number of optical flow properties available or queried, as described below.</param>
             /// <param name="pImageFormatProperties">A pointer to an array of <see cref="T:VkDataGraphOpticalFlowImageFormatPropertiesARM"/> structures in which supported formats and image parameters are returned. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
@@ -133800,7 +133676,6 @@ namespace XenoAtom.Interop
             /// <param name="pQueueFamilyDataGraphProperties">A pointer to a <see cref="T:VkQueueFamilyDataGraphPropertiesARM"/> structure that selects the processing engine and operation set for which the properties are queried.</param>
             /// <param name="pOpticalFlowImageFormatInfo">A pointer to a <see cref="T:VkDataGraphOpticalFlowImageFormatInfoARM"/> structure specifying the optical flow usage for which information is returned.</param>
             /// <param name="pFormatCount">A pointer to an integer related to the number of optical flow properties available or queried, as described below.</param>
-            /// <param name="pImageFormatProperties">A pointer to an array of <see cref="T:VkDataGraphOpticalFlowImageFormatPropertiesARM"/> structures in which supported formats and image parameters are returned. This parameter is optional.</param>
             /// <remarks>
             /// <list type="bullet">
             /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -133941,7 +133816,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="pCooperativeMatrixInfo">A pointer to a <see cref="T:VkPhysicalDeviceCooperativeMatrixInfo2EXT"/> structure describing which cooperative matrix properties to query.</param>
-            /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
             /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixProperties2EXT"/> structures. This parameter is optional.</param>
             /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is `0`</param>
             /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> * if the <see cref="T:VkPhysicalDeviceCooperativeMatrix2FeaturesNV.cooperativeMatrixWorkgroupScope"/> feature is supported: <paramref name="scope"/> equals <see cref="T:VK_SCOPE_WORKGROUP_KHR"/>, <paramref name="invocations"/> is any power of two between <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> and <paramref name="cooperativeMatrixWorkgroupScopeMaxWorkgroupSize"/> inclusive, and <paramref name="subgroupSize"/> is either `0` or equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/></param>
@@ -133971,7 +133845,6 @@ namespace XenoAtom.Interop
             /// <param name="physicalDevice">The physical device.</param>
             /// <param name="pCooperativeMatrixInfo">A pointer to a <see cref="T:VkPhysicalDeviceCooperativeMatrixInfo2EXT"/> structure describing which cooperative matrix properties to query.</param>
             /// <param name="pPropertyCount">A pointer to an integer related to the number of cooperative matrix properties available or queried.</param>
-            /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkCooperativeMatrixProperties2EXT"/> structures. This parameter is optional.</param>
             /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is `0`</param>
             /// <param name="scope">Equals <see cref="T:VK_SCOPE_SUBGROUP_KHR"/> and <paramref name="subgroupSize"/> is equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> * if the <see cref="T:VkPhysicalDeviceCooperativeMatrix2FeaturesNV.cooperativeMatrixWorkgroupScope"/> feature is supported: <paramref name="scope"/> equals <see cref="T:VK_SCOPE_WORKGROUP_KHR"/>, <paramref name="invocations"/> is any power of two between <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/> and <paramref name="cooperativeMatrixWorkgroupScopeMaxWorkgroupSize"/> inclusive, and <paramref name="subgroupSize"/> is either `0` or equal to <see cref="T:VkPhysicalDeviceSubgroupProperties.subgroupSize"/></param>
             /// <param name="AType">And <paramref name="BType"/> are <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/>, <paramref name="CType"/> and <paramref name="ResultType"/> are either both <see cref="T:VK_COMPONENT_TYPE_FLOAT16_KHR"/> or both <see cref="T:VK_COMPONENT_TYPE_FLOAT32_KHR"/></param>
@@ -134212,7 +134085,6 @@ namespace XenoAtom.Interop
             /// Build an acceleration structure
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="infoCount">The number of acceleration structures to build. It specifies the number of the <paramref name="pInfos"/> structures and <paramref name="ppBuildRangeInfos"/> pointers that must: be provided.</param>
             /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
             /// <param name="ppBuildRangeInfos">A pointer to an array of <paramref name="infoCount"/> pointers to arrays of <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures. Each <paramref name="ppBuildRangeInfos"/>[i] is a pointer to an array of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
             /// <remarks>
@@ -134278,7 +134150,6 @@ namespace XenoAtom.Interop
             /// Build an acceleration structure with some parameters provided on the device
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="infoCount">The number of acceleration structures to build.</param>
             /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
             /// <param name="pIndirectDeviceAddresses">A pointer to an array of <paramref name="infoCount"/> buffer device addresses which point to <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
             /// <param name="pIndirectStrides">A pointer to an array of <paramref name="infoCount"/> byte strides between elements of <paramref name="pIndirectDeviceAddresses"/>.</param>
@@ -134362,7 +134233,6 @@ namespace XenoAtom.Interop
             /// </summary>
             /// <param name="device">The <see cref="T:VkDevice"/> for which the acceleration structures are being built.</param>
             /// <param name="deferredOperation">An optional <see cref="T:VkDeferredOperationKHR"/> to request deferral for this command. This parameter is optional.</param>
-            /// <param name="infoCount">The number of acceleration structures to build. It specifies the number of the <paramref name="pInfos"/> structures and <paramref name="ppBuildRangeInfos"/> pointers that must: be provided.</param>
             /// <param name="pInfos">A pointer to an array of <paramref name="infoCount"/> <see cref="T:VkAccelerationStructureBuildGeometryInfoKHR"/> structures defining the geometry used to build each acceleration structure.</param>
             /// <param name="ppBuildRangeInfos">A pointer to an array of <paramref name="infoCount"/> pointers to arrays of <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures. Each <paramref name="ppBuildRangeInfos"/>[i] is a pointer to an array of <paramref name="pInfos"/>[i].<paramref name="geometryCount"/> <see cref="T:VkAccelerationStructureBuildRangeInfoKHR"/> structures defining dynamic offsets to the addresses where geometry data is stored, as defined by <paramref name="pInfos"/>[i].</param>
             /// <exception cref="ArgumentException">
@@ -134688,7 +134558,6 @@ namespace XenoAtom.Interop
             /// Query acceleration structure meta-data on the host
             /// </summary>
             /// <param name="device">The device which owns the acceleration structures in <paramref name="pAccelerationStructures"/>.</param>
-            /// <param name="accelerationStructureCount">The count of acceleration structures for which to query the property.</param>
             /// <param name="pAccelerationStructures">A pointer to an array of existing previously built acceleration structures.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the property to be queried.</param>
             /// <param name="dataSize">The size in bytes of the buffer pointed to by <paramref name="pData"/>.</param>
@@ -135003,7 +134872,6 @@ namespace XenoAtom.Interop
             /// Write acceleration structure result parameters to query results.
             /// </summary>
             /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-            /// <param name="accelerationStructureCount">The count of acceleration structures for which to query the property.</param>
             /// <param name="pAccelerationStructures">A pointer to an array of existing previously built acceleration structures.</param>
             /// <param name="queryType">A <see cref="T:VkQueryType"/> value specifying the type of queries managed by the pool.</param>
             /// <param name="queryPool">The query pool that will manage the results of the query.</param>
@@ -135282,7 +135150,6 @@ namespace XenoAtom.Interop
             /// <param name="device">The logical device that creates the ray tracing pipelines.</param>
             /// <param name="deferredOperation">Dlink:VK_NULL_HANDLE or the handle of a valid <see cref="T:VkDeferredOperationKHR"/> request deferral object for this command. This parameter is optional.</param>
             /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
-            /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
             /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkRayTracingPipelineCreateInfoKHR"/> structures.</param>
             /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
             /// <param name="pPipelines">A pointer to an array in which the resulting ray tracing pipeline objects are returned.</param>
@@ -138481,7 +138348,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="instance">A handle to a Vulkan instance previously created with <see cref="M:vkCreateInstance"/>.</param>
         /// <param name="pPhysicalDeviceCount">A pointer to an integer related to the number of physical devices available or queried, as described below.</param>
-        /// <param name="pPhysicalDevices">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDevice"/> handles. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -138503,7 +138369,6 @@ namespace XenoAtom.Interop
         /// Enumerates the physical devices accessible to a Vulkan instance
         /// </summary>
         /// <param name="instance">A handle to a Vulkan instance previously created with <see cref="M:vkCreateInstance"/>.</param>
-        /// <param name="pPhysicalDeviceCount">A pointer to an integer related to the number of physical devices available or queried, as described below.</param>
         /// <param name="pPhysicalDevices">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDevice"/> handles. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -138677,7 +138542,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
         /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described below.</param>
-        /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
         /// </remarks>
@@ -138693,7 +138557,6 @@ namespace XenoAtom.Interop
         /// Reports properties of the queues of the specified physical device
         /// </summary>
         /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
-        /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described below.</param>
         /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -138889,7 +138752,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="pLayerName">Either `NULL` or a pointer to a null-terminated UTF-8 string naming the layer to retrieve extensions from. This parameter is optional.</param>
         /// <param name="pPropertyCount">A pointer to an integer related to the number of extension properties available or queried, as described below.</param>
-        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkExtensionProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -138922,7 +138784,6 @@ namespace XenoAtom.Interop
         /// Returns up to requested number of global extension properties
         /// </summary>
         /// <param name="pLayerName">Either `NULL` or a pointer to a null-terminated UTF-8 string naming the layer to retrieve extensions from. This parameter is optional.</param>
-        /// <param name="pPropertyCount">A pointer to an integer related to the number of extension properties available or queried, as described below.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkExtensionProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -138979,7 +138840,6 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The physical device that will be queried.</param>
         /// <param name="pLayerName">Either `NULL` or a pointer to a null-terminated UTF-8 string naming the layer to retrieve extensions from. This parameter is optional.</param>
         /// <param name="pPropertyCount">A pointer to an integer related to the number of extension properties available or queried, and is treated in the same fashion as the <see cref="M:vkEnumerateInstanceExtensionProperties"/> parameter.</param>
-        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkExtensionProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -139013,7 +138873,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">The physical device that will be queried.</param>
         /// <param name="pLayerName">Either `NULL` or a pointer to a null-terminated UTF-8 string naming the layer to retrieve extensions from. This parameter is optional.</param>
-        /// <param name="pPropertyCount">A pointer to an integer related to the number of extension properties available or queried, and is treated in the same fashion as the <see cref="M:vkEnumerateInstanceExtensionProperties"/> parameter.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkExtensionProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -139066,7 +138925,6 @@ namespace XenoAtom.Interop
         /// Returns up to requested number of global layer properties
         /// </summary>
         /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried, as described below.</param>
-        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -139087,7 +138945,6 @@ namespace XenoAtom.Interop
         /// <summary>
         /// Returns up to requested number of global layer properties
         /// </summary>
-        /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried, as described below.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -139131,7 +138988,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">The physical device that will be queried.</param>
         /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried.</param>
-        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -139153,7 +139009,6 @@ namespace XenoAtom.Interop
         /// Returns properties of available physical device layers
         /// </summary>
         /// <param name="physicalDevice">The physical device that will be queried.</param>
-        /// <param name="pPropertyCount">A pointer to an integer related to the number of layer properties available or queried.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkLayerProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -139229,7 +139084,6 @@ namespace XenoAtom.Interop
         /// Submits a sequence of semaphores or command buffers to a queue
         /// </summary>
         /// <param name="queue">The queue that the command buffers will be submitted to.</param>
-        /// <param name="submitCount">The number of elements in the <paramref name="pSubmits"/> array. This parameter is optional.</param>
         /// <param name="pSubmits">A pointer to an array of <see cref="T:VkSubmitInfo"/> structures, each specifying a command buffer submission batch. Command buffers and semaphores specified in this array may: be accessed at any point until the queue operations they define complete execution on the device.</param>
         /// <param name="fence">An optional: handle to a fence to be signaled once all submitted command buffers have completed execution. If <paramref name="fence"/> is not dlink:VK_NULL_HANDLE, it defines a fence signal operation. If it is not dlink:VK_NULL_HANDLE, <paramref name="fence"/> may: be accessed at any point until this command completes on the device. This parameter is optional.</param>
         /// <remarks>
@@ -139405,7 +139259,6 @@ namespace XenoAtom.Interop
         /// Flush mapped memory ranges
         /// </summary>
         /// <param name="device">The logical device that owns the memory ranges.</param>
-        /// <param name="memoryRangeCount">The length of the <paramref name="pMemoryRanges"/> array.</param>
         /// <param name="pMemoryRanges">A pointer to an array of <see cref="T:VkMappedMemoryRange"/> structures describing the memory ranges to flush.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -139448,7 +139301,6 @@ namespace XenoAtom.Interop
         /// Invalidate ranges of mapped memory objects
         /// </summary>
         /// <param name="device">The logical device that owns the memory ranges.</param>
-        /// <param name="memoryRangeCount">The length of the <paramref name="pMemoryRanges"/> array.</param>
         /// <param name="pMemoryRanges">A pointer to an array of <see cref="T:VkMappedMemoryRange"/> structures describing the memory ranges to invalidate.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -139620,7 +139472,6 @@ namespace XenoAtom.Interop
         /// <param name="device">The logical device that owns the image.</param>
         /// <param name="image">The <see cref="T:VkImage"/> object to get the memory requirements for.</param>
         /// <param name="pSparseMemoryRequirementCount">A pointer to an integer related to the number of sparse memory requirements available or queried, as described below.</param>
-        /// <param name="pSparseMemoryRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageMemoryRequirements"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
         /// </remarks>
@@ -139637,7 +139488,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that owns the image.</param>
         /// <param name="image">The <see cref="T:VkImage"/> object to get the memory requirements for.</param>
-        /// <param name="pSparseMemoryRequirementCount">A pointer to an integer related to the number of sparse memory requirements available or queried, as described below.</param>
         /// <param name="pSparseMemoryRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageMemoryRequirements"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -139679,7 +139529,6 @@ namespace XenoAtom.Interop
         /// <param name="usage">A bitmask describing the intended usage of the image.</param>
         /// <param name="tiling">The tiling arrangement of the texel blocks in memory.</param>
         /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
-        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
         /// </remarks>
@@ -139700,7 +139549,6 @@ namespace XenoAtom.Interop
         /// <param name="samples">A <see cref="T:VkSampleCountFlagBits"/> value specifying the number of samples per texel.</param>
         /// <param name="usage">A bitmask describing the intended usage of the image.</param>
         /// <param name="tiling">The tiling arrangement of the texel blocks in memory.</param>
-        /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -139738,7 +139586,6 @@ namespace XenoAtom.Interop
         /// Bind device memory to a sparse resource object
         /// </summary>
         /// <param name="queue">The queue that the sparse binding operations will be submitted to.</param>
-        /// <param name="bindInfoCount">The number of elements in the <paramref name="pBindInfo"/> array. This parameter is optional.</param>
         /// <param name="pBindInfo">A pointer to an array of <see cref="T:VkBindSparseInfo"/> structures, each specifying a sparse binding submission batch.</param>
         /// <param name="fence">An optional: handle to a fence to be signaled. If <paramref name="fence"/> is not dlink:VK_NULL_HANDLE, it defines a fence signal operation. This parameter is optional.</param>
         /// <remarks>
@@ -139841,7 +139688,6 @@ namespace XenoAtom.Interop
         /// Resets one or more fence objects
         /// </summary>
         /// <param name="device">The logical device that owns the fences.</param>
-        /// <param name="fenceCount">The number of fences to reset.</param>
         /// <param name="pFences">A pointer to an array of fence handles to reset.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -139905,7 +139751,6 @@ namespace XenoAtom.Interop
         /// Wait for one or more fences to become signaled
         /// </summary>
         /// <param name="device">The logical device that owns the fences.</param>
-        /// <param name="fenceCount">The number of fences to wait on.</param>
         /// <param name="pFences">A pointer to an array of <paramref name="fenceCount"/> fence handles.</param>
         /// <param name="waitAll">The condition that must: be satisfied to successfully unblock the wait. If <paramref name="waitAll"/> is <see cref="T:VK_TRUE"/>, then the condition is that all fences in <paramref name="pFences"/> are signaled. Otherwise, the condition is that at least one fence in <paramref name="pFences"/> is signaled.</param>
         /// <param name="timeout">The timeout period in units of nanoseconds. <paramref name="timeout"/> is adjusted to the closest value allowed by the implementation-dependent timeout accuracy, which may: be substantially longer than one nanosecond, and may: be longer than the requested period.</param>
@@ -140420,7 +140265,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that owns the command pool.</param>
         /// <param name="commandPool">The command pool from which the command buffers were allocated.</param>
-        /// <param name="commandBufferCount">The length of the <paramref name="pCommandBuffers"/> array.</param>
         /// <param name="pCommandBuffers">A pointer to an array of handles of command buffers to free.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -140532,7 +140376,6 @@ namespace XenoAtom.Interop
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="srcBuffer">The source buffer.</param>
         /// <param name="dstBuffer">The destination buffer.</param>
-        /// <param name="regionCount">The number of regions to copy.</param>
         /// <param name="pRegions">A pointer to an array of <see cref="T:VkBufferCopy"/> structures specifying the regions to copy.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -140571,7 +140414,6 @@ namespace XenoAtom.Interop
         /// <param name="srcImageLayout">The current layout of the source image subresource.</param>
         /// <param name="dstImage">The destination image.</param>
         /// <param name="dstImageLayout">The current layout of the destination image subresource.</param>
-        /// <param name="regionCount">The number of regions to copy.</param>
         /// <param name="pRegions">A pointer to an array of <see cref="T:VkImageCopy"/> structures specifying the regions to copy.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -140608,7 +140450,6 @@ namespace XenoAtom.Interop
         /// <param name="srcBuffer">The source buffer.</param>
         /// <param name="dstImage">The destination image.</param>
         /// <param name="dstImageLayout">The layout of the destination image subresources for the copy.</param>
-        /// <param name="regionCount">The number of regions to copy.</param>
         /// <param name="pRegions">A pointer to an array of <see cref="T:VkBufferImageCopy"/> structures specifying the regions to copy.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -140645,7 +140486,6 @@ namespace XenoAtom.Interop
         /// <param name="srcImage">The source image.</param>
         /// <param name="srcImageLayout">The layout of the source image subresources for the copy.</param>
         /// <param name="dstBuffer">The destination buffer.</param>
-        /// <param name="regionCount">The number of regions to copy.</param>
         /// <param name="pRegions">A pointer to an array of <see cref="T:VkBufferImageCopy"/> structures specifying the regions to copy.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -140718,11 +140558,8 @@ namespace XenoAtom.Interop
         /// <param name="srcStageMask">A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the source stages. This parameter is optional.</param>
         /// <param name="dstStageMask">A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the destination stages. This parameter is optional.</param>
         /// <param name="dependencyFlags">A bitmask of <see cref="T:VkDependencyFlagBits"/> specifying how execution and memory dependencies are formed. This parameter is optional.</param>
-        /// <param name="memoryBarrierCount">The length of the <paramref name="pMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pMemoryBarriers">A pointer to an array of <see cref="T:VkMemoryBarrier"/> structures.</param>
-        /// <param name="bufferMemoryBarrierCount">The length of the <paramref name="pBufferMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pBufferMemoryBarriers">A pointer to an array of <see cref="T:VkBufferMemoryBarrier"/> structures.</param>
-        /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -140835,7 +140672,6 @@ namespace XenoAtom.Interop
         /// Execute a secondary command buffer from a primary command buffer
         /// </summary>
         /// <param name="commandBuffer">A handle to a primary command buffer that the secondary command buffers are executed in.</param>
-        /// <param name="commandBufferCount">The length of the <paramref name="pCommandBuffers"/> array.</param>
         /// <param name="pCommandBuffers">A pointer to an array of <paramref name="commandBufferCount"/> secondary command buffer handles, which are recorded to execute in the primary command buffer in the order they are listed in the array.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -141188,7 +141024,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that owns the pipeline cache objects.</param>
         /// <param name="dstCache">The handle of the pipeline cache to merge results into.</param>
-        /// <param name="srcCacheCount">The length of the <paramref name="pSrcCaches"/> array.</param>
         /// <param name="pSrcCaches">A pointer to an array of pipeline cache handles, which will be merged into <paramref name="dstCache"/>. The previous contents of <paramref name="dstCache"/> are included after the merge.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -141235,7 +141070,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that creates the compute pipelines.</param>
         /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
-        /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
         /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkComputePipelineCreateInfo"/> structures.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting compute pipeline objects are returned.</param>
@@ -141599,7 +141433,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that owns the descriptor pool.</param>
         /// <param name="descriptorPool">The descriptor pool from which the descriptor sets were allocated.</param>
-        /// <param name="descriptorSetCount">The number of elements in the <paramref name="pDescriptorSets"/> array.</param>
         /// <param name="pDescriptorSets">A pointer to an array of handles to <see cref="T:VkDescriptorSet"/> objects.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -141638,9 +141471,7 @@ namespace XenoAtom.Interop
         /// Update the contents of a descriptor set object
         /// </summary>
         /// <param name="device">The logical device that updates the descriptor sets.</param>
-        /// <param name="descriptorWriteCount">The number of elements in the <paramref name="pDescriptorWrites"/> array. This parameter is optional.</param>
         /// <param name="pDescriptorWrites">A pointer to an array of <see cref="T:VkWriteDescriptorSet"/> structures describing the descriptor sets to write to.</param>
-        /// <param name="descriptorCopyCount">The number of elements in the <paramref name="pDescriptorCopies"/> array. This parameter is optional.</param>
         /// <param name="pDescriptorCopies">A pointer to an array of <see cref="T:VkCopyDescriptorSet"/> structures describing the descriptor sets to copy between.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -141695,9 +141526,7 @@ namespace XenoAtom.Interop
         /// <param name="pipelineBindPoint">A <see cref="T:VkPipelineBindPoint"/> indicating the type of the pipeline that will use the descriptors. There is a separate set of bind points for each pipeline type, so binding one does not disturb the others.</param>
         /// <param name="layout">A <see cref="T:VkPipelineLayout"/> object used to program the bindings.</param>
         /// <param name="firstSet">The set number of the first descriptor set to be bound.</param>
-        /// <param name="descriptorSetCount">The number of elements in the <paramref name="pDescriptorSets"/> array.</param>
         /// <param name="pDescriptorSets">A pointer to an array of handles to <see cref="T:VkDescriptorSet"/> objects describing the descriptor sets to bind to.</param>
-        /// <param name="dynamicOffsetCount">The number of dynamic offsets in the <paramref name="pDynamicOffsets"/> array. This parameter is optional.</param>
         /// <param name="pDynamicOffsets">A pointer to an array of <c>uint32_t</c> values specifying dynamic offsets.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -141736,7 +141565,6 @@ namespace XenoAtom.Interop
         /// <param name="image">The image to be cleared.</param>
         /// <param name="imageLayout">Specifies the current layout of the image subresource ranges to be cleared, and must: be <see cref="T:VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR"/>, <see cref="T:VK_IMAGE_LAYOUT_GENERAL"/> or <see cref="T:VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL"/>.</param>
         /// <param name="pColor">A pointer to a <see cref="T:VkClearColorValue"/> structure containing the values that the image subresource ranges will be cleared to (see &lt;&lt;clears-values&gt;&gt; below).</param>
-        /// <param name="rangeCount">The number of image subresource range structures in <paramref name="pRanges"/>.</param>
         /// <param name="pRanges">A pointer to an array of <see cref="T:VkImageSubresourceRange"/> structures describing a range of mipmap levels, array layers, and aspects to be cleared, as described in Image Views.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -141833,15 +141661,11 @@ namespace XenoAtom.Interop
         /// Wait for one or more events and insert a set of memory
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
-        /// <param name="eventCount">The length of the <paramref name="pEvents"/> array.</param>
         /// <param name="pEvents">A pointer to an array of event object handles to wait on.</param>
         /// <param name="srcStageMask">A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the source stage mask. This parameter is optional.</param>
         /// <param name="dstStageMask">A bitmask of <see cref="T:VkPipelineStageFlagBits"/> specifying the destination stage mask. This parameter is optional.</param>
-        /// <param name="memoryBarrierCount">The length of the <paramref name="pMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pMemoryBarriers">A pointer to an array of <see cref="T:VkMemoryBarrier"/> structures.</param>
-        /// <param name="bufferMemoryBarrierCount">The length of the <paramref name="pBufferMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pBufferMemoryBarriers">A pointer to an array of <see cref="T:VkBufferMemoryBarrier"/> structures.</param>
-        /// <param name="imageMemoryBarrierCount">The length of the <paramref name="pImageMemoryBarriers"/> array. This parameter is optional.</param>
         /// <param name="pImageMemoryBarriers">A pointer to an array of <see cref="T:VkImageMemoryBarrier"/> structures.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -141905,7 +141729,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that creates the graphics pipelines.</param>
         /// <param name="pipelineCache">Ifndef::VKSC_VERSION_1_0[] either dlink:VK_NULL_HANDLE, indicating that pipeline caching is disabled, or to enable caching, the handle of a valid <see cref="T:VkPipelineCache"/> object. The implementation must: not access this object outside of the duration of this command. This parameter is optional.</param>
-        /// <param name="createInfoCount">The length of the <paramref name="pCreateInfos"/> and <paramref name="pPipelines"/> arrays.</param>
         /// <param name="pCreateInfos">A pointer to an array of <see cref="T:VkGraphicsPipelineCreateInfo"/> structures.</param>
         /// <param name="pAllocator">Controls host memory allocation as described in the Memory Allocation chapter. This parameter is optional.</param>
         /// <param name="pPipelines">A pointer to an array of <see cref="T:VkPipeline"/> handles in which the resulting graphics pipeline objects are returned.</param>
@@ -142099,7 +141922,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="firstViewport">The index of the first viewport whose parameters are updated by the command.</param>
-        /// <param name="viewportCount">The number of viewports whose parameters are updated by the command.</param>
         /// <param name="pViewports">A pointer to an array of <see cref="T:VkViewport"/> structures specifying viewport parameters.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -142132,7 +141954,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
         /// <param name="firstScissor">The index of the first scissor whose state is updated by the command.</param>
-        /// <param name="scissorCount">The number of scissors whose rectangles are updated by the command.</param>
         /// <param name="pScissors">A pointer to an array of <see cref="T:VkRect2D"/> structures defining scissor rectangles.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -142278,7 +142099,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
         /// <param name="firstBinding">The index of the first vertex input binding whose state is updated by the command.</param>
-        /// <param name="bindingCount">The number of vertex input bindings whose state is updated by the command.</param>
         /// <param name="pBuffers">A pointer to an array of buffer handles.</param>
         /// <param name="pOffsets">A pointer to an array of buffer offsets.</param>
         /// <remarks>
@@ -142389,7 +142209,6 @@ namespace XenoAtom.Interop
         /// <param name="srcImageLayout">The layout of the source image subresources for the blit.</param>
         /// <param name="dstImage">The destination image.</param>
         /// <param name="dstImageLayout">The layout of the destination image subresources for the blit.</param>
-        /// <param name="regionCount">The number of regions to blit.</param>
         /// <param name="pRegions">A pointer to an array of <see cref="T:VkImageBlit"/> structures specifying the regions to blit.</param>
         /// <param name="filter">A <see cref="T:VkFilter"/> specifying the filter to apply if the blits require scaling.</param>
         /// <remarks>
@@ -142427,7 +142246,6 @@ namespace XenoAtom.Interop
         /// <param name="image">The image to be cleared.</param>
         /// <param name="imageLayout">Specifies the current layout of the image subresource ranges to be cleared, and must: be <see cref="T:VK_IMAGE_LAYOUT_GENERAL"/> or <see cref="T:VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL"/>.</param>
         /// <param name="pDepthStencil">A pointer to a <see cref="T:VkClearDepthStencilValue"/> structure containing the values that the depth and stencil image subresource ranges will be cleared to (see &lt;&lt;clears-values&gt;&gt; below).</param>
-        /// <param name="rangeCount">The number of image subresource range structures in <paramref name="pRanges"/>.</param>
         /// <param name="pRanges">A pointer to an array of <see cref="T:VkImageSubresourceRange"/> structures describing a range of mipmap levels, array layers, and aspects to be cleared, as described in Image Views.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -142461,9 +142279,7 @@ namespace XenoAtom.Interop
         /// Clear regions within bound framebuffer attachments
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-        /// <param name="attachmentCount">The number of entries in the <paramref name="pAttachments"/> array.</param>
         /// <param name="pAttachments">A pointer to an array of <see cref="T:VkClearAttachment"/> structures defining the attachments to clear and the clear values to use.</param>
-        /// <param name="rectCount">The number of entries in the <paramref name="pRects"/> array.</param>
         /// <param name="pRects">A pointer to an array of <see cref="T:VkClearRect"/> structures defining regions to clear for every attachment in <paramref name="pAttachments"/>.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -142504,7 +142320,6 @@ namespace XenoAtom.Interop
         /// <param name="srcImageLayout">The layout of the source image subresources for the resolve.</param>
         /// <param name="dstImage">The destination image.</param>
         /// <param name="dstImageLayout">The layout of the destination image subresources for the resolve.</param>
-        /// <param name="regionCount">The number of regions to resolve.</param>
         /// <param name="pRegions">A pointer to an array of <see cref="T:VkImageResolve"/> structures specifying the regions to resolve.</param>
         /// <remarks>
         /// <para>API Version: 1.0</para>
@@ -142634,7 +142449,6 @@ namespace XenoAtom.Interop
         /// Bind device memory to buffer objects
         /// </summary>
         /// <param name="device">The logical device that owns the buffers and memory.</param>
-        /// <param name="bindInfoCount">The number of elements in <paramref name="pBindInfos"/>.</param>
         /// <param name="pBindInfos">A pointer to an array of <paramref name="bindInfoCount"/> <see cref="T:VkBindBufferMemoryInfo"/> structures describing buffers and memory to bind.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -142677,7 +142491,6 @@ namespace XenoAtom.Interop
         /// Bind device memory to image objects
         /// </summary>
         /// <param name="device">The logical device that owns the images and memory.</param>
-        /// <param name="bindInfoCount">The number of elements in <paramref name="pBindInfos"/>.</param>
         /// <param name="pBindInfos">A pointer to an array of <see cref="T:VkBindImageMemoryInfo"/> structures, describing images and memory to bind.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -142768,7 +142581,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="instance">A handle to a Vulkan instance previously created with <see cref="M:vkCreateInstance"/>.</param>
         /// <param name="pPhysicalDeviceGroupCount">A pointer to an integer related to the number of device groups available or queried, as described below.</param>
-        /// <param name="pPhysicalDeviceGroupProperties">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDeviceGroupProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -142790,7 +142602,6 @@ namespace XenoAtom.Interop
         /// Enumerates groups of physical devices that can be used to create a single logical device
         /// </summary>
         /// <param name="instance">A handle to a Vulkan instance previously created with <see cref="M:vkCreateInstance"/>.</param>
-        /// <param name="pPhysicalDeviceGroupCount">A pointer to an integer related to the number of device groups available or queried, as described below.</param>
         /// <param name="pPhysicalDeviceGroupProperties">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDeviceGroupProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -142892,7 +142703,6 @@ namespace XenoAtom.Interop
         /// <param name="device">The logical device that owns the image.</param>
         /// <param name="pInfo">A pointer to a <see cref="T:VkImageSparseMemoryRequirementsInfo2"/> structure containing parameters required for the memory requirements query.</param>
         /// <param name="pSparseMemoryRequirementCount">A pointer to an integer related to the number of sparse memory requirements available or queried, as described below.</param>
-        /// <param name="pSparseMemoryRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageMemoryRequirements2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_memory_requirements2</para>
         /// </remarks>
@@ -142910,7 +142720,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device that owns the image.</param>
         /// <param name="pInfo">A pointer to a <see cref="T:VkImageSparseMemoryRequirementsInfo2"/> structure containing parameters required for the memory requirements query.</param>
-        /// <param name="pSparseMemoryRequirementCount">A pointer to an integer related to the number of sparse memory requirements available or queried, as described below.</param>
         /// <param name="pSparseMemoryRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageMemoryRequirements2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_memory_requirements2</para>
@@ -143072,7 +142881,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
         /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described in <see cref="M:vkGetPhysicalDeviceQueueFamilyProperties"/>.</param>
-        /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
@@ -143088,7 +142896,6 @@ namespace XenoAtom.Interop
         /// Reports properties of the queues of the specified physical device
         /// </summary>
         /// <param name="physicalDevice">The handle to the physical device whose properties will be queried.</param>
-        /// <param name="pQueueFamilyPropertyCount">A pointer to an integer related to the number of queue families available or queried, as described in <see cref="M:vkGetPhysicalDeviceQueueFamilyProperties"/>.</param>
         /// <param name="pQueueFamilyProperties">Either `NULL` or a pointer to an array of <see cref="T:VkQueueFamilyProperties2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
@@ -143150,7 +142957,6 @@ namespace XenoAtom.Interop
         /// <param name="physicalDevice">The physical device from which to query the sparse image format properties.</param>
         /// <param name="pFormatInfo">A pointer to a <see cref="T:VkPhysicalDeviceSparseImageFormatInfo2"/> structure containing input parameters to the command.</param>
         /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
-        /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
         /// </remarks>
@@ -143168,7 +142974,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">The physical device from which to query the sparse image format properties.</param>
         /// <param name="pFormatInfo">A pointer to a <see cref="T:VkPhysicalDeviceSparseImageFormatInfo2"/> structure containing input parameters to the command.</param>
-        /// <param name="pPropertyCount">A pointer to an integer related to the number of sparse format properties available or queried, as described below.</param>
         /// <param name="pProperties">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageFormatProperties2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.1</para><para>Extension: VK_KHR_get_physical_device_properties2</para>
@@ -143921,7 +143726,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="physicalDevice">The handle to the physical device to query for active tools.</param>
         /// <param name="pToolCount">A pointer to an integer describing the number of tools active on <paramref name="physicalDevice"/>.</param>
-        /// <param name="pToolProperties">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDeviceToolProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
         /// <listheader><description>On success, this command returns: </description></listheader><item><description><c>VK_SUCCESS</c></description></item><item><description><c>VK_INCOMPLETE</c></description></item>
@@ -143943,7 +143747,6 @@ namespace XenoAtom.Interop
         /// Reports properties of tools active on the specified physical device
         /// </summary>
         /// <param name="physicalDevice">The handle to the physical device to query for active tools.</param>
-        /// <param name="pToolCount">A pointer to an integer describing the number of tools active on <paramref name="physicalDevice"/>.</param>
         /// <param name="pToolProperties">Either `NULL` or a pointer to an array of <see cref="T:VkPhysicalDeviceToolProperties"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -144145,7 +143948,6 @@ namespace XenoAtom.Interop
         /// Submits command buffers to a queue
         /// </summary>
         /// <param name="queue">The queue that the command buffers will be submitted to.</param>
-        /// <param name="submitCount">The number of elements in the <paramref name="pSubmits"/> array. This parameter is optional.</param>
         /// <param name="pSubmits">A pointer to an array of <see cref="T:VkSubmitInfo2"/> structures, each specifying a command buffer submission batch. Command buffers and semaphores specified in this array may: be accessed at any point until the queue operations they define complete execution on the device.</param>
         /// <param name="fence">An optional: handle to a fence to be signaled once all submitted command buffers have completed execution. If <paramref name="fence"/> is not dlink:VK_NULL_HANDLE, it defines a fence signal operation. If it is not dlink:VK_NULL_HANDLE, <paramref name="fence"/> may: be accessed at any point until this command completes on the device. This parameter is optional.</param>
         /// <remarks>
@@ -144364,7 +144166,6 @@ namespace XenoAtom.Interop
         /// <param name="device">The logical device intended to own the image.</param>
         /// <param name="pInfo">A pointer to a <see cref="T:VkDeviceImageMemoryRequirements"/> structure containing parameters required for the memory requirements query.</param>
         /// <param name="pSparseMemoryRequirementCount">A pointer to an integer related to the number of sparse memory requirements available or queried, as described below.</param>
-        /// <param name="pSparseMemoryRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageMemoryRequirements2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.3</para><para>Extension: VK_KHR_maintenance4</para>
         /// </remarks>
@@ -144382,7 +144183,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="device">The logical device intended to own the image.</param>
         /// <param name="pInfo">A pointer to a <see cref="T:VkDeviceImageMemoryRequirements"/> structure containing parameters required for the memory requirements query.</param>
-        /// <param name="pSparseMemoryRequirementCount">A pointer to an integer related to the number of sparse memory requirements available or queried, as described below.</param>
         /// <param name="pSparseMemoryRequirements">Either `NULL` or a pointer to an array of <see cref="T:VkSparseImageMemoryRequirements2"/> structures. This parameter is optional.</param>
         /// <remarks>
         /// <para>API Version: 1.3</para><para>Extension: VK_KHR_maintenance4</para>
@@ -144459,7 +144259,6 @@ namespace XenoAtom.Interop
         /// Wait for one or more events
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
-        /// <param name="eventCount">The length of the <paramref name="pEvents"/> array.</param>
         /// <param name="pEvents">A pointer to an array of <paramref name="eventCount"/> events to wait on.</param>
         /// <param name="pDependencyInfos">A pointer to an array of <paramref name="eventCount"/> <see cref="T:VkDependencyInfo"/> structures, defining the second synchronization scope.</param>
         /// <remarks>
@@ -144631,7 +144430,6 @@ namespace XenoAtom.Interop
         /// Set the viewport count and viewports dynamically for a command buffer
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-        /// <param name="viewportCount">Specifies the viewport count.</param>
         /// <param name="pViewports">Specifies the viewports to use for drawing.</param>
         /// <remarks>
         /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
@@ -144662,7 +144460,6 @@ namespace XenoAtom.Interop
         /// Set the scissor count and scissor rectangular bounds dynamically for a command buffer
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command will be recorded.</param>
-        /// <param name="scissorCount">Specifies the scissor count.</param>
         /// <param name="pScissors">Specifies the scissors to use for drawing.</param>
         /// <remarks>
         /// <para>API Version: 1.3</para><para>Extension: VK_EXT_shader_object</para>
@@ -144698,7 +144495,6 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="commandBuffer">The command buffer into which the command is recorded.</param>
         /// <param name="firstBinding">The index of the first vertex input binding whose state is updated by the command.</param>
-        /// <param name="bindingCount">The number of vertex input bindings whose state is updated by the command.</param>
         /// <param name="pBuffers">A pointer to an array of buffer handles.</param>
         /// <param name="pOffsets">A pointer to an array of buffer offsets.</param>
         /// <param name="pSizes">`NULL` or a pointer to an array of the size in bytes of vertex data bound from <paramref name="pBuffers"/>. This parameter is optional.</param>
@@ -145140,7 +144936,6 @@ namespace XenoAtom.Interop
         /// Perform an image layout transition on the host
         /// </summary>
         /// <param name="device">The device which owns <paramref name="pTransitions"/>[i].<paramref name="image"/>.</param>
-        /// <param name="transitionCount">The number of image layout transitions to perform.</param>
         /// <param name="pTransitions">A pointer to an array of <see cref="T:VkHostImageLayoutTransitionInfo"/> structures specifying the image and subresource ranges within them to transition.</param>
         /// <remarks>
         /// <list type="bullet">
@@ -145183,7 +144978,6 @@ namespace XenoAtom.Interop
         /// <param name="pipelineBindPoint">A <see cref="T:VkPipelineBindPoint"/> indicating the type of the pipeline that will use the descriptors. There is a separate set of push descriptor bindings for each pipeline type, so binding one does not disturb the others.</param>
         /// <param name="layout">A <see cref="T:VkPipelineLayout"/> object used to program the bindings.</param>
         /// <param name="set">The set number of the descriptor set in the pipeline layout that will be updated.</param>
-        /// <param name="descriptorWriteCount">The number of elements in the <paramref name="pDescriptorWrites"/> array.</param>
         /// <param name="pDescriptorWrites">A pointer to an array of <see cref="T:VkWriteDescriptorSet"/> structures describing the descriptors to be updated.</param>
         /// <remarks>
         /// <para>API Version: 1.4</para><para>Extension: VK_KHR_push_descriptor</para>
