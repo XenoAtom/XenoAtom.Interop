@@ -205,6 +205,74 @@ public class VersionOptionsAndErrorTests : TestBase
     }
 
     [TestMethod]
+    public unsafe void GlobalOptionsWithTwoArguments()
+    {
+        // An int, then a string
+        var originalPath = GetGlobalSearchPath();
+        try
+        {
+            var span = CreateTempFolder("search-span").Replace('\\', '/');
+            git_libgit2_opts(GIT_OPT_SET_SEARCH_PATH, GIT_CONFIG_LEVEL_GLOBAL, span).Check();
+            Assert.AreEqual(span, GetGlobalSearchPath());
+
+            fixed (byte* pointer = "/search/pointer"u8)
+            {
+                git_libgit2_opts(GIT_OPT_SET_SEARCH_PATH, (int)GIT_CONFIG_LEVEL_GLOBAL, pointer).Check();
+            }
+            Assert.AreEqual("/search/pointer", GetGlobalSearchPath());
+        }
+        finally
+        {
+            git_libgit2_opts(GIT_OPT_SET_SEARCH_PATH, GIT_CONFIG_LEVEL_GLOBAL, originalPath).Check();
+        }
+
+        // An array, then its length
+        try
+        {
+            fixed (byte* first = "first-extension"u8, second = "second-extension"u8)
+            {
+                var names = stackalloc byte*[] { first, second };
+                git_libgit2_opts(GIT_OPT_SET_EXTENSIONS, names, 1).Check();
+            }
+
+            git_libgit2_opts(GIT_OPT_GET_EXTENSIONS, out git_strarray extensions).Check();
+            var extensionNames = extensions.ToArray();
+            git_strarray_dispose(ref extensions);
+            CollectionAssert.Contains(extensionNames, "first-extension");
+            CollectionAssert.DoesNotContain(extensionNames, "second-extension");
+        }
+        finally
+        {
+            git_libgit2_opts(GIT_OPT_SET_EXTENSIONS, null, 0).Check();
+        }
+
+        // An enum, then a size: 0 is the default of the blobs
+        git_libgit2_opts(GIT_OPT_SET_CACHE_OBJECT_LIMIT, GIT_OBJECT_BLOB, 0).Check();
+        Assert.IsTrue(git_libgit2_opts(GIT_OPT_SET_CACHE_OBJECT_LIMIT, (git_object_t)100, 0).Failure, "Expected the type to be out of range");
+
+        // Two strings: no TLS backend can load a file that does not exist
+        var missingFile = Path.Combine(CreateTempFolder("certificates"), "missing.pem");
+        Assert.IsTrue(git_libgit2_opts(GIT_OPT_SET_SSL_CERT_LOCATIONS, missingFile, default(ReadOnlySpan<char>)).Failure);
+    }
+
+    [TestMethod]
+    public void GlobalOptionsCacheMaxSize()
+    {
+        git_libgit2_opts(GIT_OPT_GET_CACHED_MEMORY, out nint _, out nint originalMaxSize).Check();
+        const nint customMaxSize = 32 * 1024 * 1024;
+        try
+        {
+            git_libgit2_opts(GIT_OPT_SET_CACHE_MAX_SIZE, customMaxSize).Check();
+            git_libgit2_opts(GIT_OPT_GET_CACHED_MEMORY, out nint _, out nint updatedMaxSize).Check();
+            Assert.AreEqual(customMaxSize, updatedMaxSize);
+        }
+        finally
+        {
+            git_libgit2_opts(GIT_OPT_SET_CACHE_MAX_SIZE, originalMaxSize).Check();
+        }
+    }
+
+    [TestMethod]
     public void GlobalOptionsLibgit2_1_9_5_PackMaxObjectSize()
     {
         // GIT_OPT_GET_PACK_MAX_OBJECT_SIZE / GIT_OPT_SET_PACK_MAX_OBJECT_SIZE were introduced in libgit2 1.9.5
@@ -289,6 +357,19 @@ public class VersionOptionsAndErrorTests : TestBase
         finally
         {
             if (repo.Handle != 0) git_repository_free(repo);
+        }
+    }
+
+    private static string GetGlobalSearchPath()
+    {
+        git_libgit2_opts(GIT_OPT_GET_SEARCH_PATH, GIT_CONFIG_LEVEL_GLOBAL, out git_buf buffer).Check();
+        try
+        {
+            return buffer.AsString() ?? string.Empty;
+        }
+        finally
+        {
+            git_buf_dispose(ref buffer);
         }
     }
 }

@@ -27,7 +27,11 @@ static unsafe partial class libgit2
             case GIT_OPT_GET_PACK_MAX_OBJECTS:
             case GIT_OPT_GET_MWINDOW_FILE_LIMIT:
             case GIT_OPT_GET_PACK_MAX_OBJECT_SIZE:
-                return git_libgit2_opts_out_nuint(option, out value);
+                value = 0;
+                fixed (nuint* valuePtr = &value)
+                {
+                    return git_libgit2_opts_variadic(option, (nint)valuePtr);
+                }
             default:
                 throw new ArgumentException($"Option {option} does not accept an out nuint (size_t*) parameter.", nameof(option));
         }
@@ -48,7 +52,7 @@ static unsafe partial class libgit2
             case GIT_OPT_SET_PACK_MAX_OBJECTS:
             case GIT_OPT_SET_MWINDOW_FILE_LIMIT:
             case GIT_OPT_SET_PACK_MAX_OBJECT_SIZE:
-                return git_libgit2_opts_nuint(option, value);
+                return git_libgit2_opts_variadic(option, (nint)value);
             default:
                 throw new ArgumentException($"Option {option} does not accept a nuint (size_t) parameter.", nameof(option));
         }
@@ -66,7 +70,11 @@ static unsafe partial class libgit2
             case GIT_OPT_GET_OWNER_VALIDATION:
             case GIT_OPT_GET_SERVER_CONNECT_TIMEOUT:
             case GIT_OPT_GET_SERVER_TIMEOUT:
-                return git_libgit2_opts_out_int(option, out value);
+                value = 0;
+                fixed (int* valuePtr = &value)
+                {
+                    return git_libgit2_opts_variadic(option, (nint)valuePtr);
+                }
             default:
                 throw new ArgumentException($"Option {option} does not accept an out int (int*) parameter.", nameof(option));
         }
@@ -95,7 +103,7 @@ static unsafe partial class libgit2
             case GIT_OPT_SET_OWNER_VALIDATION:
             case GIT_OPT_SET_SERVER_CONNECT_TIMEOUT:
             case GIT_OPT_SET_SERVER_TIMEOUT:
-                return git_libgit2_opts_int(option, value);
+                return git_libgit2_opts_variadic(option, value);
             default:
                 throw new ArgumentException($"Option {option} does not accept an int parameter.", nameof(option));
         }
@@ -112,7 +120,7 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept a nint (ssize_t) parameter.", nameof(option));
         }
 
-        return git_libgit2_opts_nint(option, value);
+        return git_libgit2_opts_variadic(option, value);
     }
 
     /// <summary>
@@ -126,7 +134,12 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept (out nint, out nint) parameters.", nameof(option));
         }
 
-        return git_libgit2_opts_out_nint_nint(option, out current, out allowed);
+        current = 0;
+        allowed = 0;
+        fixed (nint* currentPtr = &current, allowedPtr = &allowed)
+        {
+            return git_libgit2_opts_variadic(option, (nint)currentPtr, (nint)allowedPtr);
+        }
     }
 
     /// <summary>
@@ -138,7 +151,7 @@ static unsafe partial class libgit2
     public static git_result git_libgit2_opts(git_libgit2_opt_t option, byte* value)
     {
         ValidateStringSetOption(option);
-        return git_libgit2_opts_ptr(option, value);
+        return git_libgit2_opts_variadic(option, (nint)value);
     }
 
     /// <summary>
@@ -150,7 +163,16 @@ static unsafe partial class libgit2
     public static git_result git_libgit2_opts(git_libgit2_opt_t option, ReadOnlySpan<char> value)
     {
         ValidateStringSetOption(option);
-        return git_libgit2_opts_span(option, value);
+        scoped Utf8CustomMarshaller.ManagedToUnmanagedIn valueMarshaller = new();
+        try
+        {
+            valueMarshaller.FromManaged(value, stackalloc byte[Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            return git_libgit2_opts_variadic(option, (nint)valueMarshaller.ToUnmanaged());
+        }
+        finally
+        {
+            valueMarshaller.Free();
+        }
     }
 
     /// <summary>
@@ -164,7 +186,7 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept two string parameters.", nameof(option));
         }
 
-        return git_libgit2_opts_ptr_ptr(option, first, second);
+        return git_libgit2_opts_variadic(option, (nint)first, (nint)second);
     }
 
     /// <summary>
@@ -178,7 +200,19 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept two string parameters.", nameof(option));
         }
 
-        return git_libgit2_opts_span_span(option, first, second);
+        scoped Utf8CustomMarshaller.ManagedToUnmanagedIn firstMarshaller = new();
+        scoped Utf8CustomMarshaller.ManagedToUnmanagedIn secondMarshaller = new();
+        try
+        {
+            firstMarshaller.FromManaged(first, stackalloc byte[Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            secondMarshaller.FromManaged(second, stackalloc byte[Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            return git_libgit2_opts_variadic(option, (nint)firstMarshaller.ToUnmanaged(), (nint)secondMarshaller.ToUnmanaged());
+        }
+        finally
+        {
+            firstMarshaller.Free();
+            secondMarshaller.Free();
+        }
     }
 
     /// <summary>
@@ -192,7 +226,7 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept (git_object_t, nuint) parameters.", nameof(option));
         }
 
-        return git_libgit2_opts_obj_nuint(option, type, size);
+        return git_libgit2_opts_variadic(option, (nint)type, (nint)size);
     }
 
     /// <summary>
@@ -206,7 +240,7 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept (int, byte*) parameters.", nameof(option));
         }
 
-        return git_libgit2_opts_level_ptr(option, level, path);
+        return git_libgit2_opts_variadic(option, level, (nint)path);
     }
 
     /// <summary>
@@ -220,7 +254,16 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept (int, ReadOnlySpan<char>) parameters.", nameof(option));
         }
 
-        return git_libgit2_opts_level_span(option, level, path);
+        scoped Utf8CustomMarshaller.ManagedToUnmanagedIn pathMarshaller = new();
+        try
+        {
+            pathMarshaller.FromManaged(path, stackalloc byte[Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize]);
+            return git_libgit2_opts_variadic(option, level, (nint)pathMarshaller.ToUnmanaged());
+        }
+        finally
+        {
+            pathMarshaller.Free();
+        }
     }
 
     /// <summary>
@@ -244,7 +287,10 @@ static unsafe partial class libgit2
             case GIT_OPT_GET_HOMEDIR:
             case GIT_OPT_GET_USER_AGENT_PRODUCT:
                 @out = default;
-                return git_libgit2_opts_buf(option, ref @out);
+                fixed (git_buf* outPtr = &@out)
+                {
+                    return git_libgit2_opts_variadic(option, (nint)outPtr);
+                }
             default:
                 throw new ArgumentException($"Option {option} does not accept an out git_buf parameter.", nameof(option));
         }
@@ -262,7 +308,10 @@ static unsafe partial class libgit2
         }
 
         @out = default;
-        return git_libgit2_opts_level_buf(option, level, ref @out);
+        fixed (git_buf* outPtr = &@out)
+        {
+            return git_libgit2_opts_variadic(option, level, (nint)outPtr);
+        }
     }
 
     /// <summary>
@@ -284,7 +333,10 @@ static unsafe partial class libgit2
         }
 
         @out = default;
-        return git_libgit2_opts_strarray(option, ref @out);
+        fixed (git_strarray* outPtr = &@out)
+        {
+            return git_libgit2_opts_variadic(option, (nint)outPtr);
+        }
     }
 
     /// <summary>
@@ -298,7 +350,7 @@ static unsafe partial class libgit2
             throw new ArgumentException($"Option {option} does not accept (byte**, nuint) parameters.", nameof(option));
         }
 
-        return git_libgit2_opts_strarray_set(option, extensions, len);
+        return git_libgit2_opts_variadic(option, (nint)extensions, (nint)len);
     }
 
     private static void ValidateStringSetOption(git_libgit2_opt_t option)
@@ -316,79 +368,25 @@ static unsafe partial class libgit2
         }
     }
 
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_out_nuint(git_libgit2_opt_t option, out nuint value);
+    /// <summary>
+    /// Calls the variadic C function <c>git_libgit2_opts</c>. All the arguments have the size of a pointer, as each variadic argument takes
+    /// a full slot whatever its type is, and an option that has only one argument does not read the second one.
+    /// </summary>
+    private static git_result git_libgit2_opts_variadic(git_libgit2_opt_t option, nint arg0, nint arg1 = 0)
+    {
+        // On Apple ARM64, a variadic function reads its variadic arguments from the stack, but .NET passes the first 8 arguments in registers:
+        // the unused arguments take the registers that remain after the option.
+        return OperatingSystem.IsMacOS() && RuntimeInformation.ProcessArchitecture == Architecture.Arm64
+            ? git_libgit2_opts_on_stack(option, 0, 0, 0, 0, 0, 0, 0, arg0, arg1)
+            : git_libgit2_opts_in_registers(option, arg0, arg1);
+    }
 
     [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_nuint(git_libgit2_opt_t option, nuint value);
+    private static partial git_result git_libgit2_opts_in_registers(git_libgit2_opt_t option, nint arg0, nint arg1);
 
     [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
     [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_out_int(git_libgit2_opt_t option, out int value);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_int(git_libgit2_opt_t option, int value);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_nint(git_libgit2_opt_t option, nint value);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_out_nint_nint(git_libgit2_opt_t option, out nint current, out nint allowed);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_ptr(git_libgit2_opt_t option, byte* value);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_span(
-        git_libgit2_opt_t option,
-        [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> value);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_ptr_ptr(git_libgit2_opt_t option, byte* first, byte* second);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_span_span(
-        git_libgit2_opt_t option,
-        [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> first,
-        [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> second);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_obj_nuint(git_libgit2_opt_t option, git_object_t type, nuint size);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_level_ptr(git_libgit2_opt_t option, int level, byte* path);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_level_span(
-        git_libgit2_opt_t option,
-        int level,
-        [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_strarray_set(git_libgit2_opt_t option, byte** extensions, nuint len);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_buf(git_libgit2_opt_t option, ref git_buf @out);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_level_buf(git_libgit2_opt_t option, int level, ref git_buf @out);
-
-    [LibraryImport(LibraryName, EntryPoint = "git_libgit2_opts")]
-    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-    private static partial git_result git_libgit2_opts_strarray(git_libgit2_opt_t option, ref git_strarray @out);
+    private static partial git_result git_libgit2_opts_on_stack(
+        git_libgit2_opt_t option, nint unused1, nint unused2, nint unused3, nint unused4, nint unused5, nint unused6, nint unused7, nint arg0, nint arg1);
 }

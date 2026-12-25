@@ -1,0 +1,39 @@
+name: ci_test_libgit2
+
+# The tests of libgit2 on macOS ARM64, which has another ABI for variadic functions than Linux x64, the system of ci_build_libgit2.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/libgit2/**'
+      - '.github/workflows/ci_test_libgit2.yml'
+  pull_request:
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/libgit2/**'
+      - '.github/workflows/ci_test_libgit2.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: macOS ARM64
+    runs-on: macos-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run the tests
+        run: dotnet test src/libgit2/XenoAtom.Interop.libgit2.Tests/XenoAtom.Interop.libgit2.Tests.csproj -c Release --logger "console;verbosity=normal"
