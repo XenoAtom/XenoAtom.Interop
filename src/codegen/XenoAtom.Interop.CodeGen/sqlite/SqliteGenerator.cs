@@ -136,6 +136,11 @@ internal partial class SqliteGenerator(LibDescriptor descriptor) : GeneratorBase
             //}
 
             ProcessStringArgs(function);
+
+            if (function.Name == "sqlite3_db_config")
+            {
+                function.Attributes.Add(new CSharpFreeAttribute("global::System.Obsolete(\"This overload passes no argument, but each option of sqlite3_db_config needs some. Use an overload with arguments.\")"));
+            }
         }
 
         return csCompilation;
@@ -151,6 +156,19 @@ internal partial class SqliteGenerator(LibDescriptor descriptor) : GeneratorBase
 
         return null;
     }
+
+    /// <summary>
+    /// The variadic functions: the generated ones cannot pass variadic arguments, and SQLite reads random values if it expects some.
+    /// </summary>
+    protected override string? GetRemarksForCppFunction(CppFunction cppFunction) => cppFunction.Name switch
+    {
+        "sqlite3_config" => "This overload is only for the options without arguments, such as SQLITE_CONFIG_SERIALIZED. The other overloads accept an integer, or the callback of SQLITE_CONFIG_LOG. The options with other arguments, such as the memory allocators, the mutexes, the page caches, SQLITE_CONFIG_LOOKASIDE and SQLITE_CONFIG_MMAP_SIZE, are not supported.",
+        "sqlite3_db_config" => "This overload passes no argument, but each option needs some. Use an overload with arguments.",
+        "sqlite3_vtab_config" => "This overload is only for the options without arguments. SQLITE_VTAB_CONSTRAINT_SUPPORT has one: use the overload with a value.",
+        "sqlite3_test_control" => "The arguments of the operations cannot be passed: only the operations without arguments, such as SQLITE_TESTCTRL_PRNG_SAVE, are safe.",
+        "sqlite3_log" => "The arguments of the format cannot be passed: write each % of the message as %%.",
+        _ => null,
+    };
 
     private void ProcessStringArgs(CSharpMethod csMethod)
     {

@@ -1431,6 +1431,9 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void drmCloseOnce(int fd);
         
+        /// <remarks>
+        /// <para>The function is variadic, but the arguments of the format cannot be passed: write each % of the message as %%.</para>
+        /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "drmMsg")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void drmMsg(byte* format);

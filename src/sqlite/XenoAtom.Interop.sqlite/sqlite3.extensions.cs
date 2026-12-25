@@ -426,4 +426,160 @@ public static unsafe partial class sqlite
             return sqlite3_prepare16_v3(db, zSqlPtr, zSql.Length * sizeof(char), prepFlags, out ppStmt, out _);
         }
     }
+
+    /// <summary>
+    /// Changes or reads a setting of a connection, for the options from <see cref="SQLITE_DBCONFIG_ENABLE_FKEY"/> to <see cref="SQLITE_DBCONFIG_FP_DIGITS"/>.
+    /// </summary>
+    /// <param name="db">The database connection.</param>
+    /// <param name="op">The option.</param>
+    /// <param name="value">1 to enable the option, 0 to disable it, or -1 to only read it. For <see cref="SQLITE_DBCONFIG_FP_DIGITS"/>, the number of digits, from 3 to 23, or 0 to only read it.</param>
+    /// <param name="result">The setting after the call: 0 or 1, or the number of digits. It is 0 if the call fails.</param>
+    /// <returns><see cref="SQLITE_OK"/>, or an error code, for example if the native library is too old for the option.</returns>
+    /// <exception cref="ArgumentException">If the option has other arguments.</exception>
+    public static int sqlite3_db_config(sqlite.sqlite3 db, int op, int value, out int result)
+    {
+        if (op is < SQLITE_DBCONFIG_ENABLE_FKEY or > SQLITE_DBCONFIG_FP_DIGITS)
+        {
+            throw new ArgumentException($"Option {op} does not accept (int, out int) parameters.", nameof(op));
+        }
+
+        result = 0;
+        fixed (int* resultPtr = &result)
+        {
+            return sqlite3_db_config_variadic(db, op, value, (nint)resultPtr);
+        }
+    }
+
+    /// <summary>
+    /// Changes the name of the schema "main" of a connection (<see cref="SQLITE_DBCONFIG_MAINDBNAME"/>).
+    /// </summary>
+    /// <param name="db">The database connection.</param>
+    /// <param name="op">The option: <see cref="SQLITE_DBCONFIG_MAINDBNAME"/>.</param>
+    /// <param name="name">
+    /// The name, in UTF-8 with a null terminator. SQLite does not copy it: it must be in native or pinned memory that does not change until the connection is closed.
+    /// </param>
+    /// <returns><see cref="SQLITE_OK"/>, or an error code.</returns>
+    /// <exception cref="ArgumentException">If the option has other arguments.</exception>
+    public static int sqlite3_db_config(sqlite.sqlite3 db, int op, byte* name)
+    {
+        if (op != SQLITE_DBCONFIG_MAINDBNAME)
+        {
+            throw new ArgumentException($"Option {op} does not accept a string parameter.", nameof(op));
+        }
+
+        return sqlite3_db_config_variadic(db, op, (nint)name);
+    }
+
+    /// <summary>
+    /// Changes the lookaside memory of a connection (<see cref="SQLITE_DBCONFIG_LOOKASIDE"/>).
+    /// </summary>
+    /// <param name="db">The database connection.</param>
+    /// <param name="op">The option: <see cref="SQLITE_DBCONFIG_LOOKASIDE"/>.</param>
+    /// <param name="buffer">
+    /// The memory for all the slots, aligned to 8 bytes, or null to let SQLite allocate it. SQLite uses it until the connection is closed: it must be native or pinned memory.
+    /// </param>
+    /// <param name="slotSize">The size of a slot in bytes, a multiple of 8 below 65536. A size below 8 disables the lookaside memory.</param>
+    /// <param name="slotCount">The number of slots. 0 disables the lookaside memory.</param>
+    /// <returns><see cref="SQLITE_OK"/>, <see cref="SQLITE_BUSY"/> if the connection is using its lookaside memory, or another error code.</returns>
+    /// <exception cref="ArgumentException">If the option has other arguments.</exception>
+    public static int sqlite3_db_config(sqlite.sqlite3 db, int op, void* buffer, int slotSize, int slotCount)
+    {
+        if (op != SQLITE_DBCONFIG_LOOKASIDE)
+        {
+            throw new ArgumentException($"Option {op} does not accept (void*, int, int) parameters.", nameof(op));
+        }
+
+        return sqlite3_db_config_variadic(db, op, (nint)buffer, slotSize, slotCount);
+    }
+
+    /// <summary>
+    /// Changes a global setting that is an integer or a boolean, before SQLite is initialized or after <see cref="sqlite3_shutdown"/>
+    /// (<see cref="SQLITE_CONFIG_MEMSTATUS"/>, <see cref="SQLITE_CONFIG_URI"/>, <see cref="SQLITE_CONFIG_COVERING_INDEX_SCAN"/>,
+    /// <see cref="SQLITE_CONFIG_WIN32_HEAPSIZE"/>, <see cref="SQLITE_CONFIG_PMASZ"/>, <see cref="SQLITE_CONFIG_STMTJRNL_SPILL"/>,
+    /// <see cref="SQLITE_CONFIG_SMALL_MALLOC"/>, or <see cref="SQLITE_CONFIG_SORTERREF_SIZE"/>).
+    /// </summary>
+    /// <param name="op">The option.</param>
+    /// <param name="value">The value of the setting.</param>
+    /// <returns><see cref="SQLITE_OK"/>, <see cref="SQLITE_MISUSE"/> if SQLite is initialized, or another error code.</returns>
+    /// <exception cref="ArgumentException">If the option has other arguments.</exception>
+    public static int sqlite3_config(int op, int value)
+    {
+        switch (op)
+        {
+            case SQLITE_CONFIG_MEMSTATUS:
+            case SQLITE_CONFIG_URI:
+            case SQLITE_CONFIG_COVERING_INDEX_SCAN:
+            case SQLITE_CONFIG_WIN32_HEAPSIZE:
+            case SQLITE_CONFIG_PMASZ:
+            case SQLITE_CONFIG_STMTJRNL_SPILL:
+            case SQLITE_CONFIG_SMALL_MALLOC:
+            case SQLITE_CONFIG_SORTERREF_SIZE:
+                return sqlite3_config_variadic(op, value);
+            default:
+                throw new ArgumentException($"Option {op} does not accept an int parameter.", nameof(op));
+        }
+    }
+
+    /// <summary>
+    /// Sets the function that receives the messages of the error log (<see cref="SQLITE_CONFIG_LOG"/>).
+    /// </summary>
+    /// <param name="op">The option: <see cref="SQLITE_CONFIG_LOG"/>.</param>
+    /// <param name="callback">
+    /// The function, or null to stop the log. It receives <paramref name="userData"/>, a result code and a message in UTF-8 that is only valid during the call.
+    /// It can run on any thread that uses SQLite, and it must neither call SQLite nor throw an exception.
+    /// </param>
+    /// <param name="userData">A value for the callback.</param>
+    /// <returns><see cref="SQLITE_OK"/>, or an error code. SQLite before 3.42 returns <see cref="SQLITE_MISUSE"/> if it is initialized.</returns>
+    /// <exception cref="ArgumentException">If the option has other arguments.</exception>
+    public static int sqlite3_config(int op, delegate*unmanaged[Cdecl]<void*, int, byte*, void> callback, void* userData)
+    {
+        if (op != SQLITE_CONFIG_LOG)
+        {
+            throw new ArgumentException($"Option {op} does not accept the callback of a log.", nameof(op));
+        }
+
+        return sqlite3_config_variadic(op, (nint)callback, (nint)userData);
+    }
+
+    /// <summary>
+    /// Tells if a virtual table supports constraints (<see cref="SQLITE_VTAB_CONSTRAINT_SUPPORT"/>). Only its methods xCreate and xConnect can call this function.
+    /// </summary>
+    /// <param name="db">The database connection that the method received.</param>
+    /// <param name="op">The option: <see cref="SQLITE_VTAB_CONSTRAINT_SUPPORT"/>.</param>
+    /// <param name="value">1 if xUpdate returns <see cref="SQLITE_CONSTRAINT"/> only before it changes anything, otherwise 0.</param>
+    /// <returns><see cref="SQLITE_OK"/>, or an error code.</returns>
+    /// <exception cref="ArgumentException">If the option has no argument.</exception>
+    public static int sqlite3_vtab_config(sqlite.sqlite3 db, int op, int value)
+    {
+        if (op != SQLITE_VTAB_CONSTRAINT_SUPPORT)
+        {
+            throw new ArgumentException($"Option {op} does not accept an int parameter.", nameof(op));
+        }
+
+        return sqlite3_vtab_config_native(db, op, value, 0, 0, 0, 0, 0, value);
+    }
+
+    // These C functions are variadic. Most ABIs read variadic arguments like the named ones, from the next registers, but Apple ARM64 reads them
+    // from the stack, in slots of 8 bytes. So they are passed twice: after the named arguments, and after the 8 registers for arguments of ARM64.
+
+    private static int sqlite3_db_config_variadic(sqlite.sqlite3 db, int op, nint arg0, nint arg1 = 0, nint arg2 = 0)
+        => sqlite3_db_config_native(db, op, arg0, arg1, arg2, 0, 0, 0, arg0, arg1, arg2);
+
+    private static int sqlite3_config_variadic(int op, nint arg0, nint arg1 = 0)
+        => sqlite3_config_native(op, arg0, arg1, 0, 0, 0, 0, 0, arg0, arg1);
+
+    [LibraryImport(LibraryName, EntryPoint = "sqlite3_db_config")]
+    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+    private static partial int sqlite3_db_config_native(
+        sqlite.sqlite3 db, int op, nint arg0, nint arg1, nint arg2, nint unused5, nint unused6, nint unused7, nint stackArg0, nint stackArg1, nint stackArg2);
+
+    [LibraryImport(LibraryName, EntryPoint = "sqlite3_config")]
+    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+    private static partial int sqlite3_config_native(
+        int op, nint arg0, nint arg1, nint unused3, nint unused4, nint unused5, nint unused6, nint unused7, nint stackArg0, nint stackArg1);
+
+    [LibraryImport(LibraryName, EntryPoint = "sqlite3_vtab_config")]
+    [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+    private static partial int sqlite3_vtab_config_native(
+        sqlite.sqlite3 db, int op, nint arg0, nint unused3, nint unused4, nint unused5, nint unused6, nint unused7, nint stackArg0);
 }

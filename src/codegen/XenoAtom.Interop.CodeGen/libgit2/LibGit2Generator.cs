@@ -493,6 +493,12 @@ typedef int git_result;
         }
     }
 
+    protected override string? GetRemarksForCppFunction(CppFunction cppFunction) => cppFunction.Name switch
+    {
+        "git_commit_create_v" => "The parents cannot be passed: parent_count must be 0. For a commit with parents, use git_commit_create, which takes an array.",
+        _ => null,
+    };
+
     private void ProcessCSharpMethods(CSharpConverter converter, CSharpElement element)
     {
         if (element is CSharpMethod csMethod)

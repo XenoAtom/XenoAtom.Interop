@@ -1,0 +1,39 @@
+name: ci_test_sqlite
+
+# The tests of sqlite on macOS ARM64, which has another ABI for variadic functions than Linux x64, the system of ci_build_sqlite.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/sqlite/**'
+      - '.github/workflows/ci_test_sqlite.yml'
+  pull_request:
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/sqlite/**'
+      - '.github/workflows/ci_test_sqlite.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: macOS ARM64
+    runs-on: macos-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run the tests
+        run: dotnet test src/sqlite/XenoAtom.Interop.sqlite.Tests/XenoAtom.Interop.sqlite.Tests.csproj -c Release --logger "console;verbosity=normal"

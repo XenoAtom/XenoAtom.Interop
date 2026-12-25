@@ -653,7 +653,7 @@ namespace XenoAtom.Interop
         /// The message will **not** be cleaned up automatically. You can do that
         /// with the `git_message_prettify()` function.The parents for the commit are specified as a variable list of pointers
         /// to `const git_commit *`. Note that this is a convenience method which may
-        /// not be safe to export for certain languages or compilersAll other parameters remain the same as `git_commit_create()`.
+        /// not be safe to export for certain languages or compilersAll other parameters remain the same as `git_commit_create()`.<para>The parents cannot be passed: parent_count must be 0. For a commit with parents, use git_commit_create, which takes an array.</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "git_commit_create_v")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -689,7 +689,7 @@ namespace XenoAtom.Interop
         /// The message will **not** be cleaned up automatically. You can do that
         /// with the `git_message_prettify()` function.The parents for the commit are specified as a variable list of pointers
         /// to `const git_commit *`. Note that this is a convenience method which may
-        /// not be safe to export for certain languages or compilersAll other parameters remain the same as `git_commit_create()`.
+        /// not be safe to export for certain languages or compilersAll other parameters remain the same as `git_commit_create()`.<para>The parents cannot be passed: parent_count must be 0. For a commit with parents, use git_commit_create, which takes an array.</para>
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "git_commit_create_v")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

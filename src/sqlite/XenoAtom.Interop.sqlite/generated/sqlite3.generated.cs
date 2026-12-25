@@ -3839,6 +3839,9 @@ namespace XenoAtom.Interop
         /// * ^If the option is unknown or SQLite is unable to set the option
         /// * then this routine returns a non-zero [error code].
         /// </summary>
+        /// <remarks>
+        /// <para>This overload is only for the options without arguments, such as SQLITE_CONFIG_SERIALIZED. The other overloads accept an integer, or the callback of SQLITE_CONFIG_LOG. The options with other arguments, such as the memory allocators, the mutexes, the page caches, SQLITE_CONFIG_LOOKASIDE and SQLITE_CONFIG_MMAP_SIZE, are not supported.</para>
+        /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_config")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int sqlite3_config(int arg0);
@@ -3860,8 +3863,12 @@ namespace XenoAtom.Interop
         /// * ^Calls to sqlite3_db_config() return SQLITE_OK if and only if
         /// * the call is considered successful.
         /// </summary>
+        /// <remarks>
+        /// <para>This overload passes no argument, but each option needs some. Use an overload with arguments.</para>
+        /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_db_config")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [global::System.Obsolete("This overload passes no argument, but each option of sqlite3_db_config needs some. Use an overload with arguments.")]
         public static partial int sqlite3_db_config(sqlite.sqlite3 arg0, int op);
         
         /// <summary>
@@ -10746,6 +10753,9 @@ namespace XenoAtom.Interop
         /// * Unlike most of the SQLite API, this function is not guaranteed to
         /// * operate consistently from one release to the next.
         /// </summary>
+        /// <remarks>
+        /// <para>The arguments of the operations cannot be passed: only the operations without arguments, such as SQLITE_TESTCTRL_PRNG_SAVE, are safe.</para>
+        /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_test_control")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int sqlite3_test_control(int op);
@@ -11724,6 +11734,9 @@ namespace XenoAtom.Interop
         /// * a few hundred characters, it will be truncated to the length of the
         /// * buffer.
         /// </summary>
+        /// <remarks>
+        /// <para>The arguments of the format cannot be passed: write each % of the message as %%.</para>
+        /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_log")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void sqlite3_log(int iErrCode, byte* zFormat);
@@ -11749,6 +11762,9 @@ namespace XenoAtom.Interop
         /// * a few hundred characters, it will be truncated to the length of the
         /// * buffer.
         /// </summary>
+        /// <remarks>
+        /// <para>The arguments of the format cannot be passed: write each % of the message as %%.</para>
+        /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_log")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void sqlite3_log(int iErrCode, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> zFormat);
@@ -12093,6 +12109,9 @@ namespace XenoAtom.Interop
         /// * of parameters after C depend on which [virtual table configuration option]
         /// * is used.
         /// </summary>
+        /// <remarks>
+        /// <para>This overload is only for the options without arguments. SQLITE_VTAB_CONSTRAINT_SUPPORT has one: use the overload with a value.</para>
+        /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sqlite3_vtab_config")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int sqlite3_vtab_config(sqlite.sqlite3 arg0, int op);

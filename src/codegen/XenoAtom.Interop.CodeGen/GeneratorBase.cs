@@ -116,6 +116,10 @@ public abstract class GeneratorBase
     public async Task Run()
     {
         var csCompilation = await Generate();
+        if (csCompilation != null)
+        {
+            AddRemarksToFunctions(csCompilation);
+        }
 
         GenerateMarkdownDescription(csCompilation);
 
@@ -137,6 +141,42 @@ public abstract class GeneratorBase
     protected virtual string? GetUrlDocumentationForCppFunction(CppFunction cppFunction)
     {
         return null;
+    }
+
+    /// <summary>
+    /// Gets the text to add to the documentation of a function, for what is special in its binding.
+    /// </summary>
+    protected virtual string? GetRemarksForCppFunction(CppFunction cppFunction)
+    {
+        return null;
+    }
+
+    private void AddRemarksToFunctions(CSharpCompilation csCompilation)
+    {
+        // The overloads of a function can share their comment
+        var comments = new HashSet<CSharpFullComment>();
+        foreach (var csFunction in csCompilation.AllFunctions)
+        {
+            if (csFunction.CppElement is not CppFunction cppFunction || GetRemarksForCppFunction(cppFunction) is not { } text)
+            {
+                continue;
+            }
+
+            var comment = csFunction.Comment as CSharpFullComment ?? new CSharpFullComment();
+            csFunction.Comment = comment;
+            if (!comments.Add(comment))
+            {
+                continue;
+            }
+
+            var remarks = comment.Children.OfType<CSharpXmlComment>().FirstOrDefault(x => x.TagName == "remarks");
+            if (remarks == null)
+            {
+                remarks = new CSharpXmlComment("remarks");
+                comment.Children.Add(remarks);
+            }
+            remarks.Children.Add(new CSharpXmlComment("para") { IsInline = true, Children = { new CSharpTextComment(text) } });
+        }
     }
 
     /// <summary>

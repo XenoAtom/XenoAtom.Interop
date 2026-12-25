@@ -193,6 +193,12 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
         return csCompilation;
     }
 
+    protected override string? GetRemarksForCppFunction(CppFunction cppFunction) => cppFunction.Name switch
+    {
+        "drmMsg" => "The function is variadic, but the arguments of the format cannot be passed: write each % of the message as %%.",
+        _ => null,
+    };
+
     private void ProcessFunctionStrings(CSharpMethod csFunction)
     {
         // We will provide manual overloads that marshal UTF-8 and free heap-allocated strings where required
