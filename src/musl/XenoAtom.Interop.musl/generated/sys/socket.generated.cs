@@ -95,18 +95,47 @@ namespace XenoAtom.Interop
         
         public const int SHUT_RDWR = 2;
         
+        /// <summary>
+        /// Provides sequenced, reliable, two-way, connection-based byte streams.
+        /// An out-of-band data transmission mechanism may be supported.
+        /// </summary>
         public const int SOCK_STREAM = 1;
         
+        /// <summary>
+        /// Supports datagrams (connectionless, unreliable messages of a fixed
+        /// maximum length).
+        /// </summary>
         public const int SOCK_DGRAM = 2;
         
+        /// <summary>
+        /// Provides raw network protocol access.
+        /// </summary>
         public const int SOCK_RAW = 3;
         
+        /// <summary>
+        /// Provides a reliable datagram layer that does not guarantee ordering.
+        /// </summary>
         public const int SOCK_RDM = 4;
         
+        /// <summary>
+        /// Provides a
+        /// sequenced,
+        /// reliable,
+        /// two-way
+        /// connection-based data transmission path
+        /// for datagrams of fixed maximum length;
+        /// a consumer is required to
+        /// read an entire packet with each input system call.
+        /// </summary>
         public const int SOCK_SEQPACKET = 5;
         
         public const int SOCK_DCCP = 6;
         
+        /// <summary>
+        /// Obsolete and should not be used in new programs;
+        /// see
+        /// packet (7).
+        /// </summary>
         public const int SOCK_PACKET = 10;
         
         /// <summary>
@@ -531,46 +560,303 @@ namespace XenoAtom.Interop
         
         public const int SOMAXCONN = 128;
         
+        /// <summary>
+        /// This flag requests receipt of out-of-band data that would not be received
+        /// in the normal data stream.
+        /// Some protocols place expedited data
+        /// at the head of the normal data queue, and thus this flag cannot
+        /// be used with such protocols.
+        /// </summary>
         public const int MSG_OOB = 1;
         
+        /// <summary>
+        /// This flag causes the receive operation to
+        /// return data from the beginning of the
+        /// receive queue without removing that data from the queue.
+        /// Thus, a
+        /// subsequent receive call will return the same data.
+        /// </summary>
         public const int MSG_PEEK = 2;
         
+        /// <summary>
+        /// Don't use a gateway to send out the packet,
+        /// send to hosts only
+        /// on directly connected networks.
+        /// This is usually used only
+        /// by diagnostic or routing programs.
+        /// This is defined only for
+        /// protocol families that route;
+        /// packet sockets don't.
+        /// </summary>
         public const int MSG_DONTROUTE = 4;
         
+        /// <summary>
+        /// indicates that some control data was discarded due to lack of space in the
+        /// buffer for ancillary data.
+        /// </summary>
         public const int MSG_CTRUNC = 8;
         
         public const int MSG_PROXY = 16;
         
+        /// <summary>
+        /// For raw
+        /// ( AF_PACKET ),
+        /// Internet datagram (since Linux 2.4.27/2.6.8),
+        /// netlink (since Linux 2.6.22),
+        /// and UNIX datagram as well as sequenced-packet
+        /// (since Linux 3.4) sockets:
+        /// return the real size of the packet or datagram,
+        /// even when it was longer than the passed buffer.
+        /// 
+        /// For use with Internet stream sockets, see
+        /// tcp (7).
+        /// </summary>
         public const int MSG_TRUNC = 32;
         
+        /// <summary>
+        /// Enables nonblocking operation;
+        /// if the operation would block,
+        /// the call fails with
+        /// EAGAIN
+        /// or
+        /// EWOULDBLOCK .
+        /// This provides similar behavior to setting the
+        /// O_NONBLOCK
+        /// flag (via the
+        /// fcntl (2)
+        /// F_SETFL
+        /// operation), but differs in that
+        /// MSG_DONTWAIT
+        /// is a per-call option, whereas
+        /// O_NONBLOCK
+        /// is a setting on the open file description (see
+        /// open (2)),
+        /// which will affect all threads in the calling process
+        /// as well as other processes that hold file descriptors
+        /// referring to the same open file description.
+        /// </summary>
         public const int MSG_DONTWAIT = 64;
         
+        /// <summary>
+        /// indicates end-of-record;
+        /// the data returned completed a record
+        /// (generally, used with sockets of type
+        /// SOCK_SEQPACKET ).
+        /// </summary>
         public const int MSG_EOR = 128;
         
+        /// <summary>
+        /// This flag requests that the operation block until the full request is
+        /// satisfied.
+        /// However, the call may still return less data than requested if
+        /// a signal is caught, an error or disconnect occurs, or the next data to be
+        /// received is of a different type than that returned.
+        /// This flag has no effect for datagram sockets.
+        /// </summary>
         public const int MSG_WAITALL = 256;
         
         public const int MSG_FIN = 512;
         
         public const int MSG_SYN = 1024;
         
+        /// <summary>
+        /// Tell the link layer that forward progress happened: you got a successful
+        /// reply from the other side.
+        /// If the link layer doesn't get this
+        /// it will regularly reprobe the neighbor (e.g., via a unicast ARP).
+        /// Valid only on
+        /// SOCK_DGRAM
+        /// and
+        /// SOCK_RAW
+        /// sockets and currently implemented only for IPv4 and IPv6.
+        /// See
+        /// arp (7)
+        /// for details.
+        /// </summary>
         public const int MSG_CONFIRM = 2048;
         
         public const int MSG_RST = 4096;
         
+        /// <summary>
+        /// This flag
+        /// specifies that queued errors should be received from the socket error queue.
+        /// The error is passed in
+        /// an ancillary message with a type dependent on the protocol (for IPv4
+        /// IP_RECVERR ).
+        /// The user should supply a buffer of sufficient size.
+        /// See
+        /// cmsg (3)
+        /// and
+        /// ip (7)
+        /// for more information.
+        /// The payload of the original packet that caused the error
+        /// is passed as normal data via
+        /// msg_iovec .
+        /// The original destination address of the datagram that caused the error
+        /// is supplied via
+        /// msg_name .
+        /// 
+        /// The error is supplied in a
+        /// sock_extended_err
+        /// structure:
+        /// 
+        /// 
+        /// 
+        /// #define SO_EE_ORIGIN_NONE    0
+        /// #define SO_EE_ORIGIN_LOCAL   1
+        /// #define SO_EE_ORIGIN_ICMP    2
+        /// #define SO_EE_ORIGIN_ICMP6   3
+        /// 
+        /// struct sock_extended_err
+        /// {
+        ///     uint32_t ee_errno;   /* Error number */
+        ///     uint8_t  ee_origin;  /* Where the error originated */
+        ///     uint8_t  ee_type;    /* Type */
+        ///     uint8_t  ee_code;    /* Code */
+        ///     uint8_t  ee_pad;     /* Padding */
+        ///     uint32_t ee_info;    /* Additional information */
+        ///     uint32_t ee_data;    /* Other data */
+        ///     /* More data may follow */
+        /// };
+        /// 
+        /// struct sockaddr *SO_EE_OFFENDER(struct sock_extended_err *);
+        /// 
+        /// 
+        /// 
+        /// ee_errno
+        /// contains the
+        /// errno
+        /// number of the queued error.
+        /// ee_origin
+        /// is the origin code of where the error originated.
+        /// The other fields are protocol-specific.
+        /// The macro
+        /// SO_EE_OFFENDER
+        /// returns a pointer to the address of the network object
+        /// where the error originated from given a pointer to the ancillary message.
+        /// If this address is not known, the
+        /// sa_family
+        /// member of the
+        /// sockaddr
+        /// contains
+        /// AF_UNSPEC
+        /// and the other fields of the
+        /// sockaddr
+        /// are undefined.
+        /// The payload of the packet that caused the error is passed as normal data.
+        /// 
+        /// For local errors, no address is passed (this
+        /// can be checked with the
+        /// cmsg_len
+        /// member of the
+        /// cmsghdr ).
+        /// For error receives,
+        /// the
+        /// MSG_ERRQUEUE
+        /// flag is set in the
+        /// msghdr .
+        /// After an error has been passed, the pending socket error
+        /// is regenerated based on the next queued error and will be passed
+        /// on the next socket operation.
+        /// </summary>
         public const int MSG_ERRQUEUE = 8192;
         
+        /// <summary>
+        /// Don't generate a
+        /// SIGPIPE
+        /// signal if the peer on a stream-oriented socket has closed the connection.
+        /// The
+        /// EPIPE
+        /// error is still returned.
+        /// This provides similar behavior to using
+        /// sigaction (2)
+        /// to ignore
+        /// SIGPIPE ,
+        /// but, whereas
+        /// MSG_NOSIGNAL
+        /// is a per-call feature,
+        /// ignoring
+        /// SIGPIPE
+        /// sets a process attribute that affects all threads in the process.
+        /// </summary>
         public const int MSG_NOSIGNAL = 16384;
         
+        /// <summary>
+        /// The caller has more data to send.
+        /// This flag is used with TCP sockets to obtain the same effect
+        /// as the
+        /// TCP_CORK
+        /// socket option (see
+        /// tcp (7)),
+        /// with the difference that this flag can be set on a per-call basis.
+        /// 
+        /// Since Linux 2.6, this flag is also supported for UDP sockets, and informs
+        /// the kernel to package all of the data sent in calls with this flag set
+        /// into a single datagram which is transmitted only when a call is performed
+        /// that does not specify this flag.
+        /// (See also the
+        /// UDP_CORK
+        /// socket option described in
+        /// udp (7).)
+        /// </summary>
         public const int MSG_MORE = 32768;
         
+        /// <summary>
+        /// Turns on
+        /// MSG_DONTWAIT
+        /// after the first message has been received.
+        /// </summary>
         public const int MSG_WAITFORONE = 65536;
         
         public const int MSG_BATCH = 262144;
         
         public const int MSG_ZEROCOPY = 67108864;
         
+        /// <summary>
+        /// Attempts TCP Fast Open (RFC7413) and sends data in the SYN like a
+        /// combination of
+        /// connect (2)
+        /// and
+        /// write (2),
+        /// by performing an implicit
+        /// connect (2)
+        /// operation.
+        /// It blocks until the data is buffered and the handshake has completed.
+        /// For a non-blocking socket,
+        /// it returns the number of bytes buffered and sent in the SYN packet.
+        /// If the cookie is not available locally,
+        /// it returns
+        /// EINPROGRESS ,
+        /// and sends a SYN with a Fast Open cookie request automatically.
+        /// The caller needs to write the data again when the socket is connected.
+        /// On errors,
+        /// it sets the same
+        /// errno
+        /// as
+        /// connect (2)
+        /// if the handshake fails.
+        /// This flag requires enabling TCP Fast Open client support on sysctl
+        /// net.ipv4.tcp_fastopen .
+        /// 
+        /// Refer to
+        /// TCP_FASTOPEN_CONNECT
+        /// socket option in
+        /// tcp (7)
+        /// for an alternative approach.
+        /// </summary>
         public const int MSG_FASTOPEN = 536870912;
         
+        /// <summary>
+        /// Set the close-on-exec flag for the file descriptor received
+        /// via a UNIX domain file descriptor using the
+        /// SCM_RIGHTS
+        /// operation (described in
+        /// unix (7)).
+        /// This flag is useful for the same reasons as the
+        /// O_CLOEXEC
+        /// flag of
+        /// open (2).
+        /// </summary>
         public const int MSG_CMSG_CLOEXEC = 1073741824;
         
         public const int SCM_RIGHTS = 1;

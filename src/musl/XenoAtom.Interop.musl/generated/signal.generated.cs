@@ -262,22 +262,122 @@ namespace XenoAtom.Interop
             public static implicit operator sig_atomic_t (int from) => new (from);
         }
         
+        /// <summary>
+        /// The set of blocked signals is the union of the current set and the
+        /// set
+        /// argument.
+        /// </summary>
         public const int SIG_BLOCK = 0;
         
+        /// <summary>
+        /// The signals in
+        /// set
+        /// are removed from the current set of blocked signals.
+        /// It is permissible to attempt to unblock a signal which is not blocked.
+        /// </summary>
         public const int SIG_UNBLOCK = 1;
         
+        /// <summary>
+        /// The set of blocked signals is set to the argument
+        /// set .
+        /// </summary>
         public const int SIG_SETMASK = 2;
         
+        /// <summary>
+        /// Used to dynamically probe for flag bit support.
+        /// 
+        /// If an attempt to register a handler succeeds with this flag set in
+        /// act-&gt;sa_flags
+        /// alongside other flags that are potentially unsupported by the kernel,
+        /// and an immediately subsequent
+        /// sigaction ()
+        /// call specifying the same signal number and with a non-NULL
+        /// oldact
+        /// argument yields
+        /// SA_UNSUPPORTED
+        /// clear
+        /// in
+        /// oldact-&gt;sa_flags ,
+        /// then
+        /// oldact-&gt;sa_flags
+        /// may be used as a bitmask
+        /// describing which of the potentially unsupported flags are,
+        /// in fact, supported.
+        /// See the section "Dynamically probing for flag bit support"
+        /// below for more details.
+        /// </summary>
         public const int SA_UNSUPPORTED = 1024;
         
+        /// <summary>
+        /// Normally, when delivering a signal,
+        /// an architecture-specific set of tag bits are cleared from the
+        /// si_addr
+        /// field of
+        /// siginfo_t .
+        /// If this flag is set,
+        /// an architecture-specific subset of the tag bits will be preserved in
+        /// si_addr .
+        /// 
+        /// Programs that need to be compatible with Linux versions older than 5.11
+        /// must use
+        /// SA_UNSUPPORTED
+        /// to probe for support.
+        /// </summary>
         public const int SA_EXPOSE_TAGBITS = 2048;
         
+        /// <summary>
+        /// Upon timer expiration, generate the signal
+        /// sigev_signo
+        /// for the process.
+        /// See
+        /// sigevent (3type)
+        /// for general details.
+        /// The
+        /// si_code
+        /// field of the
+        /// siginfo_t
+        /// structure will be set to
+        /// SI_TIMER .
+        /// At any point in time,
+        /// at most one signal is queued to the process
+        /// for a given timer;
+        /// see
+        /// timer_getoverrun (2)
+        /// for more details.
+        /// </summary>
         public const int SIGEV_SIGNAL = 0;
         
+        /// <summary>
+        /// Don't asynchronously notify when the timer expires.
+        /// Progress of the timer can be monitored using
+        /// timer_gettime (2).
+        /// </summary>
         public const int SIGEV_NONE = 1;
         
+        /// <summary>
+        /// Upon timer expiration, invoke
+        /// sigev_notify_function
+        /// as if it were the start function of a new thread.
+        /// See
+        /// sigevent (3type)
+        /// for details.
+        /// </summary>
         public const int SIGEV_THREAD = 2;
         
+        /// <summary>
+        /// As for
+        /// SIGEV_SIGNAL ,
+        /// but the signal is targeted at the thread whose ID is given in
+        /// sigev_notify_thread_id ,
+        /// which must be a thread in the same process as the caller.
+        /// The
+        /// sigev_notify_thread_id
+        /// field specifies a kernel thread ID, that is, the value returned by
+        /// clone (2)
+        /// or
+        /// gettid (2).
+        /// This flag is intended only for use by threading libraries.
+        /// </summary>
         public const int SIGEV_THREAD_ID = 4;
         
         public const int POLL_IN = 1;

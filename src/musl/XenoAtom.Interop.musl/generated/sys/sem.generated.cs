@@ -52,24 +52,151 @@ namespace XenoAtom.Interop
         
         public const int SEM_UNDO = 4096;
         
+        /// <summary>
+        /// Return the
+        /// sempid
+        /// value for the
+        /// semnum -th
+        /// semaphore of the set.
+        /// This is the PID of the process that last performed an operation on
+        /// that semaphore (but see VERSIONS).
+        /// The calling process must have read permission on the semaphore set.
+        /// </summary>
         public const int GETPID = 11;
         
+        /// <summary>
+        /// Return
+        /// semval
+        /// (i.e., the semaphore value) for the
+        /// semnum -th
+        /// semaphore of the set.
+        /// The calling process must have read permission on the semaphore set.
+        /// </summary>
         public const int GETVAL = 12;
         
+        /// <summary>
+        /// Return
+        /// semval
+        /// (i.e., the current value)
+        /// for all semaphores of the set into
+        /// arg.array .
+        /// The argument
+        /// semnum
+        /// is ignored.
+        /// The calling process must have read permission on the semaphore set.
+        /// </summary>
         public const int GETALL = 13;
         
+        /// <summary>
+        /// Return the
+        /// semncnt
+        /// value for the
+        /// semnum -th
+        /// semaphore of the set
+        /// (i.e., the number of processes waiting for the semaphore's value to increase).
+        /// The calling process must have read permission on the semaphore set.
+        /// </summary>
         public const int GETNCNT = 14;
         
+        /// <summary>
+        /// Return the
+        /// semzcnt
+        /// value for the
+        /// semnum -th
+        /// semaphore of the set
+        /// (i.e., the number of processes waiting for the semaphore value to become 0).
+        /// The calling process must have read permission on the semaphore set.
+        /// </summary>
         public const int GETZCNT = 15;
         
+        /// <summary>
+        /// Set the semaphore value
+        /// ( semval )
+        /// to
+        /// arg.val
+        /// for the
+        /// semnum -th
+        /// semaphore of the set, updating also the
+        /// sem_ctime
+        /// member of the
+        /// semid_ds
+        /// structure associated with the set.
+        /// Undo entries are cleared for altered semaphores in all processes.
+        /// If the changes to semaphore values would permit blocked
+        /// semop (2)
+        /// calls in other processes to proceed, then those processes are woken up.
+        /// The calling process must have alter permission on the semaphore set.
+        /// </summary>
         public const int SETVAL = 16;
         
+        /// <summary>
+        /// Set the
+        /// semval
+        /// values for all semaphores of the set using
+        /// arg.array ,
+        /// updating also the
+        /// sem_ctime
+        /// member of the
+        /// semid_ds
+        /// structure associated with the set.
+        /// Undo entries (see
+        /// semop (2))
+        /// are cleared for altered semaphores in all processes.
+        /// If the changes to semaphore values would permit blocked
+        /// semop (2)
+        /// calls in other processes to proceed, then those processes are woken up.
+        /// The argument
+        /// semnum
+        /// is ignored.
+        /// The calling process must have alter (write) permission on
+        /// the semaphore set.
+        /// </summary>
         public const int SETALL = 17;
         
+        /// <summary>
+        /// Return a
+        /// semid_ds
+        /// structure as for
+        /// IPC_STAT .
+        /// However, the
+        /// semid
+        /// argument is not a semaphore identifier, but instead an index into
+        /// the kernel's internal array that maintains information about
+        /// all semaphore sets on the system.
+        /// </summary>
         public const int SEM_STAT = 18;
         
+        /// <summary>
+        /// Return a
+        /// seminfo
+        /// structure containing the same information as for
+        /// IPC_INFO ,
+        /// except that the following fields are returned with
+        /// information about system resources consumed by semaphores:
+        /// the
+        /// semusz
+        /// field returns
+        /// the number of semaphore sets that currently exist on the system;
+        /// and the
+        /// semaem
+        /// field returns
+        /// the total number of semaphores in all semaphore sets on the system.
+        /// </summary>
         public const int SEM_INFO = 19;
         
+        /// <summary>
+        /// Return a
+        /// semid_ds
+        /// structure as for
+        /// SEM_STAT .
+        /// However,
+        /// sem_perm.mode
+        /// is not checked for read access for
+        /// semid
+        /// meaning that any user can employ this operation (just as any user may read
+        /// /proc/sysvipc/sem
+        /// to obtain the same information).
+        /// </summary>
         public const int SEM_STAT_ANY = 20;
         
         /// <summary>

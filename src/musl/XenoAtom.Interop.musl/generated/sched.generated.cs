@@ -41,20 +41,60 @@ namespace XenoAtom.Interop
             public FixedArray16<nuint> __bits;
         }
         
+        /// <summary>
+        /// the standard round-robin time-sharing policy;
+        /// </summary>
         public const int SCHED_OTHER = 0;
         
+        /// <summary>
+        /// a first-in, first-out policy;
+        /// and
+        /// </summary>
         public const int SCHED_FIFO = 1;
         
+        /// <summary>
+        /// a round-robin policy.
+        /// </summary>
         public const int SCHED_RR = 2;
         
+        /// <summary>
+        /// for "batch" style execution of processes;
+        /// and
+        /// </summary>
         public const int SCHED_BATCH = 3;
         
+        /// <summary>
+        /// for running
+        /// very
+        /// low priority background jobs.
+        /// </summary>
         public const int SCHED_IDLE = 5;
         
+        /// <summary>
+        /// a deadline scheduling policy;
+        /// see
+        /// sched (7)
+        /// for details.
+        /// </summary>
         public const int SCHED_DEADLINE = 6;
         
         public const int SCHED_RESET_ON_FORK = 1073741824;
         
+        /// <summary>
+        /// Unshare the time namespace,
+        /// so that the calling process has a new time namespace for its children
+        /// which is not shared with any previously existing process.
+        /// The calling process is
+        /// not
+        /// moved into the new namespace.
+        /// Use of
+        /// CLONE_NEWTIME
+        /// requires the
+        /// CAP_SYS_ADMIN
+        /// capability.
+        /// For further information, see
+        /// time_namespaces (7).
+        /// </summary>
         public const int CLONE_NEWTIME = 128;
         
         /// <summary>

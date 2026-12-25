@@ -50,6 +50,16 @@ namespace XenoAtom.Interop
             public musl.timespec it_value;
         }
         
+        /// <summary>
+        /// A system-wide time base that measures
+        /// real (i.e., wall-clock) time.
+        /// The time and resolution in this time base
+        /// are the same as those retrieved by
+        /// clock_gettime(CLOCK_REALTIME, res)
+        /// and
+        /// clock_getres(CLOCK_REALTIME, tp) ,
+        /// respectively.
+        /// </summary>
         public const int TIME_UTC = 1;
         
         /// <summary>

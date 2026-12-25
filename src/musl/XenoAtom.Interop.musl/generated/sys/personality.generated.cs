@@ -18,48 +18,210 @@ namespace XenoAtom.Interop
     
     public static unsafe partial class musl
     {
+        /// <summary>
+        /// Linux.
+        /// </summary>
         public const uint PER_LINUX = 0;
         
+        /// <summary>
+        /// Same as
+        /// PER_LINUX ,
+        /// but implies
+        /// ADDR_LIMIT_32BIT .
+        /// </summary>
         public const uint PER_LINUX_32BIT = 8388608;
         
+        /// <summary>
+        /// Same as
+        /// PER_LINUX ,
+        /// but implies
+        /// FDPIC_FUNCPTRS .
+        /// </summary>
         public const uint PER_LINUX_FDPIC = 524288;
         
+        /// <summary>
+        /// AT&amp;T UNIX System V Release 4.
+        /// Implies
+        /// STICKY_TIMEOUTS
+        /// and
+        /// MMAP_PAGE_ZERO ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_SVR4 = 68157441;
         
+        /// <summary>
+        /// AT&amp;T UNIX System V Release 3.
+        /// Implies
+        /// STICKY_TIMEOUTS
+        /// and
+        /// SHORT_INODE ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_SVR3 = 83886082;
         
+        /// <summary>
+        /// SCO UNIX System V Release 3.
+        /// Same as
+        /// PER_OSR5 ,
+        /// but also implies
+        /// SHORT_INODE .
+        /// </summary>
         public const uint PER_SCOSVR3 = 117440515;
         
+        /// <summary>
+        /// SCO OpenServer 5.
+        /// Implies
+        /// STICKY_TIMEOUTS
+        /// and
+        /// WHOLE_SECONDS ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_OSR5 = 100663299;
         
+        /// <summary>
+        /// WYSE UNIX System V/386.
+        /// Implies
+        /// STICKY_TIMEOUTS
+        /// and
+        /// SHORT_INODE ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_WYSEV386 = 83886084;
         
+        /// <summary>
+        /// Implies
+        /// STICKY_TIMEOUTS ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_ISCR4 = 67108869;
         
+        /// <summary>
+        /// BSD.
+        /// (No effects.)
+        /// </summary>
         public const uint PER_BSD = 6;
         
+        /// <summary>
+        /// Sun OS.
+        /// Same as
+        /// PER_BSD ,
+        /// but implies
+        /// STICKY_TIMEOUTS .
+        /// Prior to Linux 2.6.26,
+        /// diverted library and dynamic linker searches to
+        /// /usr/gnemul .
+        /// Buggy, largely unmaintained, and almost entirely unused.
+        /// </summary>
         public const uint PER_SUNOS = 67108870;
         
+        /// <summary>
+        /// XENIX.
+        /// Implies
+        /// STICKY_TIMEOUTS
+        /// and
+        /// SHORT_INODE ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_XENIX = 83886087;
         
+        /// <summary>
+        /// uname (2)
+        /// returns the name of the 32-bit architecture in the
+        /// machine
+        /// field ("i686" instead of "x86_64", &amp;c.).
+        /// 
+        /// Under ia64 (Itanium), processes with this personality don't have the
+        /// O_LARGEFILE
+        /// open (2)
+        /// flag forced.
+        /// 
+        /// Under 64-bit ARM, setting this personality is forbidden if
+        /// execve (2)ing
+        /// a 32-bit process would also be forbidden
+        /// (cf. the allow_mismatched_32bit_el0 kernel parameter and
+        /// Documentation/arm64/asymmetric-32bit.rst ).
+        /// </summary>
         public const uint PER_LINUX32 = 8;
         
+        /// <summary>
+        /// Same as
+        /// PER_LINUX32 ,
+        /// but implies
+        /// ADDR_LIMIT_3GB .
+        /// </summary>
         public const uint PER_LINUX32_3GB = 134217736;
         
+        /// <summary>
+        /// IRIX 5 32-bit.
+        /// Never fully functional;
+        /// support dropped in Linux 2.6.27.
+        /// Implies
+        /// STICKY_TIMEOUTS .
+        /// </summary>
         public const uint PER_IRIX32 = 67108873;
         
+        /// <summary>
+        /// IRIX 6 new 32-bit.
+        /// Implies
+        /// STICKY_TIMEOUTS ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_IRIXN32 = 67108874;
         
+        /// <summary>
+        /// IRIX 6 64-bit.
+        /// Implies
+        /// STICKY_TIMEOUTS ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_IRIX64 = 67108875;
         
+        /// <summary>
+        /// Acorn RISC OS/Arthur (MIPS).
+        /// No effect.
+        /// Up to Linux 4.0, would set the emulation altroot to
+        /// /usr/gnemul/riscos
+        /// (cf.
+        /// PER_SUNOS ,
+        /// below).
+        /// Before then, up to Linux 2.6.3, just Arthur emulation.
+        /// </summary>
         public const uint PER_RISCOS = 12;
         
+        /// <summary>
+        /// Solaris.
+        /// Implies
+        /// STICKY_TIMEOUTS ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_SOLARIS = 67108877;
         
+        /// <summary>
+        /// UnixWare 7.
+        /// Implies
+        /// STICKY_TIMEOUTS
+        /// and
+        /// MMAP_PAGE_ZERO ;
+        /// otherwise no effect.
+        /// </summary>
         public const uint PER_UW7 = 68157454;
         
+        /// <summary>
+        /// OSF/1 v4.
+        /// No effect since Linux 6.1, which removed a.out binary support.
+        /// Before, on alpha,
+        /// would clear top 32 bits of iov_len in the user's buffer for
+        /// compatibility with old versions of OSF/1 where iov_len
+        /// was defined as.
+        /// int .
+        /// </summary>
         public const uint PER_OSF4 = 15;
         
+        /// <summary>
+        /// Support for 32-bit HP/UX.
+        /// This support was never complete, and was dropped so that since Linux 4.0,
+        /// this value has no effect.
+        /// </summary>
         public const uint PER_HPUX = 16;
         
         public const uint PER_MASK = 255;

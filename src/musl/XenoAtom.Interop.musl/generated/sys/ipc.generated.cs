@@ -18,8 +18,23 @@ namespace XenoAtom.Interop
     
     public static unsafe partial class musl
     {
+        /// <summary>
+        /// Create a new segment.
+        /// If this flag is not used, then
+        /// shmget ()
+        /// will find the segment associated with
+        /// key
+        /// and check to see if
+        /// the user has permission to access the segment.
+        /// </summary>
         public const int IPC_CREAT = 512;
         
+        /// <summary>
+        /// This flag is used with
+        /// IPC_CREAT
+        /// to ensure that this call creates the segment.
+        /// If the segment already exists, the call fails.
+        /// </summary>
         public const int IPC_EXCL = 1024;
         
         /// <summary>

@@ -98,74 +98,985 @@ namespace XenoAtom.Interop
             public uint pad;
         }
         
+        /// <summary>
+        /// Indicate that this process is to be traced by its parent.
+        /// A process probably shouldn't make this operation if its parent
+        /// isn't expecting to trace it.
+        /// ( pid ,
+        /// addr ,
+        /// and
+        /// data
+        /// are ignored.)
+        /// 
+        /// The
+        /// PTRACE_TRACEME
+        /// operation is used only by the tracee;
+        /// the remaining operations are used only by the tracer.
+        /// In the following operations,
+        /// pid
+        /// specifies the thread ID of the tracee to be acted on.
+        /// For operations other than
+        /// PTRACE_ATTACH ,
+        /// PTRACE_SEIZE ,
+        /// PTRACE_INTERRUPT ,
+        /// and
+        /// PTRACE_KILL ,
+        /// the tracee must be stopped.
+        /// </summary>
         public const int PTRACE_TRACEME = 0;
         
         public const int PT_TRACE_ME = 0;
         
+        /// <summary>
+        /// Read a word at the address
+        /// addr
+        /// in the tracee's memory, returning the word as the result of the
+        /// ptrace ()
+        /// call.
+        /// Linux does not have separate text and data address spaces,
+        /// so these two operations are currently equivalent.
+        /// ( data
+        /// is ignored;
+        /// but see NOTES.)
+        /// </summary>
         public const int PTRACE_PEEKTEXT = 1;
         
+        /// <summary>
+        /// Read a word at the address
+        /// addr
+        /// in the tracee's memory, returning the word as the result of the
+        /// ptrace ()
+        /// call.
+        /// Linux does not have separate text and data address spaces,
+        /// so these two operations are currently equivalent.
+        /// ( data
+        /// is ignored;
+        /// but see NOTES.)
+        /// </summary>
         public const int PTRACE_PEEKDATA = 2;
         
+        /// <summary>
+        /// Read a word at offset
+        /// addr
+        /// in the tracee's USER area,
+        /// which holds the registers and other information about the process
+        /// (see
+        /// &lt;sys/user.h&gt; ).
+        /// The word is returned as the result of the
+        /// ptrace ()
+        /// call.
+        /// Typically, the offset must be word-aligned, though this might vary by
+        /// architecture.
+        /// See NOTES.
+        /// ( data
+        /// is ignored;
+        /// but see NOTES.)
+        /// </summary>
         public const int PTRACE_PEEKUSER = 3;
         
+        /// <summary>
+        /// Copy the word
+        /// data
+        /// to the address
+        /// addr
+        /// in the tracee's memory.
+        /// As for
+        /// PTRACE_PEEKTEXT
+        /// and
+        /// PTRACE_PEEKDATA ,
+        /// these two operations are currently equivalent.
+        /// </summary>
         public const int PTRACE_POKETEXT = 4;
         
+        /// <summary>
+        /// Copy the word
+        /// data
+        /// to the address
+        /// addr
+        /// in the tracee's memory.
+        /// As for
+        /// PTRACE_PEEKTEXT
+        /// and
+        /// PTRACE_PEEKDATA ,
+        /// these two operations are currently equivalent.
+        /// </summary>
         public const int PTRACE_POKEDATA = 5;
         
+        /// <summary>
+        /// Copy the word
+        /// data
+        /// to offset
+        /// addr
+        /// in the tracee's USER area.
+        /// As for
+        /// PTRACE_PEEKUSER ,
+        /// the offset must typically be word-aligned.
+        /// In order to maintain the integrity of the kernel,
+        /// some modifications to the USER area are disallowed.
+        /// </summary>
         public const int PTRACE_POKEUSER = 6;
         
+        /// <summary>
+        /// Restart the stopped tracee process.
+        /// If
+        /// data
+        /// is nonzero,
+        /// it is interpreted as the number of a signal to be delivered to the tracee;
+        /// otherwise, no signal is delivered.
+        /// Thus, for example, the tracer can control
+        /// whether a signal sent to the tracee is delivered or not.
+        /// ( addr
+        /// is ignored.)
+        /// </summary>
         public const int PTRACE_CONT = 7;
         
+        /// <summary>
+        /// Send the tracee a
+        /// SIGKILL
+        /// to terminate it.
+        /// ( addr
+        /// and
+        /// data
+        /// are ignored.)
+        /// 
+        /// This operation is deprecated; do not use it!
+        /// Instead, send a
+        /// SIGKILL
+        /// directly using
+        /// kill (2)
+        /// or
+        /// tgkill (2).
+        /// The problem with
+        /// PTRACE_KILL
+        /// is that it requires the tracee to be in signal-delivery-stop,
+        /// otherwise it may not work
+        /// (i.e., may complete successfully but won't kill the tracee).
+        /// By contrast, sending a
+        /// SIGKILL
+        /// directly has no such limitation.
+        /// </summary>
         public const int PTRACE_KILL = 8;
         
+        /// <summary>
+        /// Restart the stopped tracee as for
+        /// PTRACE_CONT ,
+        /// but arrange for the tracee to be stopped at
+        /// the next entry to or exit from a system call,
+        /// or after execution of a single instruction, respectively.
+        /// (The tracee will also, as usual, be stopped upon receipt of a signal.)
+        /// From the tracer's perspective, the tracee will appear to have been
+        /// stopped by receipt of a
+        /// SIGTRAP .
+        /// So, for
+        /// PTRACE_SYSCALL ,
+        /// for example, the idea is to inspect
+        /// the arguments to the system call at the first stop,
+        /// then do another
+        /// PTRACE_SYSCALL
+        /// and inspect the return value of the system call at the second stop.
+        /// The
+        /// data
+        /// argument is treated as for
+        /// PTRACE_CONT .
+        /// ( addr
+        /// is ignored.)
+        /// </summary>
         public const int PTRACE_SINGLESTEP = 9;
         
+        /// <summary>
+        /// Copy the tracee's general-purpose or floating-point registers,
+        /// respectively, to the address
+        /// data
+        /// in the tracer.
+        /// See
+        /// &lt;sys/user.h&gt;
+        /// for information on the format of this data.
+        /// ( addr
+        /// is ignored.)
+        /// Note that SPARC systems have the meaning of
+        /// data
+        /// and
+        /// addr
+        /// reversed;
+        /// that is,
+        /// data
+        /// is ignored and the registers are copied to the address
+        /// addr .
+        /// PTRACE_GETREGS
+        /// and
+        /// PTRACE_GETFPREGS
+        /// are not present on all architectures.
+        /// </summary>
         public const int PTRACE_GETREGS = 12;
         
+        /// <summary>
+        /// Modify the tracee's general-purpose or floating-point registers,
+        /// respectively, from the address
+        /// data
+        /// in the tracer.
+        /// As for
+        /// PTRACE_POKEUSER ,
+        /// some general-purpose register modifications may be disallowed.
+        /// ( addr
+        /// is ignored.)
+        /// Note that SPARC systems have the meaning of
+        /// data
+        /// and
+        /// addr
+        /// reversed;
+        /// that is,
+        /// data
+        /// is ignored
+        /// and the registers are copied from the address
+        /// addr .
+        /// PTRACE_SETREGS
+        /// and
+        /// PTRACE_SETFPREGS
+        /// are not present on all architectures.
+        /// </summary>
         public const int PTRACE_SETREGS = 13;
         
+        /// <summary>
+        /// Copy the tracee's general-purpose or floating-point registers,
+        /// respectively, to the address
+        /// data
+        /// in the tracer.
+        /// See
+        /// &lt;sys/user.h&gt;
+        /// for information on the format of this data.
+        /// ( addr
+        /// is ignored.)
+        /// Note that SPARC systems have the meaning of
+        /// data
+        /// and
+        /// addr
+        /// reversed;
+        /// that is,
+        /// data
+        /// is ignored and the registers are copied to the address
+        /// addr .
+        /// PTRACE_GETREGS
+        /// and
+        /// PTRACE_GETFPREGS
+        /// are not present on all architectures.
+        /// </summary>
         public const int PTRACE_GETFPREGS = 14;
         
+        /// <summary>
+        /// Modify the tracee's general-purpose or floating-point registers,
+        /// respectively, from the address
+        /// data
+        /// in the tracer.
+        /// As for
+        /// PTRACE_POKEUSER ,
+        /// some general-purpose register modifications may be disallowed.
+        /// ( addr
+        /// is ignored.)
+        /// Note that SPARC systems have the meaning of
+        /// data
+        /// and
+        /// addr
+        /// reversed;
+        /// that is,
+        /// data
+        /// is ignored
+        /// and the registers are copied from the address
+        /// addr .
+        /// PTRACE_SETREGS
+        /// and
+        /// PTRACE_SETFPREGS
+        /// are not present on all architectures.
+        /// </summary>
         public const int PTRACE_SETFPREGS = 15;
         
+        /// <summary>
+        /// Attach to the process specified in
+        /// pid ,
+        /// making it a tracee of the calling process.
+        /// The tracee is sent a
+        /// SIGSTOP ,
+        /// but will not necessarily have stopped
+        /// by the completion of this call;
+        /// use
+        /// waitpid (2)
+        /// to wait for the tracee to stop.
+        /// See the "Attaching and detaching" subsection for additional information.
+        /// ( addr
+        /// and
+        /// data
+        /// are ignored.)
+        /// 
+        /// Permission to perform a
+        /// PTRACE_ATTACH
+        /// is governed by a ptrace access mode
+        /// PTRACE_MODE_ATTACH_REALCREDS
+        /// check;
+        /// see below.
+        /// </summary>
         public const int PTRACE_ATTACH = 16;
         
+        /// <summary>
+        /// Restart the stopped tracee as for
+        /// PTRACE_CONT ,
+        /// but first detach from it.
+        /// Under Linux, a tracee can be detached in this way regardless
+        /// of which method was used to initiate tracing.
+        /// ( addr
+        /// is ignored.)
+        /// </summary>
         public const int PTRACE_DETACH = 17;
         
         public const int PTRACE_GETFPXREGS = 18;
         
         public const int PTRACE_SETFPXREGS = 19;
         
+        /// <summary>
+        /// Restart the stopped tracee as for
+        /// PTRACE_CONT ,
+        /// but arrange for the tracee to be stopped at
+        /// the next entry to or exit from a system call,
+        /// or after execution of a single instruction, respectively.
+        /// (The tracee will also, as usual, be stopped upon receipt of a signal.)
+        /// From the tracer's perspective, the tracee will appear to have been
+        /// stopped by receipt of a
+        /// SIGTRAP .
+        /// So, for
+        /// PTRACE_SYSCALL ,
+        /// for example, the idea is to inspect
+        /// the arguments to the system call at the first stop,
+        /// then do another
+        /// PTRACE_SYSCALL
+        /// and inspect the return value of the system call at the second stop.
+        /// The
+        /// data
+        /// argument is treated as for
+        /// PTRACE_CONT .
+        /// ( addr
+        /// is ignored.)
+        /// </summary>
         public const int PTRACE_SYSCALL = 24;
         
+        /// <summary>
+        /// Set ptrace options from
+        /// data .
+        /// ( addr
+        /// is ignored.)
+        /// data
+        /// is interpreted as a bit mask of options,
+        /// which are specified by the following flags:
+        /// 
+        /// PTRACE_O_EXITKILL " (since Linux 3.8)"
+        /// Send a
+        /// SIGKILL
+        /// signal to the tracee if the tracer exits.
+        /// This option is useful for ptrace jailers that
+        /// want to ensure that tracees can never escape the tracer's control.
+        /// 
+        /// PTRACE_O_TRACECLONE " (since Linux 2.5.46)"
+        /// Stop the tracee at the next
+        /// clone (2)
+        /// and automatically start tracing the newly cloned process,
+        /// which will start with a
+        /// SIGSTOP ,
+        /// or
+        /// PTRACE_EVENT_STOP
+        /// if
+        /// PTRACE_SEIZE
+        /// was used.
+        /// A
+        /// waitpid (2)
+        /// by the tracer will return a
+        /// status
+        /// value such that
+        /// 
+        /// 
+        ///   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_CLONE&lt;&lt;8))
+        /// 
+        /// 
+        /// The PID of the new process can be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// 
+        /// This option may not catch
+        /// clone (2)
+        /// calls in all cases.
+        /// If the tracee calls
+        /// clone (2)
+        /// with the
+        /// CLONE_VFORK
+        /// flag,
+        /// PTRACE_EVENT_VFORK
+        /// will be delivered instead
+        /// if
+        /// PTRACE_O_TRACEVFORK
+        /// is set;
+        /// otherwise if the tracee calls
+        /// clone (2)
+        /// with the exit signal set to
+        /// SIGCHLD ,
+        /// PTRACE_EVENT_FORK
+        /// will be delivered if
+        /// PTRACE_O_TRACEFORK
+        /// is set.
+        /// 
+        /// PTRACE_O_TRACEEXEC " (since Linux 2.5.46)"
+        /// Stop the tracee at the next
+        /// execve (2).
+        /// A
+        /// waitpid (2)
+        /// by the tracer will return a
+        /// status
+        /// value such that
+        /// 
+        /// 
+        ///   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_EXEC&lt;&lt;8))
+        /// 
+        /// 
+        /// If the execing thread is not a thread group leader,
+        /// the thread ID is reset to thread group leader's ID before this stop.
+        /// Since Linux 3.0, the former thread ID can be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// 
+        /// PTRACE_O_TRACEEXIT " (since Linux 2.5.60)"
+        /// Stop the tracee at exit.
+        /// A
+        /// waitpid (2)
+        /// by the tracer will return a
+        /// status
+        /// value such that
+        /// 
+        /// 
+        ///   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_EXIT&lt;&lt;8))
+        /// 
+        /// 
+        /// The tracee's exit status can be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// 
+        /// The tracee is stopped early during process exit,
+        /// when registers are still available,
+        /// allowing the tracer to see where the exit occurred,
+        /// whereas the normal exit notification is done after the process
+        /// is finished exiting.
+        /// Even though context is available,
+        /// the tracer cannot prevent the exit from happening at this point.
+        /// 
+        /// PTRACE_O_TRACEFORK " (since Linux 2.5.46)"
+        /// Stop the tracee at the next
+        /// fork (2)
+        /// and automatically start tracing the newly forked process,
+        /// which will start with a
+        /// SIGSTOP ,
+        /// or
+        /// PTRACE_EVENT_STOP
+        /// if
+        /// PTRACE_SEIZE
+        /// was used.
+        /// A
+        /// waitpid (2)
+        /// by the tracer will return a
+        /// status
+        /// value such that
+        /// 
+        /// 
+        ///   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_FORK&lt;&lt;8))
+        /// 
+        /// 
+        /// The PID of the new process can be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// 
+        /// PTRACE_O_TRACESYSGOOD " (since Linux 2.4.6)"
+        /// When delivering system call traps, set bit 7 in the signal number
+        /// (i.e., deliver
+        /// "SIGTRAP|0x80" ).
+        /// This makes it easy for the tracer to distinguish
+        /// normal traps from those caused by a system call.
+        /// 
+        /// PTRACE_O_TRACEVFORK " (since Linux 2.5.46)"
+        /// Stop the tracee at the next
+        /// vfork (2)
+        /// and automatically start tracing the newly vforked process,
+        /// which will start with a
+        /// SIGSTOP ,
+        /// or
+        /// PTRACE_EVENT_STOP
+        /// if
+        /// PTRACE_SEIZE
+        /// was used.
+        /// A
+        /// waitpid (2)
+        /// by the tracer will return a
+        /// status
+        /// value such that
+        /// 
+        /// 
+        ///   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_VFORK&lt;&lt;8))
+        /// 
+        /// 
+        /// The PID of the new process can be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// 
+        /// PTRACE_O_TRACEVFORKDONE " (since Linux 2.5.60)"
+        /// Stop the tracee at the completion of the next
+        /// vfork (2).
+        /// A
+        /// waitpid (2)
+        /// by the tracer will return a
+        /// status
+        /// value such that
+        /// 
+        /// 
+        ///   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_VFORK_DONE&lt;&lt;8))
+        /// 
+        /// 
+        /// The PID of the new process can (since Linux 2.6.18) be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// 
+        /// PTRACE_O_TRACESECCOMP " (since Linux 3.5)"
+        /// Stop the tracee when a
+        /// seccomp (2)
+        /// SECCOMP_RET_TRACE
+        /// rule is triggered.
+        /// A
+        /// waitpid (2)
+        /// by the tracer will return a
+        /// status
+        /// value such that
+        /// 
+        /// 
+        ///   status&gt;&gt;8 == (SIGTRAP | (PTRACE_EVENT_SECCOMP&lt;&lt;8))
+        /// 
+        /// 
+        /// While this triggers a
+        /// PTRACE_EVENT
+        /// stop, it is similar to a syscall-enter-stop.
+        /// For details, see the note on
+        /// PTRACE_EVENT_SECCOMP
+        /// below.
+        /// The seccomp event message data (from the
+        /// SECCOMP_RET_DATA
+        /// portion of the seccomp filter rule) can be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// 
+        /// PTRACE_O_SUSPEND_SECCOMP " (since Linux 4.3)"
+        /// Suspend the tracee's seccomp protections.
+        /// This applies regardless of mode, and
+        /// can be used when the tracee has not yet installed seccomp filters.
+        /// That is, a valid use case is to suspend a tracee's seccomp protections
+        /// before they are installed by the tracee,
+        /// let the tracee install the filters,
+        /// and then clear this flag when the filters should be resumed.
+        /// Setting this option requires that the tracer have the
+        /// CAP_SYS_ADMIN
+        /// capability,
+        /// not have any seccomp protections installed, and not have
+        /// PTRACE_O_SUSPEND_SECCOMP
+        /// set on itself.
+        /// </summary>
         public const int PTRACE_SETOPTIONS = 16896;
         
+        /// <summary>
+        /// Retrieve a message (as an
+        /// "unsigned long" )
+        /// about the ptrace event
+        /// that just happened, placing it at the address
+        /// data
+        /// in the tracer.
+        /// For
+        /// PTRACE_EVENT_EXIT ,
+        /// this is the tracee's exit status.
+        /// For
+        /// PTRACE_EVENT_FORK ,
+        /// PTRACE_EVENT_VFORK ,
+        /// PTRACE_EVENT_VFORK_DONE ,
+        /// and
+        /// PTRACE_EVENT_CLONE ,
+        /// this is the PID of the new process.
+        /// For
+        /// PTRACE_EVENT_SECCOMP ,
+        /// this is the
+        /// seccomp (2)
+        /// filter's
+        /// SECCOMP_RET_DATA
+        /// associated with the triggered rule.
+        /// ( addr
+        /// is ignored.)
+        /// </summary>
         public const int PTRACE_GETEVENTMSG = 16897;
         
+        /// <summary>
+        /// Retrieve information about the signal that caused the stop.
+        /// Copy a
+        /// siginfo_t
+        /// structure (see
+        /// sigaction (2))
+        /// from the tracee to the address
+        /// data
+        /// in the tracer.
+        /// ( addr
+        /// is ignored.)
+        /// </summary>
         public const int PTRACE_GETSIGINFO = 16898;
         
+        /// <summary>
+        /// Set signal information:
+        /// copy a
+        /// siginfo_t
+        /// structure from the address
+        /// data
+        /// in the tracer to the tracee.
+        /// This will affect only signals that would normally be delivered to
+        /// the tracee and were caught by the tracer.
+        /// It may be difficult to tell
+        /// these normal signals from synthetic signals generated by
+        /// ptrace ()
+        /// itself.
+        /// ( addr
+        /// is ignored.)
+        /// </summary>
         public const int PTRACE_SETSIGINFO = 16899;
         
+        /// <summary>
+        /// Read the tracee's registers.
+        /// addr
+        /// specifies, in an architecture-dependent way, the type of registers to be read.
+        /// NT_PRSTATUS
+        /// (with numerical value 1)
+        /// usually results in reading of general-purpose registers.
+        /// If the CPU has, for example,
+        /// floating-point and/or vector registers, they can be retrieved by setting
+        /// addr
+        /// to the corresponding
+        /// NT_foo
+        /// constant.
+        /// data
+        /// points to a
+        /// "struct iovec" ,
+        /// which describes the destination buffer's location and size.
+        /// On return, the kernel modifies
+        /// iov.len
+        /// to indicate the actual number of bytes returned.
+        /// </summary>
         public const int PTRACE_GETREGSET = 16900;
         
+        /// <summary>
+        /// Modify the tracee's registers.
+        /// The meaning of
+        /// addr
+        /// and
+        /// data
+        /// is analogous to
+        /// PTRACE_GETREGSET .
+        /// </summary>
         public const int PTRACE_SETREGSET = 16901;
         
+        /// <summary>
+        /// Attach to the process specified in
+        /// pid ,
+        /// making it a tracee of the calling process.
+        /// Unlike
+        /// PTRACE_ATTACH ,
+        /// PTRACE_SEIZE
+        /// does not stop the process.
+        /// Group-stops are reported as
+        /// PTRACE_EVENT_STOP
+        /// and
+        /// WSTOPSIG(status)
+        /// returns the stop signal.
+        /// Automatically attached children stop with
+        /// PTRACE_EVENT_STOP
+        /// and
+        /// WSTOPSIG(status)
+        /// returns
+        /// SIGTRAP
+        /// instead of having
+        /// SIGSTOP
+        /// signal delivered to them.
+        /// execve (2)
+        /// does not deliver an extra
+        /// SIGTRAP .
+        /// Only a
+        /// PTRACE_SEIZE d
+        /// process can accept
+        /// PTRACE_INTERRUPT
+        /// and
+        /// PTRACE_LISTEN
+        /// commands.
+        /// The "seized" behavior just described is inherited by
+        /// children that are automatically attached using
+        /// PTRACE_O_TRACEFORK ,
+        /// PTRACE_O_TRACEVFORK ,
+        /// and
+        /// PTRACE_O_TRACECLONE .
+        /// addr
+        /// must be zero.
+        /// data
+        /// contains a bit mask of ptrace options to activate immediately.
+        /// 
+        /// Permission to perform a
+        /// PTRACE_SEIZE
+        /// is governed by a ptrace access mode
+        /// PTRACE_MODE_ATTACH_REALCREDS
+        /// check;
+        /// see below.
+        /// </summary>
         public const int PTRACE_SEIZE = 16902;
         
+        /// <summary>
+        /// Stop a tracee.
+        /// If the tracee is running or sleeping in kernel space and
+        /// PTRACE_SYSCALL
+        /// is in effect,
+        /// the system call is interrupted and syscall-exit-stop is reported.
+        /// (The interrupted system call is restarted when the tracee is restarted.)
+        /// If the tracee was already stopped by a signal and
+        /// PTRACE_LISTEN
+        /// was sent to it,
+        /// the tracee stops with
+        /// PTRACE_EVENT_STOP
+        /// and
+        /// WSTOPSIG(status)
+        /// returns the stop signal.
+        /// If any other ptrace-stop is generated at the same time (for example,
+        /// if a signal is sent to the tracee), this ptrace-stop happens.
+        /// If none of the above applies (for example, if the tracee is running in user
+        /// space), it stops with
+        /// PTRACE_EVENT_STOP
+        /// with
+        /// WSTOPSIG(status)
+        /// ==
+        /// SIGTRAP .
+        /// PTRACE_INTERRUPT
+        /// only works on tracees attached by
+        /// PTRACE_SEIZE .
+        /// </summary>
         public const int PTRACE_INTERRUPT = 16903;
         
+        /// <summary>
+        /// Restart the stopped tracee, but prevent it from executing.
+        /// The resulting state of the tracee is similar to a process which
+        /// has been stopped by a
+        /// SIGSTOP
+        /// (or other stopping signal).
+        /// See the "group-stop" subsection for additional information.
+        /// PTRACE_LISTEN
+        /// works only on tracees attached by
+        /// PTRACE_SEIZE .
+        /// </summary>
         public const int PTRACE_LISTEN = 16904;
         
+        /// <summary>
+        /// Retrieve
+        /// siginfo_t
+        /// structures without removing signals from a queue.
+        /// addr
+        /// points to a
+        /// ptrace_peeksiginfo_args
+        /// structure that specifies the ordinal position from which
+        /// copying of signals should start,
+        /// and the number of signals to copy.
+        /// siginfo_t
+        /// structures are copied into the buffer pointed to by
+        /// data .
+        /// The return value contains the number of copied signals (zero indicates
+        /// that there is no signal corresponding to the specified ordinal position).
+        /// Within the returned
+        /// siginfo
+        /// structures,
+        /// the
+        /// si_code
+        /// field includes information
+        /// ( __SI_CHLD ,
+        /// __SI_FAULT ,
+        /// etc.) that are not otherwise exposed to user space.
+        /// </summary>
         public const int PTRACE_PEEKSIGINFO = 16905;
         
+        /// <summary>
+        /// Place a copy of the mask of blocked signals (see
+        /// sigprocmask (2))
+        /// in the buffer pointed to by
+        /// data ,
+        /// which should be a pointer to a buffer of type
+        /// sigset_t .
+        /// The
+        /// addr
+        /// argument contains the size of the buffer pointed to by
+        /// data
+        /// (i.e.,
+        /// sizeof(sigset_t) ).
+        /// </summary>
         public const int PTRACE_GETSIGMASK = 16906;
         
+        /// <summary>
+        /// Change the mask of blocked signals (see
+        /// sigprocmask (2))
+        /// to the value specified in the buffer pointed to by
+        /// data ,
+        /// which should be a pointer to a buffer of type
+        /// sigset_t .
+        /// The
+        /// addr
+        /// argument contains the size of the buffer pointed to by
+        /// data
+        /// (i.e.,
+        /// sizeof(sigset_t) ).
+        /// </summary>
         public const int PTRACE_SETSIGMASK = 16907;
         
+        /// <summary>
+        /// This operation allows the tracer to dump the tracee's
+        /// classic BPF filters.
+        /// 
+        /// addr
+        /// is an integer specifying the index of the filter to be dumped.
+        /// The most recently installed filter has the index 0.
+        /// If
+        /// addr
+        /// is greater than the number of installed filters,
+        /// the operation fails with the error
+        /// ENOENT .
+        /// 
+        /// data
+        /// is either a pointer to a
+        /// struct sock_filter
+        /// array that is large enough to store the BPF program,
+        /// or NULL if the program is not to be stored.
+        /// 
+        /// Upon success,
+        /// the return value is the number of instructions in the BPF program.
+        /// If
+        /// data
+        /// was NULL, then this return value can be used to correctly size the
+        /// struct sock_filter
+        /// array passed in a subsequent call.
+        /// 
+        /// This operation fails with the error
+        /// EACCES
+        /// if the caller does not have the
+        /// CAP_SYS_ADMIN
+        /// capability or if the caller is in strict or filter seccomp mode.
+        /// If the filter referred to by
+        /// addr
+        /// is not a classic BPF filter, the operation fails with the error
+        /// EMEDIUMTYPE .
+        /// 
+        /// This operation is available if the kernel was configured with both the
+        /// CONFIG_SECCOMP_FILTER
+        /// and the
+        /// CONFIG_CHECKPOINT_RESTORE
+        /// options.
+        /// </summary>
         public const int PTRACE_SECCOMP_GET_FILTER = 16908;
         
         public const int PTRACE_SECCOMP_GET_METADATA = 16909;
         
+        /// <summary>
+        /// Retrieve information about the system call that caused the stop.
+        /// The information is placed into the buffer pointed by the
+        /// data
+        /// argument, which should be a pointer to a buffer of type
+        /// "struct ptrace_syscall_info" .
+        /// The
+        /// addr
+        /// argument contains the size of the buffer pointed to
+        /// by the
+        /// data
+        /// argument (i.e.,
+        /// "sizeof(struct ptrace_syscall_info)" ).
+        /// The return value contains the number of bytes available
+        /// to be written by the kernel.
+        /// If the size of the data to be written by the kernel exceeds the size
+        /// specified by the
+        /// addr
+        /// argument, the output data is truncated.
+        /// 
+        /// The
+        /// ptrace_syscall_info
+        /// structure contains the following fields:
+        /// 
+        /// 
+        /// 
+        /// struct ptrace_syscall_info {
+        ///     __u8 op;        /* Type of system call stop */
+        ///     __u8 reserved;  /* Reserved for future use, must be zero */
+        ///     __u16 flags;    /* Reserved for future use, must be zero */
+        ///     __u32 arch;     /* AUDIT_ARCH_* value; see seccomp(2) */
+        ///     __u64 instruction_pointer; /* CPU instruction pointer */
+        ///     __u64 stack_pointer;    /* CPU stack pointer */
+        ///     union {
+        ///         struct {    /* op == PTRACE_SYSCALL_INFO_ENTRY */
+        ///             __u64 nr;       /* System call number */
+        ///             __u64 args[6];  /* System call arguments */
+        ///         } entry;
+        ///         struct {    /* op == PTRACE_SYSCALL_INFO_EXIT */
+        ///             __s64 rval;     /* System call return value */
+        ///             __u8 is_error;  /* System call error flag;
+        ///                                Boolean: does rval contain
+        ///                                an error value (-ERRCODE) or
+        ///                                a nonerror return value? */
+        ///         } exit;
+        ///         struct {    /* op == PTRACE_SYSCALL_INFO_SECCOMP */
+        ///             __u64 nr;       /* System call number */
+        ///             __u64 args[6];  /* System call arguments */
+        ///             __u32 ret_data; /* SECCOMP_RET_DATA portion
+        ///                                of SECCOMP_RET_TRACE
+        ///                                return value */
+        ///         } seccomp;
+        ///     };
+        /// };
+        /// 
+        /// 
+        /// 
+        /// The
+        /// op ,
+        /// arch ,
+        /// instruction_pointer ,
+        /// and
+        /// stack_pointer
+        /// fields are defined for all kinds of ptrace system call stops.
+        /// The rest of the structure is a union;
+        /// one should read only those fields
+        /// that are meaningful for the kind of system call stop specified by the
+        /// op
+        /// field.
+        /// 
+        /// The
+        /// op
+        /// field has one of the following values (defined in
+        /// &lt;linux/ptrace.h&gt; )
+        /// indicating what type of stop occurred and
+        /// which part of the union is filled:
+        /// 
+        /// PTRACE_SYSCALL_INFO_ENTRY
+        /// The
+        /// entry
+        /// component of the union contains information relating to a
+        /// system call entry stop.
+        /// 
+        /// PTRACE_SYSCALL_INFO_EXIT
+        /// The
+        /// exit
+        /// component of the union contains information relating to a
+        /// system call exit stop.
+        /// 
+        /// PTRACE_SYSCALL_INFO_SECCOMP
+        /// The
+        /// seccomp
+        /// component of the union contains information relating to a
+        /// PTRACE_EVENT_SECCOMP
+        /// stop.
+        /// 
+        /// PTRACE_SYSCALL_INFO_NONE
+        /// No component of the union contains relevant information.
+        /// 
+        /// In case of system call entry or exit stops,
+        /// the data returned by
+        /// PTRACE_GET_SYSCALL_INFO
+        /// is limited to type
+        /// PTRACE_SYSCALL_INFO_NONE
+        /// unless
+        /// PTRACE_O_TRACESYSGOOD
+        /// option is set before the corresponding system call stop has occurred.
+        /// </summary>
         public const int PTRACE_GET_SYSCALL_INFO = 16910;
         
         public const int PTRACE_GET_RSEQ_CONFIGURATION = 16911;
@@ -236,20 +1147,99 @@ namespace XenoAtom.Interop
         
         public const int PTRACE_O_MASK = 3145983;
         
+        /// <summary>
+        /// Stop before return from
+        /// fork (2)
+        /// or
+        /// clone (2)
+        /// with the exit signal set to
+        /// SIGCHLD .
+        /// </summary>
         public const int PTRACE_EVENT_FORK = 1;
         
+        /// <summary>
+        /// Stop before return from
+        /// vfork (2)
+        /// or
+        /// clone (2)
+        /// with the
+        /// CLONE_VFORK
+        /// flag.
+        /// When the tracee is continued after this stop, it will wait for child to
+        /// exit/exec before continuing its execution
+        /// (in other words, the usual behavior on
+        /// vfork (2)).
+        /// </summary>
         public const int PTRACE_EVENT_VFORK = 2;
         
+        /// <summary>
+        /// Stop before return from
+        /// clone (2).
+        /// </summary>
         public const int PTRACE_EVENT_CLONE = 3;
         
+        /// <summary>
+        /// Stop before return from
+        /// execve (2).
+        /// Since Linux 3.0,
+        /// PTRACE_GETEVENTMSG
+        /// returns the former thread ID.
+        /// </summary>
         public const int PTRACE_EVENT_EXEC = 4;
         
+        /// <summary>
+        /// Stop before return from
+        /// vfork (2)
+        /// or
+        /// clone (2)
+        /// with the
+        /// CLONE_VFORK
+        /// flag,
+        /// but after the child unblocked this tracee by exiting or execing.
+        /// </summary>
         public const int PTRACE_EVENT_VFORK_DONE = 5;
         
+        /// <summary>
+        /// Stop before exit (including death from
+        /// exit_group (2)),
+        /// signal death, or exit caused by
+        /// execve (2)
+        /// in a multithreaded process.
+        /// PTRACE_GETEVENTMSG
+        /// returns the exit status.
+        /// Registers can be examined
+        /// (unlike when "real" exit happens).
+        /// The tracee is still alive;
+        /// it needs to be
+        /// PTRACE_CONT ed
+        /// or
+        /// PTRACE_DETACH ed
+        /// to finish exiting.
+        /// </summary>
         public const int PTRACE_EVENT_EXIT = 6;
         
+        /// <summary>
+        /// Stop triggered by a
+        /// seccomp (2)
+        /// rule on tracee syscall entry when
+        /// PTRACE_O_TRACESECCOMP
+        /// has been set by the tracer.
+        /// The seccomp event message data (from the
+        /// SECCOMP_RET_DATA
+        /// portion of the seccomp filter rule) can be retrieved with
+        /// PTRACE_GETEVENTMSG .
+        /// The semantics of this stop are described in
+        /// detail in a separate section below.
+        /// </summary>
         public const int PTRACE_EVENT_SECCOMP = 7;
         
+        /// <summary>
+        /// Stop induced by
+        /// PTRACE_INTERRUPT
+        /// command, or group-stop, or initial ptrace-stop when a new child is attached
+        /// (only if attached using
+        /// PTRACE_SEIZE ).
+        /// </summary>
         public const int PTRACE_EVENT_STOP = 128;
         
         public const int PTRACE_PEEKSIGINFO_SHARED = 1;

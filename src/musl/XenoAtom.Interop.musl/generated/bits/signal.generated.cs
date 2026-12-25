@@ -23,20 +23,111 @@ namespace XenoAtom.Interop
             public nuint ss_size;
         }
         
+        /// <summary>
+        /// If
+        /// signum
+        /// is
+        /// SIGCHLD ,
+        /// do not receive notification when child processes stop (i.e., when they
+        /// receive one of
+        /// SIGSTOP ", " SIGTSTP ", " SIGTTIN ,
+        /// or
+        /// SIGTTOU )
+        /// or resume (i.e., they receive
+        /// SIGCONT )
+        /// (see
+        /// wait (2)).
+        /// This flag is meaningful only when establishing a handler for
+        /// SIGCHLD .
+        /// </summary>
         public const int SA_NOCLDSTOP = 1;
         
+        /// <summary>
+        /// If
+        /// signum
+        /// is
+        /// SIGCHLD ,
+        /// do not transform children into zombies when they terminate.
+        /// See also
+        /// waitpid (2).
+        /// This flag is meaningful only when establishing a handler for
+        /// SIGCHLD ,
+        /// or when setting that signal's disposition to
+        /// SIG_DFL .
+        /// 
+        /// If the
+        /// SA_NOCLDWAIT
+        /// flag is set when establishing a handler for
+        /// SIGCHLD ,
+        /// POSIX.1 leaves it unspecified whether a
+        /// SIGCHLD
+        /// signal is generated when a child process terminates.
+        /// On Linux, a
+        /// SIGCHLD
+        /// signal is generated in this case;
+        /// on some other implementations, it is not.
+        /// </summary>
         public const int SA_NOCLDWAIT = 2;
         
+        /// <summary>
+        /// The signal handler takes three arguments, not one.
+        /// In this case,
+        /// sa_sigaction
+        /// should be set instead of
+        /// sa_handler .
+        /// This flag is meaningful only when establishing a signal handler.
+        /// </summary>
         public const int SA_SIGINFO = 4;
         
+        /// <summary>
+        /// Call the signal handler on an alternate signal stack provided by
+        /// sigaltstack (2).
+        /// If an alternate stack is not available, the default stack will be used.
+        /// This flag is meaningful only when establishing a signal handler.
+        /// </summary>
         public const int SA_ONSTACK = 134217728;
         
+        /// <summary>
+        /// Provide behavior compatible with BSD signal semantics by making certain
+        /// system calls restartable across signals.
+        /// This flag is meaningful only when establishing a signal handler.
+        /// See
+        /// signal (7)
+        /// for a discussion of system call restarting.
+        /// </summary>
         public const int SA_RESTART = 268435456;
         
+        /// <summary>
+        /// Do not add the signal to the thread's signal mask while the
+        /// handler is executing, unless the signal is specified in
+        /// act.sa_mask .
+        /// Consequently, a further instance of the signal may be delivered
+        /// to the thread while it is executing the handler.
+        /// This flag is meaningful only when establishing a signal handler.
+        /// 
+        /// SA_NOMASK
+        /// is an obsolete, nonstandard synonym for this flag.
+        /// </summary>
         public const int SA_NODEFER = 1073741824;
         
+        /// <summary>
+        /// Restore the signal action to the default upon entry to the signal handler.
+        /// This flag is meaningful only when establishing a signal handler.
+        /// 
+        /// SA_ONESHOT
+        /// is an obsolete, nonstandard synonym for this flag.
+        /// </summary>
         public const int SA_RESETHAND = -2147483648;
         
+        /// <summary>
+        /// "Not intended for application use" .
+        /// This flag is used by C libraries to indicate that the
+        /// sa_restorer
+        /// field contains the address of a "signal trampoline".
+        /// See
+        /// sigreturn (2)
+        /// for more details.
+        /// </summary>
         public const int SA_RESTORER = 67108864;
         
         public const int SIGHUP = 1;

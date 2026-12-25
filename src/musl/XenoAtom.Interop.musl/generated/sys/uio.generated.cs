@@ -20,16 +20,97 @@ namespace XenoAtom.Interop
     {
         public const int UIO_MAXIOV = 1024;
         
+        /// <summary>
+        /// High priority read/write.
+        /// Allows block-based filesystems to use polling of the device,
+        /// which provides lower latency, but may use additional resources.
+        /// (Currently, this feature is usable only on a file descriptor opened using the
+        /// O_DIRECT
+        /// flag.)
+        /// </summary>
         public const int RWF_HIPRI = 1;
         
+        /// <summary>
+        /// Provide a per-write equivalent of the
+        /// O_DSYNC
+        /// open (2)
+        /// flag.
+        /// This flag is meaningful only for
+        /// pwritev2 (),
+        /// and its effect applies only to the data range written by the system call.
+        /// </summary>
         public const int RWF_DSYNC = 2;
         
+        /// <summary>
+        /// Provide a per-write equivalent of the
+        /// O_SYNC
+        /// open (2)
+        /// flag.
+        /// This flag is meaningful only for
+        /// pwritev2 (),
+        /// and its effect applies only to the data range written by the system call.
+        /// </summary>
         public const int RWF_SYNC = 4;
         
+        /// <summary>
+        /// Do not wait for data which is not immediately available.
+        /// If this flag is specified, the
+        /// preadv2 ()
+        /// system call will return instantly if it would have to read data from
+        /// the backing storage or wait for a lock.
+        /// If some data was successfully read, it will return the number of bytes read.
+        /// If no bytes were read, it will return -1 and set
+        /// errno
+        /// to
+        /// EAGAIN
+        /// (but see
+        /// BUGS ).
+        /// Currently, this flag is meaningful only for
+        /// preadv2 ().
+        /// </summary>
         public const int RWF_NOWAIT = 8;
         
+        /// <summary>
+        /// Provide a per-write equivalent of the
+        /// O_APPEND
+        /// open (2)
+        /// flag.
+        /// This flag is meaningful only for
+        /// pwritev2 (),
+        /// and its effect applies only to the data range written by the system call.
+        /// The
+        /// offset
+        /// argument does not affect the write operation;
+        /// the data is always appended to the end of the file.
+        /// However, if the
+        /// offset
+        /// argument is -1, the current file offset is updated.
+        /// </summary>
         public const int RWF_APPEND = 16;
         
+        /// <summary>
+        /// Do not honor the
+        /// O_APPEND
+        /// open (2)
+        /// flag.
+        /// This flag is meaningful only for
+        /// pwritev2 ().
+        /// Historically,
+        /// Linux honored
+        /// O_APPEND
+        /// flag if set and ignored the offset argument,
+        /// which is a bug.
+        /// For
+        /// pwritev2 (),
+        /// the
+        /// offset
+        /// argument is honored as expected if
+        /// RWF_NOAPPEND
+        /// flag is set,
+        /// the same as if
+        /// O_APPEND
+        /// flag were not set.
+        /// </summary>
         public const int RWF_NOAPPEND = 32;
         
         /// <summary>

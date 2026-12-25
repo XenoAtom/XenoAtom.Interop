@@ -159,6 +159,21 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int AT_SYMLINK_NOFOLLOW = 256;
         
+        /// <summary>
+        /// By default,
+        /// unlinkat ()
+        /// performs the equivalent of
+        /// unlink ()
+        /// on
+        /// path .
+        /// If the
+        /// AT_REMOVEDIR
+        /// flag is specified, it
+        /// performs the equivalent of
+        /// rmdir (2)
+        /// on
+        /// path .
+        /// </summary>
         public const int AT_REMOVEDIR = 512;
         
         /// <summary>
@@ -196,16 +211,88 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int AT_EACCESS = 512;
         
+        /// <summary>
+        /// Indicates that the application has no advice to give about its access
+        /// pattern for the specified data.
+        /// If no advice is given for an open file,
+        /// this is the default assumption.
+        /// </summary>
         public const int POSIX_FADV_NORMAL = 0;
         
+        /// <summary>
+        /// The specified data will be accessed in random order.
+        /// </summary>
         public const int POSIX_FADV_RANDOM = 1;
         
+        /// <summary>
+        /// The application expects to access the specified data sequentially (with
+        /// lower offsets read before higher ones).
+        /// </summary>
         public const int POSIX_FADV_SEQUENTIAL = 2;
         
+        /// <summary>
+        /// The specified data will be accessed in the near future.
+        /// 
+        /// POSIX_FADV_WILLNEED
+        /// initiates a
+        /// nonblocking read of the specified region into the page cache.
+        /// The amount of data read may be decreased by the kernel depending
+        /// on virtual memory load.
+        /// (A few megabytes will usually be fully satisfied,
+        /// and more is rarely useful.)
+        /// </summary>
         public const int POSIX_FADV_WILLNEED = 3;
         
+        /// <summary>
+        /// The specified data will not be accessed in the near future.
+        /// 
+        /// POSIX_FADV_DONTNEED
+        /// attempts to free cached pages associated with
+        /// the specified region.
+        /// This is useful, for example, while streaming large
+        /// files.
+        /// A program may periodically request the kernel to free cached data
+        /// that has already been used, so that more useful cached pages are not
+        /// discarded instead.
+        /// 
+        /// Requests to discard partial pages are ignored.
+        /// It is preferable to preserve needed data than discard unneeded data.
+        /// If the application requires that data be considered for discarding, then
+        /// offset
+        /// and
+        /// size
+        /// must be page-aligned.
+        /// 
+        /// The implementation
+        /// may
+        /// attempt to write back dirty pages in the specified region,
+        /// but this is not guaranteed.
+        /// Any unwritten dirty pages will not be freed.
+        /// If the application wishes to ensure that dirty pages will be released,
+        /// it should call
+        /// fsync (2)
+        /// or
+        /// fdatasync (2)
+        /// first.
+        /// </summary>
         public const int POSIX_FADV_DONTNEED = 4;
         
+        /// <summary>
+        /// The specified data will be accessed only once.
+        /// 
+        /// Before Linux 2.6.18,
+        /// POSIX_FADV_NOREUSE
+        /// had the
+        /// same semantics as
+        /// POSIX_FADV_WILLNEED .
+        /// This was probably a bug;
+        /// from Linux 2.6.18 until Linux 6.2 this flag was a no-op.
+        /// Since Linux 6.3,
+        /// POSIX_FADV_NOREUSE
+        /// signals that the kernel page replacement algorithm
+        /// can ignore access to mapped page cache marked by this flag.
+        /// This is useful, for example, while streaming large files.
+        /// </summary>
         public const int POSIX_FADV_NOREUSE = 5;
         
         /// <summary>
@@ -336,10 +423,28 @@ namespace XenoAtom.Interop
         
         public const int AT_STATX_SYNC_TYPE = 24576;
         
+        /// <summary>
+        /// Do whatever
+        /// stat (2)
+        /// does.
+        /// This is the default and is very much filesystem-specific.
+        /// </summary>
         public const int AT_STATX_SYNC_AS_STAT = 0;
         
+        /// <summary>
+        /// Force the attributes to be synchronized with the server.
+        /// This may require that
+        /// a network filesystem perform a data writeback to get the timestamps correct.
+        /// </summary>
         public const int AT_STATX_FORCE_SYNC = 8192;
         
+        /// <summary>
+        /// Don't synchronize anything, but rather just take whatever
+        /// the system has cached if possible.
+        /// This may mean that the information returned is approximate, but,
+        /// on a network filesystem, it may not involve a round trip to the server - even
+        /// if no lease is held.
+        /// </summary>
         public const int AT_STATX_DONT_SYNC = 16384;
         
         /// <summary>
@@ -355,12 +460,43 @@ namespace XenoAtom.Interop
         
         public const int X_OK = 1;
         
+        /// <summary>
+        /// Unlock the indicated section of the file.
+        /// This may cause a locked section to be split into two locked sections.
+        /// </summary>
         public const int F_ULOCK = 0;
         
+        /// <summary>
+        /// Set an exclusive lock on the specified section of the file.
+        /// If (part of) this section is already locked, the call
+        /// blocks until the previous lock is released.
+        /// If this section overlaps an earlier locked section,
+        /// both are merged.
+        /// File locks are released as soon as the process holding the locks
+        /// closes some file descriptor for the file.
+        /// A child process does not inherit these locks.
+        /// </summary>
         public const int F_LOCK = 1;
         
+        /// <summary>
+        /// Same as
+        /// F_LOCK
+        /// but the call never blocks and returns an error instead if the file is
+        /// already locked.
+        /// </summary>
         public const int F_TLOCK = 2;
         
+        /// <summary>
+        /// Test the lock: return 0 if the specified section
+        /// is unlocked or locked by this process;
+        /// return -1, set
+        /// errno
+        /// to
+        /// EAGAIN
+        /// ( EACCES
+        /// on some other systems),
+        /// if another process holds a lock.
+        /// </summary>
         public const int F_TEST = 3;
         
         public const int F_SETLEASE = 1024;

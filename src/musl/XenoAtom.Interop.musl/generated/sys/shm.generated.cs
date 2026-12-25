@@ -29,30 +29,145 @@ namespace XenoAtom.Interop
         
         public const int SHM_W = 128;
         
+        /// <summary>
+        /// Attach the segment for read-only access.
+        /// The process must have read permission for the segment.
+        /// If this flag is not specified,
+        /// the segment is attached for read and write access,
+        /// and the process must have read and write permission for the segment.
+        /// There is no notion of a write-only shared memory segment.
+        /// </summary>
         public const int SHM_RDONLY = 4096;
         
         public const int SHM_RND = 8192;
         
+        /// <summary>
+        /// This flag specifies
+        /// that the mapping of the segment should replace
+        /// any existing mapping in the range starting at
+        /// shmaddr
+        /// and continuing for the size of the segment.
+        /// (Normally, an
+        /// EINVAL
+        /// error would result if a mapping already exists in this address range.)
+        /// In this case,
+        /// shmaddr
+        /// must not be NULL.
+        /// </summary>
         public const int SHM_REMAP = 16384;
         
+        /// <summary>
+        /// Allow the contents of the segment to be executed.
+        /// The caller must have execute permission on the segment.
+        /// </summary>
         public const int SHM_EXEC = 32768;
         
+        /// <summary>
+        /// Prevent swapping of the shared memory segment.
+        /// The caller must fault in
+        /// any pages that are required to be present after locking is enabled.
+        /// If a segment has been locked, then the (nonstandard)
+        /// SHM_LOCKED
+        /// flag of the
+        /// shm_perm.mode
+        /// field in the associated data structure retrieved by
+        /// IPC_STAT
+        /// will be set.
+        /// </summary>
         public const int SHM_LOCK = 11;
         
+        /// <summary>
+        /// Unlock the segment, allowing it to be swapped out.
+        /// </summary>
         public const int SHM_UNLOCK = 12;
         
+        /// <summary>
+        /// Return a
+        /// shmid_ds
+        /// structure as for
+        /// IPC_STAT .
+        /// However, the
+        /// shmid
+        /// argument is not a segment identifier, but instead an index into
+        /// the kernel's internal array that maintains information about
+        /// all shared memory segments on the system.
+        /// </summary>
         public const int SHM_STAT = 13;
         
+        /// <summary>
+        /// Return a
+        /// shm_info
+        /// structure whose fields contain information
+        /// about system resources consumed by shared memory.
+        /// This structure is defined in
+        /// &lt;sys/shm.h&gt;
+        /// if the
+        /// _GNU_SOURCE
+        /// feature test macro is defined:
+        /// 
+        /// 
+        /// 
+        /// struct shm_info {
+        ///     int           used_ids; /* # of currently existing
+        ///                                segments */
+        ///     unsigned long shm_tot;  /* Total number of shared
+        ///                                memory pages */
+        ///     unsigned long shm_rss;  /* # of resident shared
+        ///                                memory pages */
+        ///     unsigned long shm_swp;  /* # of swapped shared
+        ///                                memory pages */
+        ///     unsigned long swap_attempts;
+        ///                             /* Unused since Linux 2.4 */
+        ///     unsigned long swap_successes;
+        ///                             /* Unused since Linux 2.4 */
+        /// };
+        /// </summary>
         public const int SHM_INFO = 14;
         
+        /// <summary>
+        /// Return a
+        /// shmid_ds
+        /// structure as for
+        /// SHM_STAT .
+        /// However,
+        /// shm_perm.mode
+        /// is not checked for read access for
+        /// shmid ,
+        /// meaning that any user can employ this operation (just as any user may read
+        /// /proc/sysvipc/shm
+        /// to obtain the same information).
+        /// </summary>
         public const int SHM_STAT_ANY = 15;
         
         public const int SHM_DEST = 512;
         
         public const int SHM_LOCKED = 1024;
         
+        /// <summary>
+        /// Allocate the segment using "huge" pages.
+        /// See the Linux kernel source file
+        /// Documentation/admin-guide/mm/hugetlbpage.rst
+        /// for further information.
+        /// </summary>
         public const int SHM_HUGETLB = 2048;
         
+        /// <summary>
+        /// This flag serves the same purpose as the
+        /// mmap (2)
+        /// MAP_NORESERVE
+        /// flag.
+        /// Do not reserve swap space for this segment.
+        /// When swap space is reserved, one has the guarantee
+        /// that it is possible to modify the segment.
+        /// When swap space is not reserved one might get
+        /// SIGSEGV
+        /// upon a write
+        /// if no physical memory is available.
+        /// See also the discussion of the file
+        /// /proc/sys/vm/overcommit_memory
+        /// in
+        /// proc_sys_vm (5).
+        /// </summary>
         public const int SHM_NORESERVE = 4096;
         
         public const int SHM_HUGE_SHIFT = 26;
@@ -65,6 +180,28 @@ namespace XenoAtom.Interop
         
         public const int SHM_HUGE_1MB = 1342177280;
         
+        /// <summary>
+        /// Used in conjunction with
+        /// SHM_HUGETLB
+        /// to select alternative hugetlb page sizes (respectively, 2 MB and 1 GB)
+        /// on systems that support multiple hugetlb page sizes.
+        /// 
+        /// More generally, the desired huge page size can be configured by encoding
+        /// the base-2 logarithm of the desired page size in the six bits at the offset
+        /// SHM_HUGE_SHIFT .
+        /// Thus, the above two constants are defined as:
+        /// 
+        /// 
+        /// 
+        /// #define SHM_HUGE_2MB    (21 &lt;&lt; SHM_HUGE_SHIFT)
+        /// #define SHM_HUGE_1GB    (30 &lt;&lt; SHM_HUGE_SHIFT)
+        /// 
+        /// 
+        /// 
+        /// For some additional details,
+        /// see the discussion of the similarly named constants in
+        /// mmap (2).
+        /// </summary>
         public const int SHM_HUGE_2MB = 1409286144;
         
         public const int SHM_HUGE_8MB = 1543503872;
@@ -77,6 +214,28 @@ namespace XenoAtom.Interop
         
         public const int SHM_HUGE_512MB = 1946157056;
         
+        /// <summary>
+        /// Used in conjunction with
+        /// SHM_HUGETLB
+        /// to select alternative hugetlb page sizes (respectively, 2 MB and 1 GB)
+        /// on systems that support multiple hugetlb page sizes.
+        /// 
+        /// More generally, the desired huge page size can be configured by encoding
+        /// the base-2 logarithm of the desired page size in the six bits at the offset
+        /// SHM_HUGE_SHIFT .
+        /// Thus, the above two constants are defined as:
+        /// 
+        /// 
+        /// 
+        /// #define SHM_HUGE_2MB    (21 &lt;&lt; SHM_HUGE_SHIFT)
+        /// #define SHM_HUGE_1GB    (30 &lt;&lt; SHM_HUGE_SHIFT)
+        /// 
+        /// 
+        /// 
+        /// For some additional details,
+        /// see the discussion of the similarly named constants in
+        /// mmap (2).
+        /// </summary>
         public const int SHM_HUGE_1GB = 2013265920;
         
         public const int SHM_HUGE_2GB = 2080374784;

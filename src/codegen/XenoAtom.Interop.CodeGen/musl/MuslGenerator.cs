@@ -879,17 +879,16 @@ internal partial class MuslGenerator : GeneratorBase
         var apk = Apk;
         var manIncludeFolder = apk.GetManDirectory(apk.Architectures[0], "main");
 
-        var currentSymbols = new List<string>();
-        var currentSymbolBuilder = new StringBuilder();
-        var hasDescriptions = false;
-        int indent = 0;
-
         for (int manSection = 2; manSection <= 3; manSection++)
         {
-            var prototypeLines = new List<string>();
-            // The result depends on the order of the pages, and not every file system sorts its files
+            // The first description of a symbol is the one that is used, and not every file system sorts its files
             foreach (var manPage in Directory.EnumerateFiles(Path.Combine(manIncludeFolder, $"man{manSection}"), "*.gz", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
             {
+                var prototypeLines = new List<string>();
+                var currentSymbols = new List<string>();
+                var currentSymbolBuilder = new StringBuilder();
+                var hasDescriptions = false;
+                int indent = 0;
                 var defaultFunctionName = Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(manPage));
 
                 var fileStream = File.OpenRead(manPage);
@@ -1020,26 +1019,26 @@ internal partial class MuslGenerator : GeneratorBase
                 {
                     ParsePrototypeFunctionNameAndArgumentNames(prototypeLines, Path.GetFileName(manPage));
                 }
-            }
-        }
 
-        void FlushCurrentSymbols()
-        {
-            var symbolSummary = currentSymbolBuilder.ToString().Trim();
-            currentSymbolBuilder.Clear();
-            if (symbolSummary.Length > 0)
-            {
-                foreach (var symbol in currentSymbols)
+                void FlushCurrentSymbols()
                 {
-                    if (!_symbols.TryGetValue(symbol, out var symbolValues))
+                    var symbolSummary = currentSymbolBuilder.ToString().Trim();
+                    currentSymbolBuilder.Clear();
+                    if (symbolSummary.Length > 0)
                     {
-                        symbolValues = new List<string>();
-                        _symbols[symbol] = symbolValues;
+                        foreach (var symbol in currentSymbols)
+                        {
+                            if (!_symbols.TryGetValue(symbol, out var symbolValues))
+                            {
+                                symbolValues = new List<string>();
+                                _symbols[symbol] = symbolValues;
+                            }
+                            symbolValues.Add(symbolSummary);
+                        }
                     }
-                    symbolValues.Add(symbolSummary);
+                    currentSymbols.Clear();
                 }
             }
-            currentSymbols.Clear();
         }
     }
 

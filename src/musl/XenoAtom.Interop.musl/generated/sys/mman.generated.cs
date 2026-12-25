@@ -489,14 +489,38 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int MCL_ONFAULT = 4;
         
+        /// <summary>
+        /// The application has no special advice regarding its memory usage patterns
+        /// for the specified address range.
+        /// This is the default behavior.
+        /// </summary>
         public const int POSIX_MADV_NORMAL = 0;
         
+        /// <summary>
+        /// The application expects to access the specified address range randomly.
+        /// Thus, read ahead may be less useful than normally.
+        /// </summary>
         public const int POSIX_MADV_RANDOM = 1;
         
+        /// <summary>
+        /// The application expects to access the specified address range sequentially,
+        /// running from lower addresses to higher addresses.
+        /// Hence, pages in this region can be aggressively read ahead,
+        /// and may be freed soon after they are accessed.
+        /// </summary>
         public const int POSIX_MADV_SEQUENTIAL = 2;
         
+        /// <summary>
+        /// The application expects to access the specified address range
+        /// in the near future.
+        /// Thus, read ahead may be beneficial.
+        /// </summary>
         public const int POSIX_MADV_WILLNEED = 3;
         
+        /// <summary>
+        /// The application expects that it will not access the specified address range
+        /// in the near future.
+        /// </summary>
         public const int POSIX_MADV_DONTNEED = 4;
         
         /// <summary>

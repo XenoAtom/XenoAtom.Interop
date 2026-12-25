@@ -72,20 +72,279 @@ namespace XenoAtom.Interop
         
         public const int SUBCMDSHIFT = 8;
         
+        /// <summary>
+        /// Update the on-disk copy of quota usages for a filesystem.
+        /// For
+        /// quotactl (),
+        /// if
+        /// special
+        /// is NULL, then all filesystems with active quotas are sync'ed.
+        /// ( quotactl_fd ()
+        /// always sync's only one filesystem.)
+        /// In both cases, the
+        /// addr
+        /// and
+        /// id
+        /// arguments are ignored.
+        /// </summary>
         public const int Q_SYNC = 8388609;
         
+        /// <summary>
+        /// Turn on quotas for a filesystem.
+        /// The
+        /// id
+        /// argument is the identification number of the quota format to be used.
+        /// Currently, there are three supported quota formats:
+        /// 
+        /// QFMT_VFS_OLD
+        /// The original quota format.
+        /// 
+        /// QFMT_VFS_V0
+        /// The standard VFS v0 quota format, which can handle 32-bit UIDs and GIDs
+        /// and quota limits up to 2^42 bytes and 2^32 inodes.
+        /// 
+        /// QFMT_VFS_V1
+        /// A quota format that can handle 32-bit UIDs and GIDs
+        /// and quota limits of 2^63 - 1 bytes and 2^63 - 1 inodes.
+        /// 
+        /// The
+        /// addr
+        /// argument points to the pathname of a file containing the quotas for
+        /// the filesystem.
+        /// The quota file must exist;
+        /// it is normally created with the
+        /// quotacheck (8)
+        /// program
+        /// 
+        /// Quota information can be also stored in hidden system inodes
+        /// for ext4, XFS, and other filesystems if the filesystem is configured so.
+        /// In this case, there are no visible quota files and there is no need to
+        /// use
+        /// quotacheck (8).
+        /// Quota information is always kept consistent by the filesystem and the
+        /// Q_QUOTAON
+        /// operation serves only to enable enforcement of quota limits.
+        /// The presence of hidden
+        /// system inodes with quota information is indicated by the
+        /// DQF_SYS_FILE
+        /// flag in the
+        /// dqi_flags
+        /// field returned by the
+        /// Q_GETINFO
+        /// operation.
+        /// 
+        /// The
+        /// quotactl_fd ()
+        /// variant of this system call ignores the
+        /// addr
+        /// and
+        /// id
+        /// arguments, so the
+        /// Q_QUOTAON
+        /// operation of
+        /// quotactl_fd ()
+        /// is only suitable for work with hidden system inodes.
+        /// 
+        /// This operation requires privilege
+        /// ( CAP_SYS_ADMIN ).
+        /// </summary>
         public const int Q_QUOTAON = 8388610;
         
+        /// <summary>
+        /// Turn off quotas for a filesystem.
+        /// The
+        /// addr
+        /// and
+        /// id
+        /// arguments are ignored.
+        /// This operation requires privilege
+        /// ( CAP_SYS_ADMIN ).
+        /// </summary>
         public const int Q_QUOTAOFF = 8388611;
         
+        /// <summary>
+        /// Get quota format used on the specified filesystem.
+        /// The
+        /// addr
+        /// argument should be a pointer to a 4-byte buffer
+        /// where the format number will be stored.
+        /// </summary>
         public const int Q_GETFMT = 8388612;
         
+        /// <summary>
+        /// Get information (like grace times) about quotafile.
+        /// The
+        /// addr
+        /// argument should be a pointer to a
+        /// dqinfo
+        /// structure.
+        /// This structure is defined in
+        /// &lt;sys/quota.h&gt;
+        /// as follows:
+        /// 
+        /// 
+        /// 
+        /// struct dqinfo {         /* Defined since Linux 2.4.22 */
+        ///     uint64_t dqi_bgrace;  /* Time before block soft limit
+        ///                              becomes hard limit */
+        ///     uint64_t dqi_igrace;  /* Time before inode soft limit
+        ///                              becomes hard limit */
+        ///     uint32_t dqi_flags;   /* Flags for quotafile
+        ///                              (DQF_*) */
+        ///     uint32_t dqi_valid;
+        /// };
+        /// 
+        /// /* Bits for dqi_flags */
+        /// 
+        /// /* Quota format QFMT_VFS_OLD */
+        /// 
+        /// #define DQF_ROOT_SQUASH (1 &lt;&lt; 0) /* Root squash enabled */
+        ///               /* Before Linux 4.0, this had been defined
+        ///                  privately as V1_DQF_RSQUASH */
+        /// 
+        /// /* Quota format QFMT_VFS_V0 / QFMT_VFS_V1 */
+        /// 
+        /// #define DQF_SYS_FILE    (1 &lt;&lt; 16)   /* Quota stored in
+        ///                                        a system file */
+        /// 
+        /// /* Flags in dqi_valid that indicate which fields in
+        ///    dqinfo structure are valid.  */
+        /// 
+        /// #define IIF_BGRACE  1
+        /// #define IIF_IGRACE  2
+        /// #define IIF_FLAGS   4
+        /// #define IIF_ALL     (IIF_BGRACE | IIF_IGRACE | IIF_FLAGS)
+        /// 
+        /// 
+        /// 
+        /// The
+        /// dqi_valid
+        /// field in the
+        /// dqinfo
+        /// structure indicates the entries in the structure that are valid.
+        /// Currently, the kernel fills in all entries of the
+        /// dqinfo
+        /// structure and marks them all as valid in the
+        /// dqi_valid
+        /// field.
+        /// The
+        /// id
+        /// argument is ignored.
+        /// </summary>
         public const int Q_GETINFO = 8388613;
         
+        /// <summary>
+        /// Set information about quotafile.
+        /// The
+        /// addr
+        /// argument should be a pointer to a
+        /// dqinfo
+        /// structure.
+        /// The
+        /// dqi_valid
+        /// field of the
+        /// dqinfo
+        /// structure indicates the entries in the structure
+        /// that have been set by the caller.
+        /// This operation supersedes the
+        /// Q_SETGRACE
+        /// and
+        /// Q_SETFLAGS
+        /// operations in the previous quota interfaces.
+        /// The
+        /// id
+        /// argument is ignored.
+        /// This operation requires privilege
+        /// ( CAP_SYS_ADMIN ).
+        /// </summary>
         public const int Q_SETINFO = 8388614;
         
+        /// <summary>
+        /// Get disk quota limits and current usage for user or group
+        /// id .
+        /// The
+        /// addr
+        /// argument is a pointer to a
+        /// dqblk
+        /// structure defined in
+        /// &lt;sys/quota.h&gt;
+        /// as follows:
+        /// 
+        /// 
+        /// 
+        /// struct dqblk {      /* Definition since Linux 2.4.22 */
+        ///     uint64_t dqb_bhardlimit;  /* Absolute limit on disk
+        ///                                  quota blocks alloc */
+        ///     uint64_t dqb_bsoftlimit;  /* Preferred limit on
+        ///                                  disk quota blocks */
+        ///     uint64_t dqb_curspace;    /* Current occupied space
+        ///                                  (in bytes) */
+        ///     uint64_t dqb_ihardlimit;  /* Maximum number of
+        ///                                  allocated inodes */
+        ///     uint64_t dqb_isoftlimit;  /* Preferred inode limit */
+        ///     uint64_t dqb_curinodes;   /* Current number of
+        ///                                  allocated inodes */
+        ///     uint64_t dqb_btime;       /* Time limit for excessive
+        ///                                  disk use */
+        ///     uint64_t dqb_itime;       /* Time limit for excessive
+        ///                                  files */
+        ///     uint32_t dqb_valid;       /* Bit mask of QIF_*
+        ///                                  constants */
+        /// };
+        /// 
+        /// /* Flags in dqb_valid that indicate which fields in
+        ///    dqblk structure are valid.  */
+        /// 
+        /// #define QIF_BLIMITS   1
+        /// #define QIF_SPACE     2
+        /// #define QIF_ILIMITS   4
+        /// #define QIF_INODES    8
+        /// #define QIF_BTIME     16
+        /// #define QIF_ITIME     32
+        /// #define QIF_LIMITS    (QIF_BLIMITS | QIF_ILIMITS)
+        /// #define QIF_USAGE     (QIF_SPACE | QIF_INODES)
+        /// #define QIF_TIMES     (QIF_BTIME | QIF_ITIME)
+        /// #define QIF_ALL       (QIF_LIMITS | QIF_USAGE | QIF_TIMES)
+        /// 
+        /// 
+        /// 
+        /// The
+        /// dqb_valid
+        /// field is a bit mask that is set to indicate the entries in the
+        /// dqblk
+        /// structure that are valid.
+        /// Currently, the kernel fills in all entries of the
+        /// dqblk
+        /// structure and marks them as valid in the
+        /// dqb_valid
+        /// field.
+        /// Unprivileged users may retrieve only their own quotas;
+        /// a privileged user
+        /// ( CAP_SYS_ADMIN )
+        /// can retrieve the quotas of any user.
+        /// </summary>
         public const int Q_GETQUOTA = 8388615;
         
+        /// <summary>
+        /// Set quota information for user or group
+        /// id ,
+        /// using the information supplied in the
+        /// dqblk
+        /// structure pointed to by
+        /// addr .
+        /// The
+        /// dqb_valid
+        /// field of the
+        /// dqblk
+        /// structure indicates which entries in the structure have been set by the caller.
+        /// This operation supersedes the
+        /// Q_SETQLIM
+        /// and
+        /// Q_SETUSE
+        /// operations in the previous quota interfaces.
+        /// This operation requires privilege
+        /// ( CAP_SYS_ADMIN ).
+        /// </summary>
         public const int Q_SETQUOTA = 8388616;
         
         public const int QFMT_VFS_OLD = 1;

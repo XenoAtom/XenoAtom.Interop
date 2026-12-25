@@ -18,14 +18,92 @@ namespace XenoAtom.Interop
         {
             public const int PTRACE_ARCH_PRCTL = 30;
             
+            /// <summary>
+            /// This operation performs a similar task to
+            /// get_thread_area (2).
+            /// It reads the TLS entry in the GDT whose index is given in
+            /// addr ,
+            /// placing a copy of the entry into the
+            /// struct user_desc
+            /// pointed to by
+            /// data .
+            /// (By contrast with
+            /// get_thread_area (2),
+            /// the
+            /// entry_number
+            /// of the
+            /// struct user_desc
+            /// is ignored.)
+            /// </summary>
             public const int PTRACE_GET_THREAD_AREA = 25;
             
+            /// <summary>
+            /// This operation performs a similar task to
+            /// set_thread_area (2).
+            /// It sets the TLS entry in the GDT whose index is given in
+            /// addr ,
+            /// assigning it the data supplied in the
+            /// struct user_desc
+            /// pointed to by
+            /// data .
+            /// (By contrast with
+            /// set_thread_area (2),
+            /// the
+            /// entry_number
+            /// of the
+            /// struct user_desc
+            /// is ignored;
+            /// in other words,
+            /// this ptrace operation can't be used to allocate a free TLS entry.)
+            /// </summary>
             public const int PTRACE_SET_THREAD_AREA = 26;
             
             public const int PTRACE_SINGLEBLOCK = 33;
             
+            /// <summary>
+            /// For
+            /// PTRACE_SYSEMU ,
+            /// continue and stop on entry to the next system call,
+            /// which will not be executed.
+            /// See the documentation on syscall-stops below.
+            /// For
+            /// PTRACE_SYSEMU_SINGLESTEP ,
+            /// do the same but also singlestep if not a system call.
+            /// This call is used by programs like
+            /// User Mode Linux that want to emulate all the tracee's system calls.
+            /// The
+            /// data
+            /// argument is treated as for
+            /// PTRACE_CONT .
+            /// The
+            /// addr
+            /// argument is ignored.
+            /// These operations are currently
+            /// supported only on x86.
+            /// </summary>
             public const int PTRACE_SYSEMU = 31;
             
+            /// <summary>
+            /// For
+            /// PTRACE_SYSEMU ,
+            /// continue and stop on entry to the next system call,
+            /// which will not be executed.
+            /// See the documentation on syscall-stops below.
+            /// For
+            /// PTRACE_SYSEMU_SINGLESTEP ,
+            /// do the same but also singlestep if not a system call.
+            /// This call is used by programs like
+            /// User Mode Linux that want to emulate all the tracee's system calls.
+            /// The
+            /// data
+            /// argument is treated as for
+            /// PTRACE_CONT .
+            /// The
+            /// addr
+            /// argument is ignored.
+            /// These operations are currently
+            /// supported only on x86.
+            /// </summary>
             public const int PTRACE_SYSEMU_SINGLESTEP = 32;
             
             public const int PT_ARCH_PRCTL = 30;
