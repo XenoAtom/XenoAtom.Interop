@@ -16,17 +16,21 @@ using static XenoAtom.Interop.harfbuzz;
 [TestClass]
 public class AbiLayoutTests
 {
+    [TestMethod]
+    public unsafe void Allocators_UsePointerSizedLengths()
+    {
+        // size_t is pointer-sized even on Windows, where C unsigned long is always 32 bits.
+        Assert.IsNotNull(typeof(harfbuzz).GetMethod(nameof(hb_malloc), [typeof(nuint)]));
+        Assert.IsNotNull(typeof(harfbuzz).GetMethod(nameof(hb_calloc), [typeof(nuint), typeof(nuint)]));
+        Assert.IsNotNull(typeof(harfbuzz).GetMethod(nameof(hb_realloc), [typeof(void*), typeof(nuint)]));
+    }
+
     /// <summary>
-    /// The sizes on all 64-bit platforms, for those without a C compiler and the headers of HarfBuzz.
+    /// The sizes on 32- and 64-bit platforms without a C compiler and the headers of HarfBuzz.
     /// </summary>
     [TestMethod]
-    public void Structs_HaveTheSizeOf64Bits()
+    public void Structs_HaveTheNativeSize()
     {
-        if (nint.Size != 8)
-        {
-            Assert.Inconclusive("The sizes are the ones of a 64-bit runtime.");
-        }
-
         Assert.AreEqual(4, Unsafe.SizeOf<hb_bool_t>());
         Assert.AreEqual(4, Unsafe.SizeOf<hb_tag_t>());
         Assert.AreEqual(4, Unsafe.SizeOf<hb_color_t>());
@@ -39,15 +43,15 @@ public class AbiLayoutTests
         Assert.AreEqual(20, Unsafe.SizeOf<hb_glyph_position_t>());
         Assert.AreEqual(16, Unsafe.SizeOf<hb_glyph_extents_t>());
         Assert.AreEqual(48, Unsafe.SizeOf<hb_font_extents_t>());
-        Assert.AreEqual(32, Unsafe.SizeOf<hb_segment_properties_t>());
+        Assert.AreEqual(8 + 3 * nint.Size, Unsafe.SizeOf<hb_segment_properties_t>());
         Assert.AreEqual(48, Unsafe.SizeOf<hb_draw_state_t>());
         Assert.AreEqual(12, Unsafe.SizeOf<hb_color_stop_t>());
         Assert.AreEqual(8, Unsafe.SizeOf<hb_ot_color_layer_t>());
         Assert.AreEqual(32, Unsafe.SizeOf<hb_ot_var_axis_info_t>());
-        Assert.AreEqual(16, Unsafe.SizeOf<hb_ot_name_entry_t>());
-        Assert.AreEqual(8, Unsafe.SizeOf<hb_font_t>());
-        Assert.AreEqual(8, Unsafe.SizeOf<hb_language_t>());
-        Assert.AreEqual(8, Unsafe.SizeOf<hb_draw_move_to_func_t>());
+        Assert.AreEqual(8 + nint.Size, Unsafe.SizeOf<hb_ot_name_entry_t>());
+        Assert.AreEqual(nint.Size, Unsafe.SizeOf<hb_font_t>());
+        Assert.AreEqual(nint.Size, Unsafe.SizeOf<hb_language_t>());
+        Assert.AreEqual(nint.Size, Unsafe.SizeOf<hb_draw_move_to_func_t>());
     }
 
     /// <summary>

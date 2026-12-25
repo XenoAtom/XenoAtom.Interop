@@ -77,7 +77,11 @@ internal sealed unsafe class EventRecorder : IDisposable
         var count = hb_color_line_get_color_stops(line, 0, out var written, []);
         Span<hb_color_stop_t> stops = stackalloc hb_color_stop_t[(int)count];
         hb_color_line_get_color_stops(line, 0, out written, stops);
-        Assert.AreEqual(count, written);
+        if (written != count)
+        {
+            // Let the test compare the recorded events. An assertion here would escape an unmanaged callback.
+            return $"Expected {count} color stops, got {written}";
+        }
 
         var builder = new StringBuilder($"{hb_color_line_get_extend(line)} {count}");
         foreach (ref var stop in stops)

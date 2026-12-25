@@ -3046,7 +3046,7 @@ namespace XenoAtom.Interop
         /// <returns>coordinates array</returns>
         /// <remarks>
         /// <para>Note that if no variation coordinates are set, this function may
-        /// return <c>NULL</c>.</para>
+        /// return an empty span.</para>
         /// <para>If variations have been set on the font using normalized coordinates
         /// (i.e. via <see cref="hb_font_set_var_coords_normalized"/>), the design coordinates will
         /// have NaN (Not a Number) values.</para>
@@ -3058,7 +3058,7 @@ namespace XenoAtom.Interop
         {
             uint length__ = 0;
             var result__ = hb_font_get_var_coords_design(font, &length__);
-            return new(result__, (int)length__);
+            return result__ == null ? default : new(result__, (int)length__);
         }
         
         /// <summary>
@@ -3126,7 +3126,7 @@ namespace XenoAtom.Interop
         /// <returns>coordinates array</returns>
         /// <remarks>
         /// <para>Note that if no variation coordinates are set, this function may
-        /// return <c>NULL</c>.</para>
+        /// return an empty span.</para>
         /// <para>Return value is valid as long as variation coordinates of the font
         /// are not modified.</para>
         /// <para>Since HarfBuzz 1.4.2.</para>
@@ -3135,7 +3135,7 @@ namespace XenoAtom.Interop
         {
             uint length__ = 0;
             var result__ = hb_font_get_var_coords_normalized(font, &length__);
-            return new(result__, (int)length__);
+            return result__ == null ? default : new(result__, (int)length__);
         }
         
         /// <summary>

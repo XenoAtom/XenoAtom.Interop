@@ -76,8 +76,8 @@ The library is loaded by the first of these names that is found:
 To load another library, set `harfbuzz.HarfbuzzDllImporterResolver` before the first call:
 
 ```csharp
-harfbuzz.HarfbuzzDllImporterResolver = (libraryName, assembly, searchPath)
-    => NativeLibrary.Load("/opt/homebrew/lib/libharfbuzz.0.dylib");
+var library = NativeLibrary.Load("/opt/homebrew/lib/libharfbuzz.0.dylib");
+harfbuzz.HarfbuzzDllImporterResolver = (libraryName, assembly, searchPath) => library;
 ```
 
 ## 📚 Supported API

@@ -1131,7 +1131,7 @@ namespace XenoAtom.Interop
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "hb_malloc")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial void* hb_malloc(global::System.Runtime.InteropServices.CULong size);
+        public static partial void* hb_malloc(nuint size);
         
         /// <summary>
         /// Allocates <paramref name="nmemb"/> elements of <paramref name="size"/> bytes each, initialized to zero,
@@ -1145,7 +1145,7 @@ namespace XenoAtom.Interop
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "hb_calloc")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial void* hb_calloc(global::System.Runtime.InteropServices.CULong nmemb, global::System.Runtime.InteropServices.CULong size);
+        public static partial void* hb_calloc(nuint nmemb, nuint size);
         
         /// <summary>
         /// Reallocates the memory pointed to by <paramref name="ptr"/> to <paramref name="size"/> bytes, using the
@@ -1159,7 +1159,7 @@ namespace XenoAtom.Interop
         /// </remarks>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "hb_realloc")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
-        public static partial void* hb_realloc(void* ptr, global::System.Runtime.InteropServices.CULong size);
+        public static partial void* hb_realloc(void* ptr, nuint size);
         
         /// <summary>
         /// Frees the memory pointed to by <paramref name="ptr"/>, using the allocator set at

@@ -2,6 +2,8 @@
 // Licensed under the BSD-Clause 2 license.
 // See license.txt file in the project root for full license information.
 
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Text;
 
 namespace XenoAtom.Interop.Tests;
@@ -62,6 +64,63 @@ public class BufferTests
         hb_buffer_reverse(buffer);
         Assert.AreEqual((uint)'z', hb_buffer_get_glyph_infos(buffer)[0].codepoint);
         hb_buffer_destroy(buffer);
+    }
+
+    [TestMethod]
+    public unsafe void GlyphPositions_AreEmptyWhenUnavailableInMessageCallback()
+    {
+        using var font = new TestFont(TestFont.Test);
+        var buffer = hb_buffer_create();
+        try
+        {
+            int length = -1;
+            hb_buffer_set_message_func(buffer, new(&Message), &length, default);
+            hb_buffer_add_utf16(buffer, "BAC");
+            hb_buffer_guess_segment_properties(buffer);
+            hb_shape(font.Font, buffer, []);
+            Assert.AreEqual(0, length);
+            Assert.AreEqual(3, hb_buffer_get_glyph_positions(buffer).Length);
+        }
+        finally
+        {
+            hb_buffer_destroy(buffer);
+        }
+
+        [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+        static hb_bool_t Message(hb_buffer_t buffer, hb_font_t font, byte* message, void* data)
+        {
+            // Before positioning, the raw function returns NULL even when the buffer is not empty.
+            if (hb_buffer_get_length(buffer) != 0 && !hb_buffer_has_positions(buffer))
+            {
+                *(int*)data = hb_buffer_get_glyph_positions(buffer).Length;
+            }
+            return true;
+        }
+    }
+
+    [TestMethod]
+    public void Deserialize_EmptyCharSpan_ConsumesNothing()
+    {
+        var buffer = hb_buffer_create();
+        try
+        {
+            Assert.IsFalse(hb_buffer_deserialize_glyphs(buffer, ReadOnlySpan<char>.Empty, out var consumed, default, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
+            Assert.AreEqual(0u, consumed);
+            Assert.IsFalse(hb_buffer_deserialize_unicode(buffer, ReadOnlySpan<char>.Empty, out consumed, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
+            Assert.AreEqual(0u, consumed);
+
+            if (NativeLibraryHelper.Version >= new Version(15, 1, 0))
+            {
+                Assert.IsFalse(hb_buffer_deserialize_glyphs2(buffer, ReadOnlySpan<char>.Empty, out consumed, default, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
+                Assert.AreEqual(0u, consumed);
+                Assert.IsFalse(hb_buffer_deserialize_unicode2(buffer, ReadOnlySpan<char>.Empty, out consumed, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
+                Assert.AreEqual(0u, consumed);
+            }
+        }
+        finally
+        {
+            hb_buffer_destroy(buffer);
+        }
     }
 
     [TestMethod]
@@ -134,6 +193,11 @@ public class BufferTests
         {
             Assert.IsTrue(hb_buffer_deserialize_glyphs2(buffer, "[1=0+10]", out var consumed, default, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
             Assert.AreEqual((8u, "[1=0+10]"), (consumed, TestFont.GetGlyphs(buffer)));
+            hb_buffer_reset(buffer);
+            Assert.IsTrue(hb_buffer_deserialize_glyphs2(buffer, "é", out consumed, default, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
+            Assert.AreEqual(1u, consumed);
+            Assert.IsTrue(hb_buffer_deserialize_glyphs2(buffer, "é"u8, out consumed, default, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
+            Assert.AreEqual(2u, consumed);
             hb_buffer_reset(buffer);
             Assert.IsTrue(hb_buffer_deserialize_unicode2(buffer, "<U+0061=0>", out consumed, HB_BUFFER_SERIALIZE_FORMAT_TEXT));
             Assert.AreEqual((10u, 1u), (consumed, hb_buffer_get_length(buffer)));

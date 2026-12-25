@@ -73,6 +73,8 @@ internal partial class HarfbuzzGenerator(LibDescriptor descriptor) : GeneratorBa
             DisableRuntimeMarshalling = true,
             AllowMarshalForString = false,
             EnableAutoByRef = false,
+            // size_t is an unsigned long in the headers of musl: a CULong would have only 32 bits on Windows
+            MapCLongToIntPtr = true,
 
             // These types are plain numbers to compute with. The others are the name of a structure that has a private name in C.
             TypedefNoWrapForceList = { "hb_codepoint_t", "hb_position_t", "hb_mask_t", "hb_language_t", "hb_var_int_t", "hb_var_num_t" },
@@ -176,8 +178,8 @@ internal partial class HarfbuzzGenerator(LibDescriptor descriptor) : GeneratorBa
          To load another library, set `harfbuzz.HarfbuzzDllImporterResolver` before the first call:
 
          ```csharp
-         harfbuzz.HarfbuzzDllImporterResolver = (libraryName, assembly, searchPath)
-             => NativeLibrary.Load("/opt/homebrew/lib/libharfbuzz.0.dylib");
+         var library = NativeLibrary.Load("/opt/homebrew/lib/libharfbuzz.0.dylib");
+         harfbuzz.HarfbuzzDllImporterResolver = (libraryName, assembly, searchPath) => library;
          ```
          """;
 

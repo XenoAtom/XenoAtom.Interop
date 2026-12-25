@@ -313,6 +313,31 @@ partial class HarfbuzzGenerator
         {
             var isConst = ((CppType)csFunction.ReturnType!.CppElement!).TryGetElementTypeFromPointer(out var isConstElement, out _) && isConstElement;
             csOverload.ReturnType = CreateSpan(isConst, ((CSharpPointerType)csFunction.ReturnType!).ElementType);
+
+            // Document the lifetime and empty value of a borrowed span, not the native pointer.
+            function = function with
+            {
+                Doc = function.Doc!
+                    .Replace("Returned pointer", "Returned span")
+                    .Replace("return pointer to data", "return a span over the data")
+                    .Replace("`NULL` is returned", "an empty span is returned")
+                    .Replace("return %NULL", "return an empty span"),
+                ReturnDoc = function.Name switch
+                {
+                    "hb_blob_get_data" => "The data of @blob, valid until the blob is destroyed or its data is replaced by hb_blob_get_data_writable().",
+                    "hb_blob_get_data_writable" => "Writable data of @blob, or an empty span on failure. Do not write after the blob becomes immutable or use the span after destroying the blob.",
+                    _ => function.ReturnDoc
+                }
+            };
+        }
+        else if (function.Name == "hb_ot_var_normalize_coords")
+        {
+            function = function with { Doc = function.Doc!.Replace("@coords_length", "`design_coords.Length`") };
+        }
+        else if (convertsText && function.Name is "hb_buffer_deserialize_glyphs2" or "hb_buffer_deserialize_unicode2")
+        {
+            parameterDocs["buf_consumed"] = "The number of UTF-16 code units read from <paramref name=\"buf\"/> on success or failure.";
+            function = function with { Doc = function.Doc!.Replace("as a byte", "as a UTF-16") };
         }
 
         csOverload.Comment = CreateFunctionComment(function, csOverload, parameterDocs);
@@ -431,7 +456,8 @@ partial class HarfbuzzGenerator
 
             if (returnsArray)
             {
-                writer.WriteLine($"return new(result__, (int){parameters.First(x => x.Kind == OverloadKind.WrittenLength).LocalName});");
+                // The length can be set without an array: hb_buffer_get_glyph_positions does it inside of a message callback
+                writer.WriteLine($"return result__ == null ? default : new(result__, (int){parameters.First(x => x.Kind == OverloadKind.WrittenLength).LocalName});");
             }
             else if (!returnsVoid)
             {

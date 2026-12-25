@@ -363,7 +363,7 @@ namespace XenoAtom.Interop
         /// OpenType specification.</para>
         /// <para>Any additional scaling defined in the face's <c>avar</c> table is also
         /// applied, as described at https://docs.microsoft.com/en-us/typography/opentype/spec/avar</para>
-        /// <para>Note: <c>coords_length</c> must be the same as the number of axes in the face, as
+        /// <para>Note: <c>design_coords.Length</c> must be the same as the number of axes in the face, as
         /// for example returned by <see cref="hb_ot_var_get_axis_count"/>.
         /// Otherwise, the behavior is undefined.</para>
         /// <para>Since HarfBuzz 1.4.2.</para>

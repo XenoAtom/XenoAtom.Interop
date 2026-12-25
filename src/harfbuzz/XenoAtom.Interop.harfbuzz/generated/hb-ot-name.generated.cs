@@ -346,7 +346,7 @@ namespace XenoAtom.Interop
         {
             uint num_entries__ = 0;
             var result__ = hb_ot_name_list_names(face, &num_entries__);
-            return new(result__, (int)num_entries__);
+            return result__ == null ? default : new(result__, (int)num_entries__);
         }
         
         /// <summary>

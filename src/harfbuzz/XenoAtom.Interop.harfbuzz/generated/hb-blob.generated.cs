@@ -439,7 +439,7 @@ namespace XenoAtom.Interop
         /// Fetches the data from a blob.
         /// </summary>
         /// <param name="blob">a blob.</param>
-        /// <returns>the byte data of <paramref name="blob"/>.</returns>
+        /// <returns>The data of <paramref name="blob"/>, valid until the blob is destroyed or its data is replaced by <see cref="hb_blob_get_data_writable"/>.</returns>
         /// <remarks>
         /// <para>Since HarfBuzz 0.9.2.</para>
         /// </remarks>
@@ -447,7 +447,7 @@ namespace XenoAtom.Interop
         {
             uint length__ = 0;
             var result__ = hb_blob_get_data(blob, &length__);
-            return new(result__, (int)length__);
+            return result__ == null ? default : new(result__, (int)length__);
         }
         
         /// <summary>
@@ -469,11 +469,10 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// Tries to make blob data writable (possibly copying it) and
-        /// return pointer to data.
+        /// return a span over the data.
         /// </summary>
         /// <param name="blob">a blob.</param>
-        /// <returns>Writable blob data,
-        /// or <c>NULL</c> if failed.</returns>
+        /// <returns>Writable data of <paramref name="blob"/>, or an empty span on failure. Do not write after the blob becomes immutable or use the span after destroying the blob.</returns>
         /// <remarks>
         /// <para>Fails if blob has been made immutable, or if memory allocation
         /// fails.</para>
@@ -483,7 +482,7 @@ namespace XenoAtom.Interop
         {
             uint length__ = 0;
             var result__ = hb_blob_get_data_writable(blob, &length__);
-            return new(result__, (int)length__);
+            return result__ == null ? default : new(result__, (int)length__);
         }
     }
 }

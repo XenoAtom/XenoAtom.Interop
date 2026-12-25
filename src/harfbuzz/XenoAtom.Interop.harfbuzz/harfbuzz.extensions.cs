@@ -43,7 +43,7 @@ public static unsafe partial class harfbuzz
     /// </remarks>
     public static DllImportResolver? HarfbuzzDllImporterResolver { get; set; }
 
-    // The runtime calls the resolver once for each native function
+    // The runtime calls the resolver once for each native function. Two threads can both load the default library: they get the same handle.
     private static nint ResolveLibrary(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
     {
         if (libraryName != LibraryName)
@@ -369,7 +369,7 @@ public static unsafe partial class harfbuzz
     }
 
     /// <summary>
-    /// HarfBuzz doesn't check that the item is in the text: it would read other memory.
+    /// HarfBuzz silently reduces an item that is not in the text. This is an error of the caller, so it throws.
     /// </summary>
     private static void CheckItem(int length, uint item_offset, int item_length)
     {
@@ -392,5 +392,5 @@ public static unsafe partial class harfbuzz
         }
     }
 
-    private static uint GetCharCount(byte* utf8, uint length) => (uint)UTF8EncodingRelaxed.Default.GetCharCount(utf8, (int)length);
+    private static uint GetCharCount(byte* utf8, uint length) => (uint)UTF8EncodingRelaxed.Default.GetCharCount(new ReadOnlySpan<byte>(utf8, (int)length));
 }

@@ -1996,7 +1996,7 @@ namespace XenoAtom.Interop
         public static partial harfbuzz.hb_glyph_info_t* hb_buffer_get_glyph_infos(harfbuzz.hb_buffer_t buffer, uint* length);
         
         /// <summary>
-        /// Returns <paramref name="buffer"/> glyph information array.  Returned pointer
+        /// Returns <paramref name="buffer"/> glyph information array.  Returned span
         /// is valid as long as <paramref name="buffer"/> contents are not modified.
         /// </summary>
         /// <param name="buffer">An <see cref="hb_buffer_t"/></param>
@@ -2009,7 +2009,7 @@ namespace XenoAtom.Interop
         {
             uint length__ = 0;
             var result__ = hb_buffer_get_glyph_infos(buffer, &length__);
-            return new(result__, (int)length__);
+            return result__ == null ? default : new(result__, (int)length__);
         }
         
         /// <summary>
@@ -2032,7 +2032,7 @@ namespace XenoAtom.Interop
         public static partial harfbuzz.hb_glyph_position_t* hb_buffer_get_glyph_positions(harfbuzz.hb_buffer_t buffer, uint* length);
         
         /// <summary>
-        /// Returns <paramref name="buffer"/> glyph position array.  Returned pointer
+        /// Returns <paramref name="buffer"/> glyph position array.  Returned span
         /// is valid as long as <paramref name="buffer"/> contents are not modified.
         /// </summary>
         /// <param name="buffer">An <see cref="hb_buffer_t"/></param>
@@ -2042,14 +2042,14 @@ namespace XenoAtom.Interop
         /// <para>If buffer did not have positions before, the positions will be
         /// initialized to zeros, unless this function is called from
         /// within a buffer message callback (see <see cref="hb_buffer_set_message_func"/>),
-        /// in which case <c>NULL</c> is returned.</para>
+        /// in which case an empty span is returned.</para>
         /// <para>Since HarfBuzz 0.9.2.</para>
         /// </remarks>
         public static Span<harfbuzz.hb_glyph_position_t> hb_buffer_get_glyph_positions(harfbuzz.hb_buffer_t buffer)
         {
             uint length__ = 0;
             var result__ = hb_buffer_get_glyph_positions(buffer, &length__);
-            return new(result__, (int)length__);
+            return result__ == null ? default : new(result__, (int)length__);
         }
         
         /// <summary>
@@ -2565,14 +2565,13 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="buffer">an <see cref="hb_buffer_t"/> buffer.</param>
         /// <param name="buf">string to deserialize</param>
-        /// <param name="buf_consumed">output byte offset of the character after
-        /// the last consumed one, on success or failure</param>
+        /// <param name="buf_consumed">The number of UTF-16 code units read from <paramref name="buf"/> on success or failure.</param>
         /// <param name="font">font for getting glyph IDs</param>
         /// <param name="format">the <see cref="hb_buffer_serialize_format_t"/> of the input <paramref name="buf"/></param>
         /// <returns><c>true</c> if the full string was parsed, <c>false</c> otherwise.</returns>
         /// <remarks>
         /// <para>Behaves like <see cref="hb_buffer_deserialize_glyphs"/>, including its return value and
-        /// any partial buffer contents left on failure, but reports progress as a byte
+        /// any partial buffer contents left on failure, but reports progress as a UTF-16
         /// offset from <paramref name="buf"/> instead of a pointer into it. If no input is consumed,
         /// <paramref name="buf_consumed"/> is set to zero.</para>
         /// <para>Since HarfBuzz 15.1.0. With an older native library, the call throws an <see cref="EntryPointNotFoundException"/>.</para>
@@ -2650,13 +2649,12 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <param name="buffer">an <see cref="hb_buffer_t"/> buffer.</param>
         /// <param name="buf">string to deserialize</param>
-        /// <param name="buf_consumed">output byte offset of the character after
-        /// the last consumed one, on success or failure</param>
+        /// <param name="buf_consumed">The number of UTF-16 code units read from <paramref name="buf"/> on success or failure.</param>
         /// <param name="format">the <see cref="hb_buffer_serialize_format_t"/> of the input <paramref name="buf"/></param>
         /// <returns><c>true</c> if the full string was parsed, <c>false</c> otherwise.</returns>
         /// <remarks>
         /// <para>Behaves like <see cref="hb_buffer_deserialize_unicode"/>, including its return value and
-        /// any partial buffer contents left on failure, but reports progress as a byte
+        /// any partial buffer contents left on failure, but reports progress as a UTF-16
         /// offset from <paramref name="buf"/> instead of a pointer into it. If no input is consumed,
         /// <paramref name="buf_consumed"/> is set to zero.</para>
         /// <para>Since HarfBuzz 15.1.0. With an older native library, the call throws an <see cref="EntryPointNotFoundException"/>.</para>

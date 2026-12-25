@@ -28,7 +28,8 @@ public static class NativeLibraryHelper
     {
         if (!string.IsNullOrEmpty(LibraryPath))
         {
-            harfbuzz.HarfbuzzDllImporterResolver = (_, _, _) => NativeLibrary.Load(LibraryPath);
+            var library = NativeLibrary.Load(LibraryPath);
+            harfbuzz.HarfbuzzDllImporterResolver = (_, _, _) => library;
         }
 
         var resolver = typeof(harfbuzz).GetMethod("ResolveLibrary", BindingFlags.NonPublic | BindingFlags.Static)!;
