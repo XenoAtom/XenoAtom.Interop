@@ -886,7 +886,8 @@ internal partial class MuslGenerator : GeneratorBase
         for (int manSection = 2; manSection <= 3; manSection++)
         {
             var prototypeLines = new List<string>();
-            foreach (var manPage in Directory.EnumerateFiles(Path.Combine(manIncludeFolder, $"man{manSection}"), "*.gz", SearchOption.AllDirectories))
+            // The result depends on the order of the pages, and not every file system sorts its files
+            foreach (var manPage in Directory.EnumerateFiles(Path.Combine(manIncludeFolder, $"man{manSection}"), "*.gz", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
             {
                 var defaultFunctionName = Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(manPage));
 
