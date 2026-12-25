@@ -4,7 +4,7 @@ This directory provides a Docker-based test harness that executes all `XenoAtom.
 
 ## What is included
 
-- [alpine/Dockerfile](alpine/Dockerfile): `alpine:3.25` image with `dotnet10-sdk` and the matching Alpine 3.25 native libraries (`musl`, `libdrm`, `mesa-gbm`, `mesa-dri-gallium`, `mesa-vulkan-swrast` (Lavapipe), `vulkan-loader`, `kmod`/`kmod-libs`, `libgit2`, `sqlite-libs`, `zlib`, `shaderc`, plus `gcc`/`binutils`/`git` for test fixtures).
+- [alpine/Dockerfile](alpine/Dockerfile): `alpine:3.25` image with `dotnet10-sdk` and the matching Alpine 3.25 native libraries (`musl`, `libdrm`, `mesa-gbm`, `mesa-dri-gallium`, `mesa-vulkan-swrast` (Lavapipe), `vulkan-loader`, `kmod`/`kmod-libs`, `libgit2`, `sqlite-libs`, `zlib`, `shaderc`, `harfbuzz`, plus `gcc`/`binutils`/`git` for test fixtures).
 - [run-alpine-tests.ps1](run-alpine-tests.ps1): Cross-platform PowerShell runner (auto-detects/enables `vgem` on WSL2 for `/dev/dri` passthrough).
 - [run-alpine-tests.sh](run-alpine-tests.sh): POSIX/Bash runner used locally on Linux/macOS and in GitHub Actions ([ci_test_alpine.yml](../.github/workflows/ci_test_alpine.yml)).
 

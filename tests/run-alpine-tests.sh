@@ -18,7 +18,7 @@ Usage: $(basename "$0") [options]
 Options:
   --arch <x64|arm64|all>        Target architecture (default: all)
   --library <name|all>          Library to test: common, musl, libdrm, libgbm, libkmod,
-                                libgit2, sqlite, zlib, vulkan, libshaderc, or all (default: all)
+                                libgit2, sqlite, zlib, vulkan, libshaderc, harfbuzz, or all (default: all)
   --configuration <cfg>         Build configuration (default: Release)
   --filter <expr>               Optional dotnet test --filter expression
   --results-dir <dir>           Optional host directory to write TRX test results

@@ -17,6 +17,8 @@ RUN apk add --no-cache \
     sqlite-libs \
     zlib \
     shaderc \
+    harfbuzz \
+    harfbuzz-dev \
     git \
     bash \
     gcc \
