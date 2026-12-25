@@ -61,22 +61,6 @@ namespace XenoAtom.Interop
         /// ITIMER_VIRTUAL ,
         /// this timer can be used to profile user and system CPU time
         /// consumed by the process.
-        /// 
-        /// A process has only one of each of the three types of timers.
-        /// 
-        /// Timer values are defined by the following structures:
-        /// 
-        /// +4n
-        /// 
-        /// struct itimerval {
-        ///     struct timeval it_interval; /* Interval for periodic timer */
-        ///     struct timeval it_value;    /* Time until next expiration */
-        /// };
-        /// \&amp;
-        /// struct timeval {
-        ///     time_t      tv_sec;         /* seconds */
-        ///     suseconds_t tv_usec;        /* microseconds */
-        /// };
         /// </summary>
         public const int ITIMER_PROF = 2;
         
@@ -123,14 +107,14 @@ namespace XenoAtom.Interop
         public static partial int futimes(int fd, in FixedArray2<musl.timeval> tv);
         
         /// <summary>
-        /// Change timestamps of a file relative to a \
+        /// Change timestamps of a file relative to a directory file descriptor
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "futimesat")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int futimesat(int dirfd, byte* pathname, in FixedArray2<musl.timeval> times);
         
         /// <summary>
-        /// Change timestamps of a file relative to a \
+        /// Change timestamps of a file relative to a directory file descriptor
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "futimesat")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

@@ -129,17 +129,133 @@ namespace XenoAtom.Interop
         /// this event merely indicates that the peer closed its end of the channel.
         /// Subsequent reads from the channel will return 0 (end of file)
         /// only after all outstanding data in the channel has been consumed.
-        /// 
-        /// And the available input flags are:
         /// </summary>
         public const int EPOLLHUP = 16;
         
+        /// <summary>
+        /// Stream socket peer closed connection,
+        /// or shut down writing half of connection.
+        /// (This flag is especially useful for writing simple code to detect
+        /// peer shutdown when using edge-triggered monitoring.)
+        /// </summary>
         public const int EPOLLRDHUP = 8192;
         
+        /// <summary>
+        /// Sets an exclusive wakeup mode for the epoll file descriptor that is being
+        /// attached to the target file descriptor,
+        /// fd .
+        /// When a wakeup event occurs and multiple epoll file descriptors
+        /// are attached to the same target file using
+        /// EPOLLEXCLUSIVE ,
+        /// one or more of the epoll file descriptors will receive an event with
+        /// epoll_wait (2).
+        /// The default in this scenario (when
+        /// EPOLLEXCLUSIVE
+        /// is not set) is for all epoll file descriptors to receive an event.
+        /// EPOLLEXCLUSIVE
+        /// is thus useful for avoiding thundering herd problems in certain scenarios.
+        /// 
+        /// If the same file descriptor is in multiple epoll instances,
+        /// some with the
+        /// EPOLLEXCLUSIVE
+        /// flag, and others without, then events will be provided to all epoll
+        /// instances that did not specify
+        /// EPOLLEXCLUSIVE ,
+        /// and at least one of the epoll instances that did specify
+        /// EPOLLEXCLUSIVE .
+        /// 
+        /// The following values may be specified in conjunction with
+        /// EPOLLEXCLUSIVE :
+        /// EPOLLIN ,
+        /// EPOLLOUT ,
+        /// EPOLLWAKEUP ,
+        /// and
+        /// EPOLLET .
+        /// EPOLLHUP
+        /// and
+        /// EPOLLERR
+        /// can also be specified, but this is not required:
+        /// as usual, these events are always reported if they occur,
+        /// regardless of whether they are specified in
+        /// events .
+        /// Attempts to specify other values in
+        /// events
+        /// yield the error
+        /// EINVAL .
+        /// 
+        /// EPOLLEXCLUSIVE
+        /// may be used only in an
+        /// EPOLL_CTL_ADD
+        /// operation;
+        /// attempts to employ it with
+        /// EPOLL_CTL_MOD
+        /// yield an error.
+        /// If
+        /// EPOLLEXCLUSIVE
+        /// has been set using
+        /// epoll_ctl (),
+        /// then a subsequent
+        /// EPOLL_CTL_MOD
+        /// on the same
+        /// epfd ,  fd
+        /// pair yields an error.
+        /// A call to
+        /// epoll_ctl ()
+        /// that specifies
+        /// EPOLLEXCLUSIVE
+        /// in
+        /// events
+        /// and specifies the target file descriptor
+        /// fd
+        /// as an epoll instance will likewise fail.
+        /// The error in all of these cases is
+        /// EINVAL .
+        /// </summary>
         public const int EPOLLEXCLUSIVE = 268435456;
         
+        /// <summary>
+        /// If
+        /// EPOLLONESHOT
+        /// and
+        /// EPOLLET
+        /// are clear and the process has the
+        /// CAP_BLOCK_SUSPEND
+        /// capability,
+        /// ensure that the system does not enter "suspend" or
+        /// "hibernate" while this event is pending or being processed.
+        /// The event is considered as being "processed" from the time
+        /// when it is returned by a call to
+        /// epoll_wait (2)
+        /// until the next call to
+        /// epoll_wait (2)
+        /// on the same
+        /// epoll (7)
+        /// file descriptor,
+        /// the closure of that file descriptor,
+        /// the removal of the event file descriptor with
+        /// EPOLL_CTL_DEL ,
+        /// or the clearing of
+        /// EPOLLWAKEUP
+        /// for the event file descriptor with
+        /// EPOLL_CTL_MOD .
+        /// See also BUGS.
+        /// </summary>
         public const int EPOLLWAKEUP = 536870912;
         
+        /// <summary>
+        /// Requests one-shot notification for the associated file descriptor.
+        /// This means that after an event notified for the file descriptor by
+        /// epoll_wait (2),
+        /// the file descriptor is disabled in the interest list and no other events
+        /// will be reported by the
+        /// epoll
+        /// interface.
+        /// The user must call
+        /// epoll_ctl ()
+        /// with
+        /// EPOLL_CTL_MOD
+        /// to rearm the file descriptor with a new event mask.
+        /// </summary>
         public const int EPOLLONESHOT = 1073741824;
         
         /// <summary>
@@ -175,33 +291,6 @@ namespace XenoAtom.Interop
         /// The
         /// event
         /// argument is ignored and can be NULL (but see BUGS below).
-        /// 
-        /// The
-        /// event
-        /// argument describes the object linked to the file descriptor
-        /// fd .
-        /// The
-        /// struct epoll_event
-        /// is described in
-        /// epoll_event (3type).
-        /// 
-        /// The
-        /// data
-        /// member of the
-        /// epoll_event
-        /// structure specifies data that the kernel should save and then return (via
-        /// epoll_wait (2))
-        /// when this file descriptor becomes ready.
-        /// 
-        /// The
-        /// events
-        /// member of the
-        /// epoll_event
-        /// structure is a bit mask composed by ORing together zero or more event types,
-        /// returned by
-        /// epoll_wait (2),
-        /// and input flags, which affect its behavior, but aren't returned.
-        /// The available event types are:
         /// </summary>
         public const int EPOLL_CTL_DEL = 2;
         
@@ -228,12 +317,6 @@ namespace XenoAtom.Interop
         /// Get the current
         /// epoll_params
         /// configuration settings.
-        /// 
-        /// All operations documented above must be performed on an epoll file descriptor,
-        /// which can be obtained with a call to
-        /// epoll_create (2)
-        /// or
-        /// epoll_create1 (2).
         /// </summary>
         public const int EPIOCGPARAMS = -2146924030;
         

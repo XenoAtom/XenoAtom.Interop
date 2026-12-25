@@ -31,7 +31,7 @@ namespace XenoAtom.Interop
         /// GRND_NONBLOCK
         /// flag is set, then
         /// getrandom ()
-        /// does not block in these cases, but instead immediately returns \-1 with
+        /// does not block in these cases, but instead immediately returns -1 with
         /// errno
         /// set to
         /// EAGAIN .

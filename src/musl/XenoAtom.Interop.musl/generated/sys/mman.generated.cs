@@ -39,20 +39,26 @@ namespace XenoAtom.Interop
         /// It is unspecified whether changes made to the file after the
         /// mmap ()
         /// call are visible in the mapped region.
-        /// 
-        /// Both
-        /// MAP_SHARED
-        /// and
-        /// MAP_PRIVATE
-        /// are described in POSIX.1-2001 and POSIX.1-2008.
-        /// MAP_SHARED_VALIDATE
-        /// is a Linux extension.
-        /// 
-        /// In addition, zero or more of the following values can be ORed in
-        /// flags :
         /// </summary>
         public const int MAP_PRIVATE = 2;
         
+        /// <summary>
+        /// This flag provides the same behavior as
+        /// MAP_SHARED
+        /// except that
+        /// MAP_SHARED
+        /// mappings ignore unknown flags in
+        /// flags .
+        /// By contrast, when creating a mapping using
+        /// MAP_SHARED_VALIDATE ,
+        /// the kernel verifies all passed flags are known and fails the
+        /// mapping with the error
+        /// EOPNOTSUPP
+        /// for unknown flags.
+        /// This mapping type is also required to be able to use some mapping flags
+        /// (e.g.,
+        /// MAP_SYNC ).
+        /// </summary>
         public const int MAP_SHARED_VALIDATE = 3;
         
         public const int MAP_TYPE = 15;
@@ -101,7 +107,7 @@ namespace XenoAtom.Interop
         /// argument is ignored;
         /// however, some implementations require
         /// fd
-        /// to be \-1 if
+        /// to be -1 if
         /// MAP_ANONYMOUS
         /// (or
         /// MAP_ANON )
@@ -110,8 +116,6 @@ namespace XenoAtom.Interop
         /// The
         /// offset
         /// argument should be zero.
-        /// See the pgoff overflow check in do_mmap().
-        /// See the offset check in sys_mmap in arch/x86/kernel/sys_x86_64.c.
         /// Support for
         /// MAP_ANONYMOUS
         /// in conjunction with
@@ -153,8 +157,7 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// This flag is ignored.
-        /// Introduced in 1.1.36, removed in 1.3.24.
-        /// (Long ago\[em]Linux 2.0 and earlier\[em]it signaled
+        /// (Long ago - Linux 2.0 and earlier - it signaled
         /// that attempts to write to the underlying file should fail with
         /// ETXTBSY .
         /// But this was a source of denial-of-service attacks.)
@@ -163,33 +166,144 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// This flag is ignored.
-        /// Introduced in 1.1.38, removed in 1.3.24.  Flag tested in proc_follow_link.
-        /// (Long ago, it signaled that the underlying file is an executable.
-        /// However, that information was not really used anywhere.)
-        /// Linus talked about DOS related to MAP_EXECUTABLE, but he was thinking of
-        /// MAP_DENYWRITE?
         /// </summary>
         public const int MAP_EXECUTABLE = 4096;
         
+        /// <summary>
+        /// Mark the mapped region to be locked in the same way as
+        /// mlock (2).
+        /// This implementation will try to populate (prefault) the whole range but the
+        /// mmap ()
+        /// call doesn't fail with
+        /// ENOMEM
+        /// if this fails.
+        /// Therefore major faults might happen later on.
+        /// So the semantic is not as strong as
+        /// mlock (2).
+        /// One should use
+        /// mmap ()
+        /// plus
+        /// mlock (2)
+        /// when major faults are not acceptable after the initialization of the mapping.
+        /// The
+        /// MAP_LOCKED
+        /// flag is ignored in older kernels.
+        /// </summary>
         public const int MAP_LOCKED = 8192;
         
+        /// <summary>
+        /// Populate (prefault) page tables for a mapping.
+        /// For a file mapping, this causes read-ahead on the file.
+        /// This will help to reduce blocking on page faults later.
+        /// The
+        /// mmap ()
+        /// call doesn't fail if the mapping cannot be populated (for example, due
+        /// to limitations on the number of mapped huge pages when using
+        /// MAP_HUGETLB ).
+        /// Support for
+        /// MAP_POPULATE
+        /// in conjunction with private mappings was added in Linux 2.6.23.
+        /// </summary>
         public const int MAP_POPULATE = 32768;
         
+        /// <summary>
+        /// This flag is meaningful only in conjunction with
+        /// MAP_POPULATE .
+        /// Don't perform read-ahead:
+        /// create page tables entries only for pages
+        /// that are already present in RAM.
+        /// Since Linux 2.6.23,
+        /// this flag causes
+        /// MAP_POPULATE
+        /// to do nothing.
+        /// One day, the combination of
+        /// MAP_POPULATE
+        /// and
+        /// MAP_NONBLOCK
+        /// may be reimplemented.
+        /// </summary>
         public const int MAP_NONBLOCK = 65536;
         
+        /// <summary>
+        /// Allocate the mapping at an address suitable for a process
+        /// or thread stack.
+        /// 
+        /// This flag is currently a no-op on Linux.
+        /// However, by employing this flag, applications can ensure that
+        /// they transparently obtain support if the flag
+        /// is implemented in the future.
+        /// Thus, it is used in the glibc threading implementation to allow for
+        /// the fact that some architectures may (later) require special treatment
+        /// for stack allocations.
+        /// A further reason to employ this flag is portability:
+        /// MAP_STACK
+        /// exists (and has an effect) on some other systems (e.g., some of the BSDs).
+        /// </summary>
         public const int MAP_STACK = 131072;
         
+        /// <summary>
+        /// Allocate the mapping using "huge" pages.
+        /// See the Linux kernel source file
+        /// Documentation/admin-guide/mm/hugetlbpage.rst
+        /// for further information, as well as NOTES, below.
+        /// </summary>
         public const int MAP_HUGETLB = 262144;
         
+        /// <summary>
+        /// This flag is available only with the
+        /// MAP_SHARED_VALIDATE
+        /// mapping type;
+        /// mappings of type
+        /// MAP_SHARED
+        /// will silently ignore this flag.
+        /// This flag is supported only for files supporting DAX
+        /// (direct mapping of persistent memory).
+        /// For other files, creating a mapping with this flag results in an
+        /// EOPNOTSUPP
+        /// error.
+        /// 
+        /// Shared file mappings with this flag provide the guarantee that while
+        /// some memory is mapped writable in the address space of the process,
+        /// it will be visible in the same file at the same offset even after
+        /// the system crashes or is rebooted.
+        /// In conjunction with the use of appropriate CPU instructions,
+        /// this provides users of such mappings with a more efficient way
+        /// of making data modifications persistent.
+        /// </summary>
         public const int MAP_SYNC = 524288;
         
+        /// <summary>
+        /// This flag provides behavior that is similar to
+        /// MAP_FIXED
+        /// with respect to the
+        /// addr
+        /// enforcement, but differs in that
+        /// MAP_FIXED_NOREPLACE
+        /// never clobbers a preexisting mapped range.
+        /// If the requested range would collide with an existing mapping,
+        /// then this call fails with the error
+        /// EEXIST.
+        /// This flag can therefore be used as a way to atomically
+        /// (with respect to other threads)
+        /// attempt to map an address range:
+        /// one thread will succeed;
+        /// all others will report failure.
+        /// 
+        /// Note that older kernels which do not recognize the
+        /// MAP_FIXED_NOREPLACE
+        /// flag will typically (upon detecting a collision with a preexisting mapping)
+        /// fall back to a
+        /// "non- MAP_FIXED "
+        /// type of behavior:
+        /// they will return an address that is different from the requested address.
+        /// Therefore, backward-compatible software
+        /// should check the returned address against the requested address.
+        /// </summary>
         public const int MAP_FIXED_NOREPLACE = 1048576;
         
         /// <summary>
         /// Compatibility flag.
         /// Ignored.
-        /// On some systems, this was required as the opposite of
-        /// MAP_ANONYMOUS -- mtk, 1 May 2007
         /// </summary>
         public const int MAP_FILE = 0;
         
@@ -206,11 +320,9 @@ namespace XenoAtom.Interop
         public const int MAP_HUGE_1MB = 1342177280;
         
         /// <summary>
-        /// MAP_HUGE_1GB " (since Linux 3.8)"
-        /// See https://lwn.net/Articles/533499/
         /// Used in conjunction with
         /// MAP_HUGETLB
-        /// to select alternative hugetlb page sizes (respectively, 2\ MB and 1\ GB)
+        /// to select alternative hugetlb page sizes (respectively, 2 MB and 1 GB)
         /// on systems that support multiple hugetlb page sizes.
         /// 
         /// More generally, the desired huge page size can be configured by encoding
@@ -223,7 +335,7 @@ namespace XenoAtom.Interop
         /// /proc/meminfo .)
         /// Thus, the above two constants are defined as:
         /// 
-        /// +4n
+        /// 
         /// 
         /// #define MAP_HUGE_2MB    (21 &lt;&lt; MAP_HUGE_SHIFT)
         /// #define MAP_HUGE_1GB    (30 &lt;&lt; MAP_HUGE_SHIFT)
@@ -246,6 +358,33 @@ namespace XenoAtom.Interop
         
         public const int MAP_HUGE_512MB = 1946157056;
         
+        /// <summary>
+        /// Used in conjunction with
+        /// MAP_HUGETLB
+        /// to select alternative hugetlb page sizes (respectively, 2 MB and 1 GB)
+        /// on systems that support multiple hugetlb page sizes.
+        /// 
+        /// More generally, the desired huge page size can be configured by encoding
+        /// the base-2 logarithm of the desired page size in the six bits at the offset
+        /// MAP_HUGE_SHIFT .
+        /// (A value of zero in this bit field provides the default huge page size;
+        /// the default huge page size can be discovered via the
+        /// Hugepagesize
+        /// field exposed by
+        /// /proc/meminfo .)
+        /// Thus, the above two constants are defined as:
+        /// 
+        /// 
+        /// 
+        /// #define MAP_HUGE_2MB    (21 &lt;&lt; MAP_HUGE_SHIFT)
+        /// #define MAP_HUGE_1GB    (30 &lt;&lt; MAP_HUGE_SHIFT)
+        /// 
+        /// 
+        /// 
+        /// The range of huge page sizes that are supported by the system
+        /// can be discovered by listing the subdirectories in
+        /// /sys/kernel/mm/hugepages .
+        /// </summary>
         public const int MAP_HUGE_1GB = 2013265920;
         
         public const int MAP_HUGE_2GB = 2080374784;
@@ -278,28 +417,16 @@ namespace XenoAtom.Interop
         /// (which should be a stack segment or a segment mapped with the
         /// MAP_GROWSDOWN
         /// flag set).
-        /// 
-        /// Like
-        /// mprotect (),
-        /// pkey_mprotect ()
-        /// changes the protection on the pages specified by
-        /// addr
-        /// and
-        /// size .
-        /// The
-        /// pkey
-        /// argument specifies the protection key (see
-        /// pkeys (7))
-        /// to assign to the memory.
-        /// The protection key must be allocated with
-        /// pkey_alloc (2)
-        /// before it is passed to
-        /// pkey_mprotect ().
-        /// For an example of the use of this system call, see
-        /// pkeys (7).
         /// </summary>
         public const int PROT_GROWSDOWN = 16777216;
         
+        /// <summary>
+        /// Apply the protection mode up to the end of a mapping
+        /// that grows upwards.
+        /// (Such mappings are created for the stack area on
+        /// architectures - for example, HP-PARISC - that
+        /// have an upwardly growing stack.)
+        /// </summary>
         public const int PROT_GROWSUP = 33554432;
         
         /// <summary>
@@ -308,8 +435,6 @@ namespace XenoAtom.Interop
         public const int MS_ASYNC = 1;
         
         /// <summary>
-        /// Since Linux 2.4, this seems to be a no-op (other than the
-        /// EBUSY check for VM_LOCKED).
         /// Asks to invalidate other mappings of the same file
         /// (so that they can be updated with the fresh values just written).
         /// </summary>
@@ -335,6 +460,33 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int MCL_FUTURE = 2;
         
+        /// <summary>
+        /// Used together with
+        /// MCL_CURRENT ,
+        /// MCL_FUTURE ,
+        /// or both.
+        /// Mark all current (with
+        /// MCL_CURRENT )
+        /// or future (with
+        /// MCL_FUTURE )
+        /// mappings to lock pages when they are faulted in.
+        /// When used with
+        /// MCL_CURRENT ,
+        /// all present pages are locked, but
+        /// mlockall ()
+        /// will not fault in non-present pages.
+        /// When used with
+        /// MCL_FUTURE ,
+        /// all future mappings will be marked to lock pages when they are faulted
+        /// in, but they will not be populated by the lock when the mapping is
+        /// created.
+        /// MCL_ONFAULT
+        /// must be used with either
+        /// MCL_CURRENT
+        /// or
+        /// MCL_FUTURE
+        /// or both.
+        /// </summary>
         public const int MCL_ONFAULT = 4;
         
         public const int POSIX_MADV_NORMAL = 0;
@@ -401,7 +553,6 @@ namespace XenoAtom.Interop
         /// pages.
         /// (Pages marked with the kernel-internal
         /// VM_PFNMAP
-        /// http://lwn.net/Articles/162860/
         /// flag are special memory areas that are not managed
         /// by the virtual memory subsystem.
         /// Such pages are typically created by device drivers that
@@ -412,49 +563,523 @@ namespace XenoAtom.Interop
         /// to the underlying Huge TLB page size,
         /// and the range size is rounded up
         /// to a multiple of the underlying Huge TLB page size.
-        /// 
-        /// ======================================================================
         /// </summary>
         public const int MADV_DONTNEED = 4;
         
+        /// <summary>
+        /// The application no longer requires the pages in the range specified by
+        /// addr
+        /// and
+        /// size .
+        /// The kernel can thus free these pages,
+        /// but the freeing could be delayed until memory pressure occurs.
+        /// For each of the pages that has been marked to be freed
+        /// but has not yet been freed,
+        /// the free operation will be canceled if the caller writes into the page.
+        /// After a successful
+        /// MADV_FREE
+        /// operation, any stale data (i.e., dirty, unwritten pages) will be lost
+        /// when the kernel frees the pages.
+        /// However, subsequent writes to pages in the range will succeed
+        /// and then kernel cannot free those dirtied pages,
+        /// so that the caller can always see just written data.
+        /// If there is no subsequent write,
+        /// the kernel can free the pages at any time.
+        /// Once pages in the range have been freed, the caller will
+        /// see zero-fill-on-demand pages upon subsequent page references.
+        /// 
+        /// The
+        /// MADV_FREE
+        /// operation
+        /// can be applied only to private anonymous pages (see
+        /// mmap (2)).
+        /// Before Linux 4.12,
+        /// when freeing pages on a swapless system,
+        /// the pages in the given range are freed instantly,
+        /// regardless of memory pressure.
+        /// </summary>
         public const int MADV_FREE = 8;
         
+        /// <summary>
+        /// Free up a given range of pages
+        /// and its associated backing store.
+        /// This is equivalent to punching a hole in the corresponding
+        /// range of the backing store (see
+        /// fallocate (2)).
+        /// Subsequent accesses in the specified address range will see
+        /// data with a value of zero.
+        /// 
+        /// The specified address range must be mapped shared and writable.
+        /// This flag cannot be applied to locked pages, or
+        /// VM_PFNMAP
+        /// pages.
+        /// 
+        /// In the initial implementation, only
+        /// tmpfs (5)
+        /// supported
+        /// MADV_REMOVE ;
+        /// but since Linux 3.5,
+        /// any filesystem which supports the
+        /// fallocate (2)
+        /// FALLOC_FL_PUNCH_HOLE
+        /// mode also supports
+        /// MADV_REMOVE .
+        /// Filesystems which do not support
+        /// MADV_REMOVE
+        /// fail with the error
+        /// EOPNOTSUPP .
+        /// 
+        /// Support for the Huge TLB filesystem was added in Linux 4.3.
+        /// </summary>
         public const int MADV_REMOVE = 9;
         
+        /// <summary>
+        /// Do not make the pages in this range available to the child after a
+        /// fork (2).
+        /// This is useful to prevent copy-on-write semantics from changing
+        /// the physical location of a page if the parent writes to it after a
+        /// fork (2).
+        /// (Such page relocations cause problems for hardware that
+        /// DMAs into the page.)
+        /// </summary>
         public const int MADV_DONTFORK = 10;
         
+        /// <summary>
+        /// Undo the effect of
+        /// MADV_DONTFORK ,
+        /// restoring the default behavior, whereby a mapping is inherited across
+        /// fork (2).
+        /// </summary>
         public const int MADV_DOFORK = 11;
         
+        /// <summary>
+        /// Enable Kernel Samepage Merging (KSM) for the pages in the range specified by
+        /// addr
+        /// and
+        /// size .
+        /// The kernel regularly scans those areas of user memory that have
+        /// been marked as mergeable,
+        /// looking for pages with identical content.
+        /// These are replaced by a single write-protected page (which is automatically
+        /// copied if a process later wants to update the content of the page).
+        /// KSM merges only private anonymous pages (see
+        /// mmap (2)).
+        /// 
+        /// The KSM feature is intended for applications that generate many
+        /// instances of the same data (e.g., virtualization systems such as KVM).
+        /// It can consume a lot of processing power;
+        /// use with care.
+        /// See the Linux kernel source file
+        /// Documentation/admin-guide/mm/ksm.rst
+        /// for more details.
+        /// 
+        /// The
+        /// MADV_MERGEABLE
+        /// and
+        /// MADV_UNMERGEABLE
+        /// operations are available only if the kernel was configured with
+        /// CONFIG_KSM .
+        /// </summary>
         public const int MADV_MERGEABLE = 12;
         
+        /// <summary>
+        /// Undo the effect of an earlier
+        /// MADV_MERGEABLE
+        /// operation on the specified address range;
+        /// KSM unmerges whatever pages it had merged in the address range specified by
+        /// addr
+        /// and
+        /// size .
+        /// </summary>
         public const int MADV_UNMERGEABLE = 13;
         
+        /// <summary>
+        /// Enable Transparent Huge Pages (THP) for pages in the range specified by
+        /// addr
+        /// and
+        /// size .
+        /// The kernel will regularly scan the areas marked as huge page candidates
+        /// to replace them with huge pages.
+        /// The kernel will also allocate huge pages directly when the region is
+        /// naturally aligned to the huge page size (see
+        /// posix_memalign (2)).
+        /// 
+        /// This feature is primarily aimed at applications that use large mappings of
+        /// data and access large regions of that memory at a time (e.g., virtualization
+        /// systems such as QEMU).
+        /// It can very easily waste memory (e.g., a 2 MB mapping that only ever accesses
+        /// 1 byte will result in 2 MB of wired memory instead of one 4 KB page).
+        /// See the Linux kernel source file
+        /// Documentation/admin-guide/mm/transhuge.rst
+        /// for more details.
+        /// 
+        /// Most common kernels configurations provide
+        /// MADV_HUGEPAGE -style
+        /// behavior by default, and thus
+        /// MADV_HUGEPAGE
+        /// is normally not necessary.
+        /// It is mostly intended for embedded systems, where
+        /// MADV_HUGEPAGE -style
+        /// behavior may not be enabled by default in the kernel.
+        /// On such systems,
+        /// this flag can be used in order to selectively enable THP.
+        /// Whenever
+        /// MADV_HUGEPAGE
+        /// is used, it should always be in regions of memory with
+        /// an access pattern that the developer knows in advance won't risk
+        /// to increase the memory footprint of the application when transparent
+        /// hugepages are enabled.
+        /// 
+        /// Since Linux 5.4,
+        /// automatic scan of eligible areas and replacement by huge pages works with
+        /// private anonymous pages (see
+        /// mmap (2)),
+        /// shmem pages,
+        /// and file-backed pages.
+        /// For all memory types,
+        /// memory may only be replaced by huge pages on hugepage-aligned boundaries.
+        /// For file-mapped memory
+        ///  - including tmpfs (see
+        /// tmpfs (2)) - 
+        /// the mapping must also be naturally hugepage-aligned within the file.
+        /// Additionally,
+        /// for file-backed,
+        /// non-tmpfs memory,
+        /// the file must not be open for write and the mapping must be executable.
+        /// 
+        /// The VMA must not be marked
+        /// VM_NOHUGEPAGE ,
+        /// VM_HUGETLB ,
+        /// VM_IO ,
+        /// VM_DONTEXPAND ,
+        /// VM_MIXEDMAP ,
+        /// or
+        /// VM_PFNMAP ,
+        /// nor can it be stack memory or backed by a DAX-enabled device
+        /// (unless the DAX device is hot-plugged as System RAM).
+        /// The process can have
+        /// PR_SET_THP_DISABLE
+        /// set only if
+        /// PR_THP_DISABLE_EXCEPT_ADVISED
+        /// is set (see
+        /// prctl (2)).
+        /// 
+        /// The
+        /// MADV_HUGEPAGE ,
+        /// MADV_NOHUGEPAGE ,
+        /// and
+        /// MADV_COLLAPSE
+        /// operations are available only if the kernel was configured with
+        /// CONFIG_TRANSPARENT_HUGEPAGE
+        /// and file/shmem memory is only supported if the kernel was configured with
+        /// CONFIG_READ_ONLY_THP_FOR_FS .
+        /// </summary>
         public const int MADV_HUGEPAGE = 14;
         
+        /// <summary>
+        /// Ensures that memory in the address range specified by
+        /// addr
+        /// and
+        /// size
+        /// will not be backed by transparent hugepages.
+        /// </summary>
         public const int MADV_NOHUGEPAGE = 15;
         
+        /// <summary>
+        /// Exclude from a core dump those pages in the range specified by
+        /// addr
+        /// and
+        /// size .
+        /// This is useful in applications that have large areas of memory
+        /// that are known not to be useful in a core dump.
+        /// The effect of
+        /// MADV_DONTDUMP
+        /// takes precedence over the bit mask that is set via the
+        /// /proc/ pid /coredump_filter
+        /// file (see
+        /// core (5)).
+        /// </summary>
         public const int MADV_DONTDUMP = 16;
         
+        /// <summary>
+        /// Undo the effect of an earlier
+        /// MADV_DONTDUMP .
+        /// </summary>
         public const int MADV_DODUMP = 17;
         
+        /// <summary>
+        /// Present the child process with zero-filled memory in this range after a
+        /// fork (2).
+        /// This is useful in forking servers in order to ensure
+        /// that sensitive per-process data
+        /// (for example, PRNG seeds, cryptographic secrets, and so on)
+        /// is not handed to child processes.
+        /// 
+        /// The
+        /// MADV_WIPEONFORK
+        /// operation can be applied only to private anonymous pages (see
+        /// mmap (2)).
+        /// 
+        /// Within the child created by
+        /// fork (2),
+        /// the
+        /// MADV_WIPEONFORK
+        /// setting remains in place on the specified address range.
+        /// This setting is cleared during
+        /// execve (2).
+        /// </summary>
         public const int MADV_WIPEONFORK = 18;
         
+        /// <summary>
+        /// Undo the effect of an earlier
+        /// MADV_WIPEONFORK .
+        /// </summary>
         public const int MADV_KEEPONFORK = 19;
         
+        /// <summary>
+        /// Deactivate a given range of pages.
+        /// This will make the pages a more probable
+        /// reclaim target should there be a memory pressure.
+        /// This is a nondestructive operation.
+        /// The advice might be ignored for some pages in the range when it is not
+        /// applicable.
+        /// </summary>
         public const int MADV_COLD = 20;
         
+        /// <summary>
+        /// Reclaim a given range of pages.
+        /// This is done to free up memory occupied by these pages.
+        /// If a page is anonymous, it will be swapped out.
+        /// If a page is file-backed and dirty, it will be written back to the backing
+        /// storage.
+        /// The advice might be ignored for some pages in the range when it is not
+        /// applicable.
+        /// </summary>
         public const int MADV_PAGEOUT = 21;
         
+        /// <summary>
+        /// "Populate (prefault) page tables readable,
+        /// faulting in all pages in the range just as if manually reading from each page;
+        /// however,
+        /// avoid the actual memory access that would have been performed after handling
+        /// the fault.
+        /// 
+        /// In contrast to
+        /// MAP_POPULATE ,
+        /// MADV_POPULATE_READ
+        /// does not hide errors,
+        /// can be applied to (parts of) existing mappings and will always populate
+        /// (prefault) page tables readable.
+        /// One example use case is prefaulting a file mapping,
+        /// reading all file content from disk;
+        /// however,
+        /// pages won't be dirtied and consequently won't have to be written back to disk
+        /// when evicting the pages from memory.
+        /// 
+        /// Depending on the underlying mapping,
+        /// map the shared zeropage,
+        /// preallocate memory or read the underlying file;
+        /// files with holes might or might not preallocate blocks.
+        /// If populating fails,
+        /// a
+        /// SIGBUS
+        /// signal is not generated;
+        /// instead, an error is returned.
+        /// 
+        /// If
+        /// MADV_POPULATE_READ
+        /// succeeds,
+        /// all page tables have been populated (prefaulted) readable once.
+        /// If
+        /// MADV_POPULATE_READ
+        /// fails,
+        /// some page tables might have been populated.
+        /// 
+        /// MADV_POPULATE_READ
+        /// cannot be applied to mappings without read permissions
+        /// and special mappings,
+        /// for example,
+        /// mappings marked with kernel-internal flags such as
+        /// VM_PFNMAP
+        /// or
+        /// VM_IO ,
+        /// or secret memory regions created using
+        /// memfd_secret(2) .
+        /// 
+        /// Note that with
+        /// MADV_POPULATE_READ ,
+        /// the process can be killed at any moment when the system runs out of memory.
+        /// </summary>
         public const int MADV_POPULATE_READ = 22;
         
+        /// <summary>
+        /// Populate (prefault) page tables writable,
+        /// faulting in all pages in the range just as if manually writing to each
+        /// each page;
+        /// however,
+        /// avoid the actual memory access that would have been performed after handling
+        /// the fault.
+        /// 
+        /// In contrast to
+        /// MAP_POPULATE ,
+        /// MADV_POPULATE_WRITE does not hide errors,
+        /// can be applied to (parts of) existing mappings and will always populate
+        /// (prefault) page tables writable.
+        /// One example use case is preallocating memory,
+        /// breaking any CoW (Copy on Write).
+        /// 
+        /// Depending on the underlying mapping,
+        /// preallocate memory or read the underlying file;
+        /// files with holes will preallocate blocks.
+        /// If populating fails,
+        /// a
+        /// SIGBUS
+        /// signal is not generated;
+        /// instead, an error is returned.
+        /// 
+        /// If
+        /// MADV_POPULATE_WRITE
+        /// succeeds,
+        /// all page tables have been populated (prefaulted) writable once.
+        /// If
+        /// MADV_POPULATE_WRITE
+        /// fails,
+        /// some page tables might have been populated.
+        /// 
+        /// MADV_POPULATE_WRITE
+        /// cannot be applied to mappings without write permissions
+        /// and special mappings,
+        /// for example,
+        /// mappings marked with kernel-internal flags such as
+        /// VM_PFNMAP
+        /// or
+        /// VM_IO ,
+        /// or secret memory regions created using
+        /// memfd_secret(2) .
+        /// 
+        /// Note that with
+        /// MADV_POPULATE_WRITE ,
+        /// the process can be killed at any moment when the system runs out of memory.
+        /// </summary>
         public const int MADV_POPULATE_WRITE = 23;
         
         public const int MADV_DONTNEED_LOCKED = 24;
         
+        /// <summary>
+        /// Perform a best-effort synchronous collapse of
+        /// the native pages mapped by the memory range
+        /// into Transparent Huge Pages (THPs).
+        /// MADV_COLLAPSE
+        /// operates on the current state of memory of the calling process and
+        /// makes no persistent changes or guarantees on how pages will be mapped,
+        /// constructed,
+        /// or faulted in the future.
+        /// 
+        /// MADV_COLLAPSE
+        /// supports private anonymous pages (see
+        /// mmap (2)),
+        /// shmem pages,
+        /// and file-backed pages.
+        /// See
+        /// MADV_HUGEPAGE
+        /// for general information on memory requirements for THP.
+        /// If the range provided spans multiple VMAs,
+        /// the semantics of the collapse over each VMA is independent from the others.
+        /// If collapse of a given huge page-aligned/sized region fails,
+        /// the operation may continue to attempt collapsing
+        /// the remainder of the specified memory.
+        /// MADV_COLLAPSE
+        /// will automatically clamp the provided range to be hugepage-aligned.
+        /// 
+        /// All non-resident pages covered by the range
+        /// will first be swapped/faulted-in,
+        /// before being copied onto a freshly allocated hugepage.
+        /// If the native pages compose the same PTE-mapped hugepage,
+        /// and are suitably aligned,
+        /// allocation of a new hugepage may be elided and
+        /// collapse may happen in-place.
+        /// Unmapped pages will have their data directly initialized to 0
+        /// in the new hugepage.
+        /// However,
+        /// for every eligible hugepage-aligned/sized region to be collapsed,
+        /// at least one page must currently be backed by physical memory.
+        /// 
+        /// MADV_COLLAPSE
+        /// is independent of any sysfs
+        /// (see
+        /// sysfs (5))
+        /// setting under
+        /// /sys/kernel/mm/transparent_hugepage ,
+        /// both in terms of determining THP eligibility,
+        /// and allocation semantics.
+        /// See Linux kernel source file
+        /// Documentation/admin-guide/mm/transhuge.rst
+        /// for more information.
+        /// MADV_COLLAPSE
+        /// also ignores
+        /// huge=
+        /// tmpfs mount when operating on tmpfs files.
+        /// Allocation for the new hugepage may enter direct reclaim and/or compaction,
+        /// regardless of VMA flags
+        /// (though
+        /// VM_NOHUGEPAGE
+        /// is still respected).
+        /// 
+        /// When the system has multiple NUMA nodes,
+        /// the hugepage will be allocated from
+        /// the node providing the most native pages.
+        /// 
+        /// If all hugepage-sized/aligned regions covered by the provided range were
+        /// either successfully collapsed,
+        /// or were already PMD-mapped THPs,
+        /// this operation will be deemed successful.
+        /// Note that this doesn't guarantee anything about
+        /// other possible mappings of the memory.
+        /// In the event multiple hugepage-aligned/sized areas fail to collapse,
+        /// only the most-recently-failed code will be set in
+        /// errno .
+        /// </summary>
         public const int MADV_COLLAPSE = 25;
         
+        /// <summary>
+        /// Poison the pages in the range specified by
+        /// addr
+        /// and
+        /// size
+        /// and handle subsequent references to those pages
+        /// like a hardware memory corruption.
+        /// This operation is available only for privileged
+        /// ( CAP_SYS_ADMIN )
+        /// processes.
+        /// This operation may result in the calling process receiving a
+        /// SIGBUS
+        /// and the page being unmapped.
+        /// 
+        /// This feature is intended for testing of memory error-handling code;
+        /// it is available only if the kernel was configured with
+        /// CONFIG_MEMORY_FAILURE .
+        /// </summary>
         public const int MADV_HWPOISON = 100;
         
+        /// <summary>
+        /// Soft offline the pages in the range specified by
+        /// addr
+        /// and
+        /// size .
+        /// The memory of each page in the specified range is preserved
+        /// (i.e., when next accessed, the same content will be visible,
+        /// but in a new physical page frame),
+        /// and the original page is offlined
+        /// (i.e., no longer used, and taken out of normal memory management).
+        /// The effect of the
+        /// MADV_SOFT_OFFLINE
+        /// operation is invisible to (i.e., does not change the semantics of)
+        /// the calling process.
+        /// 
+        /// This feature is intended for testing of memory error-handling code;
+        /// it is available only if the kernel was configured with
+        /// CONFIG_MEMORY_FAILURE .
+        /// </summary>
         public const int MADV_SOFT_OFFLINE = 101;
         
         /// <summary>
@@ -471,30 +1096,108 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int MREMAP_MAYMOVE = 1;
         
+        /// <summary>
+        /// This flag serves a similar purpose to the
+        /// MAP_FIXED
+        /// flag of
+        /// mmap (2).
+        /// If this flag is specified, then
+        /// mremap ()
+        /// accepts a fifth argument,
+        /// "void *new_address" ,
+        /// which specifies a page-aligned address to which the mapping must
+        /// be moved.
+        /// Any previous mapping at the address range specified by
+        /// new_address
+        /// and
+        /// new_size
+        /// is unmapped.
+        /// 
+        /// If
+        /// MREMAP_FIXED
+        /// is specified, then
+        /// MREMAP_MAYMOVE
+        /// must also be specified.
+        /// 
+        /// Since Linux 6.17,
+        /// if
+        /// old_size
+        /// is equal to
+        /// new_size
+        /// and
+        /// MREMAP_FIXED
+        /// is specified, then
+        /// old_size
+        /// may span beyond the mapping in which
+        /// old_address
+        /// resides.
+        /// In this case,
+        /// gaps between mappings in the original range
+        /// are maintained in the new range.
+        /// The whole operation is performed atomically
+        /// unless an error arises,
+        /// in which case the operation may be partially
+        /// completed,
+        /// that is,
+        /// some mappings may be moved and others not.
+        /// 
+        /// Moving multiple mappings is not permitted if
+        /// any of those mappings have either
+        /// been registered with
+        /// userfaultfd (2),
+        /// or map drivers that
+        /// specify their own custom address mapping logic.
+        /// </summary>
         public const int MREMAP_FIXED = 2;
         
+        /// <summary>
+        /// This flag, which must be used in conjunction with
+        /// MREMAP_MAYMOVE ,
+        /// remaps mappings to a new address but does not unmap them
+        /// from their original address.
+        /// 
+        /// The
+        /// MREMAP_DONTUNMAP
+        /// flag can be used only with mappings that are not
+        /// VM_DONTEXPAND
+        /// or
+        /// VM_PFNMAP .
+        /// Before Linux 5.13, the
+        /// MREMAP_DONTUNMAP
+        /// flag could be used only with private anonymous mappings
+        /// (see the description of
+        /// MAP_PRIVATE
+        /// and
+        /// MAP_ANONYMOUS
+        /// in
+        /// mmap (2)).
+        /// 
+        /// After completion,
+        /// any access to the range specified by
+        /// old_address
+        /// and
+        /// old_size
+        /// will result in a page fault.
+        /// The page fault will be handled by a
+        /// userfaultfd (2)
+        /// handler
+        /// if the address is in a range previously registered with
+        /// userfaultfd (2).
+        /// Otherwise, the kernel allocates a zero-filled page to handle the fault.
+        /// 
+        /// The
+        /// MREMAP_DONTUNMAP
+        /// flag may be used to atomically move a mapping while leaving the source
+        /// mapped.
+        /// See NOTES for some possible applications of
+        /// MREMAP_DONTUNMAP .
+        /// </summary>
         public const int MREMAP_DONTUNMAP = 4;
         
         /// <summary>
         /// Lock pages that are currently resident and mark the entire range so
         /// that the remaining nonresident pages are locked when they are populated
         /// by a page fault.
-        /// 
-        /// If
-        /// flags
-        /// is 0,
-        /// mlock2 ()
-        /// behaves exactly the same as
-        /// mlock ().
-        /// 
-        /// munlock ()
-        /// unlocks pages in the address range starting at
-        /// addr
-        /// and continuing for
-        /// size
-        /// bytes.
-        /// After this call, all pages that contain a part of the specified
-        /// memory range can be moved to external swap space again by the kernel.
         /// </summary>
         public const int MLOCK_ONFAULT = 1;
         
@@ -523,11 +1226,23 @@ namespace XenoAtom.Interop
         /// If this flag is not set, the initial set of seals will be
         /// F_SEAL_SEAL ,
         /// meaning that no other seals can be set on the file.
-        /// FIXME Why is the MFD_ALLOW_SEALING behavior not simply the default?
-        /// Is it worth adding some text explaining this?
         /// </summary>
         public const int MFD_ALLOW_SEALING = 2;
         
+        /// <summary>
+        /// The anonymous file will be created in the hugetlbfs filesystem using
+        /// huge pages.
+        /// See the Linux kernel source file
+        /// Documentation/admin-guide/mm/hugetlbpage.rst
+        /// for more information about hugetlbfs.
+        /// Specifying both
+        /// MFD_HUGETLB
+        /// and
+        /// MFD_ALLOW_SEALING
+        /// in
+        /// flags
+        /// is supported since Linux 4.16.
+        /// </summary>
         public const int MFD_HUGETLB = 4;
         
         /// <summary>

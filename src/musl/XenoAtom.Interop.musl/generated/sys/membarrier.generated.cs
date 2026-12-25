@@ -18,26 +18,141 @@ namespace XenoAtom.Interop
     
     public static unsafe partial class musl
     {
+        /// <summary>
+        /// Query the set of supported commands.
+        /// The return value of the call is a bit mask of supported
+        /// commands.
+        /// MEMBARRIER_CMD_QUERY ,
+        /// which has the value 0,
+        /// is not itself included in this bit mask.
+        /// This command is always supported (on kernels where
+        /// membarrier ()
+        /// is provided).
+        /// </summary>
         public const int MEMBARRIER_CMD_QUERY = 0;
         
+        /// <summary>
+        /// Ensure that all threads from all processes on the system pass through a
+        /// state where all memory accesses to user-space addresses match program
+        /// order between entry to and return from the
+        /// membarrier ()
+        /// system call.
+        /// All threads on the system are targeted by this command.
+        /// </summary>
         public const int MEMBARRIER_CMD_GLOBAL = 1;
         
+        /// <summary>
+        /// Execute a memory barrier on all running threads of all processes that
+        /// previously registered with
+        /// MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED .
+        /// 
+        /// Upon return from the system call, the calling thread has a guarantee that all
+        /// running threads have passed through a state where all memory accesses to
+        /// user-space addresses match program order between entry to and return
+        /// from the system call (non-running threads are de facto in such a state).
+        /// This guarantee is provided only for the threads of processes that
+        /// previously registered with
+        /// MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED .
+        /// 
+        /// Given that registration is about the intent to receive the barriers, it
+        /// is valid to invoke
+        /// MEMBARRIER_CMD_GLOBAL_EXPEDITED
+        /// from a process that has not employed
+        /// MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED .
+        /// 
+        /// The "expedited" commands complete faster than the non-expedited ones;
+        /// they never block, but have the downside of causing extra overhead.
+        /// </summary>
         public const int MEMBARRIER_CMD_GLOBAL_EXPEDITED = 2;
         
+        /// <summary>
+        /// Register the process's intent to receive
+        /// MEMBARRIER_CMD_GLOBAL_EXPEDITED
+        /// memory barriers.
+        /// </summary>
         public const int MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED = 4;
         
+        /// <summary>
+        /// Execute a memory barrier on each running thread belonging to the same
+        /// process as the calling thread.
+        /// 
+        /// Upon return from the system call, the calling
+        /// thread has a guarantee that all its running thread siblings have passed
+        /// through a state where all memory accesses to user-space addresses match
+        /// program order between entry to and return from the system call
+        /// (non-running threads are de facto in such a state).
+        /// This guarantee is provided only for threads in
+        /// the same process as the calling thread.
+        /// 
+        /// The "expedited" commands complete faster than the non-expedited ones;
+        /// they never block, but have the downside of causing extra overhead.
+        /// 
+        /// A process must register its intent to use the private
+        /// expedited command prior to using it.
+        /// </summary>
         public const int MEMBARRIER_CMD_PRIVATE_EXPEDITED = 8;
         
+        /// <summary>
+        /// Register the process's intent to use
+        /// MEMBARRIER_CMD_PRIVATE_EXPEDITED .
+        /// </summary>
         public const int MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED = 16;
         
+        /// <summary>
+        /// In addition to providing the memory ordering guarantees described in
+        /// MEMBARRIER_CMD_PRIVATE_EXPEDITED ,
+        /// upon return from system call the calling thread has a guarantee that all its
+        /// running thread siblings have executed a core serializing instruction.
+        /// This guarantee is provided only for threads in
+        /// the same process as the calling thread.
+        /// 
+        /// The "expedited" commands complete faster than the non-expedited ones,
+        /// they never block, but have the downside of causing extra overhead.
+        /// 
+        /// A process must register its intent to use the private expedited sync
+        /// core command prior to using it.
+        /// </summary>
         public const int MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE = 32;
         
+        /// <summary>
+        /// Register the process's intent to use
+        /// MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE .
+        /// </summary>
         public const int MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE = 64;
         
+        /// <summary>
+        /// Ensure the caller thread, upon return from system call, that all its
+        /// running thread siblings have any currently running rseq critical sections
+        /// restarted if
+        /// flags
+        /// parameter is 0;
+        /// if
+        /// flags
+        /// parameter is
+        /// MEMBARRIER_CMD_FLAG_CPU ,
+        /// then this operation is performed only on CPU indicated by
+        /// cpu_id .
+        /// This guarantee is provided only for threads in
+        /// the same process as the calling thread.
+        /// 
+        /// RSEQ membarrier is only available in the "private expedited" form.
+        /// 
+        /// A process must register its intent to use the private expedited rseq
+        /// command prior to using it.
+        /// </summary>
         public const int MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ = 128;
         
+        /// <summary>
+        /// Register the process's intent to use
+        /// MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ .
+        /// </summary>
         public const int MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_RSEQ = 256;
         
+        /// <summary>
+        /// This is an alias for
+        /// MEMBARRIER_CMD_GLOBAL
+        /// that exists for header backward compatibility.
+        /// </summary>
         public const int MEMBARRIER_CMD_SHARED = 1;
         
         public const int MEMBARRIER_CMD_FLAG_CPU = 1;

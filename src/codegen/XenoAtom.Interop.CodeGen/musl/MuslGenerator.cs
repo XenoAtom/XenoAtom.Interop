@@ -879,8 +879,9 @@ internal partial class MuslGenerator : GeneratorBase
         var apk = Apk;
         var manIncludeFolder = apk.GetManDirectory(apk.Architectures[0], "main");
 
-        string? currentSymbol = null;
+        var currentSymbols = new List<string>();
         var currentSymbolBuilder = new StringBuilder();
+        var hasDescriptions = false;
         int indent = 0;
 
         for (int manSection = 2; manSection <= 3; manSection++)
@@ -908,11 +909,17 @@ internal partial class MuslGenerator : GeneratorBase
 
                     if (macroName == "SH")
                     {
-                        FlushCurrentSymbol();
-                        
+                        FlushCurrentSymbols();
+                        hasDescriptions = !ManSectionsWithoutDescriptions.Contains(line.Value.Trim('"')) && !ManPagesOfArguments.Contains(defaultFunctionName);
+
                         if (line.Value == "NAME")
                         {
                             var summary = reader.ReadLine()!;
+                            // The names or the summary can continue on the next line
+                            while (summary.EndsWith('\\') || summary.EndsWith(@"\-", StringComparison.Ordinal))
+                            {
+                                summary = (summary.EndsWith('\\') ? summary[..^1] : summary + " ") + reader.ReadLine();
+                            }
 
                             var match = RegexManSummary().Match(summary!);
                             if (match.Success)
@@ -972,24 +979,25 @@ internal partial class MuslGenerator : GeneratorBase
                                 }
                             }
                         }
-                        else if (line.Value == "ERROR")
+                    }
+                    else if (macroName is "TP" or "TQ" && indent == 0)
+                    {
+                        // TQ adds a tag to the item
+                        if (macroName == "TP")
                         {
-                            // We don't parse ERROR section to avoid collecting error codes
-                            break;
+                            FlushCurrentSymbols();
+                        }
+
+                        line = ReadLineOrMacro(reader);
+                        if (hasDescriptions)
+                        {
+                            currentSymbols.AddRange(GetSymbolsFromManTag(line.Name, line.Value));
                         }
                     }
-                    else if (macroName == "TP")
+                    else if (macroName == "SS" || (macroName is "P" or "PP" or "LP" && indent == 0))
                     {
-                        if (indent == 0)
-                        {
-                            FlushCurrentSymbol();
-                            line = ReadLineOrMacro(reader);
-                            currentSymbol = line.Value;
-                        }
-                    }
-                    else if (macroName == "SS")
-                    {
-                        FlushCurrentSymbol();
+                        // A paragraph ends the list, the ones of an item start with IP
+                        FlushCurrentSymbols();
                     }
                     else if (macroName == "RS")
                     {
@@ -1001,9 +1009,9 @@ internal partial class MuslGenerator : GeneratorBase
                     }
                     else
                     {
-                        if (currentSymbol != null)
+                        if (currentSymbols.Count > 0)
                         {
-                            currentSymbolBuilder.AppendLine(line.Value);
+                            currentSymbolBuilder.AppendLine(GetTextFromManLine(line.Name, line.Value));
                         }
                     }
                 }
@@ -1015,22 +1023,85 @@ internal partial class MuslGenerator : GeneratorBase
             }
         }
 
-        void FlushCurrentSymbol()
+        void FlushCurrentSymbols()
         {
-            if (currentSymbol != null)
+            var symbolSummary = currentSymbolBuilder.ToString().Trim();
+            currentSymbolBuilder.Clear();
+            if (symbolSummary.Length > 0)
             {
-                var symbolSummary = currentSymbolBuilder.ToString().Trim();
-                currentSymbolBuilder.Clear();
-                if (!_symbols.TryGetValue(currentSymbol, out var symbolValues))
+                foreach (var symbol in currentSymbols)
                 {
-                    symbolValues = new List<string>();
-                    _symbols[currentSymbol] = symbolValues;
+                    if (!_symbols.TryGetValue(symbol, out var symbolValues))
+                    {
+                        symbolValues = new List<string>();
+                        _symbols[symbol] = symbolValues;
+                    }
+                    symbolValues.Add(symbolSummary);
                 }
-                symbolValues.Add(symbolSummary);
-                currentSymbol = null;
             }
+            currentSymbols.Clear();
         }
     }
+
+    /// <summary>
+    /// The sections with lists of symbols that do not describe them: the errors of a function, and the standards that have a symbol.
+    /// </summary>
+    private static readonly HashSet<string> ManSectionsWithoutDescriptions = ["ERRORS", "STANDARDS", "HISTORY"];
+
+    /// <summary>
+    /// The functions with a page that describes an argument for each symbol, and not the symbol.
+    /// </summary>
+    private static readonly HashSet<string> ManPagesOfArguments = ["getipnodebyname", "inet_ntop", "inet_pton", "setns"];
+
+    [GeneratedRegex(@"\\f(\[\w*\]|\w)|""|\s\(.*")]
+    private static partial Regex RegexManTagDecoration();
+
+    [GeneratedRegex(@"\s+\d+$")]
+    private static partial Regex RegexManIndentation();
+
+    [GeneratedRegex(@"^[A-Za-z_]\w*$")]
+    private static partial Regex RegexIdentifier();
+
+    /// <summary>
+    /// Gets the symbols of the tag of an item, for example <c>.BR PTRACE_SYSEMU ", " PTRACE_SYSEMU_SINGLESTEP " (since Linux 2.6.14)"</c>. They are in bold: a name in italic is an argument or a field.
+    /// </summary>
+    private static IEnumerable<string> GetSymbolsFromManTag(string? macroName, string? tag)
+    {
+        if (tag is null || !(macroName is "B" or "BR" or "BI" || tag.StartsWith(@"\fB", StringComparison.Ordinal)))
+        {
+            return [];
+        }
+
+        var names = RegexManTagDecoration().Replace(tag, string.Empty).Split([" ", ",", " or "], StringSplitOptions.RemoveEmptyEntries);
+        return names.All(name => RegexIdentifier().IsMatch(name)) ? names : [];
+    }
+
+    /// <summary>
+    /// Gets the text of a line without the arguments of the layout macros and the escapes of the special characters.
+    /// </summary>
+    private static string GetTextFromManLine(string? macroName, string text)
+    {
+        if (macroName is "TP" or "in" or "ad" or "ft" or "ne" or "sp" or "ta" or "ti")
+        {
+            return string.Empty;
+        }
+
+        if (macroName == "IP")
+        {
+            text = RegexManIndentation().Replace(text, string.Empty);
+        }
+
+        foreach (var (escape, character) in ManEscapes)
+        {
+            text = text.Replace(escape, character, StringComparison.Ordinal);
+        }
+        return text;
+    }
+
+    private static readonly (string Escape, string Character)[] ManEscapes =
+    [
+        (@"\-", "-"), (@"\&", ""), (@"\ ", " "), (@"\~", " "), (@"\[bu]", "-"), (@"\[ha]", "^"), (@"\[ti]", "~"), (@"\[aq]", "'"), (@"\[lq]", "\""), (@"\[rq]", "\""), (@"\[em]", " - "), (@"\[en]", "-"), (@"\:", ""), (@"\e", @"\")
+    ];
 
 
     [GeneratedRegex(@"(?<function>[A-Za-z0-9_]+)\(")]
@@ -1131,7 +1202,12 @@ internal partial class MuslGenerator : GeneratorBase
 
     private static (string? Name, string? Value) ReadLineOrMacro(StreamReader reader)
     {
-        var line = reader.ReadLine();
+        string? line;
+        do
+        {
+            line = reader.ReadLine();
+        } while (line != null && (line.StartsWith(".\\\"", StringComparison.Ordinal) || line.StartsWith("'\\\"", StringComparison.Ordinal))); // Comments of the authors of the page
+
         if (line == null)
         {
             return (null, null);

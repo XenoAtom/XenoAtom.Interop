@@ -168,14 +168,8 @@ namespace XenoAtom.Interop
         /// find available vt
         /// </summary>
         /// <summary>
-        /// Returns the first available (non-opened) console.
-        /// argp
-        /// points to an
-        /// int
-        /// which is set to the
-        /// number of the vt (1 &lt;=
-        /// *argp
-        /// &lt;= MAX_NR_CONSOLES).
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_OPENQRY = 22016;
         
@@ -183,30 +177,8 @@ namespace XenoAtom.Interop
         /// get mode of active vt
         /// </summary>
         /// <summary>
-        /// Get mode of active vt.
-        /// argp
-        /// points to a
-        /// 
-        /// +4n
-        /// 
-        /// struct vt_mode {
-        ///     char  mode;    /* vt mode */
-        ///     char  waitv;   /* if set, hang on writes if not active */
-        ///     short relsig;  /* signal to raise on release op */
-        ///     short acqsig;  /* signal to raise on acquisition */
-        ///     short frsig;   /* unused (set to 0) */
-        /// };
-        /// 
-        /// 
-        /// 
-        /// which is set to the mode of the active vt.
-        /// mode
-        /// is set to one of these values:
-        /// 
-        /// l l.
-        /// VT_AUTO	auto vt switching
-        /// VT_PROCESS	process controls switching
-        /// VT_ACKACQ	acknowledge switch
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_GETMODE = 22017;
         
@@ -214,10 +186,8 @@ namespace XenoAtom.Interop
         /// set mode of active vt
         /// </summary>
         /// <summary>
-        /// Set mode of active vt.
-        /// argp
-        /// points to a
-        /// "struct vt_mode" .
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_SETMODE = 22018;
         
@@ -240,24 +210,8 @@ namespace XenoAtom.Interop
         /// get global vt state info
         /// </summary>
         /// <summary>
-        /// Get global vt state info.
-        /// argp
-        /// points to a
-        /// 
-        /// +4n
-        /// 
-        /// struct vt_stat {
-        ///     unsigned short v_active;  /* active vt */
-        ///     unsigned short v_signal;  /* signal to send */
-        ///     unsigned short v_state;   /* vt bit mask */
-        /// };
-        /// 
-        /// 
-        /// 
-        /// For each vt in use, the corresponding bit in the
-        /// v_state
-        /// member is set.
-        /// (Linux 1.0 through Linux 1.1.92.)
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_GETSTATE = 22019;
         
@@ -270,7 +224,8 @@ namespace XenoAtom.Interop
         /// release display
         /// </summary>
         /// <summary>
-        /// Release a display.
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_RELDISP = 22021;
         
@@ -278,11 +233,8 @@ namespace XenoAtom.Interop
         /// make vt active
         /// </summary>
         /// <summary>
-        /// Switch to vt
-        /// argp
-        /// (1 &lt;=
-        /// argp
-        /// &lt;= MAX_NR_CONSOLES).
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_ACTIVATE = 22022;
         
@@ -290,9 +242,8 @@ namespace XenoAtom.Interop
         /// wait for vt active
         /// </summary>
         /// <summary>
-        /// Wait until vt
-        /// argp
-        /// has been activated.
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_WAITACTIVE = 22023;
         
@@ -300,9 +251,8 @@ namespace XenoAtom.Interop
         /// free memory associated to vt
         /// </summary>
         /// <summary>
-        /// Deallocate the memory associated with vt
-        /// argp .
-        /// (Since Linux 1.1.54.)
+        /// See
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_DISALLOCATE = 22024;
         
@@ -310,24 +260,8 @@ namespace XenoAtom.Interop
         /// set kernel's idea of screensize
         /// </summary>
         /// <summary>
-        /// Set the kernel's idea of screensize.
-        /// argp
-        /// points to a
-        /// 
-        /// +4n
-        /// 
-        /// struct vt_sizes {
-        ///     unsigned short v_rows;       /* # rows */
-        ///     unsigned short v_cols;       /* # columns */
-        ///     unsigned short v_scrollsize; /* no longer used */
-        /// };
-        /// 
-        /// 
-        /// 
-        /// Note that this does not change the videomode.
         /// See
-        /// resizecons (8).
-        /// (Since Linux 1.1.54.)
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_RESIZE = 22025;
         
@@ -335,33 +269,8 @@ namespace XenoAtom.Interop
         /// set kernel's idea of screensize + more
         /// </summary>
         /// <summary>
-        /// Set the kernel's idea of various screen parameters.
-        /// argp
-        /// points to a
-        /// 
-        /// +4n
-        /// 
-        /// struct vt_consize {
-        ///     unsigned short v_rows;  /* number of rows */
-        ///     unsigned short v_cols;  /* number of columns */
-        ///     unsigned short v_vlin;  /* number of pixel rows
-        ///                                on screen */
-        ///     unsigned short v_clin;  /* number of pixel rows
-        ///                                per character */
-        ///     unsigned short v_vcol;  /* number of pixel columns
-        ///                                on screen */
-        ///     unsigned short v_ccol;  /* number of pixel columns
-        ///                                per character */
-        /// };
-        /// 
-        /// 
-        /// 
-        /// Any parameter may be set to zero, indicating "no change", but if
-        /// multiple parameters are set, they must be self-consistent.
-        /// Note that this does not change the videomode.
         /// See
-        /// resizecons (8).
-        /// (Since Linux 1.3.3.)
+        /// ioctl_vt (2).
         /// </summary>
         public const ushort VT_RESIZEX = 22026;
         
@@ -417,7 +326,7 @@ namespace XenoAtom.Interop
         /// argp
         /// points to a
         /// 
-        /// +4n
+        /// 
         /// 
         /// struct vt_consizecsrpos {
         ///     __u16 con_rows;  /* number of console rows */

@@ -62,8 +62,6 @@ namespace XenoAtom.Interop
         /// which in turn needs
         /// also the policy capability
         /// nnp_nosuid_transition .
-        /// (This is a security feature to prevent users executing set-user-ID and
-        /// set-group-ID programs from removable disk devices.)
         /// </summary>
         public const int MS_NOSUID = 2;
         
@@ -74,9 +72,6 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// Do not allow programs to be executed from this filesystem.
-        /// (Possibly useful for a filesystem that contains non-Linux executables.
-        /// Often used as a security feature, e.g., to make sure that restricted
-        /// users cannot execute files uploaded using ftp or so.)
         /// </summary>
         public const int MS_NOEXEC = 8;
         
@@ -98,7 +93,6 @@ namespace XenoAtom.Interop
         /// as described in
         /// fcntl (2).)
         /// Since Linux 4.5,
-        /// commit 95ace75414f312f9a7b93d873f386987b92a5301
         /// this mount option requires the
         /// CAP_SYS_ADMIN
         /// capability and a kernel configured with the
@@ -109,8 +103,25 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int MS_MANDLOCK = 64;
         
+        /// <summary>
+        /// Make directory changes on this filesystem synchronous.
+        /// (This property can be obtained for individual directories
+        /// or subtrees using
+        /// chattr (1).)
+        /// </summary>
         public const int MS_DIRSYNC = 128;
         
+        /// <summary>
+        /// Do not follow symbolic links when resolving paths.
+        /// Symbolic links can still be created,
+        /// and
+        /// readlink (1),
+        /// readlink (2),
+        /// realpath (1),
+        /// and
+        /// realpath (3)
+        /// all still work properly.
+        /// </summary>
         public const int MS_NOSYMFOLLOW = 256;
         
         /// <summary>
@@ -133,8 +144,24 @@ namespace XenoAtom.Interop
         
         public const int MS_MOVE = 8192;
         
+        /// <summary>
+        /// Used in conjunction with
+        /// MS_BIND
+        /// to create a recursive bind mount,
+        /// and in conjunction with the propagation type flags to recursively change
+        /// the propagation type of all of the mounts in a subtree.
+        /// See below for further details.
+        /// </summary>
         public const int MS_REC = 16384;
         
+        /// <summary>
+        /// Suppress the display of certain
+        /// ( printk ())
+        /// warning messages in the kernel log.
+        /// This flag supersedes the misnamed and obsolete
+        /// MS_VERBOSE
+        /// flag (available since Linux 2.4.12), which has the same meaning.
+        /// </summary>
         public const int MS_SILENT = 32768;
         
         public const int MS_POSIXACL = 65536;
@@ -153,21 +180,6 @@ namespace XenoAtom.Interop
         /// any unbindable mounts within the subtree are automatically pruned
         /// (i.e., not replicated)
         /// when replicating that subtree to produce the target subtree.
-        /// 
-        /// By default, changing the propagation type affects only the
-        /// target
-        /// mount.
-        /// If the
-        /// MS_REC
-        /// flag is also specified in
-        /// mountflags ,
-        /// then the propagation type of all mounts under
-        /// target
-        /// is also changed.
-        /// 
-        /// For further details regarding mount propagation types
-        /// (including the default propagation type assigned to new mounts), see
-        /// mount_namespaces (7).
         /// </summary>
         public const int MS_UNBINDABLE = 131072;
         
@@ -206,14 +218,79 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int MS_SHARED = 1048576;
         
+        /// <summary>
+        /// When a file on this filesystem is accessed,
+        /// update the file's last access time (atime) only if the current value
+        /// of atime is less than or equal to the file's last modification time (mtime)
+        /// or last status change time (ctime).
+        /// This option is useful for programs, such as
+        /// mutt (1),
+        /// that need to know when a file has been read since it was last modified.
+        /// Since Linux 2.6.30, the kernel defaults to the behavior provided
+        /// by this flag (unless
+        /// MS_NOATIME
+        /// was specified), and the
+        /// MS_STRICTATIME
+        /// flag is required to obtain traditional semantics.
+        /// In addition, since Linux 2.6.30,
+        /// the file's last access time is always updated if it
+        /// is more than 1 day old.
+        /// </summary>
         public const int MS_RELATIME = 2097152;
         
         public const int MS_KERNMOUNT = 4194304;
         
         public const int MS_I_VERSION = 8388608;
         
+        /// <summary>
+        /// Always update the last access time (atime) when files on this
+        /// filesystem are accessed.
+        /// (This was the default behavior before Linux 2.6.30.)
+        /// Specifying this flag overrides the effect of setting the
+        /// MS_NOATIME
+        /// and
+        /// MS_RELATIME
+        /// flags.
+        /// </summary>
         public const int MS_STRICTATIME = 16777216;
         
+        /// <summary>
+        /// Reduce on-disk updates of inode timestamps (atime, mtime, ctime)
+        /// by maintaining these changes only in memory.
+        /// The on-disk timestamps are updated only when:
+        /// -
+        /// the inode needs to be updated for some change unrelated to file timestamps;
+        /// -
+        /// the application employs
+        /// fsync (2),
+        /// syncfs (2),
+        /// or
+        /// sync (2);
+        /// -
+        /// an undeleted inode is evicted from memory;
+        /// or
+        /// -
+        /// more than 24 hours have passed since the inode was written to disk.
+        /// 
+        /// This mount option significantly reduces writes
+        /// needed to update the inode's timestamps, especially mtime and atime.
+        /// However, in the event of a system crash, the atime and mtime fields
+        /// on disk might be out of date by up to 24 hours.
+        /// 
+        /// Examples of workloads where this option could be of significant benefit
+        /// include frequent random writes to preallocated files,
+        /// as well as cases where the
+        /// MS_STRICTATIME
+        /// mount option is also enabled.
+        /// (The advantage of combining
+        /// MS_STRICTATIME
+        /// and
+        /// MS_LAZYTIME
+        /// is that
+        /// stat (2)
+        /// will return the correctly updated atime, but the atime updates
+        /// will be flushed to disk only in the cases listed above.)
+        /// </summary>
         public const int MS_LAZYTIME = 33554432;
         
         public const int MS_NOREMOTELOCK = 134217728;

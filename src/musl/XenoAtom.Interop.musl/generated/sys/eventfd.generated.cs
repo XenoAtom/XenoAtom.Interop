@@ -25,10 +25,34 @@ namespace XenoAtom.Interop
             public static implicit operator eventfd_t (ulong from) => new (from);
         }
         
+        /// <summary>
+        /// Provide semaphore-like semantics for reads from the new file descriptor.
+        /// See below.
+        /// </summary>
         public const int EFD_SEMAPHORE = 1;
         
+        /// <summary>
+        /// Set the close-on-exec
+        /// ( FD_CLOEXEC )
+        /// flag on the new file descriptor.
+        /// See the description of the
+        /// O_CLOEXEC
+        /// flag in
+        /// open (2)
+        /// for reasons why this may be useful.
+        /// </summary>
         public const int EFD_CLOEXEC = 524288;
         
+        /// <summary>
+        /// Set the
+        /// O_NONBLOCK
+        /// file status flag on the open file description (see
+        /// open (2))
+        /// referred to by the new file descriptor.
+        /// Using this flag saves extra calls to
+        /// fcntl (2)
+        /// to achieve the same result.
+        /// </summary>
         public const int EFD_NONBLOCK = 2048;
         
         /// <summary>

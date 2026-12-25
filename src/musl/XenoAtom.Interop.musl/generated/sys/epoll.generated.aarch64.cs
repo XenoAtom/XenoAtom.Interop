@@ -27,12 +27,15 @@ namespace XenoAtom.Interop
             [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
             public static partial int epoll_ctl(int epfd, int op, int fd, ref musl.aarch64.epoll_event @event);
             
+            /// <summary>
+            /// Wait for an I/O event on an epoll file descriptor
+            /// </summary>
             [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "epoll_pwait")]
             [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
             public static partial int epoll_pwait(int epfd, ref musl.aarch64.epoll_event events, int maxevents, int timeout, ref musl.sigset_t sigmask);
             
             /// <summary>
-            /// epoll_wait, epoll_pwait, epoll_pwait2 \-
+            /// Wait for an I/O event on an epoll file descriptor
             /// </summary>
             [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "epoll_wait")]
             [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

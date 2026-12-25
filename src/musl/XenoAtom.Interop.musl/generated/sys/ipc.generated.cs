@@ -78,6 +78,57 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int IPC_SET = 1;
         
+        /// <summary>
+        /// Return information about system-wide message queue limits and
+        /// parameters in the structure pointed to by
+        /// buf .
+        /// This structure is of type
+        /// msginfo
+        /// (thus, a cast is required),
+        /// defined in
+        /// &lt;sys/msg.h&gt;
+        /// if the
+        /// _GNU_SOURCE
+        /// feature test macro is defined:
+        /// 
+        /// 
+        /// 
+        /// struct msginfo {
+        ///     int msgpool; /* Size in kibibytes of buffer pool
+        ///                     used to hold message data;
+        ///                     unused within kernel */
+        ///     int msgmap;  /* Maximum number of entries in message
+        ///                     map; unused within kernel */
+        ///     int msgmax;  /* Maximum number of bytes that can be
+        ///                     written in a single message */
+        ///     int msgmnb;  /* Maximum number of bytes that can be
+        ///                     written to queue; used to initialize
+        ///                     msg_qbytes during queue creation
+        ///                     (msgget(2)) */
+        ///     int msgmni;  /* Maximum number of message queues */
+        ///     int msgssz;  /* Message segment size;
+        ///                     unused within kernel */
+        ///     int msgtql;  /* Maximum number of messages on all queues
+        ///                     in system; unused within kernel */
+        ///     unsigned short msgseg;
+        ///                  /* Maximum number of segments;
+        ///                     unused within kernel */
+        /// };
+        /// 
+        /// 
+        /// 
+        /// The
+        /// msgmni ,
+        /// msgmax ,
+        /// and
+        /// msgmnb
+        /// settings can be changed via
+        /// /proc
+        /// files of the same name;
+        /// see
+        /// proc (5)
+        /// for details.
+        /// </summary>
         public const int IPC_INFO = 3;
         
         public const int IPC_PRIVATE = 0;

@@ -76,8 +76,7 @@ namespace XenoAtom.Interop
         /// Set time offset from
         /// buf.offset .
         /// Since Linux 2.6.26,
-        /// commit 074b3b87941c99bc0ce35385b5817924b1ed0c23
-        /// the supplied value is clamped to the range (\-0.5s, +0.5s).
+        /// the supplied value is clamped to the range (-0.5s, +0.5s).
         /// In older kernels, an
         /// EINVAL
         /// error occurs if the supplied value is out of range.
@@ -88,8 +87,7 @@ namespace XenoAtom.Interop
         /// Set frequency offset from
         /// buf.freq .
         /// Since Linux 2.6.26,
-        /// commit 074b3b87941c99bc0ce35385b5817924b1ed0c23
-        /// the supplied value is clamped to the range (\-32768000, +32768000).
+        /// the supplied value is clamped to the range (-32768000, +32768000).
         /// In older kernels, an
         /// EINVAL
         /// error occurs if the supplied value is out of range.
@@ -124,31 +122,79 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int ADJ_TIMECONST = 32;
         
+        /// <summary>
+        /// Set TAI (Atomic International Time) offset from
+        /// buf.constant .
+        /// 
+        /// ADJ_TAI
+        /// should not be used in conjunction with
+        /// ADJ_TIMECONST ,
+        /// since the latter mode also employs the
+        /// buf.constant
+        /// field.
+        /// 
+        /// For a complete explanation of TAI
+        /// and the difference between TAI and UTC, see
+        /// http://www.bipm.org/en/bipm/tai/tai.html
+        /// BIPM
+        /// </summary>
         public const int ADJ_TAI = 128;
         
+        /// <summary>
+        /// Add
+        /// buf.time
+        /// to the current time.
+        /// If
+        /// buf.status
+        /// includes the
+        /// ADJ_NANO
+        /// flag, then
+        /// buf.time.tv_usec
+        /// is interpreted as a nanosecond value;
+        /// otherwise it is interpreted as microseconds.
+        /// 
+        /// The value of
+        /// buf.time
+        /// is the sum of its two fields, but the
+        /// field
+        /// buf.time.tv_usec
+        /// must always be nonnegative.
+        /// The following example shows how to
+        /// normalize a
+        /// timeval
+        /// with nanosecond resolution.
+        /// 
+        /// 
+        /// 
+        /// while (buf.time.tv_usec &lt; 0) {
+        ///     buf.time.tv_sec  -= 1;
+        ///     buf.time.tv_usec += 1000000000;
+        /// }
+        /// </summary>
         public const int ADJ_SETOFFSET = 256;
         
+        /// <summary>
+        /// Select microsecond resolution.
+        /// </summary>
         public const int ADJ_MICRO = 4096;
         
+        /// <summary>
+        /// Select nanosecond resolution.
+        /// Only one of
+        /// ADJ_MICRO
+        /// and
+        /// ADJ_NANO
+        /// should be specified.
+        /// </summary>
         public const int ADJ_NANO = 8192;
         
         /// <summary>
         /// Set tick value from
         /// buf.tick .
-        /// 
-        /// Alternatively,
-        /// modes
-        /// can be specified as either of the following (multibit mask) values,
-        /// in which case other bits should not be specified in
-        /// modes :
-        /// In general, the other bits are ignored, but ADJ_OFFSET_SINGLESHOT 0x8001
-        /// ORed with ADJ_NANO (0x2000) gives 0xa0001 == ADJ_OFFSET_SS_READ!!
         /// </summary>
         public const int ADJ_TICK = 16384;
         
         /// <summary>
-        /// In user space, ADJ_OFFSET_SINGLESHOT is 0x8001
-        /// In kernel space it is 0x0001, and must be ANDed with ADJ_ADJTIME (0x8000)
         /// Old-fashioned
         /// adjtime (3):
         /// (gradually) adjust time by value specified in
@@ -157,6 +203,16 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int ADJ_OFFSET_SINGLESHOT = 32769;
         
+        /// <summary>
+        /// Return (in
+        /// buf.offset )
+        /// the remaining amount of time to be adjusted after an earlier
+        /// ADJ_OFFSET_SINGLESHOT
+        /// operation.
+        /// This feature was added in Linux 2.6.24,
+        /// but did not work correctly
+        /// until Linux 2.6.28.
+        /// </summary>
         public const int ADJ_OFFSET_SS_READ = 40961;
         
         public const int MOD_OFFSET = 1;
@@ -181,36 +237,105 @@ namespace XenoAtom.Interop
         
         public const int MOD_NANO = 8192;
         
+        /// <summary>
+        /// Enable phase-locked loop (PLL) updates via
+        /// ADJ_OFFSET .
+        /// </summary>
         public const int STA_PLL = 1;
         
+        /// <summary>
+        /// Enable PPS (pulse-per-second) frequency discipline.
+        /// </summary>
         public const int STA_PPSFREQ = 2;
         
+        /// <summary>
+        /// Enable PPS time discipline.
+        /// </summary>
         public const int STA_PPSTIME = 4;
         
+        /// <summary>
+        /// Select frequency-locked loop (FLL) mode.
+        /// </summary>
         public const int STA_FLL = 8;
         
+        /// <summary>
+        /// Insert a leap second after the last second of the UTC day,
+        /// thus extending the last minute of the day by one second.
+        /// Leap-second insertion will occur each day, so long as this flag remains set.
+        /// </summary>
         public const int STA_INS = 16;
         
+        /// <summary>
+        /// Delete a leap second at the last second of the UTC day.
+        /// Leap second deletion will occur each day, so long as this flag
+        /// remains set.
+        /// </summary>
         public const int STA_DEL = 32;
         
+        /// <summary>
+        /// Clock unsynchronized.
+        /// </summary>
         public const int STA_UNSYNC = 64;
         
+        /// <summary>
+        /// Hold frequency.
+        /// Normally adjustments made via
+        /// ADJ_OFFSET
+        /// result in dampened frequency adjustments also being made.
+        /// So a single call corrects the current offset,
+        /// but as offsets in the same direction are made repeatedly,
+        /// the small frequency adjustments will accumulate to fix the long-term skew.
+        /// 
+        /// This flag prevents the small frequency adjustment from being made
+        /// when correcting for an
+        /// ADJ_OFFSET
+        /// value.
+        /// </summary>
         public const int STA_FREQHOLD = 128;
         
+        /// <summary>
+        /// A valid PPS (pulse-per-second) signal is present.
+        /// </summary>
         public const int STA_PPSSIGNAL = 256;
         
+        /// <summary>
+        /// PPS signal jitter exceeded.
+        /// </summary>
         public const int STA_PPSJITTER = 512;
         
+        /// <summary>
+        /// PPS signal wander exceeded.
+        /// </summary>
         public const int STA_PPSWANDER = 1024;
         
+        /// <summary>
+        /// PPS signal calibration error.
+        /// </summary>
         public const int STA_PPSERROR = 2048;
         
+        /// <summary>
+        /// Clock hardware fault.
+        /// </summary>
         public const int STA_CLOCKERR = 4096;
         
+        /// <summary>
+        /// Resolution (0 = microsecond, 1 = nanoseconds).
+        /// Set via
+        /// ADJ_NANO ,
+        /// cleared via
+        /// ADJ_MICRO .
+        /// </summary>
         public const int STA_NANO = 8192;
         
+        /// <summary>
+        /// Mode (0 = Phase Locked Loop, 1 = Frequency Locked Loop).
+        /// </summary>
         public const int STA_MODE = 16384;
         
+        /// <summary>
+        /// Clock source (0 = A, 1 = B);
+        /// currently unused.
+        /// </summary>
         public const int STA_CLK = 32768;
         
         public const int STA_RONLY = 65280;
@@ -250,25 +375,25 @@ namespace XenoAtom.Interop
         /// <summary>
         /// The system clock is not synchronized to a reliable server.
         /// This value is returned when any of the following holds true:
-        /// \[bu] 3
+        /// -
         /// Either
         /// STA_UNSYNC
         /// or
         /// STA_CLOCKERR
         /// is set.
-        /// \[bu]
+        /// -
         /// STA_PPSSIGNAL
         /// is clear and either
         /// STA_PPSFREQ
         /// or
         /// STA_PPSTIME
         /// is set.
-        /// \[bu]
+        /// -
         /// STA_PPSTIME
         /// and
         /// STA_PPSJITTER
         /// are both set.
-        /// \[bu]
+        /// -
         /// STA_PPSFREQ
         /// is set and either
         /// STA_PPSWANDER
@@ -281,16 +406,6 @@ namespace XenoAtom.Interop
         /// is a synonym for
         /// TIME_ERROR ,
         /// provided for backward compatibility.
-        /// 
-        /// Note that starting with Linux 3.4,
-        /// commit 6b43ae8a619d17c4935c3320d2ef9e92bdeed05d changed to asynchronous
-        /// operation, so we can no longer rely on the return code.
-        /// the call operates asynchronously and the return value usually will
-        /// not reflect a state change caused by the call itself.
-        /// 
-        /// On failure, these calls return \-1 and set
-        /// errno
-        /// to indicate the error.
         /// </summary>
         public const int TIME_ERROR = 5;
         

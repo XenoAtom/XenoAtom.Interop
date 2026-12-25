@@ -70,6 +70,11 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int FAN_MODIFY = 2;
         
+        /// <summary>
+        /// Create an event when the metadata for a file or directory has changed.
+        /// An fanotify group that identifies filesystem objects by file handles
+        /// is required.
+        /// </summary>
         public const int FAN_ATTRIB = 4;
         
         /// <summary>
@@ -87,18 +92,56 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int FAN_OPEN = 32;
         
+        /// <summary>
+        /// Create an event when a file or directory has been moved from a marked
+        /// parent directory.
+        /// An fanotify group that identifies filesystem objects by file handles
+        /// is required.
+        /// </summary>
         public const int FAN_MOVED_FROM = 64;
         
+        /// <summary>
+        /// Create an event when a file or directory has been moved to a marked parent
+        /// directory.
+        /// An fanotify group that identifies filesystem objects by file handles
+        /// is required.
+        /// </summary>
         public const int FAN_MOVED_TO = 128;
         
+        /// <summary>
+        /// Create an event when a file or directory has been created in a marked
+        /// parent directory.
+        /// An fanotify group that identifies filesystem objects by file handles
+        /// is required.
+        /// </summary>
         public const int FAN_CREATE = 256;
         
+        /// <summary>
+        /// Create an event when a file or directory has been deleted in a marked
+        /// parent directory.
+        /// An fanotify group that identifies filesystem objects by file handles
+        /// is required.
+        /// </summary>
         public const int FAN_DELETE = 512;
         
+        /// <summary>
+        /// Create an event when a marked file or directory itself is deleted.
+        /// An fanotify group that identifies filesystem objects by file handles
+        /// is required.
+        /// </summary>
         public const int FAN_DELETE_SELF = 1024;
         
+        /// <summary>
+        /// Create an event when a marked file or directory itself has been moved.
+        /// An fanotify group that identifies filesystem objects by file handles
+        /// is required.
+        /// </summary>
         public const int FAN_MOVE_SELF = 2048;
         
+        /// <summary>
+        /// Create an event when a file is opened with the intent to be executed.
+        /// See NOTES for additional details.
+        /// </summary>
         public const int FAN_OPEN_EXEC = 4096;
         
         public const int FAN_Q_OVERFLOW = 16384;
@@ -123,6 +166,16 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int FAN_ACCESS_PERM = 131072;
         
+        /// <summary>
+        /// Create an event when a permission to open a file for execution is
+        /// requested.
+        /// An fanotify file descriptor created with
+        /// FAN_CLASS_PRE_CONTENT
+        /// or
+        /// FAN_CLASS_CONTENT
+        /// is required.
+        /// See NOTES for additional details.
+        /// </summary>
         public const int FAN_OPEN_EXEC_PERM = 262144;
         
         public const int FAN_DIR_MODIFY = 524288;
@@ -147,13 +200,11 @@ namespace XenoAtom.Interop
         /// are not generated for children of marked directories.
         /// To monitor complete directory trees it is necessary to mark the relevant
         /// mount or filesystem.
-        /// 
-        /// The following composed values are defined:
         /// </summary>
         public const int FAN_EVENT_ON_CHILD = 134217728;
         
         /// <summary>
-        /// Create events for directories\[em]for example, when
+        /// Create events for directories - for example, when
         /// opendir (3),
         /// readdir (3)
         /// (but see BUGS), and
@@ -184,57 +235,6 @@ namespace XenoAtom.Interop
         /// <summary>
         /// A file or directory has been moved
         /// ( FAN_MOVED_FROM | FAN_MOVED_TO ).
-        /// 
-        /// The filesystem object to be marked is determined by the file descriptor
-        /// dirfd
-        /// and the pathname specified in
-        /// path :
-        /// \[bu] 3
-        /// If
-        /// path
-        /// is NULL,
-        /// dirfd
-        /// defines the filesystem object to be marked.
-        /// \[bu]
-        /// If
-        /// path
-        /// is NULL, and
-        /// dirfd
-        /// takes the special value
-        /// AT_FDCWD ,
-        /// the current working directory is to be marked.
-        /// \[bu]
-        /// If
-        /// path
-        /// is absolute, it defines the filesystem object to be marked, and
-        /// dirfd
-        /// is ignored.
-        /// \[bu]
-        /// If
-        /// path
-        /// is relative, and
-        /// dirfd
-        /// does not have the value
-        /// AT_FDCWD ,
-        /// then the filesystem object to be marked is determined by interpreting
-        /// path
-        /// relative the directory referred to by
-        /// dirfd .
-        /// \[bu]
-        /// If
-        /// path
-        /// is relative, and
-        /// dirfd
-        /// has the value
-        /// AT_FDCWD ,
-        /// then the filesystem object to be marked is determined by interpreting
-        /// path
-        /// relative to the current working directory.
-        /// (See
-        /// openat (2)
-        /// for an explanation of why the
-        /// dirfd
-        /// argument is useful.)
         /// </summary>
         public const int FAN_MOVE = 192;
         
@@ -267,17 +267,6 @@ namespace XenoAtom.Interop
         /// This value only allows the receipt of events notifying that a file has been
         /// accessed.
         /// Permission decisions before the file is accessed are not possible.
-        /// 
-        /// Listeners with different notification classes will receive events in the
-        /// order
-        /// FAN_CLASS_PRE_CONTENT ,
-        /// FAN_CLASS_CONTENT ,
-        /// FAN_CLASS_NOTIF .
-        /// The order of notification for listeners in the same notification class
-        /// is undefined.
-        /// 
-        /// The following bits can additionally be set in
-        /// flags :
         /// </summary>
         public const int FAN_CLASS_NOTIF = 0;
         
@@ -332,14 +321,169 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int FAN_UNLIMITED_MARKS = 32;
         
+        /// <summary>
+        /// Enable generation of audit log records about access mediation performed by
+        /// permission events.
+        /// The permission event response has to be marked with the
+        /// FAN_AUDIT
+        /// flag for an audit log record to be generated.
+        /// Use of this flag requires the
+        /// CAP_AUDIT_WRITE
+        /// capability.
+        /// </summary>
         public const int FAN_ENABLE_AUDIT = 64;
         
+        /// <summary>
+        /// Report thread ID (TID) instead of process ID (PID)
+        /// in the
+        /// pid
+        /// field of the
+        /// "struct fanotify_event_metadata"
+        /// supplied to
+        /// read (2)
+        /// (see
+        /// fanotify (7)).
+        /// Use of this flag requires the
+        /// CAP_SYS_ADMIN
+        /// capability.
+        /// </summary>
         public const int FAN_REPORT_TID = 256;
         
+        /// <summary>
+        /// This value allows the receipt of events which contain additional information
+        /// about the underlying filesystem object correlated to an event.
+        /// An additional record of type
+        /// FAN_EVENT_INFO_TYPE_FID
+        /// encapsulates the information about the object and is included alongside the
+        /// generic event metadata structure.
+        /// The file descriptor that is used to represent the object correlated to an
+        /// event is instead substituted with a file handle.
+        /// It is intended for applications that may find the use of a file handle to
+        /// identify an object more suitable than a file descriptor.
+        /// Additionally, it may be used for applications monitoring a directory or a
+        /// filesystem that are interested in the directory entry modification events
+        /// FAN_CREATE ,
+        /// FAN_DELETE ,
+        /// FAN_MOVE ,
+        /// and
+        /// FAN_RENAME ,
+        /// or in events such as
+        /// FAN_ATTRIB ,
+        /// FAN_DELETE_SELF ,
+        /// and
+        /// FAN_MOVE_SELF .
+        /// All the events above require an fanotify group that identifies filesystem
+        /// objects by file handles.
+        /// Note that without the flag
+        /// FAN_REPORT_TARGET_FID ,
+        /// for the directory entry modification events,
+        /// there is an information record that identifies the modified directory
+        /// and not the created/deleted/moved child object.
+        /// The use of
+        /// FAN_CLASS_CONTENT
+        /// or
+        /// FAN_CLASS_PRE_CONTENT
+        /// is not permitted with this flag and will result in the error
+        /// EINVAL .
+        /// See
+        /// fanotify (7)
+        /// for additional details.
+        /// </summary>
         public const int FAN_REPORT_FID = 512;
         
+        /// <summary>
+        /// Events for fanotify groups initialized with this flag will contain
+        /// (see exceptions below) additional information about a directory object
+        /// correlated to an event.
+        /// An additional record of type
+        /// FAN_EVENT_INFO_TYPE_DFID
+        /// encapsulates the information about the directory object and is included
+        /// alongside the generic event metadata structure.
+        /// For events that occur on a non-directory object, the additional structure
+        /// includes a file handle that identifies the parent directory filesystem object.
+        /// Note that there is no guarantee that the directory filesystem object will be
+        /// found at the location described by the file handle information at the time
+        /// the event is received.
+        /// When combined with the flag
+        /// FAN_REPORT_FID ,
+        /// two records may be reported with events that occur on a non-directory object,
+        /// one to identify the non-directory object itself and one to identify the parent
+        /// directory object.
+        /// Note that in some cases, a filesystem object does not have a parent,
+        /// for example, when an event occurs on an unlinked but open file.
+        /// In that case, with the
+        /// FAN_REPORT_FID
+        /// flag, the event will be reported with only one record to identify the
+        /// non-directory object itself, because there is no directory associated with
+        /// the event.
+        /// Without the
+        /// FAN_REPORT_FID
+        /// flag, no event will be reported.
+        /// See
+        /// fanotify (7)
+        /// for additional details.
+        /// </summary>
         public const int FAN_REPORT_DIR_FID = 1024;
         
+        /// <summary>
+        /// Events for fanotify groups initialized with this flag will contain additional
+        /// information about the name of the directory entry correlated to an event.
+        /// This flag must be provided in conjunction with the flag
+        /// FAN_REPORT_DIR_FID .
+        /// Providing this flag value without
+        /// FAN_REPORT_DIR_FID
+        /// will result in the error
+        /// EINVAL .
+        /// This flag may be combined with the flag
+        /// FAN_REPORT_FID .
+        /// An additional record of type
+        /// FAN_EVENT_INFO_TYPE_DFID_NAME ,
+        /// which encapsulates the information about the directory entry, is included
+        /// alongside the generic event metadata structure and substitutes the additional
+        /// information record of type
+        /// FAN_EVENT_INFO_TYPE_DFID .
+        /// The additional record includes a file handle that identifies a directory
+        /// filesystem object followed by a name that identifies an entry in that
+        /// directory.
+        /// For the directory entry modification events
+        /// FAN_CREATE ,
+        /// FAN_DELETE ,
+        /// and
+        /// FAN_MOVE ,
+        /// the reported name is that of the created/deleted/moved directory entry.
+        /// The event
+        /// FAN_RENAME
+        /// may contain two information records.
+        /// One of type
+        /// FAN_EVENT_INFO_TYPE_OLD_DFID_NAME
+        /// identifying the old directory entry,
+        /// and another of type
+        /// FAN_EVENT_INFO_TYPE_NEW_DFID_NAME
+        /// identifying the new directory entry.
+        /// For other events that occur on a directory object, the reported file handle
+        /// is that of the directory object itself and the reported name is '.'.
+        /// For other events that occur on a non-directory object, the reported file handle
+        /// is that of the parent directory object and the reported name is the name of a
+        /// directory entry where the object was located at the time of the event.
+        /// The rationale behind this logic is that the reported directory file handle can
+        /// be passed to
+        /// open_by_handle_at (2)
+        /// to get an open directory file descriptor and that file descriptor along with
+        /// the reported name can be used to call
+        /// fstatat (2).
+        /// The same rule that applies to record type
+        /// FAN_EVENT_INFO_TYPE_DFID
+        /// also applies to record type
+        /// FAN_EVENT_INFO_TYPE_DFID_NAME :
+        /// if a non-directory object has no parent, either the event will not be reported
+        /// or it will be reported without the directory entry information.
+        /// Note that there is no guarantee that the filesystem object will be found at the
+        /// location described by the directory entry information at the time the event is
+        /// received.
+        /// See
+        /// fanotify (7)
+        /// for additional details.
+        /// </summary>
         public const int FAN_REPORT_NAME = 2048;
         
         /// <summary>
@@ -409,7 +553,6 @@ namespace XenoAtom.Interop
         /// on the events that are set in the ignore mask
         /// is undefined and depends on the Linux kernel version.
         /// Specifically, prior to Linux 5.9,
-        /// commit 497b0c5a7c0688c1b100a9c2e267337f677c198e
         /// setting a mark mask on a file
         /// and a mark with ignore mask on its parent directory
         /// would not result in ignoring events on the file,
@@ -487,14 +630,6 @@ namespace XenoAtom.Interop
         /// FAN_MARK_FLUSH .
         /// mask
         /// is ignored.
-        /// 
-        /// If none of the values above is specified, or more than one is specified,
-        /// the call fails with the error
-        /// EINVAL .
-        /// 
-        /// In addition,
-        /// zero or more of the following values may be ORed into
-        /// flags :
         /// </summary>
         public const int FAN_MARK_FLUSH = 128;
         
@@ -532,6 +667,18 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int FAN_MARK_MOUNT = 16;
         
+        /// <summary>
+        /// Mark the filesystem specified by
+        /// path .
+        /// The filesystem containing
+        /// path
+        /// will be marked.
+        /// All the contained files and directories of the filesystem from any mount
+        /// point will be monitored.
+        /// Use of this flag requires the
+        /// CAP_SYS_ADMIN
+        /// capability.
+        /// </summary>
         public const int FAN_MARK_FILESYSTEM = 256;
         
         public const int FAN_MARK_TYPE_MASK = 272;

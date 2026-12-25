@@ -35,8 +35,6 @@ namespace XenoAtom.Interop
         /// sysvgroups
         /// mount options described in
         /// mount (8).
-        /// As at Linux 2.6.25, bsdgroups is supported by ext2, ext3, ext4, and
-        /// XFS (since Linux 2.6.14).
         /// 
         /// The
         /// mode
@@ -67,7 +65,7 @@ namespace XenoAtom.Interop
         /// umask
         /// in the usual way: in the absence of a default ACL, the mode of the
         /// created file is
-        /// "(mode\ &amp;\ \[ti]umask)" .
+        /// "(mode &amp; ~umask)" .
         /// 
         /// Note that
         /// mode
@@ -80,28 +78,40 @@ namespace XenoAtom.Interop
         /// 
         /// The following symbolic constants are provided for
         /// mode :
+        /// 
         /// S_IRWXU
         /// 00700 user (file owner) has read, write, and execute permission
+        /// 
         /// S_IRUSR
         /// 00400 user has read permission
+        /// 
         /// S_IWUSR
         /// 00200 user has write permission
+        /// 
         /// S_IXUSR
         /// 00100 user has execute permission
+        /// 
         /// S_IRWXG
         /// 00070 group has read, write, and execute permission
+        /// 
         /// S_IRGRP
         /// 00040 group has read permission
+        /// 
         /// S_IWGRP
         /// 00020 group has write permission
+        /// 
         /// S_IXGRP
         /// 00010 group has execute permission
+        /// 
         /// S_IRWXO
         /// 00007 others have read, write, and execute permission
+        /// 
         /// S_IROTH
         /// 00004 others have read permission
+        /// 
         /// S_IWOTH
         /// 00002 others have write permission
+        /// 
         /// S_IXOTH
         /// 00001 others have execute permission
         /// 
@@ -110,11 +120,14 @@ namespace XenoAtom.Interop
         /// is unspecified.
         /// On Linux, the following bits are also honored in
         /// mode :
+        /// 
         /// S_ISUID
         /// 0004000 set-user-ID bit
+        /// 
         /// S_ISGID
         /// 0002000 set-group-ID bit (see
         /// inode (7)).
+        /// 
         /// S_ISVTX
         /// 0001000 sticky bit (see
         /// inode (7)).
@@ -133,7 +146,6 @@ namespace XenoAtom.Interop
         /// EEXIST .
         /// 
         /// When these two flags are specified, symbolic links are not followed:
-        /// POSIX.1-2001 explicitly requires this behavior.
         /// if
         /// path
         /// is a symbolic link, then
@@ -183,8 +195,8 @@ namespace XenoAtom.Interop
         /// <summary>
         /// If
         /// path
-        /// refers to a terminal device\[em]see
-        /// tty (4)\[em]it
+        /// refers to a terminal device - see
+        /// tty (4) - it
         /// will not become the process's controlling terminal even if the
         /// process does not have one.
         /// </summary>
@@ -219,15 +231,51 @@ namespace XenoAtom.Interop
         /// O_APPEND
         /// may lead to corrupted files on NFS filesystems if more than one process
         /// appends data to a file at once.
-        /// For more background, see
-        /// http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=453946
-        /// http://nfs.sourceforge.net/
         /// This is because NFS does not support
         /// appending to a file, so the client kernel has to simulate it, which
         /// can't be done without a race condition.
         /// </summary>
         public const int O_APPEND = 1024;
         
+        /// <summary>
+        /// When possible, the file is opened in nonblocking mode.
+        /// Neither the
+        /// open ()
+        /// nor any subsequent I/O operations on the file descriptor which is
+        /// returned will cause the calling process to wait.
+        /// 
+        /// Note that the setting of this flag has no effect on the operation of
+        /// poll (2),
+        /// select (2),
+        /// epoll (7),
+        /// and similar,
+        /// since those interfaces merely inform the caller about whether
+        /// a file descriptor is "ready",
+        /// meaning that an I/O operation performed on
+        /// the file descriptor with the
+        /// O_NONBLOCK
+        /// flag
+        /// clear
+        /// would not block.
+        /// 
+        /// Note that this flag has no effect for regular files and block devices;
+        /// that is, I/O operations will (briefly) block when device activity
+        /// is required, regardless of whether
+        /// O_NONBLOCK
+        /// is set.
+        /// Since
+        /// O_NONBLOCK
+        /// semantics might eventually be implemented,
+        /// applications should not depend upon blocking behavior
+        /// when specifying this flag for regular files and block devices.
+        /// 
+        /// For the handling of FIFOs (named pipes), see also
+        /// fifo (7).
+        /// For a discussion of the effect of
+        /// O_NONBLOCK
+        /// in conjunction with mandatory file locks and with file leases, see
+        /// fcntl (2).
+        /// </summary>
         public const int O_NONBLOCK = 2048;
         
         /// <summary>
@@ -278,10 +326,12 @@ namespace XenoAtom.Interop
         public const int O_RSYNC = 1052672;
         
         /// <summary>
-        /// O_DIRECTORY
-        /// 
-        /// O_NOFOLLOW
-        /// POSIX.1-2008.
+        /// Enable the close-on-exec flag for the file descriptor.
+        /// See the description of the
+        /// O_CLOEXEC
+        /// flag in
+        /// open (2)
+        /// for reasons why this may be useful.
         /// </summary>
         public const int O_CLOEXEC = 524288;
         
@@ -301,10 +351,217 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int O_ASYNC = 8192;
         
+        /// <summary>
+        /// Do not update the file last access time
+        /// ( st_atime
+        /// in the inode)
+        /// when the file is
+        /// read (2).
+        /// 
+        /// This flag can be employed only if one of the following conditions is true:
+        /// -
+        /// The effective UID of the process
+        /// matches the owner UID of the file.
+        /// -
+        /// The calling process has the
+        /// CAP_FOWNER
+        /// capability in its user namespace and
+        /// the owner UID of the file has a mapping in the namespace.
+        /// 
+        /// This flag is intended for use by indexing or backup programs,
+        /// where its use can significantly reduce the amount of disk activity.
+        /// This flag may not be effective on all filesystems.
+        /// One example is NFS, where the server maintains the access time.
+        /// </summary>
         public const int O_NOATIME = 262144;
         
+        /// <summary>
+        /// Obtain a file descriptor that can be used for two purposes:
+        /// to indicate a location in the filesystem tree and
+        /// to perform operations that act purely at the file descriptor level.
+        /// The file itself is not opened, and other file operations (e.g.,
+        /// read (2),
+        /// write (2),
+        /// fchmod (2),
+        /// fchown (2),
+        /// fgetxattr (2),
+        /// ioctl (2),
+        /// mmap (2))
+        /// fail with the error
+        /// EBADF .
+        /// 
+        /// The following operations
+        /// can
+        /// be performed on the resulting file descriptor:
+        /// -
+        /// close (2).
+        /// -
+        /// fchdir (2),
+        /// if the file descriptor refers to a directory
+        /// (since Linux 3.5).
+        /// -
+        /// fstat (2)
+        /// (since Linux 3.6).
+        /// -
+        /// fstatfs (2)
+        /// (since Linux 3.12).
+        /// -
+        /// Duplicating the file descriptor
+        /// ( dup (2),
+        /// fcntl (2)
+        /// F_DUPFD ,
+        /// etc.).
+        /// -
+        /// Getting and setting file descriptor flags
+        /// ( fcntl (2)
+        /// F_GETFD
+        /// and
+        /// F_SETFD ).
+        /// -
+        /// Retrieving open file status flags using the
+        /// fcntl (2)
+        /// F_GETFL
+        /// operation: the returned flags will include the bit
+        /// O_PATH .
+        /// -
+        /// Passing the file descriptor as the
+        /// dirfd
+        /// argument of
+        /// openat ()
+        /// and the other "*at()" system calls.
+        /// This includes
+        /// linkat (2)
+        /// with
+        /// AT_EMPTY_PATH
+        /// (or via procfs using
+        /// AT_SYMLINK_FOLLOW )
+        /// even if the file is not a directory.
+        /// -
+        /// Passing the file descriptor to another process via a UNIX domain socket
+        /// (see
+        /// SCM_RIGHTS
+        /// in
+        /// unix (7)).
+        /// 
+        /// When
+        /// O_PATH
+        /// is specified in
+        /// flags ,
+        /// flag bits other than
+        /// O_CLOEXEC ,
+        /// O_DIRECTORY ,
+        /// and
+        /// O_NOFOLLOW
+        /// are ignored.
+        /// 
+        /// Opening a file or directory with the
+        /// O_PATH
+        /// flag requires no permissions on the object itself
+        /// (but does require execute permission on the directories in the path prefix).
+        /// Depending on the subsequent operation,
+        /// a check for suitable file permissions may be performed (e.g.,
+        /// fchdir (2)
+        /// requires execute permission on the directory referred to
+        /// by its file descriptor argument).
+        /// By contrast,
+        /// obtaining a reference to a filesystem object by opening it with the
+        /// O_RDONLY
+        /// flag requires that the caller have read permission on the object,
+        /// even when the subsequent operation (e.g.,
+        /// fchdir (2),
+        /// fstat (2))
+        /// does not require read permission on the object.
+        /// 
+        /// If
+        /// path
+        /// is a symbolic link and the
+        /// O_NOFOLLOW
+        /// flag is also specified,
+        /// then the call returns a file descriptor referring to the symbolic link.
+        /// This file descriptor can be used as the
+        /// dirfd
+        /// argument in calls to
+        /// fchownat (2),
+        /// fstatat (2),
+        /// linkat (2),
+        /// and
+        /// readlinkat (2)
+        /// with an empty pathname to have the calls operate on the symbolic link.
+        /// 
+        /// If
+        /// path
+        /// refers to an automount point that has not yet been triggered, so no
+        /// other filesystem is mounted on it, then the call returns a file
+        /// descriptor referring to the automount directory without triggering a mount.
+        /// fstatfs (2)
+        /// can then be used to determine if it is, in fact, an untriggered
+        /// automount point
+        /// ( ".f_type == AUTOFS_SUPER_MAGIC" ).
+        /// 
+        /// One use of
+        /// O_PATH
+        /// for regular files is to provide the equivalent of POSIX.1's
+        /// O_EXEC
+        /// functionality.
+        /// This permits us to open a file for which we have execute
+        /// permission but not read permission, and then execute that file,
+        /// with steps something like the following:
+        /// 
+        /// 
+        /// 
+        /// char buf[PATH_MAX];
+        /// fd = open("some_prog", O_PATH);
+        /// snprintf(buf, PATH_MAX, "/proc/self/fd/%d", fd);
+        /// execl(buf, "some_prog", (char *) NULL);
+        /// 
+        /// 
+        /// 
+        /// An
+        /// O_PATH
+        /// file descriptor can also be passed as the argument of
+        /// fexecve (3).
+        /// </summary>
         public const int O_PATH = 2097152;
         
+        /// <summary>
+        /// When possible, the file is opened in nonblocking mode.
+        /// Neither the
+        /// open ()
+        /// nor any subsequent I/O operations on the file descriptor which is
+        /// returned will cause the calling process to wait.
+        /// 
+        /// Note that the setting of this flag has no effect on the operation of
+        /// poll (2),
+        /// select (2),
+        /// epoll (7),
+        /// and similar,
+        /// since those interfaces merely inform the caller about whether
+        /// a file descriptor is "ready",
+        /// meaning that an I/O operation performed on
+        /// the file descriptor with the
+        /// O_NONBLOCK
+        /// flag
+        /// clear
+        /// would not block.
+        /// 
+        /// Note that this flag has no effect for regular files and block devices;
+        /// that is, I/O operations will (briefly) block when device activity
+        /// is required, regardless of whether
+        /// O_NONBLOCK
+        /// is set.
+        /// Since
+        /// O_NONBLOCK
+        /// semantics might eventually be implemented,
+        /// applications should not depend upon blocking behavior
+        /// when specifying this flag for regular files and block devices.
+        /// 
+        /// For the handling of FIFOs (named pipes), see also
+        /// fifo (7).
+        /// For a discussion of the effect of
+        /// O_NONBLOCK
+        /// in conjunction with mandatory file locks and with file leases, see
+        /// fcntl (2).
+        /// </summary>
         public const int O_NDELAY = 2048;
         
         public const int F_DUPFD = 0;
@@ -352,87 +609,9 @@ namespace XenoAtom.Interop
         /// field is set to the PID of the process holding that lock.
         /// If the conflicting lock is an open file description lock, then
         /// l_pid
-        /// is set to \-1.
+        /// is set to -1.
         /// Note that the returned information
         /// may already be out of date by the time the caller inspects it.
-        /// 
-        /// In order to place a read lock,
-        /// fd
-        /// must be open for reading.
-        /// In order to place a write lock,
-        /// fd
-        /// must be open for writing.
-        /// To place both types of lock, open a file read-write.
-        /// 
-        /// When placing locks with
-        /// F_SETLKW ,
-        /// the kernel detects
-        /// deadlocks ,
-        /// whereby two or more processes have their
-        /// lock requests mutually blocked by locks held by the other processes.
-        /// For example, suppose process A holds a write lock on byte 100 of a file,
-        /// and process B holds a write lock on byte 200.
-        /// If each process then attempts to lock the byte already
-        /// locked by the other process using
-        /// F_SETLKW ,
-        /// then, without deadlock detection,
-        /// both processes would remain blocked indefinitely.
-        /// When the kernel detects such deadlocks,
-        /// it causes one of the blocking lock requests to immediately fail with the error
-        /// EDEADLK ;
-        /// an application that encounters such an error should release
-        /// some of its locks to allow other applications to proceed before
-        /// attempting regain the locks that it requires.
-        /// Circular deadlocks involving more than two processes are also detected.
-        /// Note, however, that there are limitations to the kernel's
-        /// deadlock-detection algorithm;
-        /// see BUGS.
-        /// 
-        /// As well as being removed by an explicit
-        /// F_UNLCK ,
-        /// record locks are automatically released when the process terminates.
-        /// 
-        /// Record locks are not inherited by a child created via
-        /// fork (2),
-        /// but are preserved across an
-        /// execve (2).
-        /// 
-        /// Because of the buffering performed by the
-        /// stdio (3)
-        /// library, the use of record locking with routines in that package
-        /// should be avoided;
-        /// use
-        /// read (2)
-        /// and
-        /// write (2)
-        /// instead.
-        /// 
-        /// The record locks described above are associated with the process
-        /// (unlike the open file description locks described below).
-        /// This has some unfortunate consequences:
-        /// \[bu] 3
-        /// If a process closes
-        /// any
-        /// file descriptor referring to a file,
-        /// then all of the process's locks on that file are released,
-        /// regardless of the file descriptor(s) on which the locks were obtained.
-        /// (Additional file descriptors referring to the same file
-        /// may have been obtained by calls to
-        /// .BR open "(2), " dup "(2), " dup2 "(2), or " fcntl ().)
-        /// This is bad: it means that a process can lose its locks on
-        /// a file such as
-        /// /etc/passwd
-        /// or
-        /// /etc/mtab
-        /// when for some reason a library function decides to open, read,
-        /// and close the same file.
-        /// \[bu]
-        /// The threads in a process share locks.
-        /// In other words,
-        /// a multithreaded program can't use record locking to ensure
-        /// that threads don't simultaneously access the same region of a file.
-        /// 
-        /// Open file description locks solve both of these problems.
         /// </summary>
         public const int F_GETLK = 5;
         
@@ -452,7 +631,7 @@ namespace XenoAtom.Interop
         /// fields of
         /// lock .
         /// If a conflicting lock is held by another process,
-        /// this call returns \-1 and sets
+        /// this call returns -1 and sets
         /// errno
         /// to
         /// EACCES
@@ -470,7 +649,7 @@ namespace XenoAtom.Interop
         /// lock to be released.
         /// If a signal is caught while waiting, then the call is interrupted
         /// and (after the signal handler has returned)
-        /// returns immediately (with return value \-1 and
+        /// returns immediately (with return value -1 and
         /// errno
         /// set to
         /// EINTR ;

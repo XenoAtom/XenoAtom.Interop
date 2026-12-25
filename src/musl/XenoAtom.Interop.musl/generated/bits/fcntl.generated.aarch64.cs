@@ -17,12 +17,25 @@ namespace XenoAtom.Interop
         public static unsafe partial class aarch64
         {
             /// <summary>
-            /// O_NOATIME
+            /// Try to minimize cache effects of the I/O to and from this file.
+            /// In general this will degrade performance, but it is useful in
+            /// special situations, such as when applications do their own caching.
+            /// File I/O is done directly to/from user-space buffers.
+            /// The
+            /// O_DIRECT
+            /// flag on its own makes an effort to transfer data synchronously,
+            /// but does not give the guarantees of the
+            /// O_SYNC
+            /// flag that data and necessary metadata are transferred.
+            /// To guarantee synchronous I/O,
+            /// O_SYNC
+            /// must be used in addition to
+            /// O_DIRECT .
+            /// See NOTES below for further discussion.
             /// 
-            /// O_PATH
-            /// 
-            /// O_TMPFILE
-            /// Linux.
+            /// A semantically similar (but deprecated) interface for block devices
+            /// is described in
+            /// raw (8).
             /// </summary>
             public const int O_DIRECT = 65536;
             
@@ -33,10 +46,6 @@ namespace XenoAtom.Interop
             /// cause
             /// open ()
             /// to fail.
-            /// But see the following and its replies:
-            /// http://marc.theaimsgroup.com/?t=112748702800001&amp;r=1&amp;w=2
-            /// [PATCH] open: O_DIRECTORY and O_CREAT together should fail
-            /// O_DIRECTORY | O_CREAT causes O_DIRECTORY to be ignored.
             /// This flag was added in Linux 2.1.126, to
             /// avoid denial-of-service problems if
             /// opendir (3)
@@ -46,7 +55,7 @@ namespace XenoAtom.Interop
             public const int O_DIRECTORY = 16384;
             
             /// <summary>
-            /// Enable support for files exceeding 2\ GB.
+            /// Enable support for files exceeding 2 GB.
             /// Failing to set this flag will result in an
             /// EOVERFLOW
             /// error when trying to open a large file which is monitored by
@@ -73,12 +82,107 @@ namespace XenoAtom.Interop
             /// See also
             /// O_PATH
             /// below.
-            /// The headers from glibc 2.0.100 and later include a
-            /// definition of this flag; \f[I]kernels before Linux 2.1.126 will ignore it if
-            /// used\f[].
             /// </summary>
             public const int O_NOFOLLOW = 32768;
             
+            /// <summary>
+            /// Create an unnamed temporary regular file.
+            /// The
+            /// path
+            /// argument specifies a directory;
+            /// an unnamed inode will be created in that directory's filesystem.
+            /// Anything written to the resulting file will be lost when
+            /// the last file descriptor is closed, unless the file is given a name.
+            /// 
+            /// O_TMPFILE
+            /// must be specified with one of
+            /// O_RDWR
+            /// or
+            /// O_WRONLY
+            /// and, optionally,
+            /// O_EXCL .
+            /// If
+            /// O_EXCL
+            /// is not specified, then
+            /// linkat (2)
+            /// can be used to link the temporary file into the filesystem, making it
+            /// permanent, using code like the following:
+            /// 
+            /// 
+            /// 
+            /// char path[PATH_MAX];
+            /// fd = open("/path/to/dir", O_TMPFILE | O_RDWR,
+            ///                         S_IRUSR | S_IWUSR);
+            /// 
+            /// /* File I/O on 'fd'...  */
+            /// 
+            /// linkat(fd, "", AT_FDCWD, "/path/for/file", AT_EMPTY_PATH);
+            /// 
+            /// /* If the caller doesn't have the CAP_DAC_READ_SEARCH
+            ///    capability (needed to use AT_EMPTY_PATH with linkat(2)),
+            ///    and there is a proc(5) filesystem mounted, then the
+            ///    linkat(2) call above can be replaced with:
+            /// 
+            /// snprintf(path, PATH_MAX,  "/proc/self/fd/%d", fd);
+            /// linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
+            ///                         AT_SYMLINK_FOLLOW);
+            /// */
+            /// 
+            /// 
+            /// 
+            /// In this case,
+            /// the
+            /// open ()
+            /// mode
+            /// argument determines the file permission mode, as with
+            /// O_CREAT .
+            /// 
+            /// Specifying
+            /// O_EXCL
+            /// in conjunction with
+            /// O_TMPFILE
+            /// prevents a temporary file from being linked into the filesystem
+            /// in the above manner.
+            /// (Note that the meaning of
+            /// O_EXCL
+            /// in this case is different from the meaning of
+            /// O_EXCL
+            /// otherwise.)
+            /// 
+            /// There are two main use cases for
+            /// O_TMPFILE :
+            /// -
+            /// Improved
+            /// tmpfile (3)
+            /// functionality: race-free creation of temporary files that
+            /// (1) are automatically deleted when closed;
+            /// (2) can never be reached via any pathname;
+            /// (3) are not subject to symlink attacks;
+            /// and
+            /// (4) do not require the caller to devise unique names.
+            /// -
+            /// Creating a file that is initially invisible, which is then populated
+            /// with data and adjusted to have appropriate filesystem attributes
+            /// ( fchown (2),
+            /// fchmod (2),
+            /// fsetxattr (2),
+            /// etc.)
+            /// before being atomically linked into the filesystem
+            /// in a fully formed state (using
+            /// linkat (2)
+            /// as described above).
+            /// 
+            /// O_TMPFILE
+            /// requires support by the underlying filesystem;
+            /// only a subset of Linux filesystems provide that support.
+            /// In the initial implementation, support was provided in
+            /// the ext2, ext3, ext4, UDF, Minix, and tmpfs filesystems.
+            /// Support for other filesystems has subsequently been added as follows:
+            /// XFS (Linux 3.15);
+            /// Btrfs (Linux 3.16);
+            /// F2FS (Linux 3.16);
+            /// and ubifs (Linux 4.9)
+            /// </summary>
             public const int O_TMPFILE = 4210688;
         }
     }

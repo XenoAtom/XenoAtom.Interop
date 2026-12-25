@@ -100,6 +100,16 @@ namespace XenoAtom.Interop
         /// </summary>
         public const int RUSAGE_CHILDREN = -1;
         
+        /// <summary>
+        /// Return resource usage statistics for the calling thread.
+        /// The
+        /// _GNU_SOURCE
+        /// feature test macro must be defined (before including
+        /// any
+        /// header file)
+        /// in order to obtain the definition of this constant from
+        /// &lt;sys/resource.h&gt; .
+        /// </summary>
         public const int RUSAGE_THREAD = 1;
         
         public const int RLIM_INFINITY = -1;
@@ -155,10 +165,6 @@ namespace XenoAtom.Interop
         /// sbrk (2),
         /// and (since Linux 4.7)
         /// mmap (2),
-        /// commits 84638335900f1995495838fe1bd4870c43ec1f67
-        /// ("mm: rework virtual memory accounting"),
-        /// f4fcd55841fc9e46daac553b39361572453c2b88
-        /// (mm: enable RLIMIT_DATA by default with workaround for valgrind).
         /// which fail with the error
         /// ENOMEM
         /// upon encountering the soft limit of this resource.
@@ -200,9 +206,6 @@ namespace XenoAtom.Interop
         /// madvise (2)
         /// specifying
         /// MADV_WILLNEED .
-        /// As at Linux 2.6.12, this limit still does nothing in Linux 2.6 though
-        /// talk of making it do something has surfaced from time to time in LKML
-        /// -- MTK, Jul 05
         /// </summary>
         public const int RLIMIT_RSS = 5;
         
@@ -299,7 +302,6 @@ namespace XenoAtom.Interop
         /// This is the maximum size of the process's virtual memory
         /// (address space).
         /// The limit is specified in bytes, and is rounded down to the system page size.
-        /// since Linux 2.0.27 / Linux 2.1.12
         /// This limit affects calls to
         /// brk (2),
         /// mmap (2),
@@ -318,20 +320,147 @@ namespace XenoAtom.Interop
         /// long ,
         /// on machines with a 32-bit
         /// long
-        /// either this limit is at most 2\ GiB, or this resource is unlimited.
+        /// either this limit is at most 2 GiB, or this resource is unlimited.
         /// </summary>
         public const int RLIMIT_AS = 9;
         
+        /// <summary>
+        /// This is a limit on the combined number of
+        /// flock (2)
+        /// locks and
+        /// fcntl (2)
+        /// leases that this process may establish.
+        /// </summary>
         public const int RLIMIT_LOCKS = 10;
         
+        /// <summary>
+        /// This is a limit on the number of signals
+        /// that may be queued for the real user ID of the calling process.
+        /// Both standard and real-time signals are counted for the purpose of
+        /// checking this limit.
+        /// However, the limit is enforced only for
+        /// sigqueue (3);
+        /// it is always possible to use
+        /// kill (2)
+        /// to queue one instance of any of the signals that are not already
+        /// queued to the process.
+        /// </summary>
         public const int RLIMIT_SIGPENDING = 11;
         
+        /// <summary>
+        /// This is a limit on the number of bytes that can be allocated
+        /// for POSIX message queues for the real user ID of the calling process.
+        /// This limit is enforced for
+        /// mq_open (3).
+        /// Each message queue that the user creates counts (until it is removed)
+        /// against this limit according to the formula:
+        /// 
+        /// Since Linux 3.5:
+        /// 
+        /// 
+        /// 
+        /// bytes = attr.mq_maxmsg * sizeof(struct msg_msg) +
+        ///         MIN(attr.mq_maxmsg, MQ_PRIO_MAX) *
+        ///               sizeof(struct posix_msg_tree_node)+
+        ///                         /* For overhead */
+        ///         attr.mq_maxmsg * attr.mq_msgsize;
+        ///                         /* For message data */
+        /// 
+        /// 
+        /// 
+        /// Linux 3.4 and earlier:
+        /// 
+        /// 
+        /// 
+        /// bytes = attr.mq_maxmsg * sizeof(struct msg_msg *) +
+        ///                         /* For overhead */
+        ///         attr.mq_maxmsg * attr.mq_msgsize;
+        ///                         /* For message data */
+        /// 
+        /// 
+        /// 
+        /// where
+        /// attr
+        /// is the
+        /// mq_attr
+        /// structure specified as the fourth argument to
+        /// mq_open (3),
+        /// and the
+        /// msg_msg
+        /// and
+        /// posix_msg_tree_node
+        /// structures are kernel-internal structures.
+        /// 
+        /// The "overhead" addend in the formula accounts for overhead
+        /// bytes required by the implementation
+        /// and ensures that the user cannot
+        /// create an unlimited number of zero-length messages (such messages
+        /// nevertheless each consume some system memory for bookkeeping overhead).
+        /// </summary>
         public const int RLIMIT_MSGQUEUE = 12;
         
+        /// <summary>
+        /// This specifies a ceiling to which the process's nice value can be raised using
+        /// setpriority (2)
+        /// or
+        /// nice (2).
+        /// The actual ceiling for the nice value is calculated as
+        /// "20 - rlim_cur" .
+        /// The useful range for this limit is thus from 1
+        /// (corresponding to a nice value of 19) to 40
+        /// (corresponding to a nice value of -20).
+        /// This unusual choice of range was necessary
+        /// because negative numbers cannot be specified
+        /// as resource limit values, since they typically have special meanings.
+        /// For example,
+        /// RLIM_INFINITY
+        /// typically is the same as -1.
+        /// For more detail on the nice value, see
+        /// sched (7).
+        /// </summary>
         public const int RLIMIT_NICE = 13;
         
+        /// <summary>
+        /// This specifies a ceiling on the real-time priority that may be set for
+        /// this process using
+        /// sched_setscheduler (2)
+        /// and
+        /// sched_setparam (2).
+        /// 
+        /// For further details on real-time scheduling policies, see
+        /// sched (7)
+        /// </summary>
         public const int RLIMIT_RTPRIO = 14;
         
+        /// <summary>
+        /// This is a limit (in microseconds)
+        /// on the amount of CPU time that a process scheduled
+        /// under a real-time scheduling policy may consume without making a blocking
+        /// system call.
+        /// For the purpose of this limit,
+        /// each time a process makes a blocking system call,
+        /// the count of its consumed CPU time is reset to zero.
+        /// The CPU time count is not reset if the process continues trying to
+        /// use the CPU but is preempted, its time slice expires, or it calls
+        /// sched_yield (2).
+        /// 
+        /// Upon reaching the soft limit, the process is sent a
+        /// SIGXCPU
+        /// signal.
+        /// If the process catches or ignores this signal and
+        /// continues consuming CPU time, then
+        /// SIGXCPU
+        /// will be generated once each second until the hard limit is reached,
+        /// at which point the process is sent a
+        /// SIGKILL
+        /// signal.
+        /// 
+        /// The intended use of this limit is to stop a runaway
+        /// real-time process from locking up the system.
+        /// 
+        /// For further details on real-time scheduling policies, see
+        /// sched (7)
+        /// </summary>
         public const int RLIMIT_RTTIME = 15;
         
         public const int RLIMIT_NLIMITS = 16;

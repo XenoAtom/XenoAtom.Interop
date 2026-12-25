@@ -57,44 +57,584 @@ namespace XenoAtom.Interop
         
         public const int CLONE_NEWTIME = 128;
         
+        /// <summary>
+        /// If
+        /// CLONE_VM
+        /// is set, the calling process and the child process run in the same memory
+        /// space.
+        /// In particular, memory writes performed by the calling process
+        /// or by the child process are also visible in the other process.
+        /// Moreover, any memory mapping or unmapping performed with
+        /// mmap (2)
+        /// or
+        /// munmap (2)
+        /// by the child or calling process also affects the other process.
+        /// 
+        /// If
+        /// CLONE_VM
+        /// is not set, the child process runs in a separate copy of the memory
+        /// space of the calling process at the time of the clone call.
+        /// Memory writes or file mappings/unmappings performed by one of the
+        /// processes do not affect the other, as with
+        /// fork (2).
+        /// 
+        /// If the
+        /// CLONE_VM
+        /// flag is specified and the
+        /// CLONE_VFORK
+        /// flag is not specified,
+        /// then any alternate signal stack that was established by
+        /// sigaltstack (2)
+        /// is cleared in the child process.
+        /// </summary>
         public const int CLONE_VM = 256;
         
+        /// <summary>
+        /// If
+        /// CLONE_FS
+        /// is set, the caller and the child process share the same filesystem
+        /// information.
+        /// This includes the root of the filesystem, the current
+        /// working directory, and the umask.
+        /// Any call to
+        /// chroot (2),
+        /// chdir (2),
+        /// or
+        /// umask (2)
+        /// performed by the calling process or the child process also affects the
+        /// other process.
+        /// 
+        /// If
+        /// CLONE_FS
+        /// is not set, the child process works on a copy of the filesystem
+        /// information of the calling process at the time of the clone call.
+        /// Calls to
+        /// chroot (2),
+        /// chdir (2),
+        /// or
+        /// umask (2)
+        /// performed later by one of the processes do not affect the other process.
+        /// </summary>
         public const int CLONE_FS = 512;
         
+        /// <summary>
+        /// If
+        /// CLONE_FILES
+        /// is set, the calling process and the child process share the same file
+        /// descriptor table.
+        /// Any file descriptor created by the calling process or by the child
+        /// process is also valid in the other process.
+        /// Similarly, if one of the processes closes a file descriptor,
+        /// or changes its associated flags (using the
+        /// fcntl (2)
+        /// F_SETFD
+        /// operation), the other process is also affected.
+        /// If a process sharing a file descriptor table calls
+        /// execve (2),
+        /// its file descriptor table is duplicated (unshared).
+        /// 
+        /// If
+        /// CLONE_FILES
+        /// is not set, the child process inherits a copy of all file descriptors
+        /// opened in the calling process at the time of the clone call.
+        /// Subsequent operations that open or close file descriptors,
+        /// or change file descriptor flags,
+        /// performed by either the calling
+        /// process or the child process do not affect the other process.
+        /// Note, however,
+        /// that the duplicated file descriptors in the child refer to the same
+        /// open file descriptions as the corresponding file descriptors
+        /// in the calling process,
+        /// and thus share file offsets and file status flags (see
+        /// open (2)).
+        /// </summary>
         public const int CLONE_FILES = 1024;
         
+        /// <summary>
+        /// If
+        /// CLONE_SIGHAND
+        /// is set, the calling process and the child process share the same table of
+        /// signal handlers.
+        /// If the calling process or child process calls
+        /// sigaction (2)
+        /// to change the behavior associated with a signal, the behavior is
+        /// changed in the other process as well.
+        /// However, the calling process and child
+        /// processes still have distinct signal masks and sets of pending
+        /// signals.
+        /// So, one of them may block or unblock signals using
+        /// sigprocmask (2)
+        /// without affecting the other process.
+        /// 
+        /// If
+        /// CLONE_SIGHAND
+        /// is not set, the child process inherits a copy of the signal handlers
+        /// of the calling process at the time of the clone call.
+        /// Calls to
+        /// sigaction (2)
+        /// performed later by one of the processes have no effect on the other
+        /// process.
+        /// 
+        /// Since Linux 2.6.0,
+        /// the
+        /// flags
+        /// mask must also include
+        /// CLONE_VM
+        /// if
+        /// CLONE_SIGHAND
+        /// is specified.
+        /// </summary>
         public const int CLONE_SIGHAND = 2048;
         
+        /// <summary>
+        /// If this flag is specified,
+        /// a PID file descriptor referring to the child process is allocated
+        /// and placed at a specified location in the parent's memory.
+        /// The close-on-exec flag is set on this new file descriptor.
+        /// PID file descriptors can be used for the purposes described in
+        /// pidfd_open (2).
+        /// -
+        /// When using
+        /// clone3 (),
+        /// the PID file descriptor is placed at the location pointed to by
+        /// cl_args.pidfd .
+        /// -
+        /// When using
+        /// clone (),
+        /// the PID file descriptor is placed at the location pointed to by
+        /// parent_tid .
+        /// Since the
+        /// parent_tid
+        /// argument is used to return the PID file descriptor,
+        /// CLONE_PIDFD
+        /// cannot be used with
+        /// CLONE_PARENT_SETTID
+        /// when calling
+        /// clone ().
+        /// 
+        /// If
+        /// CLONE_PIDFD
+        /// is specified together with
+        /// CLONE_THREAD ,
+        /// the obtained PID file descriptor refers to a specific thread,
+        /// as opposed to a thread-group leader if
+        /// CLONE_THREAD
+        /// is not specified.
+        /// This feature is available since Linux 6.9.
+        /// 
+        /// If the obsolete
+        /// CLONE_DETACHED
+        /// flag is specified alongside
+        /// CLONE_PIDFD
+        /// when calling
+        /// clone (),
+        /// an error is returned.
+        /// An error also results if
+        /// CLONE_DETACHED
+        /// is specified when calling
+        /// clone3 ().
+        /// This error behavior ensures that the bit corresponding to
+        /// CLONE_DETACHED
+        /// can be reused for further PID file descriptor features in the future.
+        /// </summary>
         public const int CLONE_PIDFD = 4096;
         
+        /// <summary>
+        /// If
+        /// CLONE_PTRACE
+        /// is specified, and the calling process is being traced,
+        /// then trace the child also (see
+        /// ptrace (2)).
+        /// </summary>
         public const int CLONE_PTRACE = 8192;
         
+        /// <summary>
+        /// If
+        /// CLONE_VFORK
+        /// is set, the execution of the calling process is suspended
+        /// until the child releases its virtual memory
+        /// resources via a call to
+        /// execve (2)
+        /// or
+        /// _exit (2)
+        /// (as with
+        /// vfork (2)).
+        /// 
+        /// If
+        /// CLONE_VFORK
+        /// is not set, then both the calling process and the child are schedulable
+        /// after the call, and an application should not rely on execution occurring
+        /// in any particular order.
+        /// </summary>
         public const int CLONE_VFORK = 16384;
         
+        /// <summary>
+        /// If
+        /// CLONE_PARENT
+        /// is set, then the parent of the new child (as returned by
+        /// getppid (2))
+        /// will be the same as that of the calling process.
+        /// 
+        /// If
+        /// CLONE_PARENT
+        /// is not set, then (as with
+        /// fork (2))
+        /// the child's parent is the calling process.
+        /// 
+        /// Note that it is the parent process, as returned by
+        /// getppid (2),
+        /// which is signaled when the child terminates, so that
+        /// if
+        /// CLONE_PARENT
+        /// is set, then the parent of the calling process, rather than the
+        /// calling process itself, is signaled.
+        /// 
+        /// The
+        /// CLONE_PARENT
+        /// flag can't be used in clone calls by the
+        /// global init process (PID 1 in the initial PID namespace)
+        /// and init processes in other PID namespaces.
+        /// This restriction prevents the creation of multi-rooted process trees
+        /// as well as the creation of unreapable zombies in the initial PID namespace.
+        /// </summary>
         public const int CLONE_PARENT = 32768;
         
+        /// <summary>
+        /// If
+        /// CLONE_THREAD
+        /// is set, the child is placed in the same thread group as the calling process.
+        /// To make the remainder of the discussion of
+        /// CLONE_THREAD
+        /// more readable, the term "thread" is used to refer to the
+        /// processes within a thread group.
+        /// 
+        /// Thread groups were a feature added in Linux 2.4 to support the
+        /// POSIX threads notion of a set of threads that share a single PID.
+        /// Internally, this shared PID is the so-called
+        /// thread group identifier (TGID) for the thread group.
+        /// Since Linux 2.4, calls to
+        /// getpid (2)
+        /// return the TGID of the caller.
+        /// 
+        /// The threads within a group can be distinguished by their (system-wide)
+        /// unique thread IDs (TID).
+        /// A new thread's TID is available as the function result
+        /// returned to the caller,
+        /// and a thread can obtain
+        /// its own TID using
+        /// gettid (2).
+        /// 
+        /// When a clone call is made without specifying
+        /// CLONE_THREAD ,
+        /// then the resulting thread is placed in a new thread group
+        /// whose TGID is the same as the thread's TID.
+        /// This thread is the
+        /// leader
+        /// of the new thread group.
+        /// 
+        /// A new thread created with
+        /// CLONE_THREAD
+        /// has the same parent process as the process that made the clone call
+        /// (i.e., like
+        /// CLONE_PARENT ),
+        /// so that calls to
+        /// getppid (2)
+        /// return the same value for all of the threads in a thread group.
+        /// When a
+        /// CLONE_THREAD
+        /// thread terminates, the thread that created it is not sent a
+        /// SIGCHLD
+        /// (or other termination) signal;
+        /// nor can the status of such a thread be obtained
+        /// using
+        /// wait (2).
+        /// (The thread is said to be
+        /// detached .)
+        /// 
+        /// After all of the threads in a thread group terminate
+        /// the parent process of the thread group is sent a
+        /// SIGCHLD
+        /// (or other termination) signal.
+        /// 
+        /// If any of the threads in a thread group performs an
+        /// execve (2),
+        /// then all threads other than the thread group leader are terminated,
+        /// and the new program is executed in the thread group leader.
+        /// 
+        /// If one of the threads in a thread group creates a child using
+        /// fork (2),
+        /// then any thread in the group can
+        /// wait (2)
+        /// for that child.
+        /// 
+        /// Since Linux 2.5.35, the
+        /// flags
+        /// mask must also include
+        /// CLONE_SIGHAND
+        /// if
+        /// CLONE_THREAD
+        /// is specified
+        /// (and note that, since Linux 2.6.0,
+        /// CLONE_SIGHAND
+        /// also requires
+        /// CLONE_VM
+        /// to be included).
+        /// 
+        /// Signal dispositions and actions are process-wide:
+        /// if an unhandled signal is delivered to a thread, then
+        /// it will affect (terminate, stop, continue, be ignored in)
+        /// all members of the thread group.
+        /// 
+        /// Each thread has its own signal mask, as set by
+        /// sigprocmask (2).
+        /// 
+        /// A signal may be process-directed or thread-directed.
+        /// A process-directed signal is targeted at a thread group (i.e., a TGID),
+        /// and is delivered to an arbitrarily selected thread from among those
+        /// that are not blocking the signal.
+        /// A signal may be process-directed because it was generated by the kernel
+        /// for reasons other than a hardware exception, or because it was sent using
+        /// kill (2)
+        /// or
+        /// sigqueue (3).
+        /// A thread-directed signal is targeted at (i.e., delivered to)
+        /// a specific thread.
+        /// A signal may be thread directed because it was sent using
+        /// tgkill (2)
+        /// or
+        /// pthread_sigqueue (3),
+        /// or because the thread executed a machine language instruction that triggered
+        /// a hardware exception
+        /// (e.g., invalid memory access triggering
+        /// SIGSEGV
+        /// or a floating-point exception triggering
+        /// SIGFPE ).
+        /// 
+        /// A call to
+        /// sigpending (2)
+        /// returns a signal set that is the union of the pending process-directed
+        /// signals and the signals that are pending for the calling thread.
+        /// 
+        /// If a process-directed signal is delivered to a thread group,
+        /// and the thread group has installed a handler for the signal, then
+        /// the handler is invoked in exactly one, arbitrarily selected
+        /// member of the thread group that has not blocked the signal.
+        /// If multiple threads in a group are waiting to accept the same signal using
+        /// sigwaitinfo (2),
+        /// the kernel will arbitrarily select one of these threads
+        /// to receive the signal.
+        /// </summary>
         public const int CLONE_THREAD = 65536;
         
+        /// <summary>
+        /// If
+        /// CLONE_NEWNS
+        /// is set, the cloned child is started in a new mount namespace,
+        /// initialized with a copy of the namespace of the parent.
+        /// If
+        /// CLONE_NEWNS
+        /// is not set, the child lives in the same mount
+        /// namespace as the parent.
+        /// 
+        /// For further information on mount namespaces, see
+        /// namespaces (7)
+        /// and
+        /// mount_namespaces (7).
+        /// 
+        /// Only a privileged process
+        /// ( CAP_SYS_ADMIN )
+        /// can employ
+        /// CLONE_NEWNS .
+        /// It is not permitted to specify both
+        /// CLONE_NEWNS
+        /// and
+        /// CLONE_FS
+        /// in the same clone call.
+        /// </summary>
         public const int CLONE_NEWNS = 131072;
         
+        /// <summary>
+        /// If
+        /// CLONE_SYSVSEM
+        /// is set, then the child and the calling process share
+        /// a single list of System V semaphore adjustment
+        /// ( semadj )
+        /// values (see
+        /// semop (2)).
+        /// In this case, the shared list accumulates
+        /// semadj
+        /// values across all processes sharing the list,
+        /// and semaphore adjustments are performed only when the last process
+        /// that is sharing the list terminates (or ceases sharing the list using
+        /// unshare (2)).
+        /// If this flag is not set, then the child has a separate
+        /// semadj
+        /// list that is initially empty.
+        /// </summary>
         public const int CLONE_SYSVSEM = 262144;
         
+        /// <summary>
+        /// The TLS (Thread Local Storage) descriptor is set to
+        /// tls .
+        /// 
+        /// The interpretation of
+        /// tls
+        /// and the resulting effect is architecture dependent.
+        /// On x86,
+        /// tls
+        /// is interpreted as a
+        /// struct user_desc *
+        /// (see
+        /// set_thread_area (2)).
+        /// On x86-64 it is the new value to be set for the %fs base register
+        /// (see the
+        /// ARCH_SET_FS
+        /// argument to
+        /// arch_prctl (2)).
+        /// On architectures with a dedicated TLS register, it is the new value
+        /// of that register.
+        /// 
+        /// Use of this flag requires detailed knowledge and generally it
+        /// should not be used except in libraries implementing threading.
+        /// </summary>
         public const int CLONE_SETTLS = 524288;
         
+        /// <summary>
+        /// Store the child thread ID at the location pointed to by
+        /// parent_tid
+        /// ( clone ())
+        /// or
+        /// cl_args.parent_tid
+        /// ( clone3 ())
+        /// in the parent's memory.
+        /// (In Linux 2.5.32-2.5.48 there was a flag
+        /// CLONE_SETTID
+        /// that did this.)
+        /// The store operation completes before the clone call
+        /// returns control to user space.
+        /// </summary>
         public const int CLONE_PARENT_SETTID = 1048576;
         
+        /// <summary>
+        /// Clear (zero) the child thread ID at the location pointed to by
+        /// child_tid
+        /// ( clone ())
+        /// or
+        /// cl_args.child_tid
+        /// ( clone3 ())
+        /// in child memory when the child exits, and do a wakeup on the futex
+        /// at that address.
+        /// The address involved may be changed by the
+        /// set_tid_address (2)
+        /// system call.
+        /// This is used by threading libraries.
+        /// </summary>
         public const int CLONE_CHILD_CLEARTID = 2097152;
         
+        /// <summary>
+        /// For a while (during the Linux 2.5 development series)
+        /// there was a
+        /// CLONE_DETACHED
+        /// flag,
+        /// which caused the parent not to receive a signal when the child terminated.
+        /// Ultimately, the effect of this flag was subsumed under the
+        /// CLONE_THREAD
+        /// flag and by the time Linux 2.6.0 was released, this flag had no effect.
+        /// Since Linux 2.6.2,
+        /// the need to give this flag together with
+        /// CLONE_THREAD
+        /// disappeared.
+        /// 
+        /// This flag is still defined, but it is usually ignored when calling
+        /// clone ().
+        /// However, see the description of
+        /// CLONE_PIDFD
+        /// for some exceptions.
+        /// </summary>
         public const int CLONE_DETACHED = 4194304;
         
+        /// <summary>
+        /// If
+        /// CLONE_UNTRACED
+        /// is specified, then a tracing process cannot force
+        /// CLONE_PTRACE
+        /// on this child process.
+        /// </summary>
         public const int CLONE_UNTRACED = 8388608;
         
+        /// <summary>
+        /// Store the child thread ID at the location pointed to by
+        /// child_tid
+        /// ( clone ())
+        /// or
+        /// cl_args.child_tid
+        /// ( clone3 ())
+        /// in the child's memory.
+        /// The store operation completes before the clone call
+        /// returns control to user space in the child process.
+        /// (Note that the store operation may not have completed before the clone call
+        /// returns in the parent process, which is relevant if the
+        /// CLONE_VM
+        /// flag is also employed.)
+        /// </summary>
         public const int CLONE_CHILD_SETTID = 16777216;
         
+        /// <summary>
+        /// Create the process in a new cgroup namespace.
+        /// If this flag is not set, then (as with
+        /// fork (2))
+        /// the process is created in the same cgroup namespaces as the calling process.
+        /// 
+        /// For further information on cgroup namespaces, see
+        /// cgroup_namespaces (7).
+        /// 
+        /// Only a privileged process
+        /// ( CAP_SYS_ADMIN )
+        /// can employ
+        /// CLONE_NEWCGROUP .
+        /// </summary>
         public const int CLONE_NEWCGROUP = 33554432;
         
+        /// <summary>
+        /// If
+        /// CLONE_NEWUTS
+        /// is set, then create the process in a new UTS namespace,
+        /// whose identifiers are initialized by duplicating the identifiers
+        /// from the UTS namespace of the calling process.
+        /// If this flag is not set, then (as with
+        /// fork (2))
+        /// the process is created in the same UTS namespace as
+        /// the calling process.
+        /// 
+        /// For further information on UTS namespaces, see
+        /// uts_namespaces (7).
+        /// 
+        /// Only a privileged process
+        /// ( CAP_SYS_ADMIN )
+        /// can employ
+        /// CLONE_NEWUTS .
+        /// </summary>
         public const int CLONE_NEWUTS = 67108864;
         
+        /// <summary>
+        /// If
+        /// CLONE_NEWIPC
+        /// is set, then create the process in a new IPC namespace.
+        /// If this flag is not set, then (as with
+        /// fork (2)),
+        /// the process is created in the same IPC namespace as
+        /// the calling process.
+        /// 
+        /// For further information on IPC namespaces, see
+        /// ipc_namespaces (7).
+        /// 
+        /// Only a privileged process
+        /// ( CAP_SYS_ADMIN )
+        /// can employ
+        /// CLONE_NEWIPC .
+        /// This flag can't be specified in conjunction with
+        /// CLONE_SYSVSEM .
+        /// </summary>
         public const int CLONE_NEWIPC = 134217728;
         
         /// <summary>
@@ -126,7 +666,6 @@ namespace XenoAtom.Interop
         /// CAP_SETUID ,
         /// and
         /// CAP_SETGID .
-        /// Before Linux 2.6.29, it appears that only CAP_SYS_ADMIN was needed
         /// Starting with Linux 3.8,
         /// no privileges are needed to create a user namespace.
         /// 
@@ -135,22 +674,84 @@ namespace XenoAtom.Interop
         /// or
         /// CLONE_PARENT .
         /// For security reasons,
-        /// commit e66eded8309ebf679d3d3c1f5820d1f2ca332c71
-        /// https://lwn.net/Articles/543273/
-        /// The fix actually went into Linux 3.9 and into Linux 3.8.3.
-        /// However, user namespaces were, for practical purposes,
-        /// unusable in earlier Linux 3.8.x because of the various filesystems
-        /// that didn't support userns.
         /// CLONE_NEWUSER
         /// cannot be specified in conjunction with
         /// CLONE_FS .
         /// </summary>
         public const int CLONE_NEWUSER = 268435456;
         
+        /// <summary>
+        /// If
+        /// CLONE_NEWPID
+        /// is set, then create the process in a new PID namespace.
+        /// If this flag is not set, then (as with
+        /// fork (2))
+        /// the process is created in the same PID namespace as
+        /// the calling process.
+        /// 
+        /// For further information on PID namespaces, see
+        /// namespaces (7)
+        /// and
+        /// pid_namespaces (7).
+        /// 
+        /// Only a privileged process
+        /// ( CAP_SYS_ADMIN )
+        /// can employ
+        /// CLONE_NEWPID .
+        /// This flag can't be specified in conjunction with
+        /// CLONE_THREAD .
+        /// </summary>
         public const int CLONE_NEWPID = 536870912;
         
+        /// <summary>
+        /// (The implementation of this flag was completed only
+        /// by about Linux 2.6.29.)
+        /// 
+        /// If
+        /// CLONE_NEWNET
+        /// is set, then create the process in a new network namespace.
+        /// If this flag is not set, then (as with
+        /// fork (2))
+        /// the process is created in the same network namespace as
+        /// the calling process.
+        /// 
+        /// For further information on network namespaces, see
+        /// network_namespaces (7).
+        /// 
+        /// Only a privileged process
+        /// ( CAP_SYS_ADMIN )
+        /// can employ
+        /// CLONE_NEWNET .
+        /// </summary>
         public const int CLONE_NEWNET = 1073741824;
         
+        /// <summary>
+        /// If
+        /// CLONE_IO
+        /// is set, then the new process shares an I/O context with
+        /// the calling process.
+        /// If this flag is not set, then (as with
+        /// fork (2))
+        /// the new process has its own I/O context.
+        /// 
+        /// The I/O context is the I/O scope of the disk scheduler (i.e.,
+        /// what the I/O scheduler uses to model scheduling of a process's I/O).
+        /// If processes share the same I/O context,
+        /// they are treated as one by the I/O scheduler.
+        /// As a consequence, they get to share disk time.
+        /// For some I/O schedulers,
+        /// if two processes share an I/O context,
+        /// they will be allowed to interleave their disk access.
+        /// If several threads are doing I/O on behalf of the same process
+        /// ( aio_read (3),
+        /// for instance), they should employ
+        /// CLONE_IO
+        /// to get better I/O performance.
+        /// 
+        /// If the kernel is not configured with the
+        /// CONFIG_BLOCK
+        /// option, this flag is a no-op.
+        /// </summary>
         public const int CLONE_IO = -2147483648;
         
         public const int CPU_SETSIZE = 1024;
@@ -176,6 +777,9 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int sched_getparam(musl.pid_t pid, ref musl.sched_param param);
         
+        /// <summary>
+        /// Set and get scheduling policy/parameters
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sched_getscheduler")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int sched_getscheduler(musl.pid_t pid);
@@ -195,7 +799,7 @@ namespace XenoAtom.Interop
         public static partial int sched_setparam(musl.pid_t pid, in musl.sched_param param);
         
         /// <summary>
-        /// sched_setscheduler, sched_getscheduler \-
+        /// Set and get scheduling policy/parameters
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sched_setscheduler")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
@@ -262,14 +866,14 @@ namespace XenoAtom.Interop
         public static partial int sched_getcpu();
         
         /// <summary>
-        /// \
+        /// Set and get a thread's CPU affinity mask
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sched_getaffinity")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int sched_getaffinity(musl.pid_t pid, nuint cpusetsize, ref musl.cpu_set_t mask);
         
         /// <summary>
-        /// \
+        /// Set and get a thread's CPU affinity mask
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "sched_setaffinity")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]

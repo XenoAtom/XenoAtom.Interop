@@ -67,10 +67,6 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// This value allows read and write access.
-        /// 
-        /// Additional bits can be set in
-        /// event_f_flags .
-        /// The most useful values are:
         /// </summary>
         public const int O_RDWR = 2;
         
@@ -92,12 +88,6 @@ namespace XenoAtom.Interop
         /// lock ,
         /// as described above for
         /// F_GETLK .
-        /// 
-        /// In the current implementation,
-        /// commit 57b65325fe34ec4c917bc4e555144b4a94d9e1f7
-        /// no deadlock detection is performed for open file description locks.
-        /// (This contrasts with process-associated record locks,
-        /// for which the kernel does perform deadlock detection.)
         /// </summary>
         public const int F_OFD_GETLK = 36;
         
@@ -117,7 +107,7 @@ namespace XenoAtom.Interop
         /// fields of
         /// lock .
         /// If a conflicting lock is held by another process,
-        /// this call returns \-1 and sets
+        /// this call returns -1 and sets
         /// errno
         /// to
         /// EAGAIN .
@@ -131,7 +121,7 @@ namespace XenoAtom.Interop
         /// released.
         /// If a signal is caught while waiting, then the call is interrupted
         /// and (after the signal handler has returned) returns immediately
-        /// (with return value \-1 and
+        /// (with return value -1 and
         /// errno
         /// set to
         /// EINTR ;
@@ -156,47 +146,6 @@ namespace XenoAtom.Interop
         /// O_CLOEXEC
         /// flag in
         /// open (2)
-        /// 
-        /// As its return value,
-        /// memfd_secret ()
-        /// returns a new file descriptor that refers to an anonymous file.
-        /// This file descriptor is opened for both reading and writing
-        /// ( O_RDWR )
-        /// and
-        /// O_LARGEFILE
-        /// is set for the file descriptor.
-        /// 
-        /// With respect to
-        /// fork (2)
-        /// and
-        /// execve (2),
-        /// the usual semantics apply for the file descriptor created by
-        /// memfd_secret ().
-        /// A copy of the file descriptor is inherited by the child produced by
-        /// fork (2)
-        /// and refers to the same file.
-        /// The file descriptor is preserved across
-        /// execve (2),
-        /// unless the close-on-exec flag has been set.
-        /// 
-        /// The memory region is locked into memory in the same way as with
-        /// mlock (2),
-        /// so that it will never be written into swap,
-        /// and hibernation is inhibited for as long as any
-        /// memfd_secret ()
-        /// descriptions exist.
-        /// However the implementation of
-        /// memfd_secret ()
-        /// will not try to populate the whole range during the
-        /// mmap (2)
-        /// call that attaches the region into the process's address space;
-        /// instead, the pages are only actually allocated
-        /// as they are faulted in.
-        /// The amount of memory allowed for memory mappings
-        /// of the file descriptor obeys the same rules as
-        /// mlock (2)
-        /// and cannot exceed
-        /// RLIMIT_MEMLOCK .
         /// </summary>
         public const int FD_CLOEXEC = 1;
         
@@ -207,16 +156,35 @@ namespace XenoAtom.Interop
         /// path
         /// is a symbolic link, do not dereference it:
         /// instead return information about the link itself.
-        /// 
-        /// See
-        /// openat (2)
-        /// for an explanation of the need for
-        /// faccessat ().
         /// </summary>
         public const int AT_SYMLINK_NOFOLLOW = 256;
         
         public const int AT_REMOVEDIR = 512;
         
+        /// <summary>
+        /// By default,
+        /// linkat (),
+        /// does not dereference
+        /// oldpath
+        /// if it is a symbolic link (like
+        /// link ()).
+        /// The flag
+        /// AT_SYMLINK_FOLLOW
+        /// can be specified in
+        /// flags
+        /// to cause
+        /// oldpath
+        /// to be dereferenced if it is a symbolic link.
+        /// If procfs is mounted,
+        /// this can be used as an alternative to
+        /// AT_EMPTY_PATH ,
+        /// like this:
+        /// 
+        /// 
+        /// 
+        /// linkat(AT_FDCWD, "/proc/self/fd/&lt;fd&gt;", newdirfd,
+        ///        newname, AT_SYMLINK_FOLLOW);
+        /// </summary>
         public const int AT_SYMLINK_FOLLOW = 1024;
         
         /// <summary>
@@ -258,131 +226,87 @@ namespace XenoAtom.Interop
         /// The file offset is set to the size of the file plus
         /// offset
         /// bytes.
-        /// 
-        /// lseek ()
-        /// allows the file offset to be set beyond the end
-        /// of the file (but this does not change the size of the file).
-        /// If data is later written at this point, subsequent reads of the data
-        /// in the gap (a "hole") return null bytes (\[aq]\[rs]0\[aq]) until
-        /// data is actually written into the gap.
         /// </summary>
         public const int SEEK_END = 2;
         
+        /// <summary>
+        /// set-user-ID (set process effective user ID on
+        /// execve (2))
+        /// </summary>
         public const int S_ISUID = 2048;
         
+        /// <summary>
+        /// set-group-ID (set process effective group ID on
+        /// execve (2);
+        /// mandatory locking, as described in
+        /// fcntl (2);
+        /// take a new file's group from parent directory, as described in
+        /// chown (2)
+        /// and
+        /// mkdir (2))
+        /// </summary>
         public const int S_ISGID = 1024;
         
+        /// <summary>
+        /// sticky bit (restricted deletion flag, as described in
+        /// unlink (2))
+        /// </summary>
         public const int S_ISVTX = 512;
         
+        /// <summary>
+        /// read by owner
+        /// </summary>
         public const int S_IRUSR = 256;
         
+        /// <summary>
+        /// write by owner
+        /// </summary>
         public const int S_IWUSR = 128;
         
+        /// <summary>
+        /// execute/search by owner ("search" applies for directories,
+        /// and means that entries within the directory can be accessed)
+        /// </summary>
         public const int S_IXUSR = 64;
         
         public const int S_IRWXU = 448;
         
+        /// <summary>
+        /// read by group
+        /// </summary>
         public const int S_IRGRP = 32;
         
+        /// <summary>
+        /// write by group
+        /// </summary>
         public const int S_IWGRP = 16;
         
+        /// <summary>
+        /// execute/search by group
+        /// </summary>
         public const int S_IXGRP = 8;
         
         public const int S_IRWXG = 56;
         
+        /// <summary>
+        /// read by others
+        /// </summary>
         public const int S_IROTH = 4;
         
+        /// <summary>
+        /// write by others
+        /// </summary>
         public const int S_IWOTH = 2;
         
+        /// <summary>
+        /// execute/search by others
+        /// </summary>
         public const int S_IXOTH = 1;
         
         public const int S_IRWXO = 7;
         
         /// <summary>
         /// Don't trigger automounts.
-        /// 
-        /// The
-        /// attr
-        /// argument of
-        /// mount_setattr ()
-        /// is a pointer to a
-        /// mount_attr
-        /// structure,
-        /// described in
-        /// mount_attr (2type).
-        /// 
-        /// The
-        /// attr_set
-        /// and
-        /// attr_clr
-        /// members are used to specify the mount properties that
-        /// are supposed to be set or cleared for a mount or mount tree.
-        /// Flags set in
-        /// attr_set
-        /// enable a property on a mount or mount tree,
-        /// and flags set in
-        /// attr_clr
-        /// remove a property from a mount or mount tree.
-        /// 
-        /// When changing mount properties,
-        /// the kernel will first clear the flags specified
-        /// in the
-        /// attr_clr
-        /// field,
-        /// and then set the flags specified in the
-        /// attr_set
-        /// field.
-        /// For example, these settings:
-        /// 
-        /// +4n
-        /// 
-        /// struct mount_attr attr = {
-        ///     .attr_clr = MOUNT_ATTR_NOEXEC | MOUNT_ATTR_NODEV,
-        ///     .attr_set = MOUNT_ATTR_RDONLY | MOUNT_ATTR_NOSUID,
-        /// };
-        /// 
-        /// 
-        /// 
-        /// are equivalent to the following steps:
-        /// 
-        /// +4n
-        /// 
-        /// unsigned int current_mnt_flags = mnt\-&gt;mnt_flags;
-        /// \&amp;
-        /// /*
-        ///  * Clear all flags set in .attr_clr,
-        ///  * clearing MOUNT_ATTR_NOEXEC and MOUNT_ATTR_NODEV.
-        ///  */
-        /// current_mnt_flags &amp;= \(tiattr\-&gt;attr_clr;
-        /// \&amp;
-        /// /*
-        ///  * Now set all flags set in .attr_set,
-        ///  * applying MOUNT_ATTR_RDONLY and MOUNT_ATTR_NOSUID.
-        ///  */
-        /// current_mnt_flags |= attr\-&gt;attr_set;
-        /// \&amp;
-        /// mnt\-&gt;mnt_flags = current_mnt_flags;
-        /// 
-        /// 
-        /// 
-        /// As a result of this change, the mount or mount tree (a) is read-only;
-        /// (b) blocks the execution of set-user-ID and set-group-ID programs;
-        /// (c) allows execution of programs;
-        /// and
-        /// (d) allows access to devices.
-        /// 
-        /// Multiple changes with the same set of flags requested
-        /// in
-        /// attr_clr
-        /// and
-        /// attr_set
-        /// are guaranteed to be idempotent after the changes have been applied.
-        /// 
-        /// The following mount attributes can be specified in the
-        /// attr_set
-        /// or
-        /// attr_clr
-        /// fields:
         /// </summary>
         public const int AT_NO_AUTOMOUNT = 2048;
         
@@ -395,6 +319,18 @@ namespace XenoAtom.Interop
         /// open (2)
         /// O_PATH
         /// flag).
+        /// In this case,
+        /// dirfd
+        /// can refer to any type of file, not just a directory.
+        /// If
+        /// dirfd
+        /// is
+        /// AT_FDCWD ,
+        /// the call operates on the current working directory.
+        /// This flag is Linux-specific;
+        /// define
+        /// _GNU_SOURCE
+        /// to obtain its definition.
         /// </summary>
         public const int AT_EMPTY_PATH = 4096;
         

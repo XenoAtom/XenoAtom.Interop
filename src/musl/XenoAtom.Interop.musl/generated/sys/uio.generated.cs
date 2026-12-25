@@ -33,39 +33,57 @@ namespace XenoAtom.Interop
         public const int RWF_NOAPPEND = 32;
         
         /// <summary>
-        /// readv, writev, preadv, pwritev, preadv2, pwritev2 \-
+        /// Read or write data into multiple buffers
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "readv")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint readv(int fd, in musl.iovec iov, int iovcnt);
         
+        /// <summary>
+        /// Read or write data into multiple buffers
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "writev")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint writev(int fd, in musl.iovec iov, int iovcnt);
         
+        /// <summary>
+        /// Read or write data into multiple buffers
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "preadv")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint preadv(int fd, in musl.iovec iov, int iovcnt, musl.off_t offset);
         
+        /// <summary>
+        /// Read or write data into multiple buffers
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "pwritev")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint pwritev(int fd, in musl.iovec iov, int iovcnt, musl.off_t offset);
         
+        /// <summary>
+        /// Transfer data between process address spaces
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "process_vm_writev")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint process_vm_writev(musl.pid_t pid, in musl.iovec local_iov, nuint liovcnt, in musl.iovec remote_iov, nuint riovcnt, nuint flags);
         
         /// <summary>
-        /// process_vm_readv, process_vm_writev \-
+        /// Transfer data between process address spaces
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "process_vm_readv")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint process_vm_readv(musl.pid_t pid, in musl.iovec local_iov, nuint liovcnt, in musl.iovec remote_iov, nuint riovcnt, nuint flags);
         
+        /// <summary>
+        /// Read or write data into multiple buffers
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "preadv2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint preadv2(int fd, in musl.iovec iov, int iovcnt, musl.off_t offset, int flags);
         
+        /// <summary>
+        /// Read or write data into multiple buffers
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "pwritev2")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial nint pwritev2(int fd, in musl.iovec iov, int iovcnt, musl.off_t offset, int flags);

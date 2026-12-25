@@ -73,8 +73,8 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// A nonsettable system-wide clock that
-        /// represents monotonic time since\[em]as described
-        /// by POSIX\[em]"some unspecified point in the past".
+        /// represents monotonic time since - as described
+        /// by POSIX - "some unspecified point in the past".
         /// On Linux, that point corresponds to the number of seconds that the system
         /// has been running since it was booted.
         /// 
@@ -87,95 +87,122 @@ namespace XenoAtom.Interop
         /// All
         /// CLOCK_MONOTONIC
         /// variants guarantee that the time returned by consecutive calls will not go
-        /// backwards, but successive calls may\[em]depending on the architecture\[em]return
+        /// backwards, but successive calls may - depending on the architecture - return
         /// identical (not-increased) time values.
         /// </summary>
         public const int CLOCK_MONOTONIC = 1;
         
         /// <summary>
-        /// A settable per-process clock that measures CPU time consumed
-        /// by all threads in the process.
-        /// There is some trickery between glibc and the kernel
-        /// to deal with the CLOCK_PROCESS_CPUTIME_ID case.
-        /// 
-        /// See
-        /// clock_getres (2)
-        /// for further details on these clocks.
-        /// In addition, the CPU clock IDs returned by
-        /// clock_getcpuclockid (3)
-        /// and
-        /// pthread_getcpuclockid (3)
-        /// can also be passed in
-        /// clockid .
-        /// Sleeping against CLOCK_REALTIME_ALARM and CLOCK_BOOTTIME_ALARM
-        /// is also possible (tested), with CAP_WAKE_ALARM, but I'm not
-        /// sure if this is useful or needs to be documented.
-        /// 
-        /// If
-        /// flags
-        /// is 0, then the value specified in
-        /// t
-        /// is interpreted as an interval relative to the current
-        /// value of the clock specified by
-        /// clockid .
-        /// 
-        /// If
-        /// flags
-        /// is
-        /// TIMER_ABSTIME ,
-        /// then
-        /// t
-        /// is interpreted as an absolute time as measured by the clock,
-        /// clockid .
-        /// If
-        /// t
-        /// is less than or equal to the current value of the clock,
-        /// then
-        /// clock_nanosleep ()
-        /// returns immediately without suspending the calling thread.
-        /// 
-        /// clock_nanosleep ()
-        /// suspends the execution of the calling thread
-        /// until either at least the time specified by
-        /// t
-        /// has elapsed,
-        /// or a signal is delivered that causes a signal handler to be called or
-        /// that terminates the process.
-        /// 
-        /// If the call is interrupted by a signal handler,
-        /// clock_nanosleep ()
-        /// fails with the error
-        /// EINTR .
-        /// In addition, if
-        /// remain
-        /// is not NULL, and
-        /// flags
-        /// was not
-        /// TIMER_ABSTIME ,
-        /// it returns the remaining unslept time in
-        /// remain .
-        /// This value can then be used to call
-        /// clock_nanosleep ()
-        /// again and complete a (relative) sleep.
+        /// This clock measures CPU time consumed by this process
+        /// (i.e., CPU time consumed by all threads in the process).
+        /// On Linux, this clock is not settable.
         /// </summary>
         public const int CLOCK_PROCESS_CPUTIME_ID = 2;
         
+        /// <summary>
+        /// This clock measures CPU time consumed by this thread.
+        /// On Linux, this clock is not settable.
+        /// </summary>
         public const int CLOCK_THREAD_CPUTIME_ID = 3;
         
+        /// <summary>
+        /// Similar to
+        /// CLOCK_MONOTONIC ,
+        /// but provides access to a raw hardware-based time
+        /// that is not subject to frequency adjustments.
+        /// This clock does not count time that the system is suspended.
+        /// </summary>
         public const int CLOCK_MONOTONIC_RAW = 4;
         
+        /// <summary>
+        /// A faster but less precise version of
+        /// CLOCK_REALTIME .
+        /// It is settable only indirectly by setting
+        /// CLOCK_REALTIME .
+        /// Use when you need very fast, but not fine-grained timestamps.
+        /// Requires per-architecture support,
+        /// and probably also architecture support for this flag in the
+        /// vdso (7).
+        /// </summary>
         public const int CLOCK_REALTIME_COARSE = 5;
         
+        /// <summary>
+        /// A faster but less precise version of
+        /// CLOCK_MONOTONIC .
+        /// Use when you need very fast, but not fine-grained timestamps.
+        /// Requires per-architecture support,
+        /// and probably also architecture support for this flag in the
+        /// vdso (7).
+        /// </summary>
         public const int CLOCK_MONOTONIC_COARSE = 6;
         
+        /// <summary>
+        /// A nonsettable system-wide clock that is identical to
+        /// CLOCK_MONOTONIC ,
+        /// except that it also includes any time that the system is suspended.
+        /// This allows applications to get a suspend-aware monotonic clock
+        /// without having to deal with the complications of
+        /// CLOCK_REALTIME ,
+        /// which may have discontinuities if the time is changed using
+        /// settimeofday (2)
+        /// or similar.
+        /// </summary>
         public const int CLOCK_BOOTTIME = 7;
         
+        /// <summary>
+        /// Like
+        /// CLOCK_REALTIME ,
+        /// but settable only indirectly by setting
+        /// CLOCK_REALTIME ,
+        /// and behaves differently if the system is suspended.
+        /// See
+        /// timer_create (2).
+        /// </summary>
         public const int CLOCK_REALTIME_ALARM = 8;
         
+        /// <summary>
+        /// Like
+        /// CLOCK_BOOTTIME ,
+        /// but behaves differently if the system is suspended.
+        /// See
+        /// timer_create (2).
+        /// </summary>
         public const int CLOCK_BOOTTIME_ALARM = 9;
         
         public const int CLOCK_SGI_CYCLE = 10;
         
+        /// <summary>
+        /// A system-wide clock derived from wall-clock time
+        /// but counting leap seconds.
+        /// This clock does not experience clock adjustments caused by
+        /// inserting leap seconds as
+        /// CLOCK_REALTIME
+        /// does.
+        /// It counts seconds since 1970-01-01 00:00 TAI (1969-12-31 23:59:50 UTC),
+        /// so its epoch is ten seconds before
+        /// CLOCK_REALTIME 's.
+        /// However, its implementation requires help from NTP,
+        /// and if that help is not available it behaves like
+        /// CLOCK_REALTIME
+        /// instead.
+        /// 
+        /// Its relationship to
+        /// CLOCK_REALTIME
+        /// for timestamps before 1972 is only approximate,
+        /// as the leap second regime was introduced on 1972-01-01.
+        /// Because leap seconds are planned to be discontinued,
+        /// its value from now on will likely remain exactly 37 seconds greater than
+        /// CLOCK_REALTIME 's
+        /// for many years, after which its offset from
+        /// CLOCK_REALTIME 's
+        /// will likely be adjusted by some other mechanism as yet unspecified.
+        /// It is settable only indirectly by setting
+        /// CLOCK_REALTIME .
+        /// 
+        /// The acronym TAI stands for the French
+        /// "temps atomique international",
+        /// or International Atomic Time.
+        /// </summary>
         public const int CLOCK_TAI = 11;
         
         public const int TIMER_ABSTIME = 1;

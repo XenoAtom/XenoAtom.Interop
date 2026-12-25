@@ -53,13 +53,6 @@ namespace XenoAtom.Interop
         
         public const int SIGIOT = 6;
         
-        /// <summary>
-        /// Attempted access to a page of the buffer that lies beyond the
-        /// end of the mapped file.
-        /// For an explanation of the treatment of the bytes in the page that
-        /// corresponds to the end of a mapped file that is not a multiple
-        /// of the page size, see NOTES.
-        /// </summary>
         public const int SIGBUS = 7;
         
         public const int SIGFPE = 8;
@@ -68,9 +61,6 @@ namespace XenoAtom.Interop
         
         public const int SIGUSR1 = 10;
         
-        /// <summary>
-        /// Attempted write into a region mapped as read-only.
-        /// </summary>
         public const int SIGSEGV = 11;
         
         public const int SIGUSR2 = 12;

@@ -16,6 +16,21 @@ namespace XenoAtom.Interop
     {
         public static unsafe partial class x86_64
         {
+            /// <summary>
+            /// Put the mapping into the first 2 Gigabytes of the process address space.
+            /// This flag is supported only on x86-64, for 64-bit programs.
+            /// It was added to allow thread stacks to be allocated somewhere
+            /// in the first 2 GB of memory,
+            /// so as to improve context-switch performance on some early
+            /// 64-bit processors.
+            /// Modern x86-64 processors no longer have this performance problem,
+            /// so use of this flag is not required on those systems.
+            /// The
+            /// MAP_32BIT
+            /// flag is ignored when
+            /// MAP_FIXED
+            /// is set.
+            /// </summary>
             public const int MAP_32BIT = 64;
         }
     }

@@ -27,16 +27,22 @@ namespace XenoAtom.Interop
         public const int TFD_TIMER_CANCEL_ON_SET = 2;
         
         /// <summary>
-        /// timerfd_create, timerfd_settime, timerfd_gettime \-
+        /// Timers that notify via file descriptors
         /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "timerfd_create")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int timerfd_create(int clockid, int flags);
         
+        /// <summary>
+        /// Timers that notify via file descriptors
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "timerfd_settime")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int timerfd_settime(int fd, int flags, in musl.itimerspec new_value, ref musl.itimerspec old_value);
         
+        /// <summary>
+        /// Timers that notify via file descriptors
+        /// </summary>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "timerfd_gettime")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int timerfd_gettime(int fd, ref musl.itimerspec curr_value);
