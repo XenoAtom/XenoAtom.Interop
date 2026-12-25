@@ -1,0 +1,51 @@
+name: ci_test_harfbuzz
+
+# The tests of harfbuzz with the native library of HarfBuzzSharp on the systems that ci_build_harfbuzz (Linux x64) doesn't cover.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/harfbuzz/**'
+      - '.github/workflows/ci_test_harfbuzz.yml'
+  pull_request:
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/harfbuzz/**'
+      - '.github/workflows/ci_test_harfbuzz.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-latest
+          - name: Windows ARM64
+            runner: windows-11-arm
+          - name: Linux ARM64
+            runner: ubuntu-24.04-arm
+          - name: macOS ARM64
+            runner: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run the tests
+        run: dotnet test src/harfbuzz/XenoAtom.Interop.harfbuzz.Tests/XenoAtom.Interop.harfbuzz.Tests.csproj -c Release --logger "console;verbosity=normal"
