@@ -139,6 +139,22 @@ public abstract class GeneratorBase
         return null;
     }
 
+    /// <summary>
+    /// Gets a short note that the readme shows after the name of a function, for example the version it requires.
+    /// </summary>
+    protected virtual string? GetNoteForCppFunction(CppFunction cppFunction)
+    {
+        return null;
+    }
+
+    /// <summary>
+    /// Gets the Markdown text of the readme about the versions of the native library that work, and how it is found.
+    /// </summary>
+    protected virtual string? GetNativeVersionMarkdown()
+    {
+        return null;
+    }
+
     protected abstract Task<CSharpCompilation?> Generate();
 
     private void GenerateGitHubWorkflows()
@@ -286,6 +302,11 @@ public abstract class GeneratorBase
                 builder.AppendLine();
             }
 
+            if (GetNativeVersionMarkdown() is { } nativeVersionMarkdown)
+            {
+                builder.AppendLine(nativeVersionMarkdown);
+            }
+
             builder.AppendLine();
             builder.AppendLine("## 📚 Supported API");
             builder.AppendLine();
@@ -319,6 +340,11 @@ public abstract class GeneratorBase
                     else
                     {
                         builder.Append($"`{cppFunction.Name}`");
+                    }
+
+                    if (GetNoteForCppFunction(cppFunction) is { } note)
+                    {
+                        builder.Append($" (**{note}**)");
                     }
                 }
 

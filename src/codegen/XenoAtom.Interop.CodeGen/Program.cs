@@ -12,8 +12,9 @@ public static partial class Program
     {
         var genManager = new GeneratorManager(LibDescriptors);
 
-        //genManager.LibFilter.Add("libdrm");
-        
+        // The names of the libraries to generate: all of them, with the main readme, if there is no argument
+        genManager.LibFilter.UnionWith(args);
+
         await genManager.Initialize();
         await genManager.Run();
     }

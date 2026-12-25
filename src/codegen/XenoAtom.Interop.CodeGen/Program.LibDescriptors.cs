@@ -2,6 +2,7 @@
 // Licensed under the BSD-Clause 2 license.
 // See license.txt file in the project root for full license information.
 using XenoAtom.Interop.CodeGen.common;
+using XenoAtom.Interop.CodeGen.harfbuzz;
 using XenoAtom.Interop.CodeGen.libdrm;
 using XenoAtom.Interop.CodeGen.libgbm;
 using XenoAtom.Interop.CodeGen.libgit2;
@@ -235,6 +236,61 @@ partial class Program
             Generator = desc => new LibkmodGenerator(desc),
             ApkDeps = ["kmod-dev"],
             SupportedArchitectures = [ "linux" ]
+        },
+        new()
+        {
+            Name = "harfbuzz",
+            Summary = "This package provides a low-level and modern .NET P/Invoke wrapper around the HarfBuzz text shaping library.",
+            CppDescription = "HarfBuzz is a text shaping library: it selects and positions the glyphs of a font for a Unicode text.",
+            Url = "https://harfbuzz.github.io/",
+            UrlDocumentation = "https://harfbuzz.github.io/",
+            NativeNuGets =
+            [
+                new("HarfBuzzSharp.NativeAssets.Linux", "15.0.0.100"),
+                new("HarfBuzzSharp.NativeAssets.macOS", "15.0.0.100"),
+                new("HarfBuzzSharp.NativeAssets.Win32", "15.0.0.100")
+            ],
+            Generator = desc => new HarfbuzzGenerator(desc),
+            ApkDeps = ["harfbuzz-dev"],
+            UsageInCSharp =
+                """
+                Example of using this library in C#:
+
+                ```csharp
+                using static XenoAtom.Interop.harfbuzz;
+
+                // Load a font
+                var blob = hb_blob_create_from_file_or_fail("path/to/font.ttf");
+                var face = hb_face_create(blob, 0);
+                var font = hb_font_create(face);
+
+                // Shape a text
+                var buffer = hb_buffer_create();
+                hb_buffer_add_utf16(buffer, "Hello, World!");
+                hb_buffer_guess_segment_properties(buffer);
+                hb_shape(font, buffer, [new hb_feature_t(HB_TAG('k', 'e', 'r', 'n'), 1)]);
+
+                // Read the glyphs: the spans are valid until the buffer is changed or destroyed
+                var infos = hb_buffer_get_glyph_infos(buffer);
+                var positions = hb_buffer_get_glyph_positions(buffer);
+                for (int i = 0; i < infos.Length; i++)
+                {
+                    Console.WriteLine($"glyph {infos[i].codepoint} of the character {infos[i].cluster}, advance {positions[i].x_advance}");
+                }
+
+                // Release everything
+                hb_buffer_destroy(buffer);
+                hb_font_destroy(font);
+                hb_face_destroy(face);
+                hb_blob_destroy(blob);
+                ```
+
+                - The functions are the ones of HarfBuzz, with its names and its pointers.
+                - Overloads take and return spans for arrays and texts, and `out`, `ref` or `in` parameters for single values.
+                - A callback is a function pointer to a static method with the attribute `[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]`: `hb_draw_funcs_set_move_to_func(funcs, new(&MoveTo), null, default)`.
+                - `hb_tag_t`, `hb_color_t`, `hb_bool_t` and the handles are types of their own. Code points, glyph indices and positions are plain numbers (`uint` and `int`).
+
+                """
         },
     ];
 }
