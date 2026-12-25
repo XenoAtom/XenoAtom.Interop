@@ -1,0 +1,25 @@
+name: ci_publish_harfbuzz
+
+on:
+  push:
+    tags:
+      - "harfbuzz/*"
+    paths:
+    - 'src/*.props'
+    - 'src/harfbuzz/**'
+  pull_request:
+
+jobs:
+  build:
+    permissions:
+      id-token: write
+      actions: write
+      contents: write
+    runs-on: 'ubuntu-latest'
+    steps:
+#GITHUB_ACTION_PRE_STEP
+      - name: "Build, Test and Publish harfbuzz"
+        uses: xoofx/.github/.github/actions/dotnet-releaser-action@main
+        with:
+          dotnet-releaser-path: 'src/harfbuzz/dotnet-releaser.toml'
+#GITHUB_ACTION_POST_STEP

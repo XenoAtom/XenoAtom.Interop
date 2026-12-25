@@ -117,6 +117,36 @@ static unsafe class Utf8CustomMarshaller
             }
         }
 
+        /// <summary>Initializes the marshaller with a copy of a UTF-8 string, to add the null terminator that a span doesn't have.</summary>
+        /// <param name="utf8">The UTF-8 string with which to initialize the marshaller.</param>
+        /// <param name="buffer">The buffer that receives the copy, if it is large enough. Its size should be at least <see cref="BufferSize" />.</param>
+        public void FromUtf8(ReadOnlySpan<byte> utf8, Span<byte> buffer)
+        {
+            if (this._allocated)
+            {
+                Free();
+            }
+
+            if (Unsafe.IsNullRef(ref MemoryMarshal.GetReference(utf8)))
+            {
+                this._unmanagedValue = (byte*)null;
+                Length = 0;
+            }
+            else
+            {
+                int num = checked(utf8.Length + 1);
+                if (num > buffer.Length)
+                {
+                    buffer = new Span<byte>(NativeMemory.Alloc((UIntPtr)num), num);
+                    this._allocated = true;
+                }
+                this._unmanagedValue = (byte*)Unsafe.AsPointer<byte>(ref MemoryMarshal.GetReference<byte>(buffer));
+                utf8.CopyTo(buffer);
+                Length = utf8.Length;
+                buffer[utf8.Length] = (byte)0;
+            }
+        }
+
         /// <summary>Converts the current managed string to an unmanaged string.</summary>
         /// <returns>An unmanaged string.</returns>
         public byte* ToUnmanaged() => this._unmanagedValue;
