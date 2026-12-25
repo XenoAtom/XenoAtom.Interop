@@ -9,20 +9,25 @@ namespace XenoAtom.Interop.Tests;
 [TestClass]
 public class VersionOptionsAndErrorTests : TestBase
 {
+    /// <summary>
+    /// The library of Alpine has the ABI of the binding, which is the one of a minor version. Its patch version can be another one: Alpine updates it at any time.
+    /// </summary>
     [TestMethod]
     public void VersionAndPrerelease()
     {
+        var bindingVersion = Version.Parse(LIBGIT2_VERSION);
         var (major, minor, rev) = GetRuntimeVersion();
-        Assert.AreEqual(1, major, $"Expected libgit2 major version 1, got {major}.{minor}.{rev}");
-        Assert.IsTrue(minor >= 8, $"Expected libgit2 minor version >= 8, got {major}.{minor}.{rev}");
+        Assert.AreEqual(bindingVersion.Major, major, $"The binding is for libgit2 {LIBGIT2_VERSION}, got {major}.{minor}.{rev}");
         Assert.IsTrue(rev >= 0);
 
         if (TestPlatform.IsAlpineTestEnvironment)
         {
-            Assert.AreEqual(1, major);
-            Assert.AreEqual(9, minor);
-            Assert.AreEqual(7, rev);
-            Assert.AreEqual(LIBGIT2_VERSION, $"{major}.{minor}.{rev}");
+            Assert.AreEqual(bindingVersion.Minor, minor, $"The binding is for libgit2 {LIBGIT2_VERSION}, got {major}.{minor}.{rev}");
+        }
+        else
+        {
+            // LibGit2Sharp.NativeBinaries has an older version than the binding
+            Assert.IsTrue(minor >= 8, $"Expected libgit2 minor version >= 8, got {major}.{minor}.{rev}");
         }
 
         // Stable release builds return null from git_libgit2_prerelease
