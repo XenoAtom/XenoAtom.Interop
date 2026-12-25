@@ -20,6 +20,21 @@ This library does not provide C native binaries but only P/Invoke .NET bindings 
 If the native library is already installed on your system, check the version installed. If you are using this library on Alpine Linux, see the compatible version in the [Supported API](#supported-api) section below.
 Other OS might require a different setup.
 
+The Vulkan loader is `vulkan-1.dll` on Windows, and `libvulkan.so.1` or `libvulkan.so` on Linux.
+
+On macOS, it is `libvulkan.1.dylib` or `libvulkan.dylib`, in the first of these places that has one:
+
+1. The folder of the application, or the ones of the native libraries of its packages.
+2. The folder `lib` of the environment variable `VULKAN_SDK`, if this variable is an absolute path.
+3. The folders that the system searches.
+4. `/usr/local/lib`, then `/opt/homebrew/lib`.
+
+To load another library, set `vulkan.VulkanDllImporterResolver` before the first call:
+
+```csharp
+var library = NativeLibrary.Load("/path/to/libvulkan.1.dylib");
+vulkan.VulkanDllImporterResolver = (libraryName, assembly, searchPath) => library;
+```
 
 ## 📚 Supported API
 

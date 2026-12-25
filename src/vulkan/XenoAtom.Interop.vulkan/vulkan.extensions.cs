@@ -3,7 +3,9 @@
 // See license.txt file in the project root for full license information.
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Runtime.InteropServices;
 
 namespace XenoAtom.Interop;
@@ -15,6 +17,8 @@ namespace XenoAtom.Interop;
 public static unsafe partial class vulkan
 {
     private const DllImportSearchPath DefaultDllImportSearchPath = DllImportSearchPath.ApplicationDirectory | DllImportSearchPath.UserDirectories | DllImportSearchPath.UseDllDirectoryForDependencies;
+
+    private static nint _libraryMacOS;
 
     /// <summary>
     /// Set the resolver for the vulkan native library. 
@@ -46,12 +50,12 @@ public static unsafe partial class vulkan
                 }
                 else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
                 {
-                    if (NativeLibrary.TryLoad(LibraryNameMacOS, typeof(vulkan).Assembly, DefaultDllImportSearchPath, out ptr) ||
-                        NativeLibrary.TryLoad(LibraryNameMacOSAlternative, typeof(vulkan).Assembly, DefaultDllImportSearchPath, out ptr))
-
+                    // The runtime calls the resolver once for each native function: the folders are searched for the first one only
+                    if (_libraryMacOS == 0)
                     {
-                        return ptr;
+                        _libraryMacOS = LoadLibraryMacOS();
                     }
+                    return _libraryMacOS;
                 }
                 else
                 {
@@ -67,14 +71,67 @@ public static unsafe partial class vulkan
         });
     }
 
+    /// <summary>
+    /// Gets or sets a function that loads the Vulkan loader, to use another one than the loader found by default.
+    /// </summary>
+    /// <remarks>
+    /// Set it before the first call to Vulkan: a function that was called once keeps its library.
+    /// The default loader is used if this function returns <see cref="IntPtr.Zero"/>.
+    /// </remarks>
     public static System.Runtime.InteropServices.DllImportResolver? VulkanDllImporterResolver { get; set; }
 
     private const string LibraryName = "vulkan";
     private const string LibraryNameWindows = "vulkan-1";
     private const string LibraryNameUnix = "libvulkan.so.1";
     private const string LibraryNameUnixAlternative = "libvulkan.so";
-    private const string LibraryNameMacOS = "libvulkan.dylib.1";
+    private const string LibraryNameMacOS = "libvulkan.1.dylib";
     private const string LibraryNameMacOSAlternative = "libvulkan.dylib";
+
+    private static nint LoadLibraryMacOS()
+    {
+        foreach (var path in GetLibraryPathsMacOS(GetApplicationFolders(), Environment.GetEnvironmentVariable("VULKAN_SDK")))
+        {
+            if (Path.IsPathFullyQualified(path)
+                    ? NativeLibrary.TryLoad(path, out var library)
+                    : NativeLibrary.TryLoad(path, typeof(vulkan).Assembly, DefaultDllImportSearchPath, out library))
+            {
+                return library;
+            }
+        }
+        return 0;
+    }
+
+    /// <summary>
+    /// Gets the libraries to try on macOS, the best first: a full path, or only a name for the search of the system.
+    /// </summary>
+    /// <remarks>The Vulkan SDK and Homebrew install the loader in folders that the system does not search for a .NET application.</remarks>
+    private static IEnumerable<string> GetLibraryPathsMacOS(string[] applicationFolders, string? sdkFolder)
+    {
+        // A relative path would load a library from the current directory
+        string[] sdkFolders = Path.IsPathFullyQualified(sdkFolder ?? "") ? [Path.Combine(sdkFolder!, "lib")] : [];
+        foreach (var folder in (string[])[.. applicationFolders, .. sdkFolders, "", "/usr/local/lib", "/opt/homebrew/lib"])
+        {
+            yield return Path.Combine(folder, LibraryNameMacOS);
+            // A link for the compilers, which some installations have alone
+            yield return Path.Combine(folder, LibraryNameMacOSAlternative);
+        }
+    }
+
+    /// <summary>
+    /// Gets the folders of the native libraries of the packages, of the application, and of this assembly, which is another one in a plugin.
+    /// </summary>
+    /// <remarks>The runtime cannot search them alone: before .NET 10, <see cref="DllImportSearchPath.AssemblyDirectory"/> searches the system too, which must come after the SDK.</remarks>
+    [UnconditionalSuppressMessage("SingleFile", "IL3000", Justification = "Without a location, the folder of the application is used")]
+    private static string[] GetApplicationFolders()
+    {
+        var packageFolders = AppContext.GetData("NATIVE_DLL_SEARCH_DIRECTORIES") as string ?? "";
+        return
+        [
+            .. packageFolders.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries),
+            AppContext.BaseDirectory,
+            Path.GetDirectoryName(typeof(vulkan).Assembly.Location) ?? AppContext.BaseDirectory
+        ];
+    }
 
     /// <summary>
     /// Checks the result of a Vulkan function.
