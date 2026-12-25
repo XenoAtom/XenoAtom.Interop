@@ -10,6 +10,9 @@
     <PackageVersion Include="elskom.zlib.redist.linux" Version="1.2.13" />
     <PackageVersion Include="elskom.zlib.redist.osx" Version="1.2.13" />
     <PackageVersion Include="elskom.zlib.redist.win" Version="1.2.13" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.Linux" Version="15.0.0.100" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.macOS" Version="15.0.0.100" />
+    <PackageVersion Include="HarfBuzzSharp.NativeAssets.Win32" Version="15.0.0.100" />
     <PackageVersion Include="LibGit2Sharp.NativeBinaries" Version="2.0.323" />
     <PackageVersion Include="Silk.NET.Shaderc.Native" Version="2.23.0" />
     <PackageVersion Include="SourceGear.sqlite3" Version="3.50.4.5" />

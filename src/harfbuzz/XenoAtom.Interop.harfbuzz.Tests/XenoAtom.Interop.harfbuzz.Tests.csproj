@@ -2,8 +2,18 @@
 
   <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props"/>
 
+  <ItemGroup Condition="'$(UseSystemNativeLibraries)' != 'true'">
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.macOS" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.Win32" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\XenoAtom.Interop.harfbuzz\XenoAtom.Interop.harfbuzz.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Fonts\*.ttf;Fonts\*.otf" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

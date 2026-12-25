@@ -359,6 +359,60 @@ public partial class Utf8CustomMarshallerTests
     }
 
     [TestMethod]
+    [DataRow(0, 0, true)]
+    [DataRow(0, 1, false)]
+    [DataRow(5, 256, false)]
+    [DataRow(255, 256, false)]
+    [DataRow(256, 256, true)]
+    [DataRow(1000, 256, true)]
+    public unsafe void ManagedToUnmanagedInFromUtf8AddsTheTerminator(int length, int bufferSize, bool expectHeapAlloc)
+    {
+        // The byte after the text must not be read
+        var text = new byte[length + 1];
+        text.AsSpan().Fill((byte)'x');
+        text[length] = (byte)'!';
+        Span<byte> stackBuf = stackalloc byte[256];
+        stackBuf.Fill(0xCC);
+        byte* stackPtr = (byte*)Unsafe.AsPointer(ref MemoryMarshal.GetReference(stackBuf));
+
+        scoped var m = new Utf8CustomMarshaller.ManagedToUnmanagedIn();
+        try
+        {
+            // Twice: the second call frees the memory of the first one
+            for (int i = 0; i < 2; i++)
+            {
+                m.FromUtf8(text.AsSpan(0, length), stackBuf[..bufferSize]);
+                Assert.AreEqual(expectHeapAlloc, m.ToUnmanaged() != stackPtr);
+                Assert.AreEqual(length, m.Length);
+                Assert.AreEqual((nuint)length, (nuint)MemoryMarshal.CreateReadOnlySpanFromNullTerminated(m.ToUnmanaged()).Length);
+                Assert.IsTrue(text.AsSpan(0, length).SequenceEqual(new ReadOnlySpan<byte>(m.ToUnmanaged(), length)));
+            }
+        }
+        finally
+        {
+            m.Free();
+        }
+        Assert.IsTrue(m.ToUnmanaged() == null);
+    }
+
+    [TestMethod]
+    public unsafe void ManagedToUnmanagedInFromUtf8NullAndEmptyHandling()
+    {
+        Span<byte> stackBuf = stackalloc byte[Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize];
+        scoped var m = new Utf8CustomMarshaller.ManagedToUnmanagedIn();
+
+        // As FromManaged: no text is a null pointer, an empty text is a terminator
+        m.FromUtf8(default, stackBuf);
+        Assert.IsTrue(m.ToUnmanaged() == null);
+        Assert.AreEqual(0, m.Length);
+
+        m.FromUtf8(""u8, stackBuf);
+        Assert.IsTrue(m.ToUnmanaged() != null);
+        Assert.AreEqual((byte)0, m.ToUnmanaged()[0]);
+        m.Free();
+    }
+
+    [TestMethod]
     public unsafe void ManagedToUnmanagedInStackFastPathVsHeapFallbackBoundaries()
     {
         int bufSize = Utf8CustomMarshaller.ManagedToUnmanagedIn.BufferSize;
