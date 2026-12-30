@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="$(MSBuildThisFileDirectory)../../LibraryShared.props"/>
+
+  <PropertyGroup>
+    <Description>This package provides a low-level and modern .NET P/Invoke wrapper around SDL 3, with its native binaries.</Description>
+    <PackageTags>sdl;sdl3;window;input;audio;graphics;native;pinvoke;interop</PackageTags>
+    <MinVerTagPrefix>sdl3/</MinVerTagPrefix>
+    <!-- The binding, and the native binaries of SDL -->
+    <PackageLicenseExpression>BSD-2-Clause AND Zlib</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\common\XenoAtom.Interop.common\XenoAtom.Interop.common.csproj" />
+  </ItemGroup>
+
+</Project>

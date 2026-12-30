@@ -1,0 +1,30 @@
+The native files of SDL 3.4.22. The generator of XenoAtom.Interop writes this file.
+
+https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-devel-3.4.22-VC.zip
+SHA-256 8e2abf2c6a0d91593b1cc9af6da5368f916da7fc8defae1bb1921247ba30954b
+
+https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.dmg
+SHA-256 9f5e89a9280b25ed82fc74f647d56fc75e5aac10da3e79851db43c9725365231
+
+runtimes/win-x64/native/SDL3.dll
+  from    lib/x64/SDL3.dll
+  release 6cffcf8abea2d0368ac7685e1e9bdf02a4f8d02bc33f623801f5898de70c9aa1
+  package the same
+
+runtimes/win-x86/native/SDL3.dll
+  from    lib/x86/SDL3.dll
+  release 2aee8bc9b9dc4fdb00890013ab872dbdd4f04c2c474f9d6f96c116835d0d6ef8
+  package the same
+
+runtimes/win-arm64/native/SDL3.dll
+  from    lib/arm64/SDL3.dll
+  release d61b0dcedef1fd8a3fe0765d6a154cd05215a3f75492ce2d0f9285cd20cead36
+  package the same
+
+runtimes/osx-x64/native/libSDL3.dylib
+  from    SDL3.xcframework/macos-arm64_x86_64/SDL3.framework/Versions/A/SDL3
+  package 6990534bcd6f82345e3fad48acd41e3f50b3b7c662a82eb93e7592b82cc21d38, the part for x86_64 of this universal file
+
+runtimes/osx-arm64/native/libSDL3.dylib
+  from    SDL3.xcframework/macos-arm64_x86_64/SDL3.framework/Versions/A/SDL3
+  package dd1f78f9fc47af49bccd77689750932012709588e2debd4fc2f50ccfb51b7c00, the part for arm64 of this universal file

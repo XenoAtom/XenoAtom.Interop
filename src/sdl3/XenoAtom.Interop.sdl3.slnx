@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/00-general/">
+    <File Path="dotnet-releaser.toml" />
+  </Folder>
+  <Project Path="XenoAtom.Interop.sdl3.Tests/XenoAtom.Interop.sdl3.Tests.csproj" />
+  <Project Path="XenoAtom.Interop.sdl3/XenoAtom.Interop.sdl3.csproj" />
+</Solution>

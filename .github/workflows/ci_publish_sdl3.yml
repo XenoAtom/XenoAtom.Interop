@@ -1,0 +1,25 @@
+name: ci_publish_sdl3
+
+on:
+  push:
+    tags:
+      - "sdl3/*"
+    paths:
+    - 'src/*.props'
+    - 'src/sdl3/**'
+  pull_request:
+
+jobs:
+  build:
+    permissions:
+      id-token: write
+      actions: write
+      contents: write
+    runs-on: 'ubuntu-latest'
+    steps:
+#GITHUB_ACTION_PRE_STEP
+      - name: "Build, Test and Publish sdl3"
+        uses: xoofx/.github/.github/actions/dotnet-releaser-action@main
+        with:
+          dotnet-releaser-path: 'src/sdl3/dotnet-releaser.toml'
+#GITHUB_ACTION_POST_STEP
