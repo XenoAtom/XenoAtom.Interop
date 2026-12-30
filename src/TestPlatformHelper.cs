@@ -3,6 +3,7 @@
 // See license.txt file in the project root for full license information.
 
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 
 namespace XenoAtom.Interop.Tests;
 
@@ -118,6 +119,27 @@ internal static class TestPlatform
 
         Assert.Inconclusive(message);
         return null!;
+    }
+
+    /// <summary>
+    /// Checks that the native binaries of the package are the ones of its list. The project of the tests imports NativeFiles.props.
+    /// </summary>
+    public static void CheckNativeFiles(int count)
+    {
+        var folder = Path.Combine(AppContext.BaseDirectory, "package");
+        var entries = File.ReadAllText(Path.Combine(folder, "native-files.txt")).ReplaceLineEndings("\n").Split("\n\n").Where(x => x.StartsWith("runtimes/", StringComparison.Ordinal)).ToList();
+        Assert.HasCount(count, entries);
+        Assert.HasCount(count, Directory.GetFiles(Path.Combine(folder, "runtimes"), "*", SearchOption.AllDirectories));
+
+        foreach (var entry in entries)
+        {
+            var lines = entry.Trim().Split('\n').Select(x => x.Trim()).ToArray();
+            var package = GetValue("package ");
+            var hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder, lines[0]))));
+            Assert.AreEqual(package == "the same" ? GetValue("release ") : package.Split(',')[0], hash, lines[0]);
+
+            string GetValue(string name) => lines.Single(x => x.StartsWith(name, StringComparison.Ordinal))[name.Length..];
+        }
     }
 
     public static string CreateTempDirectory(string prefix)

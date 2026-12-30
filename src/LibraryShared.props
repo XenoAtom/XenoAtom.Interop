@@ -49,6 +49,13 @@
     <None Include="../readme.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 
+  <!-- The native binaries of a package that has some. The generator writes these files. -->
+  <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/native-files.txt')">
+    <None Include="runtimes\**" Pack="true" PackagePath="runtimes\" />
+    <None Include="licenses\**" Pack="true" PackagePath="licenses\" />
+    <None Include="native-files.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
   <ItemGroup Condition="'$(XenoAtomNoMinVer)' == 'false'">
     <PackageReference Include="MinVer">
       <PrivateAssets>all</PrivateAssets>

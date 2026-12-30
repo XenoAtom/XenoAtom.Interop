@@ -18,6 +18,10 @@
     <ProjectReference Include="..\XenoAtom.Interop.accesskit\XenoAtom.Interop.accesskit.csproj" />
   </ItemGroup>
 
-  <Import Project="..\NativeFile.props" />
+  <PropertyGroup>
+    <NativeFilesProject>..\XenoAtom.Interop.accesskit</NativeFilesProject>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)../../NativeFiles.props" />
 
 </Project>

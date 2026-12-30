@@ -1,0 +1,13 @@
+<Project>
+  <!-- For the tests of a package with native binaries. The property NativeFilesProject is the folder of the project that makes the package. -->
+  <ItemGroup>
+    <!-- A reference to the project, instead of the package, doesn't bring the native file of the system. -->
+    <None Include="$(NativeFilesProject)\runtimes\$(NETCoreSdkPortableRuntimeIdentifier)\native\*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+
+  <!-- The files of the package, for TestPlatform.CheckNativeFiles -->
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <None Include="$(NativeFilesProject)\native-files.txt" Link="package\native-files.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(NativeFilesProject)\runtimes\**" LinkBase="package\runtimes" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

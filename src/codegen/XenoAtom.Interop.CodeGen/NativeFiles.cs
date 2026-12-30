@@ -1,0 +1,108 @@
+// Copyright (c) Alexandre Mutel. All rights reserved.
+// Licensed under the BSD-Clause 2 license.
+// See license.txt file in the project root for full license information.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Security.Cryptography;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace XenoAtom.Interop.CodeGen;
+
+/// <summary>
+/// The native binaries in a package, and the file <see cref="ListFileName"/> with their hashes and how each one was made.
+/// </summary>
+internal class NativeFiles
+{
+    public const string ListFileName = "native-files.txt";
+
+    private readonly string _projectFolder;
+    private readonly string _previousList;
+    private readonly StringBuilder _list = new();
+
+    /// <summary>
+    /// Creates the list for a project.
+    /// </summary>
+    /// <param name="projectFolder">The folder of the project that makes the package.</param>
+    /// <param name="title">The name of the native library, and its version.</param>
+    /// <param name="archives">The files that the binaries come from.</param>
+    public NativeFiles(string projectFolder, string title, params ReadOnlySpan<NativeArchive> archives)
+    {
+        _projectFolder = Directory.CreateDirectory(projectFolder).FullName;
+        // On Windows, git can check the list out with other line endings
+        _previousList = File.Exists(ListFile) ? File.ReadAllText(ListFile).ReplaceLineEndings("\n") : string.Empty;
+
+        _list.Append($"The native files of {title}. The generator of XenoAtom.Interop writes this file.\n");
+        foreach (var archive in archives)
+        {
+            _list.Append($"\n{archive.Url}\nSHA-256 {archive.Sha256}\n");
+        }
+    }
+
+    private string ListFile => Path.Combine(_projectFolder, ListFileName);
+
+    /// <summary>
+    /// Copies a file of the release.
+    /// </summary>
+    /// <param name="runtimeIdentifier">The system of the file.</param>
+    /// <param name="releaseFolder">The folder of the release.</param>
+    /// <param name="path">The path of the file in this folder.</param>
+    public async Task Copy(string runtimeIdentifier, string releaseFolder, string path)
+    {
+        var source = Path.Combine(releaseFolder, path);
+        var (destination, name) = GetDestination(runtimeIdentifier, Path.GetFileName(path));
+        File.Copy(source, destination, true);
+        _list.Append($"\n{name}\n  from    {path}\n  release {await GetSha256(source)}\n  package the same\n");
+    }
+
+    /// <summary>
+    /// Makes a file. It is only made again when something of its entry in the list has changed: this can take long, or need Docker.
+    /// </summary>
+    /// <param name="runtimeIdentifier">The system of the file.</param>
+    /// <param name="fileName">The name of the file.</param>
+    /// <param name="origin">The lines of the list that say where the file comes from.</param>
+    /// <param name="change">What was done to the file, after its hash. It can be empty.</param>
+    /// <param name="make">Writes the file to the path that it receives.</param>
+    public async Task Make(string runtimeIdentifier, string fileName, string origin, string change, Func<string, Task> make)
+    {
+        var (destination, name) = GetDestination(runtimeIdentifier, fileName);
+        if (!File.Exists(destination) || !_previousList.Contains(await GetEntry(), StringComparison.Ordinal))
+        {
+            await make(destination);
+        }
+        _list.Append(await GetEntry());
+
+        async Task<string> GetEntry() => $"\n{name}\n{origin}  package {await GetSha256(destination)}{change}\n";
+    }
+
+    /// <summary>
+    /// Copies the licenses of the native library to the folder <c>licenses</c> of the package.
+    /// </summary>
+    public void CopyLicenses(string releaseFolder, params IEnumerable<string> fileNames)
+    {
+        var licensesFolder = Directory.CreateDirectory(Path.Combine(_projectFolder, "licenses")).FullName;
+        foreach (var fileName in fileNames)
+        {
+            File.Copy(Path.Combine(releaseFolder, fileName), Path.Combine(licensesFolder, fileName), true);
+        }
+    }
+
+    /// <summary>
+    /// Writes the list.
+    /// </summary>
+    public Task Save() => File.WriteAllTextAsync(ListFile, _list.ToString());
+
+    public static async Task<string> GetSha256(string file)
+    {
+        await using var stream = File.OpenRead(file);
+        return Convert.ToHexStringLower(await SHA256.HashDataAsync(stream));
+    }
+
+    private (string Destination, string Name) GetDestination(string runtimeIdentifier, string fileName)
+    {
+        var folder = Directory.CreateDirectory(Path.Combine(_projectFolder, "runtimes", runtimeIdentifier, "native")).FullName;
+        return (Path.Combine(folder, fileName), $"runtimes/{runtimeIdentifier}/native/{fileName}");
+    }
+}

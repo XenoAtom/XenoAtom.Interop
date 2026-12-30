@@ -139,7 +139,7 @@ internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorB
 
     protected override string GetNativeVersionMarkdown() =>
         $"""
-         This package has the native binaries of AccessKit, because no other package has them for .NET. The file [`{HashesFileName}`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/accesskit/{ManagedPackageName}/{HashesFileName}) has their hashes, and how each one was made.
+         This package has the native binaries of AccessKit, because no other package has them for .NET. The file [`{NativeFiles.ListFileName}`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/accesskit/{ManagedPackageName}/{NativeFiles.ListFileName}) has their hashes, and how each one was made.
 
          | System | Origin | Needs |
          | ------ | ------ | ----- |

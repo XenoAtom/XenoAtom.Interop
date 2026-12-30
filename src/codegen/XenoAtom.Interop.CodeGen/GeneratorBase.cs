@@ -47,6 +47,7 @@ public abstract class GeneratorBase
             throw new DirectoryNotFoundException($"The template folder `{TemplateFolder}` doesn't exist");
         }
         LibraryFolder = Path.Combine(srcFolder, LibName);
+        ProjectFolder = Path.Combine(LibraryFolder, ManagedPackageName);
         GeneratedFolder = Path.Combine(LibraryFolder, $"XenoAtom.Interop.{LibName}", "generated");
     }
 
@@ -77,6 +78,11 @@ public abstract class GeneratorBase
     public string TemplateFolder { get; }
 
     public string LibraryFolder { get; }
+
+    /// <summary>
+    /// Gets the folder of the project that makes the package.
+    /// </summary>
+    public string ProjectFolder { get; }
 
     public string GeneratedFolder { get; }
     

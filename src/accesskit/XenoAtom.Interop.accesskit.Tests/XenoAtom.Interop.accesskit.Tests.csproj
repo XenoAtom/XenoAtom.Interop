@@ -7,11 +7,10 @@
     <ProjectReference Include="..\XenoAtom.Interop.accesskit.AdapterCheck\XenoAtom.Interop.accesskit.AdapterCheck.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="..\XenoAtom.Interop.accesskit\native-files.txt" Link="package\native-files.txt" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\XenoAtom.Interop.accesskit\runtimes\**" LinkBase="package\runtimes" CopyToOutputDirectory="PreserveNewest" />
-  </ItemGroup>
+  <PropertyGroup>
+    <NativeFilesProject>..\XenoAtom.Interop.accesskit</NativeFilesProject>
+  </PropertyGroup>
 
-  <Import Project="..\NativeFile.props" />
+  <Import Project="$(MSBuildThisFileDirectory)../../NativeFiles.props" />
 
 </Project>

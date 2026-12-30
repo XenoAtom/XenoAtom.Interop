@@ -3,9 +3,7 @@
 // See license.txt file in the project root for full license information.
 
 using System;
-using System.Diagnostics;
 using System.IO;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace XenoAtom.Interop.CodeGen.accesskit;
@@ -15,8 +13,6 @@ namespace XenoAtom.Interop.CodeGen.accesskit;
 /// </summary>
 partial class AccesskitGenerator
 {
-    private const string HashesFileName = "native-files.txt";
-
     /// <summary>
     /// The shared libraries of the release, for the runtime identifiers of .NET. .NET doesn't run on Linux x86.
     /// </summary>
@@ -62,73 +58,41 @@ partial class AccesskitGenerator
 
     private static readonly string[] LicenseFiles = ["LICENSE-APACHE", "LICENSE-MIT", "LICENSE.chromium", "AUTHORS"];
 
-    private string ProjectFolder => Path.Combine(LibraryFolder, ManagedPackageName);
-
     private async Task UpdateNativeFiles(string releaseFolder)
     {
-        Directory.CreateDirectory(ProjectFolder);
-        var hashesFile = Path.Combine(ProjectFolder, HashesFileName);
-        var previousHashes = File.Exists(hashesFile) ? await File.ReadAllTextAsync(hashesFile) : string.Empty;
-
         var release = Descriptor.Release!;
-        var hashes = new StringBuilder();
-        hashes.Append($"The native files of AccessKit {release.Version}. The generator of XenoAtom.Interop writes this file.\n\n");
-        hashes.Append($"{release.Url}\nSHA-256 {release.Sha256}\n");
+        var files = new NativeFiles(ProjectFolder, $"AccessKit {release.Version}", release.Archive);
 
         foreach (var (runtimeIdentifier, path) in ReleaseFiles)
         {
-            var source = Path.Combine(releaseFolder, path);
-            var (destination, title) = GetDestination(runtimeIdentifier, Path.GetFileName(path));
-            var entry = $"{title}  from    {path}\n  release {await NativeRelease.GetSha256(source)}\n";
-
             if (runtimeIdentifier.StartsWith("linux", StringComparison.Ordinal))
             {
-                // Nine tenths of this file are debug information. It is only removed again when the file of the release is another one, because this needs Docker.
-                if (!File.Exists(destination) || !previousHashes.Contains($"{entry}  package {await NativeRelease.GetSha256(destination)}, after {StripCommand}\n", StringComparison.Ordinal))
-                {
-                    await RemoveDebugInformation(source, destination);
-                }
-                hashes.Append($"{entry}  package {await NativeRelease.GetSha256(destination)}, after {StripCommand}\n");
+                // Nine tenths of this file are debug information
+                var source = Path.Combine(releaseFolder, path);
+                await files.Make(runtimeIdentifier, Path.GetFileName(path), $"  from    {path}\n  release {await NativeFiles.GetSha256(source)}\n", $", after {StripCommand}",
+                    destination => RemoveDebugInformation(source, destination));
             }
             else
             {
-                File.Copy(source, destination, true);
-                hashes.Append($"{entry}  package the same\n");
+                await files.Copy(runtimeIdentifier, releaseFolder, path);
             }
         }
 
+        var nativeSource = release.Source!;
         string? sourceArchive = null;
         foreach (var (runtimeIdentifier, image, command) in BuiltFiles)
         {
-            var (destination, title) = GetDestination(runtimeIdentifier, "libaccesskit.so");
-            var entry = $"{title}  built   by XenoAtom.Interop, the release has no file for this system\n  source  {release.SourceUrl}, tag {release.Version}, commit {release.SourceCommit}\n  image   {image}, linux/arm64\n  command {command}\n";
-
-            // It is only built again when something of this entry has changed
-            if (!File.Exists(destination) || !previousHashes.Contains($"{entry}  package {await NativeRelease.GetSha256(destination)}\n", StringComparison.Ordinal))
+            var origin = $"  built   by XenoAtom.Interop, the release has no file for this system\n  source  {nativeSource.Url}, tag {nativeSource.Tag}, commit {nativeSource.Commit}\n  image   {image}, linux/arm64\n  command {command}\n";
+            await files.Make(runtimeIdentifier, "libaccesskit.so", origin, string.Empty, async destination =>
             {
-                sourceArchive ??= await release.DownloadSource(LibName);
+                sourceArchive ??= await nativeSource.Download(release.GetCacheFolder(LibName));
                 Console.WriteLine($"Building {runtimeIdentifier} with Docker");
-                await RunDocker("linux/arm64", image, $"mkdir /build && cd /build && tar x && {{ {command}; }} >&2 && cat target/*/release/libaccesskit.so", sourceArchive, destination);
-            }
-            hashes.Append($"{entry}  package {await NativeRelease.GetSha256(destination)}\n");
+                await Docker.Run("linux/arm64", image, $"mkdir /build && cd /build && tar x && {{ {command}; }} >&2 && cat target/*/release/libaccesskit.so", sourceArchive, destination);
+            });
         }
 
-        var licensesFolder = Path.Combine(ProjectFolder, "licenses");
-        Directory.CreateDirectory(licensesFolder);
-        foreach (var licenseFile in LicenseFiles)
-        {
-            File.Copy(Path.Combine(releaseFolder, licenseFile), Path.Combine(licensesFolder, licenseFile), true);
-        }
-
-        await File.WriteAllTextAsync(hashesFile, hashes.ToString());
-        return;
-
-        (string Destination, string Title) GetDestination(string runtimeIdentifier, string fileName)
-        {
-            var folder = Path.Combine(ProjectFolder, "runtimes", runtimeIdentifier, "native");
-            Directory.CreateDirectory(folder);
-            return (Path.Combine(folder, fileName), $"\nruntimes/{runtimeIdentifier}/native/{fileName}\n");
-        }
+        files.CopyLicenses(releaseFolder, LicenseFiles);
+        await files.Save();
     }
 
     private const string StripCommand = "strip --strip-unneeded";
@@ -136,32 +100,6 @@ partial class AccesskitGenerator
     private static Task RemoveDebugInformation(string source, string destination)
     {
         Console.WriteLine($"Removing the debug information of {source} with Docker");
-        return RunDocker("linux/amd64", "alpine:3.25", $"cat > /tmp/input && apk add --no-cache binutils >&2 && {StripCommand} -o /tmp/output /tmp/input && cat /tmp/output", source, destination);
-    }
-
-    /// <summary>
-    /// Runs a script in a new container. The files are its standard input and output: Docker doesn't see all folders of the computer.
-    /// </summary>
-    private static async Task RunDocker(string platform, string image, string script, string source, string destination)
-    {
-        var startInfo = new ProcessStartInfo("docker", ["run", "--rm", "-i", "--platform", platform, image, "sh", "-c", script]) { RedirectStandardInput = true, RedirectStandardOutput = true };
-        using var process = Process.Start(startInfo)!;
-        await using (var output = File.Create(destination))
-        {
-            var copy = process.StandardOutput.BaseStream.CopyToAsync(output);
-            await using (var input = File.OpenRead(source))
-            {
-                await input.CopyToAsync(process.StandardInput.BaseStream);
-            }
-            process.StandardInput.Close();
-            await copy;
-        }
-
-        await process.WaitForExitAsync();
-        if (process.ExitCode != 0)
-        {
-            File.Delete(destination);
-            throw new InvalidOperationException($"Docker failed with the exit code {process.ExitCode}");
-        }
+        return Docker.Run("linux/amd64", "alpine:3.25", $"cat > /tmp/input && apk add --no-cache binutils >&2 && {StripCommand} -o /tmp/output /tmp/input && cat /tmp/output", source, destination);
     }
 }

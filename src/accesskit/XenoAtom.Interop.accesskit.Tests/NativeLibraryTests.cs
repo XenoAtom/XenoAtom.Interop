@@ -3,7 +3,6 @@
 // See license.txt file in the project root for full license information.
 
 using System.Diagnostics;
-using System.Security.Cryptography;
 
 namespace XenoAtom.Interop.Tests;
 
@@ -16,23 +15,7 @@ public class NativeLibraryTests
     public void TryLoad_FindsTheLibraryOfThisSystem() => Assert.IsTrue(TryLoad());
 
     [TestMethod]
-    public void Files_HaveTheHashesOfTheList()
-    {
-        var folder = Path.Combine(AppContext.BaseDirectory, "package");
-        var entries = File.ReadAllText(Path.Combine(folder, "native-files.txt")).ReplaceLineEndings("\n").Split("\n\n").Skip(2).ToList();
-        Assert.HasCount(9, entries);
-        Assert.HasCount(9, Directory.GetFiles(Path.Combine(folder, "runtimes"), "*", SearchOption.AllDirectories));
-
-        foreach (var entry in entries)
-        {
-            var lines = entry.Trim().Split('\n').Select(x => x.Trim()).ToArray();
-            var package = GetValue(lines, "package ");
-            var hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder, lines[0]))));
-            Assert.AreEqual(package == "the same" ? GetValue(lines, "release ") : package.Split(',')[0], hash, lines[0]);
-        }
-    }
-
-    private static string GetValue(string[] lines, string name) => lines.Single(x => x.StartsWith(name, StringComparison.Ordinal))[name.Length..];
+    public void Files_HaveTheHashesOfTheList() => TestPlatform.CheckNativeFiles(9);
 
     [TestMethod]
     [Timeout(60_000)]

@@ -43,12 +43,12 @@
   </Folder>
   <Folder Name="/20-libraries/">
     <File Path="LibraryShared.props" />
+    <File Path="NativeFiles.props" />
     <File Path="TestPlatformHelper.cs" />
     <File Path="TestsShared.props" />
   </Folder>
   <Folder Name="/20-libraries/accesskit/">
     <File Path="accesskit/dotnet-releaser.toml" />
-    <File Path="accesskit/NativeFile.props" />
     <Project Path="accesskit/XenoAtom.Interop.accesskit.AdapterCheck/XenoAtom.Interop.accesskit.AdapterCheck.csproj" />
     <Project Path="accesskit/XenoAtom.Interop.accesskit.Tests/XenoAtom.Interop.accesskit.Tests.csproj" />
     <Project Path="accesskit/XenoAtom.Interop.accesskit/XenoAtom.Interop.accesskit.csproj" />

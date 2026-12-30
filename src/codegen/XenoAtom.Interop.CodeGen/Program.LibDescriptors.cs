@@ -300,13 +300,12 @@ partial class Program
             CppDescription = "AccessKit gives the user interface of an application to the screen readers of Windows, macOS and Linux.",
             Url = "https://accesskit.dev/",
             UrlDocumentation = "https://github.com/AccessKit/accesskit-c",
-            Release = new(
-                "0.24.0",
-                "https://github.com/AccessKit/accesskit-c/releases/download/0.24.0/accesskit-c-0.24.0.zip",
-                "648da01c966ad94aef91d15b3af3ffb1f988c137368608b441e3ca4e949cc186",
-                "https://github.com/AccessKit/accesskit-c/releases/tag/0.24.0",
-                "https://github.com/AccessKit/accesskit-c",
-                "ce2ce6f463609c61b96f4b35bb7d85b609c15f1c"),
+            Release = new("0.24.0",
+                new("https://github.com/AccessKit/accesskit-c/releases/download/0.24.0/accesskit-c-0.24.0.zip", "648da01c966ad94aef91d15b3af3ffb1f988c137368608b441e3ca4e949cc186"),
+                "https://github.com/AccessKit/accesskit-c/releases/tag/0.24.0")
+            {
+                Source = new("https://github.com/AccessKit/accesskit-c", "0.24.0", "ce2ce6f463609c61b96f4b35bb7d85b609c15f1c")
+            },
             Generator = desc => new AccesskitGenerator(desc),
             SupportedArchitectures = ["win-x64", "win-x86", "win-arm64", "osx-x64", "osx-arm64", "linux-x64", "linux-arm64", "linux-musl-x64", "linux-musl-arm64"],
             UsageInCSharp =
