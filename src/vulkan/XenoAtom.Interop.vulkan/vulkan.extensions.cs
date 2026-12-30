@@ -76,7 +76,10 @@ public static unsafe partial class vulkan
     /// </summary>
     /// <remarks>
     /// Set it before the first call to Vulkan: a function that was called once keeps its library.
-    /// The default loader is used if this function returns <see cref="IntPtr.Zero"/>.
+    /// If this function returns <see cref="IntPtr.Zero"/>, the default search runs.
+    /// On macOS, the loader shipped with the application comes first, then the loader in
+    /// <c>$VULKAN_SDK/lib</c>, then <c>libMoltenVK.dylib</c> shipped with the application
+    /// (for example by <c>XenoAtom.Interop.moltenvk</c>), then the system and Homebrew loaders.
     /// </remarks>
     public static System.Runtime.InteropServices.DllImportResolver? VulkanDllImporterResolver { get; set; }
 
@@ -109,11 +112,30 @@ public static unsafe partial class vulkan
     {
         // A relative path would load a library from the current directory
         string[] sdkFolders = Path.IsPathFullyQualified(sdkFolder ?? "") ? [Path.Combine(sdkFolder!, "lib")] : [];
-        foreach (var folder in (string[])[.. applicationFolders, .. sdkFolders, "", "/usr/local/lib", "/opt/homebrew/lib"])
+        foreach (var path in Loaders([.. applicationFolders, .. sdkFolders]))
         {
-            yield return Path.Combine(folder, LibraryNameMacOS);
-            // A link for the compilers, which some installations have alone
-            yield return Path.Combine(folder, LibraryNameMacOSAlternative);
+            yield return path;
+        }
+
+        // Keep the SDK loader for validation layers and other drivers when developing with the SDK.
+        foreach (var folder in applicationFolders)
+        {
+            yield return Path.Combine(folder, "libMoltenVK.dylib");
+        }
+
+        foreach (var path in Loaders(["", "/usr/local/lib", "/opt/homebrew/lib"]))
+        {
+            yield return path;
+        }
+
+        static IEnumerable<string> Loaders(string[] folders)
+        {
+            foreach (var folder in folders)
+            {
+                yield return Path.Combine(folder, LibraryNameMacOS);
+                // A link for the compilers, which some installations have alone
+                yield return Path.Combine(folder, LibraryNameMacOSAlternative);
+            }
         }
     }
 

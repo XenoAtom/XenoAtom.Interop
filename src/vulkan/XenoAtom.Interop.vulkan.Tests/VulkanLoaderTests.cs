@@ -29,13 +29,23 @@ public class VulkanLoaderTests
     [DataRow("/VulkanSDK/macOS", "/VulkanSDK/macOS/lib/")]
     public void Paths_AreInOrder(string? sdkFolder, string? expectedSdkFolder)
     {
-        // The empty folder is the search of the system
-        string?[] folders = ["/App/runtimes/osx/native/", "/App/", expectedSdkFolder, "", "/usr/local/lib/", "/opt/homebrew/lib/"];
-        var expected = folders.OfType<string>().SelectMany(folder => (string[])[$"{folder}{LoaderName}", $"{folder}libvulkan.dylib"]);
+        string[] expected =
+        [
+            .. Loaders("/App/runtimes/osx/native/"),
+            .. Loaders("/App/"),
+            .. expectedSdkFolder == null ? Array.Empty<string>() : Loaders(expectedSdkFolder),
+            "/App/runtimes/osx/native/libMoltenVK.dylib",
+            "/App/libMoltenVK.dylib",
+            .. Loaders(""),
+            .. Loaders("/usr/local/lib/"),
+            .. Loaders("/opt/homebrew/lib/")
+        ];
 
         var paths = Invoke<IEnumerable<string>>("GetLibraryPathsMacOS", (string[])["/App/runtimes/osx/native", "/App/"], sdkFolder);
 
         Assert.AreEqual(string.Join('\n', expected), string.Join('\n', paths));
+
+        static string[] Loaders(string folder) => [$"{folder}{LoaderName}", $"{folder}libvulkan.dylib"];
     }
 
     [TestMethod]

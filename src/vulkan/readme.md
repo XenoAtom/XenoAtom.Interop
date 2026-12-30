@@ -22,14 +22,16 @@ Other OS might require a different setup.
 
 The Vulkan loader is `vulkan-1.dll` on Windows, and `libvulkan.so.1` or `libvulkan.so` on Linux.
 
-On macOS, it is `libvulkan.1.dylib` or `libvulkan.dylib`, in the first of these places that has one:
+To ship Vulkan on macOS without requiring the Vulkan SDK, add [XenoAtom.Interop.moltenvk](https://www.nuget.org/packages/XenoAtom.Interop.moltenvk) to your application. The two packages are independent.
 
-1. The folder of the application, or the ones of the native libraries of its packages.
-2. The folder `lib` of the environment variable `VULKAN_SDK`, if this variable is an absolute path.
-3. The folders that the system searches.
-4. `/usr/local/lib`, then `/opt/homebrew/lib`.
+On macOS, the binding tries the following libraries in order. For each Vulkan loader it tries `libvulkan.1.dylib` first, then `libvulkan.dylib`.
 
-To load another library, set `vulkan.VulkanDllImporterResolver` before the first call:
+1. The Vulkan loader in the native library folders of the application’s packages, the application folder or the binding assembly folder.
+2. The loader in `$VULKAN_SDK/lib` if `VULKAN_SDK` is an absolute path. This keeps validation layers and other drivers available during development.
+3. `libMoltenVK.dylib` in the same application folders as in step 1.
+4. The loader in the system search path, then `/usr/local/lib`, then `/opt/homebrew/lib`.
+
+To override the search, set `vulkan.VulkanDllImporterResolver` before the first call. The resolver runs first on every platform.
 
 ```csharp
 var library = NativeLibrary.Load("/path/to/libvulkan.1.dylib");
