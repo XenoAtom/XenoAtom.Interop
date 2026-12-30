@@ -27,6 +27,22 @@ public record NativeRelease(string Version, NativeArchive Archive, string PageUr
     public NativeSource? Source { get; init; }
 
     /// <summary>
+    /// Gets the end of the sentence of the main readme about the native binaries that the release doesn't have.
+    /// </summary>
+    public string OtherBinaries { get; init; } = "are built from its source";
+
+    /// <summary>
+    /// Gets the source as a file of the release, for the native binaries that it doesn't have.
+    /// </summary>
+    public NativeArchive? SourceArchive { get; init; }
+
+    /// <summary>
+    /// Gets the packages of Alpine Linux with the same version, for the native binaries for musl that the release doesn't have.
+    /// Alpine Linux deletes a package when it has a newer one.
+    /// </summary>
+    public (string RuntimeIdentifier, NativeArchive Package)[] AlpinePackages { get; init; } = [];
+
+    /// <summary>
     /// Gets the disk image with the native binaries for macOS, if they are not in <see cref="Archive"/>.
     /// </summary>
     public NativeArchive? MacDiskImage { get; init; }

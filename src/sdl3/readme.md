@@ -46,9 +46,19 @@ SDL_Quit();
 
 ## 📦 Native Binaries
 
-This package has the native binaries of the [official release](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22) of SDL. The file [`native-files.txt`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/sdl3/XenoAtom.Interop.sdl3/native-files.txt) has their hashes.
+This package has the native binaries of SDL for all these systems. The file [`native-files.txt`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/sdl3/XenoAtom.Interop.sdl3/native-files.txt) has their hashes, and where each one comes from.
 
-- An application that is published for one runtime identifier only gets the file of this one. The universal file for macOS is split for this: each part is as it was, with its own signature.
+| System | Origin | Needs |
+| ------ | ------ | ----- |
+| `win-x64`, `win-x86`, `win-arm64` | [official release](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22) | |
+| `osx-x64`, `osx-arm64` | [official release](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22), the part for this processor | |
+| `linux-x64`, `linux-arm64` | built by XenoAtom.Interop from the source of the release, which has no file for Linux | glibc 2.27 |
+| `linux-musl-x64`, `linux-musl-arm64` | [package of Alpine Linux](https://pkgs.alpinelinux.org/packages?name=sdl3) | musl |
+
+- An application that is published for one runtime identifier only gets the file of this one, of 2 to 3 MB. The universal file for macOS is split for this: each part is as it was, with its own signature.
+- On Linux, SDL loads the libraries of the system when it uses them, and works without the ones that are missing: X11, Wayland with `libdecor`, KMSDRM, PipeWire, PulseAudio, ALSA, JACK and udev.
+- The files for glibc use Wayland from `libwayland` 1.20 on, as in Ubuntu 22.04. With an older one, SDL uses X11.
+- The files for musl are built without D-Bus. There, SDL doesn't know if the theme of the system is dark, has file dialogs only with `zenity`, and has input methods through X11 (XIM) and Wayland, but not directly with IBus or Fcitx.
 - The library comes from the default search of .NET. To load another one, use `NativeLibrary.SetDllImportResolver` with the assembly of the binding and the name `SDL3`.
 - The license of SDL is in the folder `licenses` of the package.
 

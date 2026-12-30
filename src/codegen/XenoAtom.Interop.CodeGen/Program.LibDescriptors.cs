@@ -352,10 +352,17 @@ partial class Program
                 new("https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-devel-3.4.22-VC.zip", "8e2abf2c6a0d91593b1cc9af6da5368f916da7fc8defae1bb1921247ba30954b"),
                 "https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22")
             {
+                SourceArchive = new("https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz", "60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427"),
+                AlpinePackages =
+                [
+                    ("linux-musl-x64", new("https://dl-cdn.alpinelinux.org/alpine/edge/community/x86_64/sdl3-3.4.22-r0.apk", "7c2e62400a19d569893fcd096412a81078b0d64ee0da16c80d76e8b489acfc27")),
+                    ("linux-musl-arm64", new("https://dl-cdn.alpinelinux.org/alpine/edge/community/aarch64/sdl3-3.4.22-r0.apk", "dd3eb5d1e2f077436a129c717bee5953470f12a8f5695dc5451dc2cbc46319ae")),
+                ],
+                OtherBinaries = "are built from its source for glibc, and come from the package of Alpine Linux for musl",
                 MacDiskImage = new("https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.dmg", "9f5e89a9280b25ed82fc74f647d56fc75e5aac10da3e79851db43c9725365231")
             },
             Generator = desc => new Sdl3Generator(desc),
-            SupportedArchitectures = ["win-x64", "win-x86", "win-arm64", "osx-x64", "osx-arm64"],
+            SupportedArchitectures = ["win-x64", "win-x86", "win-arm64", "osx-x64", "osx-arm64", "linux-x64", "linux-arm64", "linux-musl-x64", "linux-musl-arm64"],
             UsageInCSharp =
                 """
                 Example of using this library in C#:

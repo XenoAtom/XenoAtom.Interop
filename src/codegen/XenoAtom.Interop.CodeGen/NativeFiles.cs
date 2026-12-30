@@ -20,7 +20,7 @@ internal class NativeFiles
 
     private readonly string _projectFolder;
     private readonly string _previousList;
-    private readonly StringBuilder _list = new();
+    private readonly List<StringBuilder> _list = [];
 
     /// <summary>
     /// Creates the list for a project.
@@ -34,10 +34,10 @@ internal class NativeFiles
         // On Windows, git can check the list out with other line endings
         _previousList = File.Exists(ListFile) ? File.ReadAllText(ListFile).ReplaceLineEndings("\n") : string.Empty;
 
-        _list.Append($"The native files of {title}. The generator of XenoAtom.Interop writes this file.\n");
+        var header = AddEntry().Append($"The native files of {title}. The generator of XenoAtom.Interop writes this file.\n");
         foreach (var archive in archives)
         {
-            _list.Append($"\n{archive.Url}\nSHA-256 {archive.Sha256}\n");
+            header.Append($"\n{archive.Url}\nSHA-256 {archive.Sha256}\n");
         }
     }
 
@@ -54,11 +54,12 @@ internal class NativeFiles
         var source = Path.Combine(releaseFolder, path);
         var (destination, name) = GetDestination(runtimeIdentifier, Path.GetFileName(path));
         File.Copy(source, destination, true);
-        _list.Append($"\n{name}\n  from    {path}\n  release {await GetSha256(source)}\n  package the same\n");
+        AddEntry().Append($"\n{name}\n  from    {path}\n  release {await GetSha256(source)}\n  package the same\n");
     }
 
     /// <summary>
     /// Makes a file. It is only made again when something of its entry in the list has changed: this can take long, or need Docker.
+    /// Several files can be made at the same time: the list has them in the order of the calls.
     /// </summary>
     /// <param name="runtimeIdentifier">The system of the file.</param>
     /// <param name="fileName">The name of the file.</param>
@@ -68,11 +69,12 @@ internal class NativeFiles
     public async Task Make(string runtimeIdentifier, string fileName, string origin, string change, Func<string, Task> make)
     {
         var (destination, name) = GetDestination(runtimeIdentifier, fileName);
+        var entry = AddEntry();
         if (!File.Exists(destination) || !_previousList.Contains(await GetEntry(), StringComparison.Ordinal))
         {
             await make(destination);
         }
-        _list.Append(await GetEntry());
+        entry.Append(await GetEntry());
 
         async Task<string> GetEntry() => $"\n{name}\n{origin}  package {await GetSha256(destination)}{change}\n";
     }
@@ -92,12 +94,21 @@ internal class NativeFiles
     /// <summary>
     /// Writes the list.
     /// </summary>
-    public Task Save() => File.WriteAllTextAsync(ListFile, _list.ToString());
+    public Task Save() => File.WriteAllTextAsync(ListFile, string.Concat(_list));
 
     public static async Task<string> GetSha256(string file)
     {
         await using var stream = File.OpenRead(file);
         return Convert.ToHexStringLower(await SHA256.HashDataAsync(stream));
+    }
+
+    public static string GetSha256OfText(string text) => Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(text)));
+
+    private StringBuilder AddEntry()
+    {
+        var entry = new StringBuilder();
+        _list.Add(entry);
+        return entry;
     }
 
     private (string Destination, string Name) GetDestination(string runtimeIdentifier, string fileName)

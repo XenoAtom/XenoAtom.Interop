@@ -28,3 +28,31 @@ runtimes/osx-x64/native/libSDL3.dylib
 runtimes/osx-arm64/native/libSDL3.dylib
   from    SDL3.xcframework/macos-arm64_x86_64/SDL3.framework/Versions/A/SDL3
   package dd1f78f9fc47af49bccd77689750932012709588e2debd4fc2f50ccfb51b7c00, the part for arm64 of this universal file
+
+runtimes/linux-x64/native/libSDL3.so
+  built   by XenoAtom.Interop, the release has no file for this system
+  source  https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
+  SHA-256 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
+  image   almalinux:8@sha256:768bedc30fe0a536adb0a65d2eddb7caad364e514fbddd0ae9e026975f590342, linux/amd64
+  script  build-linux.sh, SHA-256 a47343396062773ebe6b7395860a4538286bd73199fe481e328c27abbe46219d
+  package 623952cde7edf1bda9ca120f3a1b4437322c76b39e1c5c3786a80529b6c5eb41
+
+runtimes/linux-arm64/native/libSDL3.so
+  built   by XenoAtom.Interop, the release has no file for this system
+  source  https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.tar.gz
+  SHA-256 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427
+  image   almalinux:8@sha256:768bedc30fe0a536adb0a65d2eddb7caad364e514fbddd0ae9e026975f590342, linux/arm64
+  script  build-linux.sh, SHA-256 a47343396062773ebe6b7395860a4538286bd73199fe481e328c27abbe46219d
+  package 4dec240df64dcdbc734eae6cbdc101eefa3ff4cafafafdd40006d4b0c743dc53
+
+runtimes/linux-musl-x64/native/libSDL3.so
+  from    https://dl-cdn.alpinelinux.org/alpine/edge/community/x86_64/sdl3-3.4.22-r0.apk
+  SHA-256 7c2e62400a19d569893fcd096412a81078b0d64ee0da16c80d76e8b489acfc27
+  file    usr/lib/libSDL3.so.0.4.22
+  package d4197508d6029a77432a1a8977b79ff09befe171755223fcac98fdbcdd3d880b, the same file with another name
+
+runtimes/linux-musl-arm64/native/libSDL3.so
+  from    https://dl-cdn.alpinelinux.org/alpine/edge/community/aarch64/sdl3-3.4.22-r0.apk
+  SHA-256 dd3eb5d1e2f077436a129c717bee5953470f12a8f5695dc5451dc2cbc46319ae
+  file    usr/lib/libSDL3.so.0.4.22
+  package 2b977e808e810a6e5c2473e6decf68496330126959267e74ed0ce1ea4d236a5e, the same file with another name

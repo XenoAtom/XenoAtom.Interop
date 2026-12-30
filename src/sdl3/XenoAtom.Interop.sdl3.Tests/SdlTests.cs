@@ -24,7 +24,6 @@ public unsafe class SdlTests
     [TestMethod]
     public void Properties_KeepTheirValues()
     {
-        SdlSession.RequireLibrary();
         var properties = SDL_CreateProperties();
         Assert.AreNotEqual(0u, properties.Value);
 
@@ -64,7 +63,6 @@ public unsafe class SdlTests
     [TestMethod]
     public void Hints_KeepTheirValues()
     {
-        SdlSession.RequireLibrary();
         try
         {
             _text = null;
@@ -154,7 +152,6 @@ public unsafe class SdlTests
     public void Events_ArriveWithoutPointers()
     {
         // SDL writes nothing before its initialization: the overload must not clear the 128 bytes either
-        SdlSession.RequireLibrary();
         var e = new SDL_Event { user = { code = 42 } };
         Assert.IsFalse(SDL_PollEvent(out e));
         Assert.AreEqual(42, e.user.code);
@@ -251,7 +248,6 @@ public unsafe class SdlTests
     [TestMethod]
     public void Bindings_AreCopiedFromTheirPointers()
     {
-        SdlSession.RequireLibrary();
         Assert.IsTrue(SDL_Init(SDL_InitFlags.SDL_INIT_GAMEPAD), SDL_GetError());
         try
         {
@@ -286,7 +282,6 @@ public unsafe class SdlTests
     [TestMethod]
     public void Rectangles_AreValues()
     {
-        SdlSession.RequireLibrary();
         ReadOnlySpan<SDL_Point> points = [new() { x = 1, y = 2 }, new() { x = 11, y = 22 }, new() { x = 100, y = 100 }];
         Assert.IsTrue(SDL_GetRectEnclosingPoints(points, null, out var all));
         Assert.AreEqual((1, 2, 100, 99), (all.x, all.y, all.w, all.h));
@@ -305,7 +300,6 @@ public unsafe class SdlTests
     [TestMethod]
     public void Files_AreAnArray()
     {
-        SdlSession.RequireLibrary();
         var folder = Directory.CreateTempSubdirectory("sdl3");
         try
         {
@@ -344,7 +338,6 @@ public unsafe class SdlTests
     [TestMethod]
     public void Error_IsAString()
     {
-        SdlSession.RequireLibrary();
         SDL_SetError("100%% wrong");
         Assert.AreEqual("100% wrong", SDL_GetError());
         SDL_ClearError();
@@ -354,7 +347,6 @@ public unsafe class SdlTests
     [TestMethod]
     public void Thread_AndProcess_Run()
     {
-        SdlSession.RequireLibrary();
         var thread = SDL_CreateThread(new(&OnThread), "thread"u8, (void*)7);
         Assert.AreNotEqual(0, thread.Handle, SDL_GetError());
         SDL_WaitThread(thread, out var status);
