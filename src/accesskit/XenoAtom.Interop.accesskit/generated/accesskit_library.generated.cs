@@ -10,6 +10,8 @@
 
 using System;
 using System.Runtime.InteropServices;
+#nullable enable
+
 namespace XenoAtom.Interop
 {
     using System.Runtime.InteropServices;

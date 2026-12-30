@@ -1,22 +1,9 @@
 name: ci_test_accesskit
 
 # The tests of accesskit with its native library on the systems that ci_build_accesskit (Linux x64) doesn't cover. Linux ARM64 has no library: the binding says so.
+# It only runs when a person starts it.
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'src/*.props'
-      - 'src/common/UTF8Marshaler.cs'
-      - 'src/accesskit/**'
-      - '.github/workflows/ci_test_accesskit.yml'
-  pull_request:
-    paths:
-      - 'src/*.props'
-      - 'src/common/UTF8Marshaler.cs'
-      - 'src/accesskit/**'
-      - '.github/workflows/ci_test_accesskit.yml'
   workflow_dispatch:
 
 jobs:

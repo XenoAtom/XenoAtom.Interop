@@ -10,6 +10,8 @@
 
 using System;
 using System.Runtime.InteropServices;
+#nullable enable
+
 namespace XenoAtom.Interop
 {
     using System.Runtime.InteropServices;
@@ -3757,7 +3759,7 @@ namespace XenoAtom.Interop
             
             public delegate*unmanaged[Cdecl]<void*, accesskit.accesskit_tree_update> Value { get; }
             
-            public override bool Equals(object obj) => obj is accesskit_tree_update_factory other && Equals(other);
+            public override bool Equals(object? obj) => obj is accesskit_tree_update_factory other && Equals(other);
             
             public bool Equals(accesskit_tree_update_factory other) => Value == other.Value;
             
@@ -3780,7 +3782,7 @@ namespace XenoAtom.Interop
             
             public delegate*unmanaged[Cdecl]<void*, accesskit.accesskit_tree_update> Value { get; }
             
-            public override bool Equals(object obj) => obj is accesskit_activation_handler_callback other && Equals(other);
+            public override bool Equals(object? obj) => obj is accesskit_activation_handler_callback other && Equals(other);
             
             public bool Equals(accesskit_activation_handler_callback other) => Value == other.Value;
             
@@ -3807,7 +3809,7 @@ namespace XenoAtom.Interop
             
             public delegate*unmanaged[Cdecl]<accesskit.accesskit_action_request*, void*, void> Value { get; }
             
-            public override bool Equals(object obj) => obj is accesskit_action_handler_callback other && Equals(other);
+            public override bool Equals(object? obj) => obj is accesskit_action_handler_callback other && Equals(other);
             
             public bool Equals(accesskit_action_handler_callback other) => Value == other.Value;
             
@@ -3830,7 +3832,7 @@ namespace XenoAtom.Interop
             
             public delegate*unmanaged[Cdecl]<void*, void> Value { get; }
             
-            public override bool Equals(object obj) => obj is accesskit_deactivation_handler_callback other && Equals(other);
+            public override bool Equals(object? obj) => obj is accesskit_deactivation_handler_callback other && Equals(other);
             
             public bool Equals(accesskit_deactivation_handler_callback other) => Value == other.Value;
             
