@@ -3328,6 +3328,49 @@ namespace XenoAtom.Interop
         public static partial int SDL_PeepEvents(sdl3.SDL_Event* events, int numevents, sdl3.SDL_EventAction action, sdl3.SDL_EventType minType, sdl3.SDL_EventType maxType);
         
         /// <summary>
+        /// Check the event queue for messages and optionally return them.
+        /// </summary>
+        /// <param name="events">destination buffer for the retrieved events, may be NULL to
+        /// leave the events in the queue and return the number of events
+        /// that would have been stored.</param>
+        /// <param name="action">action to take; see [Remarks](#remarks) for details.</param>
+        /// <param name="minType">minimum value of the event type to be considered;
+        /// SDL_EVENT_FIRST is a safe choice.</param>
+        /// <param name="maxType">maximum value of the event type to be considered;
+        /// SDL_EVENT_LAST is a safe choice.</param>
+        /// <returns>the number of events actually stored or -1 on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>`action` may be any of the following:</para>
+        /// <para>- `SDL_ADDEVENT`: up to `numevents` events will be added to the back of the
+        /// event queue.
+        /// - `SDL_PEEKEVENT`: `numevents` events at the front of the event queue,
+        /// within the specified minimum and maximum type, will be returned to the
+        /// caller and will _not_ be removed from the queue. If you pass NULL for
+        /// `events`, then `numevents` is ignored and the total number of matching
+        /// events will be returned.
+        /// - `SDL_GETEVENT`: up to `numevents` events at the front of the event queue,
+        /// within the specified minimum and maximum type, will be returned to the
+        /// caller and will be removed from the queue.</para>
+        /// <para>You may have to call SDL_PumpEvents() before calling this function.
+        /// Otherwise, the events may not be ready to be filtered when you call
+        /// SDL_PeepEvents().</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PollEvent"/>
+        /// <seealso cref="SDL_PumpEvents"/>
+        /// <seealso cref="SDL_PushEvent"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_PeepEvents(Span<sdl3.SDL_Event> events, sdl3.SDL_EventAction action, sdl3.SDL_EventType minType, sdl3.SDL_EventType maxType)
+        {
+            fixed (sdl3.SDL_Event* events_ = events)
+            {
+                return SDL_PeepEvents(events_, events.Length, action, minType, maxType);
+            }
+        }
+        
+        /// <summary>
         /// Check for the existence of a certain event type in the event queue.
         /// </summary>
         /// <param name="type">the type of event to be queried; see SDL_EventType for details.</param>
@@ -3466,6 +3509,52 @@ namespace XenoAtom.Interop
         public static partial bool SDL_PollEvent(sdl3.SDL_Event* @event);
         
         /// <summary>
+        /// Poll for currently pending events.
+        /// </summary>
+        /// <param name="event">the SDL_Event structure to be filled with the next event from
+        /// the queue, or NULL.</param>
+        /// <returns>true if this got an event or false if there are none available.</returns>
+        /// <remarks>
+        /// <para>If `event` is not NULL, the next event is removed from the queue and stored
+        /// in the SDL_Event structure pointed to by `event`.</para>
+        /// <para>If `event` is NULL, it simply returns true if there is an event in the
+        /// queue, but will not remove it from the queue.</para>
+        /// <para>As this function may implicitly call SDL_PumpEvents(), you can only call
+        /// this function in the thread that initialized the video subsystem.</para>
+        /// <para>SDL_PollEvent() is the favored way of receiving system events since it can
+        /// be done from the main loop and does not suspend the main loop while waiting
+        /// on an event to be posted.</para>
+        /// <para>The common practice is to fully process the event queue once every frame,
+        /// usually as a first step before updating the game's state:</para>
+        /// <para>```c
+        /// while (game_is_still_running) {
+        /// SDL_Event event;
+        /// while (SDL_PollEvent(
+        /// &amp;event
+        /// )) {  // poll until all events are handled!
+        /// // decide what to do with this event.
+        /// }</para>
+        /// <para>// update game state, draw the current frame
+        /// }
+        /// ```</para>
+        /// <para>Note that Windows (and possibly other platforms) has a quirk about how it
+        /// handles events while dragging/resizing a window, which can cause this
+        /// function to block for significant amounts of time. Technical explanations
+        /// and solutions are discussed on the wiki:</para>
+        /// <para>https://wiki.libsdl.org/SDL3/AppFreezeDuringDrag</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PushEvent"/>
+        /// <seealso cref="SDL_WaitEvent"/>
+        /// <seealso cref="SDL_WaitEventTimeout"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_PollEvent")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_PollEvent(out sdl3.SDL_Event @event);
+        
+        /// <summary>
         /// Wait indefinitely for the next available event.
         /// </summary>
         /// <param name="event">the SDL_Event structure to be filled in with the next event
@@ -3488,6 +3577,30 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_WaitEvent(sdl3.SDL_Event* @event);
+        
+        /// <summary>
+        /// Wait indefinitely for the next available event.
+        /// </summary>
+        /// <param name="event">the SDL_Event structure to be filled in with the next event
+        /// from the queue, or NULL.</param>
+        /// <returns>true on success or false if there was an error while waiting for
+        /// events; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>If `event` is not NULL, the next event is removed from the queue and stored
+        /// in the SDL_Event structure pointed to by `event`.</para>
+        /// <para>As this function may implicitly call SDL_PumpEvents(), you can only call
+        /// this function in the thread that initialized the video subsystem.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PollEvent"/>
+        /// <seealso cref="SDL_PushEvent"/>
+        /// <seealso cref="SDL_WaitEventTimeout"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_WaitEvent")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_WaitEvent(out sdl3.SDL_Event @event);
         
         /// <summary>
         /// Wait until the specified timeout (in milliseconds) for the next available
@@ -3517,6 +3630,35 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_WaitEventTimeout(sdl3.SDL_Event* @event, int timeoutMS);
+        
+        /// <summary>
+        /// Wait until the specified timeout (in milliseconds) for the next available
+        /// event.
+        /// </summary>
+        /// <param name="event">the SDL_Event structure to be filled in with the next event
+        /// from the queue, or NULL.</param>
+        /// <param name="timeoutMS">the maximum number of milliseconds to wait for the next
+        /// available event.</param>
+        /// <returns>true if this got an event or false if the timeout elapsed without
+        /// any events available.</returns>
+        /// <remarks>
+        /// <para>If `event` is not NULL, the next event is removed from the queue and stored
+        /// in the SDL_Event structure pointed to by `event`.</para>
+        /// <para>As this function may implicitly call SDL_PumpEvents(), you can only call
+        /// this function in the thread that initialized the video subsystem.</para>
+        /// <para>The timeout is not guaranteed, the actual wait time could be longer due to
+        /// system scheduling.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PollEvent"/>
+        /// <seealso cref="SDL_PushEvent"/>
+        /// <seealso cref="SDL_WaitEvent"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_WaitEventTimeout")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_WaitEventTimeout(out sdl3.SDL_Event @event, int timeoutMS);
         
         /// <summary>
         /// Add an event to the event queue.
@@ -3549,6 +3691,38 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_PushEvent(sdl3.SDL_Event* @event);
+        
+        /// <summary>
+        /// Add an event to the event queue.
+        /// </summary>
+        /// <param name="event">the SDL_Event to be added to the queue.</param>
+        /// <returns>true on success, false if the event was filtered or on failure;
+        /// call SDL_GetError() for more information. A common reason for
+        /// error is the event queue being full.</returns>
+        /// <remarks>
+        /// <para>The event queue can actually be used as a two way communication channel.
+        /// Not only can events be read from the queue, but the user can also push
+        /// their own events onto it. `event` is a pointer to the event structure you
+        /// wish to push onto the queue. The event is copied into the queue, and the
+        /// caller may dispose of the memory pointed to after SDL_PushEvent() returns.</para>
+        /// <para>Note: Pushing device input events onto the queue doesn't modify the state
+        /// of the device within SDL.</para>
+        /// <para>Note: Events pushed onto the queue with SDL_PushEvent() get passed through
+        /// the event filter but events added with SDL_PeepEvents() do not.</para>
+        /// <para>For pushing application-specific events, please use SDL_RegisterEvents() to
+        /// get an event type that does not conflict with other code that also wants
+        /// its own custom event types.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PeepEvents"/>
+        /// <seealso cref="SDL_PollEvent"/>
+        /// <seealso cref="SDL_RegisterEvents"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_PushEvent")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_PushEvent(ref sdl3.SDL_Event @event);
         
         /// <summary>
         /// Set up a filter to process all events before they are added to the internal
@@ -3608,6 +3782,26 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetEventFilter(sdl3.SDL_EventFilter* filter, void** userdata);
+        
+        /// <summary>
+        /// Query the current event filter.
+        /// </summary>
+        /// <param name="filter">the current callback function will be stored here.</param>
+        /// <param name="userdata">the pointer that is passed to the current event filter will
+        /// be stored here.</param>
+        /// <returns>true on success or false if there is no event filter set.</returns>
+        /// <remarks>
+        /// <para>This function can be used to "chain" filters, by saving the existing filter
+        /// before replacing it with a function that will call that saved filter.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetEventFilter"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetEventFilter")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetEventFilter(out sdl3.SDL_EventFilter filter, out void* userdata);
         
         /// <summary>
         /// Add a callback to be triggered when an event is added to the event queue.
@@ -3742,6 +3936,23 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_Window SDL_GetWindowFromEvent(sdl3.SDL_Event* @event);
         
         /// <summary>
+        /// Get window associated with an event.
+        /// </summary>
+        /// <param name="event">an event containing a `windowID`.</param>
+        /// <returns>the associated window on success or NULL if there is none.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PollEvent"/>
+        /// <seealso cref="SDL_WaitEvent"/>
+        /// <seealso cref="SDL_WaitEventTimeout"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowFromEvent")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Window SDL_GetWindowFromEvent(in sdl3.SDL_Event @event);
+        
+        /// <summary>
         /// Generate an English description of an event.
         /// </summary>
         /// <param name="event">an event to describe. May be NULL.</param>
@@ -3770,5 +3981,35 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetEventDescription")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int SDL_GetEventDescription(sdl3.SDL_Event* @event, byte* buf, int buflen);
+        
+        /// <summary>
+        /// Generate an English description of an event.
+        /// </summary>
+        /// <param name="event">an event to describe. May be NULL.</param>
+        /// <param name="buf">the buffer to fill with the description string. May be NULL.</param>
+        /// <param name="buflen">the maximum bytes that can be written to `buf`.</param>
+        /// <returns>number of bytes needed for the full string, not counting the
+        /// null-terminator byte.</returns>
+        /// <remarks>
+        /// <para>This will fill `buf` with a null-terminated string that might look
+        /// something like this:</para>
+        /// <para>```
+        /// SDL_EVENT_MOUSE_MOTION (timestamp=1140256324 windowid=2 which=0 state=0 x=492.99 y=139.09 xrel=52 yrel=6)
+        /// ```</para>
+        /// <para>The exact format of the string is not guaranteed; it is intended for
+        /// logging purposes, to be read by a human, and not parsed by a computer.</para>
+        /// <para>The returned value follows the same rules as SDL_snprintf(): `buf` will
+        /// always be NULL-terminated (unless `buflen` is zero), and will be truncated
+        /// if `buflen` is too small. The return code is the number of bytes needed for
+        /// the complete string, not counting the NULL-terminator, whether the string
+        /// was truncated or not. Unlike SDL_snprintf(), though, this function never
+        /// returns -1.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.4.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetEventDescription")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int SDL_GetEventDescription(in sdl3.SDL_Event @event, byte* buf, int buflen);
     }
 }

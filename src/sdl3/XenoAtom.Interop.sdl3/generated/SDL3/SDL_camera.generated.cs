@@ -254,6 +254,41 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_CameraID* SDL_GetCameras(int* count);
         
         /// <summary>
+        /// Get a list of currently connected camera devices.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of cameras returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of camera instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_OpenCamera"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetCameras")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_CameraID* SDL_GetCameras(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected camera devices.
+        /// </summary>
+        /// <returns>an array of camera instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_OpenCamera"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_CameraID[]? SDL_GetCameras()
+        {
+            var items = SDL_GetCameras(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the list of native formats/sizes a camera supports.
         /// </summary>
         /// <param name="instance_id">the camera device instance ID.</param>
@@ -288,6 +323,76 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetCameraSupportedFormats")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_CameraSpec** SDL_GetCameraSupportedFormats(sdl3.SDL_CameraID instance_id, int* count);
+        
+        /// <summary>
+        /// Get the list of native formats/sizes a camera supports.
+        /// </summary>
+        /// <param name="instance_id">the camera device instance ID.</param>
+        /// <param name="count">a pointer filled in with the number of elements in the list,
+        /// may be NULL.</param>
+        /// <returns>a NULL terminated array of pointers to SDL_CameraSpec or NULL on
+        /// failure; call SDL_GetError() for more information. This is a
+        /// single allocation that should be freed with SDL_free() when it is
+        /// no longer needed.</returns>
+        /// <remarks>
+        /// <para>This returns a list of all formats and frame sizes that a specific camera
+        /// can offer. This is useful if your app can accept a variety of image formats
+        /// and sizes and so want to find the optimal spec that doesn't require
+        /// conversion.</para>
+        /// <para>This function isn't strictly required; if you call SDL_OpenCamera with a
+        /// NULL spec, SDL will choose a native format for you, and if you instead
+        /// specify a desired format, it will transparently convert to the requested
+        /// format on your behalf.</para>
+        /// <para>If `count` is not NULL, it will be filled with the number of elements in
+        /// the returned array.</para>
+        /// <para>Note that it's legal for a camera to supply an empty list. This is what
+        /// will happen on Emscripten builds, since that platform won't tell _anything_
+        /// about available cameras until you've opened one, and won't even tell if
+        /// there _is_ a camera until the user has given you permission to check
+        /// through a scary warning popup.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetCameras"/>
+        /// <seealso cref="SDL_OpenCamera"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetCameraSupportedFormats")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_CameraSpec** SDL_GetCameraSupportedFormats(sdl3.SDL_CameraID instance_id, out int count);
+        
+        /// <summary>
+        /// Get the list of native formats/sizes a camera supports.
+        /// </summary>
+        /// <param name="instance_id">the camera device instance ID.</param>
+        /// <returns>an array of pointers to SDL_CameraSpec or NULL on
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This returns a list of all formats and frame sizes that a specific camera
+        /// can offer. This is useful if your app can accept a variety of image formats
+        /// and sizes and so want to find the optimal spec that doesn't require
+        /// conversion.</para>
+        /// <para>This function isn't strictly required; if you call SDL_OpenCamera with a
+        /// NULL spec, SDL will choose a native format for you, and if you instead
+        /// specify a desired format, it will transparently convert to the requested
+        /// format on your behalf.</para>
+        /// <para>If `count` is not NULL, it will be filled with the number of elements in
+        /// the returned array.</para>
+        /// <para>Note that it's legal for a camera to supply an empty list. This is what
+        /// will happen on Emscripten builds, since that platform won't tell _anything_
+        /// about available cameras until you've opened one, and won't even tell if
+        /// there _is_ a camera until the user has given you permission to check
+        /// through a scary warning popup.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetCameras"/>
+        /// <seealso cref="SDL_OpenCamera"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_CameraSpec[]? SDL_GetCameraSupportedFormats(sdl3.SDL_CameraID instance_id)
+        {
+            var items = SDL_GetCameraSupportedFormats(instance_id, out var items_count);
+            return ToValuesAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Get the human-readable device name for a camera.
@@ -385,6 +490,49 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_Camera SDL_OpenCamera(sdl3.SDL_CameraID instance_id, sdl3.SDL_CameraSpec* spec);
         
         /// <summary>
+        /// Open a video recording device (a "camera").
+        /// </summary>
+        /// <param name="instance_id">the camera device instance ID.</param>
+        /// <param name="spec">the desired format for data the device will provide. Can be
+        /// NULL.</param>
+        /// <returns>an SDL_Camera object or NULL on failure; call SDL_GetError() for
+        /// more information.</returns>
+        /// <remarks>
+        /// <para>You can open the device with any reasonable spec, and if the hardware can't
+        /// directly support it, it will convert data seamlessly to the requested
+        /// format. This might incur overhead, including scaling of image data.</para>
+        /// <para>If you would rather accept whatever format the device offers, you can pass
+        /// a NULL spec here and it will choose one for you (and you can use
+        /// SDL_Surface's conversion/scaling functions directly if necessary).</para>
+        /// <para>You can call SDL_GetCameraFormat() to get the actual data format if passing
+        /// a NULL spec here. You can see the exact specs a device can support without
+        /// conversion with SDL_GetCameraSupportedFormats().</para>
+        /// <para>SDL will not attempt to emulate framerate; it will try to set the hardware
+        /// to the rate closest to the requested speed, but it won't attempt to limit
+        /// or duplicate frames artificially; call SDL_GetCameraFormat() to see the
+        /// actual framerate of the opened the device, and check your timestamps if
+        /// this is crucial to your app!</para>
+        /// <para>Note that the camera is not usable until the user approves its use! On some
+        /// platforms, the operating system will prompt the user to permit access to
+        /// the camera, and they can choose Yes or No at that point. Until they do, the
+        /// camera will not be usable. The app should either wait for an
+        /// SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
+        /// or poll SDL_GetCameraPermissionState() occasionally until it returns
+        /// non-zero. On platforms that don't require explicit user approval (and
+        /// perhaps in places where the user previously permitted access), the approval
+        /// event might come immediately, but it might come seconds, minutes, or hours
+        /// later!</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetCameras"/>
+        /// <seealso cref="SDL_GetCameraFormat"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_OpenCamera")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Camera SDL_OpenCamera(sdl3.SDL_CameraID instance_id, in sdl3.SDL_CameraSpec spec);
+        
+        /// <summary>
         /// Query if camera access has been approved by the user.
         /// </summary>
         /// <param name="camera">the opened camera device to query.</param>
@@ -474,6 +622,32 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetCameraFormat(sdl3.SDL_Camera camera, sdl3.SDL_CameraSpec* spec);
         
         /// <summary>
+        /// Get the spec that a camera is using when generating images.
+        /// </summary>
+        /// <param name="camera">opened camera device.</param>
+        /// <param name="spec">the SDL_CameraSpec to be initialized by this function.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Note that this might not be the native format of the hardware, as SDL might
+        /// be converting to this format behind the scenes.</para>
+        /// <para>If the system is waiting for the user to approve access to the camera, as
+        /// some platforms require, this will return false, but this isn't necessarily
+        /// a fatal error; you should either wait for an
+        /// SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
+        /// or poll SDL_GetCameraPermissionState() occasionally until it returns
+        /// non-zero.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_OpenCamera"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetCameraFormat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetCameraFormat(sdl3.SDL_Camera camera, out sdl3.SDL_CameraSpec spec);
+        
+        /// <summary>
         /// Acquire a frame.
         /// </summary>
         /// <param name="camera">opened camera device.</param>
@@ -510,6 +684,44 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AcquireCameraFrame")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_Surface* SDL_AcquireCameraFrame(sdl3.SDL_Camera camera, ulong* timestampNS);
+        
+        /// <summary>
+        /// Acquire a frame.
+        /// </summary>
+        /// <param name="camera">opened camera device.</param>
+        /// <param name="timestampNS">a pointer filled in with the frame's timestamp, or 0 on
+        /// error. Can be NULL.</param>
+        /// <returns>a new frame of video on success, NULL if none is currently
+        /// available.</returns>
+        /// <remarks>
+        /// <para>The frame is a memory pointer to the image data, whose size and format are
+        /// given by the spec requested when opening the device.</para>
+        /// <para>This is a non blocking API. If there is a frame available, a non-NULL
+        /// surface is returned, and timestampNS will be filled with a non-zero value.</para>
+        /// <para>Note that an error case can also return NULL, but a NULL by itself is
+        /// normal and just signifies that a new frame is not yet available. Note that
+        /// even if a camera device fails outright (a USB camera is unplugged while in
+        /// use, etc), SDL will send an event separately to notify the app, but
+        /// continue to provide blank frames at ongoing intervals until
+        /// SDL_CloseCamera() is called, so real failure here is almost always an out
+        /// of memory condition.</para>
+        /// <para>After use, the frame should be released with SDL_ReleaseCameraFrame(). If
+        /// you don't do this, the system may stop providing more video!</para>
+        /// <para>Do not call SDL_DestroySurface() on the returned surface! It must be given
+        /// back to the camera subsystem with SDL_ReleaseCameraFrame!</para>
+        /// <para>If the system is waiting for the user to approve access to the camera, as
+        /// some platforms require, this will return NULL (no frames available); you
+        /// should either wait for an SDL_EVENT_CAMERA_DEVICE_APPROVED (or
+        /// SDL_EVENT_CAMERA_DEVICE_DENIED) event, or poll
+        /// SDL_GetCameraPermissionState() occasionally until it returns non-zero.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_ReleaseCameraFrame"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AcquireCameraFrame")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Surface* SDL_AcquireCameraFrame(sdl3.SDL_Camera camera, out ulong timestampNS);
         
         /// <summary>
         /// Release a frame of video acquired from a camera.

@@ -1182,7 +1182,49 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetPathInfo")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetPathInfo([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 path, out sdl3.SDL_PathInfo info);
+        
+        /// <summary>
+        /// Get information about a filesystem path.
+        /// </summary>
+        /// <param name="path">the path to query.</param>
+        /// <param name="info">a pointer filled in with information about the path, or NULL to
+        /// check for the existence of a file.</param>
+        /// <returns>true on success or false if the file doesn't exist, or another
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Symlinks, on filesystems that support them, are always followed, so you
+        /// will always get information on what the symlink eventually points to, and
+        /// not the symlink itself.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetPathInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetPathInfo([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, sdl3.SDL_PathInfo* info);
+        
+        /// <summary>
+        /// Get information about a filesystem path.
+        /// </summary>
+        /// <param name="path">the path to query.</param>
+        /// <param name="info">a pointer filled in with information about the path, or NULL to
+        /// check for the existence of a file.</param>
+        /// <returns>true on success or false if the file doesn't exist, or another
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Symlinks, on filesystems that support them, are always followed, so you
+        /// will always get information on what the symlink eventually points to, and
+        /// not the symlink itself.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetPathInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetPathInfo([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, out sdl3.SDL_PathInfo info);
         
         /// <summary>
         /// Enumerate a directory tree, filtered by pattern, and return a list.
@@ -1278,7 +1320,133 @@ namespace XenoAtom.Interop
         /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GlobDirectory")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial byte** SDL_GlobDirectory([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 path, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 pattern, sdl3.SDL_GlobFlags flags, out int count);
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="path">the path of the directory to enumerate.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of `/`. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static string[]? SDL_GlobDirectory(ReadOnlyMemoryUtf8 path, ReadOnlyMemoryUtf8 pattern, sdl3.SDL_GlobFlags flags)
+        {
+            var items = SDL_GlobDirectory(path, pattern, flags, out var items_count);
+            return ToStringsAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="path">the path of the directory to enumerate.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <param name="count">on return, will be set to the number of items in the returned
+        /// array. Can be NULL.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information. This is a single allocation
+        /// that should be freed with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of `/`. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GlobDirectory")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial byte** SDL_GlobDirectory([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> pattern, sdl3.SDL_GlobFlags flags, int* count);
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="path">the path of the directory to enumerate.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <param name="count">on return, will be set to the number of items in the returned
+        /// array. Can be NULL.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information. This is a single allocation
+        /// that should be freed with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of `/`. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GlobDirectory")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial byte** SDL_GlobDirectory([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> pattern, sdl3.SDL_GlobFlags flags, out int count);
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="path">the path of the directory to enumerate.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of `/`. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static string[]? SDL_GlobDirectory(ReadOnlySpan<char> path, ReadOnlySpan<char> pattern, sdl3.SDL_GlobFlags flags)
+        {
+            var items = SDL_GlobDirectory(path, pattern, flags, out var items_count);
+            return ToStringsAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Get what the system believes is the "current working directory."

@@ -188,6 +188,31 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_SensorID* SDL_GetSensors(int* count);
         
         /// <summary>
+        /// Get a list of currently connected sensors.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of sensors returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of sensor instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetSensors")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_SensorID* SDL_GetSensors(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected sensors.
+        /// </summary>
+        /// <returns>an array of sensor instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_SensorID[]? SDL_GetSensors()
+        {
+            var items = SDL_GetSensors(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the implementation dependent name of a sensor.
         /// </summary>
         /// <param name="instance_id">the sensor instance ID.</param>
@@ -351,6 +376,26 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetSensorData(sdl3.SDL_Sensor sensor, float* data, int num_values);
+        
+        /// <summary>
+        /// Get the current state of an opened sensor.
+        /// </summary>
+        /// <param name="sensor">the SDL_Sensor object to query.</param>
+        /// <param name="data">a pointer filled with the current sensor state.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The number of values and interpretation of the data is sensor dependent.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_GetSensorData(sdl3.SDL_Sensor sensor, Span<float> data)
+        {
+            fixed (float* data_ = data)
+            {
+                return SDL_GetSensorData(sensor, data_, data.Length);
+            }
+        }
         
         /// <summary>
         /// Close a sensor previously opened with SDL_OpenSensor().

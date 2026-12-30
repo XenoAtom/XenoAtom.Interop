@@ -117,6 +117,24 @@ namespace XenoAtom.Interop
         public static partial bool SDL_HasRectIntersection(sdl3.SDL_Rect* A, sdl3.SDL_Rect* B);
         
         /// <summary>
+        /// Determine whether two rectangles intersect.
+        /// </summary>
+        /// <param name="A">an SDL_Rect structure representing the first rectangle.</param>
+        /// <param name="B">an SDL_Rect structure representing the second rectangle.</param>
+        /// <returns>true if there is an intersection, false otherwise.</returns>
+        /// <remarks>
+        /// <para>If either pointer is NULL the function will return false.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetRectIntersection"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_HasRectIntersection")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_HasRectIntersection(in sdl3.SDL_Rect A, in sdl3.SDL_Rect B);
+        
+        /// <summary>
         /// Calculate the intersection of two rectangles.
         /// </summary>
         /// <param name="A">an SDL_Rect structure representing the first rectangle.</param>
@@ -137,6 +155,26 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRectIntersection(sdl3.SDL_Rect* A, sdl3.SDL_Rect* B, sdl3.SDL_Rect* result);
         
         /// <summary>
+        /// Calculate the intersection of two rectangles.
+        /// </summary>
+        /// <param name="A">an SDL_Rect structure representing the first rectangle.</param>
+        /// <param name="B">an SDL_Rect structure representing the second rectangle.</param>
+        /// <param name="result">an SDL_Rect structure filled in with the intersection of
+        /// rectangles `A` and `B`.</param>
+        /// <returns>true if there is an intersection, false otherwise.</returns>
+        /// <remarks>
+        /// <para>If `result` is NULL then this function will return false.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasRectIntersection"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectIntersection")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectIntersection(in sdl3.SDL_Rect A, in sdl3.SDL_Rect B, out sdl3.SDL_Rect result);
+        
+        /// <summary>
         /// Calculate the union of two rectangles.
         /// </summary>
         /// <param name="A">an SDL_Rect structure representing the first rectangle.</param>
@@ -154,6 +192,25 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRectUnion(sdl3.SDL_Rect* A, sdl3.SDL_Rect* B, sdl3.SDL_Rect* result);
+        
+        /// <summary>
+        /// Calculate the union of two rectangles.
+        /// </summary>
+        /// <param name="A">an SDL_Rect structure representing the first rectangle.</param>
+        /// <param name="B">an SDL_Rect structure representing the second rectangle.</param>
+        /// <param name="result">an SDL_Rect structure filled in with the union of rectangles
+        /// `A` and `B`.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectUnion")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectUnion(in sdl3.SDL_Rect A, in sdl3.SDL_Rect B, out sdl3.SDL_Rect result);
         
         /// <summary>
         /// Calculate a minimal rectangle enclosing a set of points.
@@ -177,6 +234,102 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRectEnclosingPoints(sdl3.SDL_Point* points, int count, sdl3.SDL_Rect* clip, sdl3.SDL_Rect* result);
+        
+        /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points.
+        /// </summary>
+        /// <param name="points">an array of SDL_Point structures representing points to be
+        /// enclosed.</param>
+        /// <param name="count">the number of structures in the `points` array.</param>
+        /// <param name="clip">an SDL_Rect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_Rect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectEnclosingPoints")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectEnclosingPoints(sdl3.SDL_Point* points, int count, sdl3.SDL_Rect* clip, out sdl3.SDL_Rect result);
+        
+        /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points.
+        /// </summary>
+        /// <param name="points">an array of SDL_Point structures representing points to be
+        /// enclosed.</param>
+        /// <param name="count">the number of structures in the `points` array.</param>
+        /// <param name="clip">an SDL_Rect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_Rect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectEnclosingPoints")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectEnclosingPoints(sdl3.SDL_Point* points, int count, in sdl3.SDL_Rect clip, out sdl3.SDL_Rect result);
+        
+        /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points.
+        /// </summary>
+        /// <param name="points">an array of SDL_Point structures representing points to be
+        /// enclosed.</param>
+        /// <param name="clip">an SDL_Rect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_Rect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_GetRectEnclosingPoints(ReadOnlySpan<sdl3.SDL_Point> points, sdl3.SDL_Rect* clip, out sdl3.SDL_Rect result)
+        {
+            fixed (sdl3.SDL_Point* points_ = points)
+            {
+                return SDL_GetRectEnclosingPoints(points_, points.Length, clip, out result);
+            }
+        }
+        
+        /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points.
+        /// </summary>
+        /// <param name="points">an array of SDL_Point structures representing points to be
+        /// enclosed.</param>
+        /// <param name="clip">an SDL_Rect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_Rect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_GetRectEnclosingPoints(ReadOnlySpan<sdl3.SDL_Point> points, in sdl3.SDL_Rect clip, out sdl3.SDL_Rect result)
+        {
+            fixed (sdl3.SDL_Point* points_ = points)
+            {
+                return SDL_GetRectEnclosingPoints(points_, points.Length, in clip, out result);
+            }
+        }
         
         /// <summary>
         /// Calculate the intersection of a rectangle and line segment.
@@ -203,6 +356,30 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRectAndLineIntersection(sdl3.SDL_Rect* rect, int* X1, int* Y1, int* X2, int* Y2);
         
         /// <summary>
+        /// Calculate the intersection of a rectangle and line segment.
+        /// </summary>
+        /// <param name="rect">an SDL_Rect structure representing the rectangle to intersect.</param>
+        /// <param name="X1">a pointer to the starting X-coordinate of the line.</param>
+        /// <param name="Y1">a pointer to the starting Y-coordinate of the line.</param>
+        /// <param name="X2">a pointer to the ending X-coordinate of the line.</param>
+        /// <param name="Y2">a pointer to the ending Y-coordinate of the line.</param>
+        /// <returns>true if there is an intersection, false otherwise.</returns>
+        /// <remarks>
+        /// <para>This function is used to clip a line segment to a rectangle. A line segment
+        /// contained entirely within the rectangle or that does not intersect will
+        /// remain unchanged. A line segment that crosses the rectangle at either or
+        /// both ends will be clipped to the boundary of the rectangle and the new
+        /// coordinates saved in `X1`, `Y1`, `X2`, and/or `Y2` as necessary.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectAndLineIntersection")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectAndLineIntersection(in sdl3.SDL_Rect rect, ref int X1, ref int Y1, ref int X2, ref int Y2);
+        
+        /// <summary>
         /// Determine whether two rectangles intersect with float precision.
         /// </summary>
         /// <param name="A">an SDL_FRect structure representing the first rectangle.</param>
@@ -219,6 +396,24 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_HasRectIntersectionFloat(sdl3.SDL_FRect* A, sdl3.SDL_FRect* B);
+        
+        /// <summary>
+        /// Determine whether two rectangles intersect with float precision.
+        /// </summary>
+        /// <param name="A">an SDL_FRect structure representing the first rectangle.</param>
+        /// <param name="B">an SDL_FRect structure representing the second rectangle.</param>
+        /// <returns>true if there is an intersection, false otherwise.</returns>
+        /// <remarks>
+        /// <para>If either pointer is NULL the function will return false.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetRectIntersectionFloat"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_HasRectIntersectionFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_HasRectIntersectionFloat(in sdl3.SDL_FRect A, in sdl3.SDL_FRect B);
         
         /// <summary>
         /// Calculate the intersection of two rectangles with float precision.
@@ -241,6 +436,26 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRectIntersectionFloat(sdl3.SDL_FRect* A, sdl3.SDL_FRect* B, sdl3.SDL_FRect* result);
         
         /// <summary>
+        /// Calculate the intersection of two rectangles with float precision.
+        /// </summary>
+        /// <param name="A">an SDL_FRect structure representing the first rectangle.</param>
+        /// <param name="B">an SDL_FRect structure representing the second rectangle.</param>
+        /// <param name="result">an SDL_FRect structure filled in with the intersection of
+        /// rectangles `A` and `B`.</param>
+        /// <returns>true if there is an intersection, false otherwise.</returns>
+        /// <remarks>
+        /// <para>If `result` is NULL then this function will return false.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasRectIntersectionFloat"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectIntersectionFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectIntersectionFloat(in sdl3.SDL_FRect A, in sdl3.SDL_FRect B, out sdl3.SDL_FRect result);
+        
+        /// <summary>
         /// Calculate the union of two rectangles with float precision.
         /// </summary>
         /// <param name="A">an SDL_FRect structure representing the first rectangle.</param>
@@ -258,6 +473,25 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRectUnionFloat(sdl3.SDL_FRect* A, sdl3.SDL_FRect* B, sdl3.SDL_FRect* result);
+        
+        /// <summary>
+        /// Calculate the union of two rectangles with float precision.
+        /// </summary>
+        /// <param name="A">an SDL_FRect structure representing the first rectangle.</param>
+        /// <param name="B">an SDL_FRect structure representing the second rectangle.</param>
+        /// <param name="result">an SDL_FRect structure filled in with the union of rectangles
+        /// `A` and `B`.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectUnionFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectUnionFloat(in sdl3.SDL_FRect A, in sdl3.SDL_FRect B, out sdl3.SDL_FRect result);
         
         /// <summary>
         /// Calculate a minimal rectangle enclosing a set of points with float
@@ -284,6 +518,106 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRectEnclosingPointsFloat(sdl3.SDL_FPoint* points, int count, sdl3.SDL_FRect* clip, sdl3.SDL_FRect* result);
         
         /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points with float
+        /// precision.
+        /// </summary>
+        /// <param name="points">an array of SDL_FPoint structures representing points to be
+        /// enclosed.</param>
+        /// <param name="count">the number of structures in the `points` array.</param>
+        /// <param name="clip">an SDL_FRect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_FRect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectEnclosingPointsFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectEnclosingPointsFloat(sdl3.SDL_FPoint* points, int count, sdl3.SDL_FRect* clip, out sdl3.SDL_FRect result);
+        
+        /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points with float
+        /// precision.
+        /// </summary>
+        /// <param name="points">an array of SDL_FPoint structures representing points to be
+        /// enclosed.</param>
+        /// <param name="count">the number of structures in the `points` array.</param>
+        /// <param name="clip">an SDL_FRect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_FRect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectEnclosingPointsFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectEnclosingPointsFloat(sdl3.SDL_FPoint* points, int count, in sdl3.SDL_FRect clip, out sdl3.SDL_FRect result);
+        
+        /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points with float
+        /// precision.
+        /// </summary>
+        /// <param name="points">an array of SDL_FPoint structures representing points to be
+        /// enclosed.</param>
+        /// <param name="clip">an SDL_FRect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_FRect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_GetRectEnclosingPointsFloat(ReadOnlySpan<sdl3.SDL_FPoint> points, sdl3.SDL_FRect* clip, out sdl3.SDL_FRect result)
+        {
+            fixed (sdl3.SDL_FPoint* points_ = points)
+            {
+                return SDL_GetRectEnclosingPointsFloat(points_, points.Length, clip, out result);
+            }
+        }
+        
+        /// <summary>
+        /// Calculate a minimal rectangle enclosing a set of points with float
+        /// precision.
+        /// </summary>
+        /// <param name="points">an array of SDL_FPoint structures representing points to be
+        /// enclosed.</param>
+        /// <param name="clip">an SDL_FRect used for clipping or NULL to enclose all points.</param>
+        /// <param name="result">an SDL_FRect structure filled in with the minimal enclosing
+        /// rectangle.</param>
+        /// <returns>true if any points were enclosed or false if all the points were
+        /// outside of the clipping rectangle.</returns>
+        /// <remarks>
+        /// <para>If `clip` is not NULL then only points inside of the clipping rectangle are
+        /// considered.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_GetRectEnclosingPointsFloat(ReadOnlySpan<sdl3.SDL_FPoint> points, in sdl3.SDL_FRect clip, out sdl3.SDL_FRect result)
+        {
+            fixed (sdl3.SDL_FPoint* points_ = points)
+            {
+                return SDL_GetRectEnclosingPointsFloat(points_, points.Length, in clip, out result);
+            }
+        }
+        
+        /// <summary>
         /// Calculate the intersection of a rectangle and line segment with float
         /// precision.
         /// </summary>
@@ -307,5 +641,30 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRectAndLineIntersectionFloat(sdl3.SDL_FRect* rect, float* X1, float* Y1, float* X2, float* Y2);
+        
+        /// <summary>
+        /// Calculate the intersection of a rectangle and line segment with float
+        /// precision.
+        /// </summary>
+        /// <param name="rect">an SDL_FRect structure representing the rectangle to intersect.</param>
+        /// <param name="X1">a pointer to the starting X-coordinate of the line.</param>
+        /// <param name="Y1">a pointer to the starting Y-coordinate of the line.</param>
+        /// <param name="X2">a pointer to the ending X-coordinate of the line.</param>
+        /// <param name="Y2">a pointer to the ending Y-coordinate of the line.</param>
+        /// <returns>true if there is an intersection, false otherwise.</returns>
+        /// <remarks>
+        /// <para>This function is used to clip a line segment to a rectangle. A line segment
+        /// contained entirely within the rectangle or that does not intersect will
+        /// remain unchanged. A line segment that crosses the rectangle at either or
+        /// both ends will be clipped to the boundary of the rectangle and the new
+        /// coordinates saved in `X1`, `Y1`, `X2`, and/or `Y2` as necessary.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRectAndLineIntersectionFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRectAndLineIntersectionFloat(in sdl3.SDL_FRect rect, ref float X1, ref float Y1, ref float X2, ref float Y2);
     }
 }

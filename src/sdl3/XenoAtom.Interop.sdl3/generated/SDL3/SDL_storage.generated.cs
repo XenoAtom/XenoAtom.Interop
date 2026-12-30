@@ -364,6 +364,35 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_Storage SDL_OpenStorage(sdl3.SDL_StorageInterface* iface, void* userdata);
         
         /// <summary>
+        /// Opens up a container using a client-provided storage interface.
+        /// </summary>
+        /// <param name="iface">the interface that implements this storage, initialized using
+        /// SDL_INIT_INTERFACE().</param>
+        /// <param name="userdata">the pointer that will be passed to the interface functions.</param>
+        /// <returns>a storage container on success or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Applications do not need to use this function unless they are providing
+        /// their own SDL_Storage implementation. If you just need an SDL_Storage, you
+        /// should use the built-in implementations in SDL, like SDL_OpenTitleStorage()
+        /// or SDL_OpenUserStorage().</para>
+        /// <para>This function makes a copy of `iface` and the caller does not need to keep
+        /// it around after this call.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CloseStorage"/>
+        /// <seealso cref="SDL_GetStorageFileSize"/>
+        /// <seealso cref="SDL_GetStorageSpaceRemaining"/>
+        /// <seealso cref="SDL_INIT_INTERFACE"/>
+        /// <seealso cref="SDL_ReadStorageFile"/>
+        /// <seealso cref="SDL_StorageReady"/>
+        /// <seealso cref="SDL_WriteStorageFile"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_OpenStorage")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Storage SDL_OpenStorage(in sdl3.SDL_StorageInterface iface, void* userdata);
+        
+        /// <summary>
         /// Closes and frees a storage container.
         /// </summary>
         /// <param name="storage">a storage container to close.</param>
@@ -445,7 +474,39 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetStorageFileSize")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetStorageFileSize(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 path, out ulong length);
+        
+        /// <summary>
+        /// Query the size of a file within a storage container.
+        /// </summary>
+        /// <param name="storage">a storage container to query.</param>
+        /// <param name="path">the relative path of the file to query.</param>
+        /// <param name="length">a pointer to be filled with the file's length.</param>
+        /// <returns>true if the file could be queried or false on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <seealso cref="SDL_ReadStorageFile"/>
+        /// <seealso cref="SDL_StorageReady"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetStorageFileSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetStorageFileSize(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, ulong* length);
+        
+        /// <summary>
+        /// Query the size of a file within a storage container.
+        /// </summary>
+        /// <param name="storage">a storage container to query.</param>
+        /// <param name="path">the relative path of the file to query.</param>
+        /// <param name="length">a pointer to be filled with the file's length.</param>
+        /// <returns>true if the file could be queried or false on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <seealso cref="SDL_ReadStorageFile"/>
+        /// <seealso cref="SDL_StorageReady"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetStorageFileSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetStorageFileSize(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, out ulong length);
         
         /// <summary>
         /// Synchronously read a file from a storage container into a client-provided
@@ -883,7 +944,39 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetStoragePathInfo")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetStoragePathInfo(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 path, out sdl3.SDL_PathInfo info);
+        
+        /// <summary>
+        /// Get information about a filesystem path in a storage container.
+        /// </summary>
+        /// <param name="storage">a storage container.</param>
+        /// <param name="path">the path to query.</param>
+        /// <param name="info">a pointer filled in with information about the path, or NULL to
+        /// check for the existence of a file.</param>
+        /// <returns>true on success or false if the file doesn't exist, or another
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <seealso cref="SDL_StorageReady"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetStoragePathInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetStoragePathInfo(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, sdl3.SDL_PathInfo* info);
+        
+        /// <summary>
+        /// Get information about a filesystem path in a storage container.
+        /// </summary>
+        /// <param name="storage">a storage container.</param>
+        /// <param name="path">the path to query.</param>
+        /// <param name="info">a pointer filled in with information about the path, or NULL to
+        /// check for the existence of a file.</param>
+        /// <returns>true on success or false if the file doesn't exist, or another
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <seealso cref="SDL_StorageReady"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetStoragePathInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetStoragePathInfo(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, out sdl3.SDL_PathInfo info);
         
         /// <summary>
         /// Queries the remaining space in a storage container.
@@ -1009,6 +1102,154 @@ namespace XenoAtom.Interop
         /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GlobStorageDirectory")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial byte** SDL_GlobStorageDirectory(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 path, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 pattern, sdl3.SDL_GlobFlags flags, out int count);
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="storage">a storage container.</param>
+        /// <param name="path">the path of the directory to enumerate, or NULL for the root.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information. The caller should pass the
+        /// returned pointer to SDL_free when done with it.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of '/'. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>If `path` is NULL, this is treated as a request to enumerate the root of
+        /// the storage container's tree. An empty string also works for this.</para>
+        /// <para>It is safe to call this function from any thread, assuming
+        /// the `storage` object is thread-safe.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static string[]? SDL_GlobStorageDirectory(sdl3.SDL_Storage storage, ReadOnlyMemoryUtf8 path, ReadOnlyMemoryUtf8 pattern, sdl3.SDL_GlobFlags flags)
+        {
+            var items = SDL_GlobStorageDirectory(storage, path, pattern, flags, out var items_count);
+            return ToStringsAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="storage">a storage container.</param>
+        /// <param name="path">the path of the directory to enumerate, or NULL for the root.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <param name="count">on return, will be set to the number of items in the returned
+        /// array. Can be NULL.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information. The caller should pass the
+        /// returned pointer to SDL_free when done with it. This is a single
+        /// allocation that should be freed with SDL_free() when it is no
+        /// longer needed.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of '/'. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>If `path` is NULL, this is treated as a request to enumerate the root of
+        /// the storage container's tree. An empty string also works for this.</para>
+        /// <para>It is safe to call this function from any thread, assuming
+        /// the `storage` object is thread-safe.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GlobStorageDirectory")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial byte** SDL_GlobStorageDirectory(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> pattern, sdl3.SDL_GlobFlags flags, int* count);
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="storage">a storage container.</param>
+        /// <param name="path">the path of the directory to enumerate, or NULL for the root.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <param name="count">on return, will be set to the number of items in the returned
+        /// array. Can be NULL.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information. The caller should pass the
+        /// returned pointer to SDL_free when done with it. This is a single
+        /// allocation that should be freed with SDL_free() when it is no
+        /// longer needed.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of '/'. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>If `path` is NULL, this is treated as a request to enumerate the root of
+        /// the storage container's tree. An empty string also works for this.</para>
+        /// <para>It is safe to call this function from any thread, assuming
+        /// the `storage` object is thread-safe.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GlobStorageDirectory")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial byte** SDL_GlobStorageDirectory(sdl3.SDL_Storage storage, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, [global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> pattern, sdl3.SDL_GlobFlags flags, out int count);
+        
+        /// <summary>
+        /// Enumerate a directory tree, filtered by pattern, and return a list.
+        /// </summary>
+        /// <param name="storage">a storage container.</param>
+        /// <param name="path">the path of the directory to enumerate, or NULL for the root.</param>
+        /// <param name="pattern">the pattern that files in the directory must match. Can be
+        /// NULL.</param>
+        /// <param name="flags">`SDL_GLOB_*` bitflags that affect this search.</param>
+        /// <returns>an array of strings on success or NULL on failure; call
+        /// SDL_GetError() for more information. The caller should pass the
+        /// returned pointer to SDL_free when done with it.</returns>
+        /// <remarks>
+        /// <para>Files are filtered out if they don't match the string in `pattern`, which
+        /// may contain wildcard characters `*` (match everything) and `?` (match one
+        /// character). If pattern is NULL, no filtering is done and all results are
+        /// returned. Subdirectories are permitted, and are specified with a path
+        /// separator of '/'. Wildcard characters `*` and `?` never match a path
+        /// separator.</para>
+        /// <para>`flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+        /// case-insensitive.</para>
+        /// <para>The returned array is always NULL-terminated, for your iterating
+        /// convenience, but if `count` is non-NULL, on return it will contain the
+        /// number of items in the array, not counting the NULL terminator.</para>
+        /// <para>If `path` is NULL, this is treated as a request to enumerate the root of
+        /// the storage container's tree. An empty string also works for this.</para>
+        /// <para>It is safe to call this function from any thread, assuming
+        /// the `storage` object is thread-safe.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static string[]? SDL_GlobStorageDirectory(sdl3.SDL_Storage storage, ReadOnlySpan<char> path, ReadOnlySpan<char> pattern, sdl3.SDL_GlobFlags flags)
+        {
+            var items = SDL_GlobStorageDirectory(storage, path, pattern, flags, out var items_count);
+            return ToStringsAndFree(items, (int)items_count);
+        }
     }
 }

@@ -428,6 +428,39 @@ namespace XenoAtom.Interop
         public static partial void SDL_WaitThread(sdl3.SDL_Thread thread, int* status);
         
         /// <summary>
+        /// Wait for a thread to finish.
+        /// </summary>
+        /// <param name="thread">the SDL_Thread pointer that was returned from the
+        /// SDL_CreateThread() call that started this thread.</param>
+        /// <param name="status">a pointer filled in with the value returned from the thread
+        /// function by its 'return', or -1 if the thread has been
+        /// detached or isn't valid, may be NULL.</param>
+        /// <remarks>
+        /// <para>Threads that haven't been detached will remain until this function cleans
+        /// them up. Not doing so is a resource leak.</para>
+        /// <para>Once a thread has been cleaned up through this function, the SDL_Thread
+        /// that references it becomes invalid and should not be referenced again. As
+        /// such, only one thread may call SDL_WaitThread() on another.</para>
+        /// <para>The return code from the thread function is placed in the area pointed to
+        /// by `status`, if `status` is not NULL.</para>
+        /// <para>You may not wait on a thread that has been used in a call to
+        /// SDL_DetachThread(). Use either that function or this one, but not both, or
+        /// behavior is undefined.</para>
+        /// <para>It is safe to pass a NULL thread to this function; it is a no-op.</para>
+        /// <para>Note that the thread pointer is freed by this function and is not valid
+        /// afterward.</para>
+        /// <para>It is safe to call this function from any thread, but only a
+        /// single thread can wait any specific thread to finish.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateThread"/>
+        /// <seealso cref="SDL_DetachThread"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_WaitThread")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_WaitThread(sdl3.SDL_Thread thread, out int status);
+        
+        /// <summary>
         /// Get the current state of a thread.
         /// </summary>
         /// <param name="thread">the thread to query.</param>
@@ -493,6 +526,22 @@ namespace XenoAtom.Interop
         public static partial void* SDL_GetTLS(sdl3.SDL_TLSID* id);
         
         /// <summary>
+        /// Get the current thread's value associated with a thread local storage ID.
+        /// </summary>
+        /// <param name="id">a pointer to the thread local storage ID, may not be NULL.</param>
+        /// <returns>the value associated with the ID for the current thread or NULL if
+        /// no value has been set; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetTLS"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTLS")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_GetTLS(ref sdl3.SDL_TLSID id);
+        
+        /// <summary>
         /// Set the current thread's value associated with a thread local storage ID.
         /// </summary>
         /// <param name="id">a pointer to the thread local storage ID, may not be NULL.</param>
@@ -518,6 +567,33 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_SetTLS(sdl3.SDL_TLSID* id, void* value, sdl3.SDL_TLSDestructorCallback destructor);
+        
+        /// <summary>
+        /// Set the current thread's value associated with a thread local storage ID.
+        /// </summary>
+        /// <param name="id">a pointer to the thread local storage ID, may not be NULL.</param>
+        /// <param name="value">the value to associate with the ID for the current thread.</param>
+        /// <param name="destructor">a function called when the thread exits, to free the
+        /// value, may be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>If the thread local storage ID is not initialized (the value is 0), a new
+        /// ID will be created in a thread-safe way, so all calls using a pointer to
+        /// the same ID will refer to the same local storage.</para>
+        /// <para>Note that replacing a value from a previous call to this function on the
+        /// same thread does _not_ call the previous value's destructor!</para>
+        /// <para>`destructor` can be NULL; it is assumed that `value` does not need to be
+        /// cleaned up if so.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetTLS"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetTLS")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_SetTLS(ref sdl3.SDL_TLSID id, void* value, sdl3.SDL_TLSDestructorCallback destructor);
         
         /// <summary>
         /// Cleanup all TLS data for this thread.

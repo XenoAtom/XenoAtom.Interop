@@ -422,7 +422,91 @@ namespace XenoAtom.Interop
         /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetClipboardData")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_GetClipboardData([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 mime_type, out nuint size);
+        
+        /// <summary>
+        /// Get the data from the clipboard for a given mime type.
+        /// </summary>
+        /// <param name="mime_type">the mime type to read from the clipboard.</param>
+        /// <returns>the retrieved data buffer or NULL on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>The size of text data does not include the terminator, but the text is
+        /// guaranteed to be null-terminated.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasClipboardData"/>
+        /// <seealso cref="SDL_SetClipboardData"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static byte[]? SDL_GetClipboardData(ReadOnlyMemoryUtf8 mime_type)
+        {
+            var items = SDL_GetClipboardData(mime_type, out var items_count);
+            return ToArrayAndFree((byte*)items, (int)items_count);
+        }
+        
+        /// <summary>
+        /// Get the data from the clipboard for a given mime type.
+        /// </summary>
+        /// <param name="mime_type">the mime type to read from the clipboard.</param>
+        /// <param name="size">a pointer filled in with the length of the returned data.</param>
+        /// <returns>the retrieved data buffer or NULL on failure; call SDL_GetError()
+        /// for more information. This should be freed with SDL_free() when it
+        /// is no longer needed.</returns>
+        /// <remarks>
+        /// <para>The size of text data does not include the terminator, but the text is
+        /// guaranteed to be null-terminated.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasClipboardData"/>
+        /// <seealso cref="SDL_SetClipboardData"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetClipboardData")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void* SDL_GetClipboardData([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> mime_type, nuint* size);
+        
+        /// <summary>
+        /// Get the data from the clipboard for a given mime type.
+        /// </summary>
+        /// <param name="mime_type">the mime type to read from the clipboard.</param>
+        /// <param name="size">a pointer filled in with the length of the returned data.</param>
+        /// <returns>the retrieved data buffer or NULL on failure; call SDL_GetError()
+        /// for more information. This should be freed with SDL_free() when it
+        /// is no longer needed.</returns>
+        /// <remarks>
+        /// <para>The size of text data does not include the terminator, but the text is
+        /// guaranteed to be null-terminated.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasClipboardData"/>
+        /// <seealso cref="SDL_SetClipboardData"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetClipboardData")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_GetClipboardData([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> mime_type, out nuint size);
+        
+        /// <summary>
+        /// Get the data from the clipboard for a given mime type.
+        /// </summary>
+        /// <param name="mime_type">the mime type to read from the clipboard.</param>
+        /// <returns>the retrieved data buffer or NULL on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>The size of text data does not include the terminator, but the text is
+        /// guaranteed to be null-terminated.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasClipboardData"/>
+        /// <seealso cref="SDL_SetClipboardData"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static byte[]? SDL_GetClipboardData(ReadOnlySpan<char> mime_type)
+        {
+            var items = SDL_GetClipboardData(mime_type, out var items_count);
+            return ToArrayAndFree((byte*)items, (int)items_count);
+        }
         
         /// <summary>
         /// Query whether there is data in the clipboard for the provided mime type.
@@ -495,5 +579,40 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetClipboardMimeTypes")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial byte** SDL_GetClipboardMimeTypes(nuint* num_mime_types);
+        
+        /// <summary>
+        /// Retrieve the list of mime types available in the clipboard.
+        /// </summary>
+        /// <param name="num_mime_types">a pointer filled with the number of mime types, may
+        /// be NULL.</param>
+        /// <returns>a null-terminated array of strings with mime types, or NULL on
+        /// failure; call SDL_GetError() for more information. This should be
+        /// freed with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetClipboardData"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetClipboardMimeTypes")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial byte** SDL_GetClipboardMimeTypes(out nuint num_mime_types);
+        
+        /// <summary>
+        /// Retrieve the list of mime types available in the clipboard.
+        /// </summary>
+        /// <returns>a null-terminated array of strings with mime types, or NULL on
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetClipboardData"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static string[]? SDL_GetClipboardMimeTypes()
+        {
+            var items = SDL_GetClipboardMimeTypes(out var items_count);
+            return ToStringsAndFree(items, (int)items_count);
+        }
     }
 }

@@ -231,6 +231,29 @@ namespace XenoAtom.Interop
         public static partial byte** SDL_Vulkan_GetInstanceExtensions(uint* count);
         
         /// <summary>
+        /// Get the Vulkan instance extensions needed for vkCreateInstance.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of extensions returned.</param>
+        /// <returns>an array of extension name strings on success, NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This should be called after either calling SDL_Vulkan_LoadLibrary() or
+        /// creating an SDL_Window with the `SDL_WINDOW_VULKAN` flag.</para>
+        /// <para>On return, the variable pointed to by `count` will be set to the number of
+        /// elements returned, suitable for using with
+        /// VkInstanceCreateInfo::enabledExtensionCount, and the returned array can be
+        /// used with VkInstanceCreateInfo::ppEnabledExtensionNames, for calling
+        /// Vulkan's vkCreateInstance API.</para>
+        /// <para>You should not free the returned array; it is owned by SDL.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_Vulkan_CreateSurface"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_Vulkan_GetInstanceExtensions")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial byte** SDL_Vulkan_GetInstanceExtensions(out uint count);
+        
+        /// <summary>
         /// Create a Vulkan rendering surface for a window.
         /// </summary>
         /// <param name="window">the window to which to attach the Vulkan surface.</param>
@@ -256,6 +279,33 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_Vulkan_CreateSurface(sdl3.SDL_Window window, nint instance, void* allocator, ulong* surface);
+        
+        /// <summary>
+        /// Create a Vulkan rendering surface for a window.
+        /// </summary>
+        /// <param name="window">the window to which to attach the Vulkan surface.</param>
+        /// <param name="instance">the Vulkan instance handle.</param>
+        /// <param name="allocator">a VkAllocationCallbacks struct, which lets the app set the
+        /// allocator that creates the surface. Can be NULL.</param>
+        /// <param name="surface">a pointer to a VkSurfaceKHR handle to output the newly
+        /// created surface.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The `window` must have been created with the `SDL_WINDOW_VULKAN` flag and
+        /// `instance` must have been created with extensions returned by
+        /// SDL_Vulkan_GetInstanceExtensions() enabled.</para>
+        /// <para>If `allocator` is NULL, Vulkan will use the system default allocator. This
+        /// argument is passed directly to Vulkan and isn't used by SDL itself.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_Vulkan_GetInstanceExtensions"/>
+        /// <seealso cref="SDL_Vulkan_DestroySurface"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_Vulkan_CreateSurface")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_Vulkan_CreateSurface(sdl3.SDL_Window window, nint instance, void* allocator, out ulong surface);
         
         /// <summary>
         /// Destroy the Vulkan rendering surface of a window.

@@ -291,6 +291,30 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_AssertionHandler SDL_GetAssertionHandler(void** puserdata);
         
         /// <summary>
+        /// Get the current assertion handler.
+        /// </summary>
+        /// <param name="puserdata">pointer which is filled with the "userdata" pointer that
+        /// was passed to SDL_SetAssertionHandler().</param>
+        /// <returns>the SDL_AssertionHandler that is called when an assert triggers.</returns>
+        /// <remarks>
+        /// <para>This returns the function pointer that is called when an assertion is
+        /// triggered. This is either the value last passed to
+        /// SDL_SetAssertionHandler(), or if no application-specified function is set,
+        /// is equivalent to calling SDL_GetDefaultAssertionHandler().</para>
+        /// <para>The parameter `puserdata` is a pointer to a void*, which will store the
+        /// "userdata" pointer that was passed to SDL_SetAssertionHandler(). This value
+        /// will always be NULL for the default handler. If you don't care about this
+        /// data, it is safe to pass a NULL pointer to this function to ignore it.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAssertionHandler"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAssertionHandler")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_AssertionHandler SDL_GetAssertionHandler(out void* puserdata);
+        
+        /// <summary>
         /// Get a list of all assertion failures.
         /// </summary>
         /// <returns>a list of all failed assertions or NULL if the list is empty. This

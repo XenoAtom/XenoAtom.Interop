@@ -4906,6 +4906,46 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_GPUComputePipeline SDL_CreateGPUComputePipeline(sdl3.SDL_GPUDevice device, sdl3.SDL_GPUComputePipelineCreateInfo* createinfo);
         
         /// <summary>
+        /// Creates a pipeline object to be used in a compute workflow.
+        /// </summary>
+        /// <param name="device">a GPU Context.</param>
+        /// <param name="createinfo">a struct describing the state of the compute pipeline to
+        /// create.</param>
+        /// <returns>a compute pipeline object on success, or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Shader resource bindings must be authored to follow a particular order
+        /// depending on the shader format.</para>
+        /// <para>For SPIR-V shaders, use the following resource sets:</para>
+        /// <para>- 0: Sampled textures, followed by read-only storage textures, followed by
+        /// read-only storage buffers
+        /// - 1: Read-write storage textures, followed by read-write storage buffers
+        /// - 2: Uniform buffers</para>
+        /// <para>For DXBC and DXIL shaders, use the following register order:</para>
+        /// <para>- (t[n], space0): Sampled textures, followed by read-only storage textures,
+        /// followed by read-only storage buffers
+        /// - (u[n], space1): Read-write storage textures, followed by read-write
+        /// storage buffers
+        /// - (b[n], space2): Uniform buffers</para>
+        /// <para>For MSL/metallib, use the following order:</para>
+        /// <para>- [[buffer]]: Uniform buffers, followed by read-only storage buffers,
+        /// followed by read-write storage buffers
+        /// - [[texture]]: Sampled textures, followed by read-only storage textures,
+        /// followed by read-write storage textures</para>
+        /// <para>There are optional properties that can be provided through `props`. These
+        /// are the supported properties:</para>
+        /// <para>- `SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING`: a name that can be
+        /// displayed in debugging tools.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_BindGPUComputePipeline"/>
+        /// <seealso cref="SDL_ReleaseGPUComputePipeline"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUComputePipeline")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPUComputePipeline SDL_CreateGPUComputePipeline(sdl3.SDL_GPUDevice device, in sdl3.SDL_GPUComputePipelineCreateInfo createinfo);
+        
+        /// <summary>
         /// Creates a pipeline object to be used in a graphics workflow.
         /// </summary>
         /// <param name="device">a GPU Context.</param>
@@ -4929,6 +4969,29 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_GPUGraphicsPipeline SDL_CreateGPUGraphicsPipeline(sdl3.SDL_GPUDevice device, sdl3.SDL_GPUGraphicsPipelineCreateInfo* createinfo);
         
         /// <summary>
+        /// Creates a pipeline object to be used in a graphics workflow.
+        /// </summary>
+        /// <param name="device">a GPU Context.</param>
+        /// <param name="createinfo">a struct describing the state of the graphics pipeline to
+        /// create.</param>
+        /// <returns>a graphics pipeline object on success, or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>There are optional properties that can be provided through `props`. These
+        /// are the supported properties:</para>
+        /// <para>- `SDL_PROP_GPU_GRAPHICSPIPELINE_CREATE_NAME_STRING`: a name that can be
+        /// displayed in debugging tools.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUShader"/>
+        /// <seealso cref="SDL_BindGPUGraphicsPipeline"/>
+        /// <seealso cref="SDL_ReleaseGPUGraphicsPipeline"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUGraphicsPipeline")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPUGraphicsPipeline SDL_CreateGPUGraphicsPipeline(sdl3.SDL_GPUDevice device, in sdl3.SDL_GPUGraphicsPipelineCreateInfo createinfo);
+        
+        /// <summary>
         /// Creates a sampler object to be used when binding textures in a graphics
         /// workflow.
         /// </summary>
@@ -4950,6 +5013,29 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUSampler")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_GPUSampler SDL_CreateGPUSampler(sdl3.SDL_GPUDevice device, sdl3.SDL_GPUSamplerCreateInfo* createinfo);
+        
+        /// <summary>
+        /// Creates a sampler object to be used when binding textures in a graphics
+        /// workflow.
+        /// </summary>
+        /// <param name="device">a GPU Context.</param>
+        /// <param name="createinfo">a struct describing the state of the sampler to create.</param>
+        /// <returns>a sampler object on success, or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>There are optional properties that can be provided through `props`. These
+        /// are the supported properties:</para>
+        /// <para>- `SDL_PROP_GPU_SAMPLER_CREATE_NAME_STRING`: a name that can be displayed
+        /// in debugging tools.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_BindGPUVertexSamplers"/>
+        /// <seealso cref="SDL_BindGPUFragmentSamplers"/>
+        /// <seealso cref="SDL_ReleaseGPUSampler"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUSampler")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPUSampler SDL_CreateGPUSampler(sdl3.SDL_GPUDevice device, in sdl3.SDL_GPUSamplerCreateInfo createinfo);
         
         /// <summary>
         /// Creates a shader to be used when creating a graphics pipeline.
@@ -5013,6 +5099,67 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_GPUShader SDL_CreateGPUShader(sdl3.SDL_GPUDevice device, sdl3.SDL_GPUShaderCreateInfo* createinfo);
         
         /// <summary>
+        /// Creates a shader to be used when creating a graphics pipeline.
+        /// </summary>
+        /// <param name="device">a GPU Context.</param>
+        /// <param name="createinfo">a struct describing the state of the shader to create.</param>
+        /// <returns>a shader object on success, or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Shader resource bindings must be authored to follow a particular order
+        /// depending on the shader format.</para>
+        /// <para>For SPIR-V shaders, use the following resource sets:</para>
+        /// <para>For vertex shaders:</para>
+        /// <para>- 0: Sampled textures, followed by storage textures, followed by storage
+        /// buffers
+        /// - 1: Uniform buffers</para>
+        /// <para>For fragment shaders:</para>
+        /// <para>- 2: Sampled textures, followed by storage textures, followed by storage
+        /// buffers
+        /// - 3: Uniform buffers</para>
+        /// <para>For DXBC and DXIL shaders, use the following register order:</para>
+        /// <para>For vertex shaders:</para>
+        /// <para>- (t[n], space0): Sampled textures, followed by storage textures, followed
+        /// by storage buffers
+        /// - (s[n], space0): Samplers with indices corresponding to the sampled
+        /// textures
+        /// - (b[n], space1): Uniform buffers</para>
+        /// <para>For pixel shaders:</para>
+        /// <para>- (t[n], space2): Sampled textures, followed by storage textures, followed
+        /// by storage buffers
+        /// - (s[n], space2): Samplers with indices corresponding to the sampled
+        /// textures
+        /// - (b[n], space3): Uniform buffers</para>
+        /// <para>For MSL/metallib, use the following order:</para>
+        /// <para>- [[texture]]: Sampled textures, followed by storage textures
+        /// - [[sampler]]: Samplers with indices corresponding to the sampled textures
+        /// - [[buffer]]: Uniform buffers, followed by storage buffers. Vertex buffer 0
+        /// is bound at [[buffer(14)]], vertex buffer 1 at [[buffer(15)]], and so on.
+        /// Rather than manually authoring vertex buffer indices, use the
+        /// [[stage_in]] attribute which will automatically use the vertex input
+        /// information from the SDL_GPUGraphicsPipeline.</para>
+        /// <para>Shader semantics other than system-value semantics do not matter in D3D12
+        /// and for ease of use the SDL implementation assumes that non system-value
+        /// semantics will all be TEXCOORD. If you are using HLSL as the shader source
+        /// language, your vertex semantics should start at TEXCOORD0 and increment
+        /// like so: TEXCOORD1, TEXCOORD2, etc. If you wish to change the semantic
+        /// prefix to something other than TEXCOORD you can use
+        /// SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING with
+        /// SDL_CreateGPUDeviceWithProperties().</para>
+        /// <para>There are optional properties that can be provided through `props`. These
+        /// are the supported properties:</para>
+        /// <para>- `SDL_PROP_GPU_SHADER_CREATE_NAME_STRING`: a name that can be displayed in
+        /// debugging tools.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUGraphicsPipeline"/>
+        /// <seealso cref="SDL_ReleaseGPUShader"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUShader")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPUShader SDL_CreateGPUShader(sdl3.SDL_GPUDevice device, in sdl3.SDL_GPUShaderCreateInfo createinfo);
+        
+        /// <summary>
         /// Creates a texture object to be used in graphics or compute workflows.
         /// </summary>
         /// <param name="device">a GPU Context.</param>
@@ -5070,6 +5217,63 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_GPUTexture SDL_CreateGPUTexture(sdl3.SDL_GPUDevice device, sdl3.SDL_GPUTextureCreateInfo* createinfo);
         
         /// <summary>
+        /// Creates a texture object to be used in graphics or compute workflows.
+        /// </summary>
+        /// <param name="device">a GPU Context.</param>
+        /// <param name="createinfo">a struct describing the state of the texture to create.</param>
+        /// <returns>a texture object on success, or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>The contents of this texture are undefined until data is written to the
+        /// texture, either via SDL_UploadToGPUTexture or by performing a render or
+        /// compute pass with this texture as a target.</para>
+        /// <para>Note that certain combinations of usage flags are invalid. For example, a
+        /// texture cannot have both the SAMPLER and GRAPHICS_STORAGE_READ flags.</para>
+        /// <para>If you request a sample count higher than the hardware supports, the
+        /// implementation will automatically fall back to the highest available sample
+        /// count.</para>
+        /// <para>There are optional properties that can be provided through
+        /// SDL_GPUTextureCreateInfo's `props`. These are the supported properties:</para>
+        /// <para>- `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_R_FLOAT`: (Direct3D 12 only) if
+        /// the texture usage is SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, clear the texture
+        /// to a color with this red intensity. Defaults to zero.
+        /// - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_G_FLOAT`: (Direct3D 12 only) if
+        /// the texture usage is SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, clear the texture
+        /// to a color with this green intensity. Defaults to zero.
+        /// - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_B_FLOAT`: (Direct3D 12 only) if
+        /// the texture usage is SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, clear the texture
+        /// to a color with this blue intensity. Defaults to zero.
+        /// - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_A_FLOAT`: (Direct3D 12 only) if
+        /// the texture usage is SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, clear the texture
+        /// to a color with this alpha intensity. Defaults to zero.
+        /// - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_DEPTH_FLOAT`: (Direct3D 12 only)
+        /// if the texture usage is SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, clear
+        /// the texture to a depth of this value. Defaults to zero.
+        /// - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_STENCIL_NUMBER`: (Direct3D 12
+        /// only) if the texture usage is SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
+        /// clear the texture to a stencil of this Uint8 value. Defaults to zero.
+        /// - `SDL_PROP_GPU_TEXTURE_CREATE_NAME_STRING`: a name that can be displayed
+        /// in debugging tools.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_DownloadFromGPUTexture"/>
+        /// <seealso cref="SDL_BeginGPURenderPass"/>
+        /// <seealso cref="SDL_BeginGPUComputePass"/>
+        /// <seealso cref="SDL_BindGPUVertexStorageTextures"/>
+        /// <seealso cref="SDL_BindGPUFragmentSamplers"/>
+        /// <seealso cref="SDL_BindGPUFragmentStorageTextures"/>
+        /// <seealso cref="SDL_BindGPUComputeStorageTextures"/>
+        /// <seealso cref="SDL_BlitGPUTexture"/>
+        /// <seealso cref="SDL_ReleaseGPUTexture"/>
+        /// <seealso cref="SDL_GPUTextureSupportsFormat"/>
+        /// <seealso cref="SDL_UploadToGPUTexture"/>
+        /// <seealso cref="SDL_BindGPUVertexSamplers"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPUTexture SDL_CreateGPUTexture(sdl3.SDL_GPUDevice device, in sdl3.SDL_GPUTextureCreateInfo createinfo);
+        
+        /// <summary>
         /// Creates a buffer object to be used in graphics or compute workflows.
         /// </summary>
         /// <param name="device">a GPU Context.</param>
@@ -5112,6 +5316,48 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_GPUBuffer SDL_CreateGPUBuffer(sdl3.SDL_GPUDevice device, sdl3.SDL_GPUBufferCreateInfo* createinfo);
         
         /// <summary>
+        /// Creates a buffer object to be used in graphics or compute workflows.
+        /// </summary>
+        /// <param name="device">a GPU Context.</param>
+        /// <param name="createinfo">a struct describing the state of the buffer to create.</param>
+        /// <returns>a buffer object on success, or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>The contents of this buffer are undefined until data is written to the
+        /// buffer.</para>
+        /// <para>Note that certain combinations of usage flags are invalid. For example, a
+        /// buffer cannot have both the VERTEX and INDEX flags.</para>
+        /// <para>If you use a STORAGE flag, the data in the buffer must respect std140
+        /// layout conventions. In practical terms this means you must ensure that vec3
+        /// and vec4 fields are 16-byte aligned.</para>
+        /// <para>For better understanding of underlying concepts and memory management with
+        /// SDL GPU API, you may refer
+        /// [this blog post](https://moonside.games/posts/sdl-gpu-concepts-cycling/)
+        /// .</para>
+        /// <para>There are optional properties that can be provided through `props`. These
+        /// are the supported properties:</para>
+        /// <para>- `SDL_PROP_GPU_BUFFER_CREATE_NAME_STRING`: a name that can be displayed in
+        /// debugging tools.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_DownloadFromGPUBuffer"/>
+        /// <seealso cref="SDL_CopyGPUBufferToBuffer"/>
+        /// <seealso cref="SDL_BindGPUVertexBuffers"/>
+        /// <seealso cref="SDL_BindGPUVertexStorageBuffers"/>
+        /// <seealso cref="SDL_BindGPUFragmentStorageBuffers"/>
+        /// <seealso cref="SDL_DrawGPUPrimitivesIndirect"/>
+        /// <seealso cref="SDL_DrawGPUIndexedPrimitivesIndirect"/>
+        /// <seealso cref="SDL_BindGPUComputeStorageBuffers"/>
+        /// <seealso cref="SDL_DispatchGPUComputeIndirect"/>
+        /// <seealso cref="SDL_ReleaseGPUBuffer"/>
+        /// <seealso cref="SDL_UploadToGPUBuffer"/>
+        /// <seealso cref="SDL_BindGPUIndexBuffer"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUBuffer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPUBuffer SDL_CreateGPUBuffer(sdl3.SDL_GPUDevice device, in sdl3.SDL_GPUBufferCreateInfo createinfo);
+        
+        /// <summary>
         /// Creates a transfer buffer to be used when uploading to or downloading from
         /// graphics resources.
         /// </summary>
@@ -5138,6 +5384,34 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUTransferBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_GPUTransferBuffer SDL_CreateGPUTransferBuffer(sdl3.SDL_GPUDevice device, sdl3.SDL_GPUTransferBufferCreateInfo* createinfo);
+        
+        /// <summary>
+        /// Creates a transfer buffer to be used when uploading to or downloading from
+        /// graphics resources.
+        /// </summary>
+        /// <param name="device">a GPU Context.</param>
+        /// <param name="createinfo">a struct describing the state of the transfer buffer to
+        /// create.</param>
+        /// <returns>a transfer buffer on success, or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Download buffers can be particularly expensive to create, so it is good
+        /// practice to reuse them if data will be downloaded regularly.</para>
+        /// <para>There are optional properties that can be provided through `props`. These
+        /// are the supported properties:</para>
+        /// <para>- `SDL_PROP_GPU_TRANSFERBUFFER_CREATE_NAME_STRING`: a name that can be
+        /// displayed in debugging tools.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_UploadToGPUBuffer"/>
+        /// <seealso cref="SDL_DownloadFromGPUBuffer"/>
+        /// <seealso cref="SDL_UploadToGPUTexture"/>
+        /// <seealso cref="SDL_DownloadFromGPUTexture"/>
+        /// <seealso cref="SDL_ReleaseGPUTransferBuffer"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPUTransferBuffer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPUTransferBuffer SDL_CreateGPUTransferBuffer(sdl3.SDL_GPUDevice device, in sdl3.SDL_GPUTransferBufferCreateInfo createinfo);
         
         /// <summary>
         /// Sets an arbitrary string constant to label a buffer.
@@ -5627,6 +5901,115 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_GPURenderPass SDL_BeginGPURenderPass(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_GPUColorTargetInfo* color_target_infos, uint num_color_targets, sdl3.SDL_GPUDepthStencilTargetInfo* depth_stencil_target_info);
         
         /// <summary>
+        /// Begins a render pass on a command buffer.
+        /// </summary>
+        /// <param name="command_buffer">a command buffer.</param>
+        /// <param name="color_target_infos">an array of texture subresources with
+        /// corresponding clear values and load/store ops.</param>
+        /// <param name="num_color_targets">the number of color targets in the
+        /// color_target_infos array.</param>
+        /// <param name="depth_stencil_target_info">a texture subresource with corresponding
+        /// clear value and load/store ops, may be
+        /// NULL.</param>
+        /// <returns>a render pass handle.</returns>
+        /// <remarks>
+        /// <para>A render pass consists of a set of texture subresources (or depth slices in
+        /// the 3D texture case) which will be rendered to during the render pass,
+        /// along with corresponding clear values and load/store operations. All
+        /// operations related to graphics pipelines must take place inside of a render
+        /// pass. A default viewport and scissor state are automatically set when this
+        /// is called. You cannot begin another render pass, or begin a compute pass or
+        /// copy pass until you have ended the render pass.</para>
+        /// <para>Using SDL_GPU_LOADOP_LOAD before any contents have been written to the
+        /// texture subresource will result in undefined behavior. SDL_GPU_LOADOP_CLEAR
+        /// will set the contents of the texture subresource to a single value before
+        /// any rendering is performed. It's fine to do an empty render pass using
+        /// SDL_GPU_STOREOP_STORE to clear a texture, but in general it's better to
+        /// think of clearing not as an independent operation but as something that's
+        /// done as the beginning of a render pass.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_EndGPURenderPass"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BeginGPURenderPass")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPURenderPass SDL_BeginGPURenderPass(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_GPUColorTargetInfo* color_target_infos, uint num_color_targets, in sdl3.SDL_GPUDepthStencilTargetInfo depth_stencil_target_info);
+        
+        /// <summary>
+        /// Begins a render pass on a command buffer.
+        /// </summary>
+        /// <param name="command_buffer">a command buffer.</param>
+        /// <param name="color_target_infos">an array of texture subresources with
+        /// corresponding clear values and load/store ops.</param>
+        /// <param name="depth_stencil_target_info">a texture subresource with corresponding
+        /// clear value and load/store ops, may be
+        /// NULL.</param>
+        /// <returns>a render pass handle.</returns>
+        /// <remarks>
+        /// <para>A render pass consists of a set of texture subresources (or depth slices in
+        /// the 3D texture case) which will be rendered to during the render pass,
+        /// along with corresponding clear values and load/store operations. All
+        /// operations related to graphics pipelines must take place inside of a render
+        /// pass. A default viewport and scissor state are automatically set when this
+        /// is called. You cannot begin another render pass, or begin a compute pass or
+        /// copy pass until you have ended the render pass.</para>
+        /// <para>Using SDL_GPU_LOADOP_LOAD before any contents have been written to the
+        /// texture subresource will result in undefined behavior. SDL_GPU_LOADOP_CLEAR
+        /// will set the contents of the texture subresource to a single value before
+        /// any rendering is performed. It's fine to do an empty render pass using
+        /// SDL_GPU_STOREOP_STORE to clear a texture, but in general it's better to
+        /// think of clearing not as an independent operation but as something that's
+        /// done as the beginning of a render pass.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_EndGPURenderPass"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_GPURenderPass SDL_BeginGPURenderPass(sdl3.SDL_GPUCommandBuffer command_buffer, ReadOnlySpan<sdl3.SDL_GPUColorTargetInfo> color_target_infos, sdl3.SDL_GPUDepthStencilTargetInfo* depth_stencil_target_info)
+        {
+            fixed (sdl3.SDL_GPUColorTargetInfo* color_target_infos_ = color_target_infos)
+            {
+                return SDL_BeginGPURenderPass(command_buffer, color_target_infos_, (uint)color_target_infos.Length, depth_stencil_target_info);
+            }
+        }
+        
+        /// <summary>
+        /// Begins a render pass on a command buffer.
+        /// </summary>
+        /// <param name="command_buffer">a command buffer.</param>
+        /// <param name="color_target_infos">an array of texture subresources with
+        /// corresponding clear values and load/store ops.</param>
+        /// <param name="depth_stencil_target_info">a texture subresource with corresponding
+        /// clear value and load/store ops, may be
+        /// NULL.</param>
+        /// <returns>a render pass handle.</returns>
+        /// <remarks>
+        /// <para>A render pass consists of a set of texture subresources (or depth slices in
+        /// the 3D texture case) which will be rendered to during the render pass,
+        /// along with corresponding clear values and load/store operations. All
+        /// operations related to graphics pipelines must take place inside of a render
+        /// pass. A default viewport and scissor state are automatically set when this
+        /// is called. You cannot begin another render pass, or begin a compute pass or
+        /// copy pass until you have ended the render pass.</para>
+        /// <para>Using SDL_GPU_LOADOP_LOAD before any contents have been written to the
+        /// texture subresource will result in undefined behavior. SDL_GPU_LOADOP_CLEAR
+        /// will set the contents of the texture subresource to a single value before
+        /// any rendering is performed. It's fine to do an empty render pass using
+        /// SDL_GPU_STOREOP_STORE to clear a texture, but in general it's better to
+        /// think of clearing not as an independent operation but as something that's
+        /// done as the beginning of a render pass.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_EndGPURenderPass"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_GPURenderPass SDL_BeginGPURenderPass(sdl3.SDL_GPUCommandBuffer command_buffer, ReadOnlySpan<sdl3.SDL_GPUColorTargetInfo> color_target_infos, in sdl3.SDL_GPUDepthStencilTargetInfo depth_stencil_target_info)
+        {
+            fixed (sdl3.SDL_GPUColorTargetInfo* color_target_infos_ = color_target_infos)
+            {
+                return SDL_BeginGPURenderPass(command_buffer, color_target_infos_, (uint)color_target_infos.Length, in depth_stencil_target_info);
+            }
+        }
+        
+        /// <summary>
         /// Binds a graphics pipeline on a render pass to be used in rendering.
         /// </summary>
         /// <param name="render_pass">a render pass handle.</param>
@@ -5651,6 +6034,16 @@ namespace XenoAtom.Interop
         public static partial void SDL_SetGPUViewport(sdl3.SDL_GPURenderPass render_pass, sdl3.SDL_GPUViewport* viewport);
         
         /// <summary>
+        /// Sets the current viewport state on a command buffer.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="viewport">the viewport to set.</param>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetGPUViewport")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_SetGPUViewport(sdl3.SDL_GPURenderPass render_pass, in sdl3.SDL_GPUViewport viewport);
+        
+        /// <summary>
         /// Sets the current scissor state on a command buffer.
         /// </summary>
         /// <param name="render_pass">a render pass handle.</param>
@@ -5659,6 +6052,16 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetGPUScissor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_SetGPUScissor(sdl3.SDL_GPURenderPass render_pass, sdl3.SDL_Rect* scissor);
+        
+        /// <summary>
+        /// Sets the current scissor state on a command buffer.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="scissor">the scissor area to set.</param>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetGPUScissor")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_SetGPUScissor(sdl3.SDL_GPURenderPass render_pass, in sdl3.SDL_Rect scissor);
         
         /// <summary>
         /// Sets the current blend constants on a command buffer.
@@ -5697,6 +6100,23 @@ namespace XenoAtom.Interop
         public static partial void SDL_BindGPUVertexBuffers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, sdl3.SDL_GPUBufferBinding* bindings, uint num_bindings);
         
         /// <summary>
+        /// Binds vertex buffers on a command buffer for use with subsequent draw
+        /// calls.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="first_slot">the vertex buffer slot to begin binding from.</param>
+        /// <param name="bindings">an array of SDL_GPUBufferBinding structs containing vertex
+        /// buffers and offset values.</param>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUVertexBuffers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUBufferBinding> bindings)
+        {
+            fixed (sdl3.SDL_GPUBufferBinding* bindings_ = bindings)
+            {
+                SDL_BindGPUVertexBuffers(render_pass, first_slot, bindings_, (uint)bindings.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds an index buffer on a command buffer for use with subsequent draw
         /// calls.
         /// </summary>
@@ -5708,6 +6128,19 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BindGPUIndexBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_BindGPUIndexBuffer(sdl3.SDL_GPURenderPass render_pass, sdl3.SDL_GPUBufferBinding* binding, sdl3.SDL_GPUIndexElementSize index_element_size);
+        
+        /// <summary>
+        /// Binds an index buffer on a command buffer for use with subsequent draw
+        /// calls.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="binding">a pointer to a struct containing an index buffer and offset.</param>
+        /// <param name="index_element_size">whether the index values in the buffer are 16- or
+        /// 32-bit.</param>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BindGPUIndexBuffer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_BindGPUIndexBuffer(sdl3.SDL_GPURenderPass render_pass, in sdl3.SDL_GPUBufferBinding binding, sdl3.SDL_GPUIndexElementSize index_element_size);
         
         /// <summary>
         /// Binds texture-sampler pairs for use on the vertex shader.
@@ -5733,6 +6166,31 @@ namespace XenoAtom.Interop
         public static partial void SDL_BindGPUVertexSamplers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, sdl3.SDL_GPUTextureSamplerBinding* texture_sampler_bindings, uint num_bindings);
         
         /// <summary>
+        /// Binds texture-sampler pairs for use on the vertex shader.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="first_slot">the vertex sampler slot to begin binding from.</param>
+        /// <param name="texture_sampler_bindings">an array of texture-sampler binding
+        /// structs.</param>
+        /// <remarks>
+        /// <para>The textures must have been created with SDL_GPU_TEXTUREUSAGE_SAMPLER.</para>
+        /// <para>The textures being bound must have a matching type declared in the shader
+        /// (2D, 3D, etc.). Multisample textures are not allowed.</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUShader().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUShader"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUVertexSamplers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUTextureSamplerBinding> texture_sampler_bindings)
+        {
+            fixed (sdl3.SDL_GPUTextureSamplerBinding* texture_sampler_bindings_ = texture_sampler_bindings)
+            {
+                SDL_BindGPUVertexSamplers(render_pass, first_slot, texture_sampler_bindings_, (uint)texture_sampler_bindings.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds storage textures for use on the vertex shader.
         /// </summary>
         /// <param name="render_pass">a render pass handle.</param>
@@ -5755,6 +6213,31 @@ namespace XenoAtom.Interop
         public static partial void SDL_BindGPUVertexStorageTextures(sdl3.SDL_GPURenderPass render_pass, uint first_slot, sdl3.SDL_GPUTexture* storage_textures, uint num_bindings);
         
         /// <summary>
+        /// Binds storage textures for use on the vertex shader.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="first_slot">the vertex storage texture slot to begin binding from.</param>
+        /// <param name="storage_textures">an array of storage textures.</param>
+        /// <remarks>
+        /// <para>These textures must have been created with
+        /// SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ.</para>
+        /// <para>The textures being bound must have a matching type declared in the shader
+        /// (2D, 3D, 2DMS, etc.)</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUShader().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUShader"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUVertexStorageTextures(sdl3.SDL_GPURenderPass render_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUTexture> storage_textures)
+        {
+            fixed (sdl3.SDL_GPUTexture* storage_textures_ = storage_textures)
+            {
+                SDL_BindGPUVertexStorageTextures(render_pass, first_slot, storage_textures_, (uint)storage_textures.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds storage buffers for use on the vertex shader.
         /// </summary>
         /// <param name="render_pass">a render pass handle.</param>
@@ -5773,6 +6256,29 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BindGPUVertexStorageBuffers")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_BindGPUVertexStorageBuffers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, sdl3.SDL_GPUBuffer* storage_buffers, uint num_bindings);
+        
+        /// <summary>
+        /// Binds storage buffers for use on the vertex shader.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="first_slot">the vertex storage buffer slot to begin binding from.</param>
+        /// <param name="storage_buffers">an array of buffers.</param>
+        /// <remarks>
+        /// <para>These buffers must have been created with
+        /// SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ.</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUShader().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUShader"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUVertexStorageBuffers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUBuffer> storage_buffers)
+        {
+            fixed (sdl3.SDL_GPUBuffer* storage_buffers_ = storage_buffers)
+            {
+                SDL_BindGPUVertexStorageBuffers(render_pass, first_slot, storage_buffers_, (uint)storage_buffers.Length);
+            }
+        }
         
         /// <summary>
         /// Binds texture-sampler pairs for use on the fragment shader.
@@ -5798,6 +6304,31 @@ namespace XenoAtom.Interop
         public static partial void SDL_BindGPUFragmentSamplers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, sdl3.SDL_GPUTextureSamplerBinding* texture_sampler_bindings, uint num_bindings);
         
         /// <summary>
+        /// Binds texture-sampler pairs for use on the fragment shader.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="first_slot">the fragment sampler slot to begin binding from.</param>
+        /// <param name="texture_sampler_bindings">an array of texture-sampler binding
+        /// structs.</param>
+        /// <remarks>
+        /// <para>The textures must have been created with SDL_GPU_TEXTUREUSAGE_SAMPLER.</para>
+        /// <para>The textures being bound must have a matching type declared in the shader
+        /// (2D, 3D, etc.). Multisample textures are not allowed.</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUShader().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUShader"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUFragmentSamplers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUTextureSamplerBinding> texture_sampler_bindings)
+        {
+            fixed (sdl3.SDL_GPUTextureSamplerBinding* texture_sampler_bindings_ = texture_sampler_bindings)
+            {
+                SDL_BindGPUFragmentSamplers(render_pass, first_slot, texture_sampler_bindings_, (uint)texture_sampler_bindings.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds storage textures for use on the fragment shader.
         /// </summary>
         /// <param name="render_pass">a render pass handle.</param>
@@ -5820,6 +6351,31 @@ namespace XenoAtom.Interop
         public static partial void SDL_BindGPUFragmentStorageTextures(sdl3.SDL_GPURenderPass render_pass, uint first_slot, sdl3.SDL_GPUTexture* storage_textures, uint num_bindings);
         
         /// <summary>
+        /// Binds storage textures for use on the fragment shader.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="first_slot">the fragment storage texture slot to begin binding from.</param>
+        /// <param name="storage_textures">an array of storage textures.</param>
+        /// <remarks>
+        /// <para>These textures must have been created with
+        /// SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ.</para>
+        /// <para>The textures being bound must have a matching type declared in the shader
+        /// (2D, 3D, 2DMS, etc.)</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUShader().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUShader"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUFragmentStorageTextures(sdl3.SDL_GPURenderPass render_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUTexture> storage_textures)
+        {
+            fixed (sdl3.SDL_GPUTexture* storage_textures_ = storage_textures)
+            {
+                SDL_BindGPUFragmentStorageTextures(render_pass, first_slot, storage_textures_, (uint)storage_textures.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds storage buffers for use on the fragment shader.
         /// </summary>
         /// <param name="render_pass">a render pass handle.</param>
@@ -5838,6 +6394,29 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BindGPUFragmentStorageBuffers")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_BindGPUFragmentStorageBuffers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, sdl3.SDL_GPUBuffer* storage_buffers, uint num_bindings);
+        
+        /// <summary>
+        /// Binds storage buffers for use on the fragment shader.
+        /// </summary>
+        /// <param name="render_pass">a render pass handle.</param>
+        /// <param name="first_slot">the fragment storage buffer slot to begin binding from.</param>
+        /// <param name="storage_buffers">an array of storage buffers.</param>
+        /// <remarks>
+        /// <para>These buffers must have been created with
+        /// SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ.</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUShader().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUShader"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUFragmentStorageBuffers(sdl3.SDL_GPURenderPass render_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUBuffer> storage_buffers)
+        {
+            fixed (sdl3.SDL_GPUBuffer* storage_buffers_ = storage_buffers)
+            {
+                SDL_BindGPUFragmentStorageBuffers(render_pass, first_slot, storage_buffers_, (uint)storage_buffers.Length);
+            }
+        }
         
         /// <summary>
         /// Draws data using bound graphics state with an index buffer and instancing
@@ -5982,6 +6561,46 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_GPUComputePass SDL_BeginGPUComputePass(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_GPUStorageTextureReadWriteBinding* storage_texture_bindings, uint num_storage_texture_bindings, sdl3.SDL_GPUStorageBufferReadWriteBinding* storage_buffer_bindings, uint num_storage_buffer_bindings);
         
         /// <summary>
+        /// Begins a compute pass on a command buffer.
+        /// </summary>
+        /// <param name="command_buffer">a command buffer.</param>
+        /// <param name="storage_texture_bindings">an array of writeable storage texture
+        /// binding structs.</param>
+        /// <param name="storage_buffer_bindings">an array of writeable storage buffer binding
+        /// structs.</param>
+        /// <returns>a compute pass handle.</returns>
+        /// <remarks>
+        /// <para>A compute pass is defined by a set of texture subresources and buffers that
+        /// may be written to by compute pipelines. These textures and buffers must
+        /// have been created with the COMPUTE_STORAGE_WRITE bit or the
+        /// COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE bit. If you do not create a texture
+        /// with COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE, you must not read from the
+        /// texture in the compute pass. All operations related to compute pipelines
+        /// must take place inside of a compute pass. You must not begin another
+        /// compute pass, or a render pass or copy pass before ending the compute pass.</para>
+        /// <para>A VERY IMPORTANT NOTE - Reads and writes in compute passes are NOT
+        /// implicitly synchronized. This means you may cause data races by both
+        /// reading and writing a resource region in a compute pass, or by writing
+        /// multiple times to a resource region. If your compute work depends on
+        /// reading the completed output from a previous dispatch, you MUST end the
+        /// current compute pass and begin a new one before you can safely access the
+        /// data. Otherwise you will receive unexpected results. Reading and writing a
+        /// texture in the same compute pass is only supported by specific texture
+        /// formats. Make sure you check the format support!</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_EndGPUComputePass"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_GPUComputePass SDL_BeginGPUComputePass(sdl3.SDL_GPUCommandBuffer command_buffer, ReadOnlySpan<sdl3.SDL_GPUStorageTextureReadWriteBinding> storage_texture_bindings, ReadOnlySpan<sdl3.SDL_GPUStorageBufferReadWriteBinding> storage_buffer_bindings)
+        {
+            fixed (sdl3.SDL_GPUStorageTextureReadWriteBinding* storage_texture_bindings_ = storage_texture_bindings)
+            fixed (sdl3.SDL_GPUStorageBufferReadWriteBinding* storage_buffer_bindings_ = storage_buffer_bindings)
+            {
+                return SDL_BeginGPUComputePass(command_buffer, storage_texture_bindings_, (uint)storage_texture_bindings.Length, storage_buffer_bindings_, (uint)storage_buffer_bindings.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds a compute pipeline on a command buffer for use in compute dispatch.
         /// </summary>
         /// <param name="compute_pass">a compute pass handle.</param>
@@ -6015,6 +6634,31 @@ namespace XenoAtom.Interop
         public static partial void SDL_BindGPUComputeSamplers(sdl3.SDL_GPUComputePass compute_pass, uint first_slot, sdl3.SDL_GPUTextureSamplerBinding* texture_sampler_bindings, uint num_bindings);
         
         /// <summary>
+        /// Binds texture-sampler pairs for use on the compute shader.
+        /// </summary>
+        /// <param name="compute_pass">a compute pass handle.</param>
+        /// <param name="first_slot">the compute sampler slot to begin binding from.</param>
+        /// <param name="texture_sampler_bindings">an array of texture-sampler binding
+        /// structs.</param>
+        /// <remarks>
+        /// <para>The textures must have been created with SDL_GPU_TEXTUREUSAGE_SAMPLER.</para>
+        /// <para>The textures being bound must have a matching type declared in the shader
+        /// (2D, 3D, etc.). Multisample textures are not allowed.</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUComputePipeline().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUComputePipeline"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUComputeSamplers(sdl3.SDL_GPUComputePass compute_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUTextureSamplerBinding> texture_sampler_bindings)
+        {
+            fixed (sdl3.SDL_GPUTextureSamplerBinding* texture_sampler_bindings_ = texture_sampler_bindings)
+            {
+                SDL_BindGPUComputeSamplers(compute_pass, first_slot, texture_sampler_bindings_, (uint)texture_sampler_bindings.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds storage textures as readonly for use on the compute pipeline.
         /// </summary>
         /// <param name="compute_pass">a compute pass handle.</param>
@@ -6037,6 +6681,31 @@ namespace XenoAtom.Interop
         public static partial void SDL_BindGPUComputeStorageTextures(sdl3.SDL_GPUComputePass compute_pass, uint first_slot, sdl3.SDL_GPUTexture* storage_textures, uint num_bindings);
         
         /// <summary>
+        /// Binds storage textures as readonly for use on the compute pipeline.
+        /// </summary>
+        /// <param name="compute_pass">a compute pass handle.</param>
+        /// <param name="first_slot">the compute storage texture slot to begin binding from.</param>
+        /// <param name="storage_textures">an array of storage textures.</param>
+        /// <remarks>
+        /// <para>These textures must have been created with
+        /// SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ.</para>
+        /// <para>The textures being bound must have a matching type declared in the shader
+        /// (2D, 3D, 2DMS, etc.)</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUComputePipeline().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUComputePipeline"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUComputeStorageTextures(sdl3.SDL_GPUComputePass compute_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUTexture> storage_textures)
+        {
+            fixed (sdl3.SDL_GPUTexture* storage_textures_ = storage_textures)
+            {
+                SDL_BindGPUComputeStorageTextures(compute_pass, first_slot, storage_textures_, (uint)storage_textures.Length);
+            }
+        }
+        
+        /// <summary>
         /// Binds storage buffers as readonly for use on the compute pipeline.
         /// </summary>
         /// <param name="compute_pass">a compute pass handle.</param>
@@ -6055,6 +6724,29 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BindGPUComputeStorageBuffers")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_BindGPUComputeStorageBuffers(sdl3.SDL_GPUComputePass compute_pass, uint first_slot, sdl3.SDL_GPUBuffer* storage_buffers, uint num_bindings);
+        
+        /// <summary>
+        /// Binds storage buffers as readonly for use on the compute pipeline.
+        /// </summary>
+        /// <param name="compute_pass">a compute pass handle.</param>
+        /// <param name="first_slot">the compute storage buffer slot to begin binding from.</param>
+        /// <param name="storage_buffers">an array of storage buffer binding structs.</param>
+        /// <remarks>
+        /// <para>These buffers must have been created with
+        /// SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_READ.</para>
+        /// <para>Be sure your shader is set up according to the requirements documented in
+        /// SDL_CreateGPUComputePipeline().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateGPUComputePipeline"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_BindGPUComputeStorageBuffers(sdl3.SDL_GPUComputePass compute_pass, uint first_slot, ReadOnlySpan<sdl3.SDL_GPUBuffer> storage_buffers)
+        {
+            fixed (sdl3.SDL_GPUBuffer* storage_buffers_ = storage_buffers)
+            {
+                SDL_BindGPUComputeStorageBuffers(compute_pass, first_slot, storage_buffers_, (uint)storage_buffers.Length);
+            }
+        }
         
         /// <summary>
         /// Dispatches compute work.
@@ -6181,6 +6873,26 @@ namespace XenoAtom.Interop
         public static partial void SDL_UploadToGPUTexture(sdl3.SDL_GPUCopyPass copy_pass, sdl3.SDL_GPUTextureTransferInfo* source, sdl3.SDL_GPUTextureRegion* destination, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
         
         /// <summary>
+        /// Uploads data from a transfer buffer to a texture.
+        /// </summary>
+        /// <param name="copy_pass">a copy pass handle.</param>
+        /// <param name="source">the source transfer buffer with image layout information.</param>
+        /// <param name="destination">the destination texture region.</param>
+        /// <param name="cycle">if true, cycles the texture if the texture is bound, otherwise
+        /// overwrites the data.</param>
+        /// <remarks>
+        /// <para>The upload occurs on the GPU timeline. You may assume that the upload has
+        /// finished in subsequent commands.</para>
+        /// <para>You must align the data in the transfer buffer to a multiple of the texel
+        /// size of the texture format.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UploadToGPUTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_UploadToGPUTexture(sdl3.SDL_GPUCopyPass copy_pass, in sdl3.SDL_GPUTextureTransferInfo source, in sdl3.SDL_GPUTextureRegion destination, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
+        
+        /// <summary>
         /// Uploads data from a transfer buffer to a buffer.
         /// </summary>
         /// <param name="copy_pass">a copy pass handle.</param>
@@ -6197,6 +6909,24 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UploadToGPUBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_UploadToGPUBuffer(sdl3.SDL_GPUCopyPass copy_pass, sdl3.SDL_GPUTransferBufferLocation* source, sdl3.SDL_GPUBufferRegion* destination, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
+        
+        /// <summary>
+        /// Uploads data from a transfer buffer to a buffer.
+        /// </summary>
+        /// <param name="copy_pass">a copy pass handle.</param>
+        /// <param name="source">the source transfer buffer with offset.</param>
+        /// <param name="destination">the destination buffer with offset and size.</param>
+        /// <param name="cycle">if true, cycles the buffer if it is already bound, otherwise
+        /// overwrites the data.</param>
+        /// <remarks>
+        /// <para>The upload occurs on the GPU timeline. You may assume that the upload has
+        /// finished in subsequent commands.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UploadToGPUBuffer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_UploadToGPUBuffer(sdl3.SDL_GPUCopyPass copy_pass, in sdl3.SDL_GPUTransferBufferLocation source, in sdl3.SDL_GPUBufferRegion destination, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
         
         /// <summary>
         /// Performs a texture-to-texture copy.
@@ -6223,6 +6953,30 @@ namespace XenoAtom.Interop
         public static partial void SDL_CopyGPUTextureToTexture(sdl3.SDL_GPUCopyPass copy_pass, sdl3.SDL_GPUTextureLocation* source, sdl3.SDL_GPUTextureLocation* destination, uint w, uint h, uint d, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
         
         /// <summary>
+        /// Performs a texture-to-texture copy.
+        /// </summary>
+        /// <param name="copy_pass">a copy pass handle.</param>
+        /// <param name="source">a source texture region.</param>
+        /// <param name="destination">a destination texture region.</param>
+        /// <param name="w">the width of the region to copy.</param>
+        /// <param name="h">the height of the region to copy.</param>
+        /// <param name="d">the depth of the region to copy.</param>
+        /// <param name="cycle">if true, cycles the destination texture if the destination
+        /// texture is bound, otherwise overwrites the data.</param>
+        /// <remarks>
+        /// <para>This copy occurs on the GPU timeline. You may assume the copy has finished
+        /// in subsequent commands.</para>
+        /// <para>This function does not support copying between depth and color textures.
+        /// For those, copy the texture to a buffer and then to the destination
+        /// texture.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CopyGPUTextureToTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_CopyGPUTextureToTexture(sdl3.SDL_GPUCopyPass copy_pass, in sdl3.SDL_GPUTextureLocation source, in sdl3.SDL_GPUTextureLocation destination, uint w, uint h, uint d, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
+        
+        /// <summary>
         /// Performs a buffer-to-buffer copy.
         /// </summary>
         /// <param name="copy_pass">a copy pass handle.</param>
@@ -6242,6 +6996,25 @@ namespace XenoAtom.Interop
         public static partial void SDL_CopyGPUBufferToBuffer(sdl3.SDL_GPUCopyPass copy_pass, sdl3.SDL_GPUBufferLocation* source, sdl3.SDL_GPUBufferLocation* destination, uint size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
         
         /// <summary>
+        /// Performs a buffer-to-buffer copy.
+        /// </summary>
+        /// <param name="copy_pass">a copy pass handle.</param>
+        /// <param name="source">the buffer and offset to copy from.</param>
+        /// <param name="destination">the buffer and offset to copy to.</param>
+        /// <param name="size">the length of the buffer to copy.</param>
+        /// <param name="cycle">if true, cycles the destination buffer if it is already bound,
+        /// otherwise overwrites the data.</param>
+        /// <remarks>
+        /// <para>This copy occurs on the GPU timeline. You may assume the copy has finished
+        /// in subsequent commands.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CopyGPUBufferToBuffer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_CopyGPUBufferToBuffer(sdl3.SDL_GPUCopyPass copy_pass, in sdl3.SDL_GPUBufferLocation source, in sdl3.SDL_GPUBufferLocation destination, uint size, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool cycle);
+        
+        /// <summary>
         /// Copies data from a texture to a transfer buffer on the GPU timeline.
         /// </summary>
         /// <param name="copy_pass">a copy pass handle.</param>
@@ -6259,6 +7032,23 @@ namespace XenoAtom.Interop
         public static partial void SDL_DownloadFromGPUTexture(sdl3.SDL_GPUCopyPass copy_pass, sdl3.SDL_GPUTextureRegion* source, sdl3.SDL_GPUTextureTransferInfo* destination);
         
         /// <summary>
+        /// Copies data from a texture to a transfer buffer on the GPU timeline.
+        /// </summary>
+        /// <param name="copy_pass">a copy pass handle.</param>
+        /// <param name="source">the source texture region.</param>
+        /// <param name="destination">the destination transfer buffer with image layout
+        /// information.</param>
+        /// <remarks>
+        /// <para>This data is not guaranteed to be copied until the command buffer fence is
+        /// signaled.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_DownloadFromGPUTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_DownloadFromGPUTexture(sdl3.SDL_GPUCopyPass copy_pass, in sdl3.SDL_GPUTextureRegion source, in sdl3.SDL_GPUTextureTransferInfo destination);
+        
+        /// <summary>
         /// Copies data from a buffer to a transfer buffer on the GPU timeline.
         /// </summary>
         /// <param name="copy_pass">a copy pass handle.</param>
@@ -6273,6 +7063,22 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_DownloadFromGPUBuffer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_DownloadFromGPUBuffer(sdl3.SDL_GPUCopyPass copy_pass, sdl3.SDL_GPUBufferRegion* source, sdl3.SDL_GPUTransferBufferLocation* destination);
+        
+        /// <summary>
+        /// Copies data from a buffer to a transfer buffer on the GPU timeline.
+        /// </summary>
+        /// <param name="copy_pass">a copy pass handle.</param>
+        /// <param name="source">the source buffer with offset and size.</param>
+        /// <param name="destination">the destination transfer buffer with offset.</param>
+        /// <remarks>
+        /// <para>This data is not guaranteed to be copied until the command buffer fence is
+        /// signaled.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_DownloadFromGPUBuffer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_DownloadFromGPUBuffer(sdl3.SDL_GPUCopyPass copy_pass, in sdl3.SDL_GPUBufferRegion source, in sdl3.SDL_GPUTransferBufferLocation destination);
         
         /// <summary>
         /// Ends the current copy pass.
@@ -6310,6 +7116,20 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BlitGPUTexture")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_BlitGPUTexture(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_GPUBlitInfo* info);
+        
+        /// <summary>
+        /// Blits from a source texture region to a destination texture region.
+        /// </summary>
+        /// <param name="command_buffer">a command buffer.</param>
+        /// <param name="info">the blit info struct containing the blit parameters.</param>
+        /// <remarks>
+        /// <para>This function must not be called inside of any pass.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_BlitGPUTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_BlitGPUTexture(sdl3.SDL_GPUCommandBuffer command_buffer, in sdl3.SDL_GPUBlitInfo info);
         
         /// <summary>
         /// Determines whether a swapchain composition is supported by the window.
@@ -6504,6 +7324,54 @@ namespace XenoAtom.Interop
         public static partial bool SDL_AcquireGPUSwapchainTexture(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_Window window, sdl3.SDL_GPUTexture* swapchain_texture, uint* swapchain_texture_width, uint* swapchain_texture_height);
         
         /// <summary>
+        /// Acquire a texture to use in presentation.
+        /// </summary>
+        /// <param name="command_buffer">a command buffer.</param>
+        /// <param name="window">a window that has been claimed.</param>
+        /// <param name="swapchain_texture">a pointer filled in with a swapchain texture
+        /// handle.</param>
+        /// <param name="swapchain_texture_width">a pointer filled in with the swapchain
+        /// texture width, may be NULL.</param>
+        /// <param name="swapchain_texture_height">a pointer filled in with the swapchain
+        /// texture height, may be NULL.</param>
+        /// <returns>true on success, false on error; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>When a swapchain texture is acquired on a command buffer, it will
+        /// automatically be submitted for presentation when the command buffer is
+        /// submitted. The swapchain texture should only be referenced by the command
+        /// buffer used to acquire it.</para>
+        /// <para>This function will fill the swapchain texture handle with NULL if too many
+        /// frames are in flight. This is not an error. This NULL pointer should not be
+        /// passed back into SDL. Instead, it should be considered as an indication to
+        /// wait until the swapchain is available.</para>
+        /// <para>If you use this function, it is possible to create a situation where many
+        /// command buffers are allocated while the rendering context waits for the GPU
+        /// to catch up, which will cause memory usage to grow. You should use
+        /// SDL_WaitAndAcquireGPUSwapchainTexture() unless you know what you are doing
+        /// with timing.</para>
+        /// <para>The swapchain texture is managed by the implementation and must not be
+        /// freed by the user. You MUST NOT call this function from any thread other
+        /// than the one that created the window.</para>
+        /// <para>This function should only be called from the thread that
+        /// created the window.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SubmitGPUCommandBufferAndAcquireFence"/>
+        /// <seealso cref="SDL_CancelGPUCommandBuffer"/>
+        /// <seealso cref="SDL_GetWindowSizeInPixels"/>
+        /// <seealso cref="SDL_WaitForGPUSwapchain"/>
+        /// <seealso cref="SDL_WaitAndAcquireGPUSwapchainTexture"/>
+        /// <seealso cref="SDL_SetGPUAllowedFramesInFlight"/>
+        /// <seealso cref="SDL_ClaimWindowForGPUDevice"/>
+        /// <seealso cref="SDL_SubmitGPUCommandBuffer"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AcquireGPUSwapchainTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_AcquireGPUSwapchainTexture(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_Window window, out sdl3.SDL_GPUTexture swapchain_texture, out uint swapchain_texture_width, out uint swapchain_texture_height);
+        
+        /// <summary>
         /// Blocks the thread until a swapchain texture is available to be acquired.
         /// </summary>
         /// <param name="device">a GPU context.</param>
@@ -6565,6 +7433,48 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_WaitAndAcquireGPUSwapchainTexture(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_Window window, sdl3.SDL_GPUTexture* swapchain_texture, uint* swapchain_texture_width, uint* swapchain_texture_height);
+        
+        /// <summary>
+        /// Blocks the thread until a swapchain texture is available to be acquired,
+        /// and then acquires it.
+        /// </summary>
+        /// <param name="command_buffer">a command buffer.</param>
+        /// <param name="window">a window that has been claimed.</param>
+        /// <param name="swapchain_texture">a pointer filled in with a swapchain texture
+        /// handle.</param>
+        /// <param name="swapchain_texture_width">a pointer filled in with the swapchain
+        /// texture width, may be NULL.</param>
+        /// <param name="swapchain_texture_height">a pointer filled in with the swapchain
+        /// texture height, may be NULL.</param>
+        /// <returns>true on success, false on error; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>When a swapchain texture is acquired on a command buffer, it will
+        /// automatically be submitted for presentation when the command buffer is
+        /// submitted. The swapchain texture should only be referenced by the command
+        /// buffer used to acquire it. It is an error to call
+        /// SDL_CancelGPUCommandBuffer() after a swapchain texture is acquired.</para>
+        /// <para>This function can fill the swapchain texture handle with NULL in certain
+        /// cases, for example if the window is minimized. This is not an error. You
+        /// should always make sure to check whether the pointer is NULL before
+        /// actually using it.</para>
+        /// <para>The swapchain texture is managed by the implementation and must not be
+        /// freed by the user. You MUST NOT call this function from any thread other
+        /// than the one that created the window.</para>
+        /// <para>The swapchain texture is write-only and cannot be used as a sampler or for
+        /// another reading operation.</para>
+        /// <para>This function should only be called from the thread that
+        /// created the window.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SubmitGPUCommandBuffer"/>
+        /// <seealso cref="SDL_SubmitGPUCommandBufferAndAcquireFence"/>
+        /// <seealso cref="SDL_AcquireGPUSwapchainTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_WaitAndAcquireGPUSwapchainTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_WaitAndAcquireGPUSwapchainTexture(sdl3.SDL_GPUCommandBuffer command_buffer, sdl3.SDL_Window window, out sdl3.SDL_GPUTexture swapchain_texture, out uint swapchain_texture_width, out uint swapchain_texture_height);
         
         /// <summary>
         /// Submits a command buffer so its commands can be processed on the GPU.
@@ -6667,6 +7577,26 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_WaitForGPUFences(sdl3.SDL_GPUDevice device, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool wait_all, sdl3.SDL_GPUFence* fences, uint num_fences);
+        
+        /// <summary>
+        /// Blocks the thread until the given fences are signaled.
+        /// </summary>
+        /// <param name="device">a GPU context.</param>
+        /// <param name="wait_all">if 0, wait for any fence to be signaled, if 1, wait for all
+        /// fences to be signaled.</param>
+        /// <param name="fences">an array of fences to wait on.</param>
+        /// <returns>true on success, false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <seealso cref="SDL_SubmitGPUCommandBufferAndAcquireFence"/>
+        /// <seealso cref="SDL_WaitForGPUIdle"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_WaitForGPUFences(sdl3.SDL_GPUDevice device, bool wait_all, ReadOnlySpan<sdl3.SDL_GPUFence> fences)
+        {
+            fixed (sdl3.SDL_GPUFence* fences_ = fences)
+            {
+                return SDL_WaitForGPUFences(device, wait_all, fences_, (uint)fences.Length);
+            }
+        }
         
         /// <summary>
         /// Checks the status of a fence.

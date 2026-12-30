@@ -155,6 +155,43 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_TouchID* SDL_GetTouchDevices(int* count);
         
         /// <summary>
+        /// Get a list of registered touch devices.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of devices returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of touch device IDs or NULL on failure; call
+        /// SDL_GetError() for more information. This should be freed with
+        /// SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>On some platforms SDL first sees the touch device if it was actually used.
+        /// Therefore the returned list might be empty, although devices are available.
+        /// After using all devices at least once the number will be correct.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTouchDevices")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_TouchID* SDL_GetTouchDevices(out int count);
+        
+        /// <summary>
+        /// Get a list of registered touch devices.
+        /// </summary>
+        /// <returns>an array of touch device IDs or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>On some platforms SDL first sees the touch device if it was actually used.
+        /// Therefore the returned list might be empty, although devices are available.
+        /// After using all devices at least once the number will be correct.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_TouchID[]? SDL_GetTouchDevices()
+        {
+            var items = SDL_GetTouchDevices(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the touch device name as reported from the driver.
         /// </summary>
         /// <param name="touchID">the touch device instance ID.</param>
@@ -201,5 +238,33 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTouchFingers")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_Finger** SDL_GetTouchFingers(sdl3.SDL_TouchID touchID, int* count);
+        
+        /// <summary>
+        /// Get a list of active fingers for a given touch device.
+        /// </summary>
+        /// <param name="touchID">the ID of a touch device.</param>
+        /// <param name="count">a pointer filled in with the number of fingers returned, can
+        /// be NULL.</param>
+        /// <returns>a NULL terminated array of SDL_Finger pointers or NULL on failure;
+        /// call SDL_GetError() for more information. This is a single
+        /// allocation that should be freed with SDL_free() when it is no
+        /// longer needed.</returns>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTouchFingers")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Finger** SDL_GetTouchFingers(sdl3.SDL_TouchID touchID, out int count);
+        
+        /// <summary>
+        /// Get a list of active fingers for a given touch device.
+        /// </summary>
+        /// <param name="touchID">the ID of a touch device.</param>
+        /// <returns>an array of SDL_Finger pointers or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_Finger[]? SDL_GetTouchFingers(sdl3.SDL_TouchID touchID)
+        {
+            var items = SDL_GetTouchFingers(touchID, out var items_count);
+            return ToValuesAndFree(items, (int)items_count);
+        }
     }
 }

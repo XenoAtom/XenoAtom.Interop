@@ -65,6 +65,73 @@ static unsafe partial class sdl3
     /// <param name="props">The properties.</param>
     /// <returns>The thread, or a null handle on failure; call <see cref="SDL_GetError"/> for more information.</returns>
     public static SDL_Thread SDL_CreateThreadWithProperties(SDL_PropertiesID props) => SDL_CreateThreadWithPropertiesRuntime(props, default, default);
+
+    /// <summary>
+    /// Copies an array that SDL allocated for the caller, and frees it.
+    /// </summary>
+    private static T[]? ToArrayAndFree<T>(T* items, int count) where T : unmanaged
+    {
+        var array = items == null ? null : new ReadOnlySpan<T>(items, count).ToArray();
+        SDL_free(items);
+        return array;
+    }
+
+    /// <summary>
+    /// Copies an array of pointers that SDL allocated for the caller, and frees it, but not what the pointers are for.
+    /// </summary>
+    private static T*[]? ToArrayAndFree<T>(T** items, int count) where T : unmanaged
+    {
+        if (items == null)
+        {
+            return null;
+        }
+
+        var array = new T*[count];
+        for (var i = 0; i < array.Length; i++)
+        {
+            array[i] = items[i];
+        }
+        SDL_free(items);
+        return array;
+    }
+
+    /// <summary>
+    /// Copies the values of an array of pointers that SDL allocated for the caller together with the values, and frees it.
+    /// </summary>
+    private static T[]? ToValuesAndFree<T>(T** items, int count) where T : unmanaged
+    {
+        if (items == null)
+        {
+            return null;
+        }
+
+        var array = new T[count];
+        for (var i = 0; i < array.Length; i++)
+        {
+            array[i] = *items[i];
+        }
+        SDL_free(items);
+        return array;
+    }
+
+    /// <summary>
+    /// Converts an array of texts that SDL allocated for the caller together with the texts, and frees it.
+    /// </summary>
+    private static string[]? ToStringsAndFree(byte** items, int count)
+    {
+        if (items == null)
+        {
+            return null;
+        }
+
+        var array = new string[count];
+        for (var i = 0; i < array.Length; i++)
+        {
+            array[i] = Utf8CustomMarshaller.ConvertToManaged(items[i])!;
+        }
+        SDL_free(items);
+        return array;
+    }
 }
 
 /// <summary>

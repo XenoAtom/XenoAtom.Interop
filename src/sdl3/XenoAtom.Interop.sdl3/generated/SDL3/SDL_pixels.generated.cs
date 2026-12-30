@@ -1765,6 +1765,28 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetMasksForPixelFormat(sdl3.SDL_PixelFormat format, int* bpp, uint* Rmask, uint* Gmask, uint* Bmask, uint* Amask);
         
         /// <summary>
+        /// Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
+        /// </summary>
+        /// <param name="format">one of the SDL_PixelFormat values.</param>
+        /// <param name="bpp">a bits per pixel value; usually 15, 16, or 32.</param>
+        /// <param name="Rmask">a pointer filled in with the red mask for the format.</param>
+        /// <param name="Gmask">a pointer filled in with the green mask for the format.</param>
+        /// <param name="Bmask">a pointer filled in with the blue mask for the format.</param>
+        /// <param name="Amask">a pointer filled in with the alpha mask for the format.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetPixelFormatForMasks"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetMasksForPixelFormat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetMasksForPixelFormat(sdl3.SDL_PixelFormat format, out int bpp, out uint Rmask, out uint Gmask, out uint Bmask, out uint Amask);
+        
+        /// <summary>
         /// Convert a bpp value and RGBA masks to an enumerated pixel format.
         /// </summary>
         /// <param name="bpp">a bits per pixel value; usually 15, 16, or 32.</param>
@@ -1843,6 +1865,28 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_SetPaletteColors(sdl3.SDL_Palette* palette, sdl3.SDL_Color* colors, int firstcolor, int ncolors);
+        
+        /// <summary>
+        /// Set a range of colors in a palette.
+        /// </summary>
+        /// <param name="palette">the SDL_Palette structure to modify.</param>
+        /// <param name="colors">an array of SDL_Color structures to copy into the palette.</param>
+        /// <param name="firstcolor">the index of the first palette entry to modify.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread, as long as
+        /// the palette is not modified or destroyed in another thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_SetPaletteColors(sdl3.SDL_Palette* palette, ReadOnlySpan<sdl3.SDL_Color> colors, int firstcolor)
+        {
+            fixed (sdl3.SDL_Color* colors_ = colors)
+            {
+                return SDL_SetPaletteColors(palette, colors_, firstcolor, colors.Length);
+            }
+        }
         
         /// <summary>
         /// Free a palette created with SDL_CreatePalette().
@@ -1959,6 +2003,34 @@ namespace XenoAtom.Interop
         public static partial void SDL_GetRGB(uint pixelvalue, sdl3.SDL_PixelFormatDetails* format, sdl3.SDL_Palette* palette, byte* r, byte* g, byte* b);
         
         /// <summary>
+        /// Get RGB values from a pixel in the specified format.
+        /// </summary>
+        /// <param name="pixelvalue">a pixel value.</param>
+        /// <param name="format">a pointer to SDL_PixelFormatDetails describing the pixel
+        /// format.</param>
+        /// <param name="palette">an optional palette for indexed formats, may be NULL.</param>
+        /// <param name="r">a pointer filled in with the red component, may be NULL.</param>
+        /// <param name="g">a pointer filled in with the green component, may be NULL.</param>
+        /// <param name="b">a pointer filled in with the blue component, may be NULL.</param>
+        /// <remarks>
+        /// <para>This function uses the entire 8-bit [0..255] range when converting color
+        /// components from pixel formats with less than 8-bits per RGB component
+        /// (e.g., a completely white pixel in 16-bit RGB565 format would return [0xff,
+        /// 0xff, 0xff] not [0xf8, 0xfc, 0xf8]).</para>
+        /// <para>It is safe to call this function from any thread, as long as
+        /// the palette is not modified.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetPixelFormatDetails"/>
+        /// <seealso cref="SDL_GetRGBA"/>
+        /// <seealso cref="SDL_MapRGB"/>
+        /// <seealso cref="SDL_MapRGBA"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRGB")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_GetRGB(uint pixelvalue, sdl3.SDL_PixelFormatDetails* format, sdl3.SDL_Palette* palette, out byte r, out byte g, out byte b);
+        
+        /// <summary>
         /// Get RGBA values from a pixel in the specified format.
         /// </summary>
         /// <param name="pixelvalue">a pixel value.</param>
@@ -1988,5 +2060,36 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRGBA")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_GetRGBA(uint pixelvalue, sdl3.SDL_PixelFormatDetails* format, sdl3.SDL_Palette* palette, byte* r, byte* g, byte* b, byte* a);
+        
+        /// <summary>
+        /// Get RGBA values from a pixel in the specified format.
+        /// </summary>
+        /// <param name="pixelvalue">a pixel value.</param>
+        /// <param name="format">a pointer to SDL_PixelFormatDetails describing the pixel
+        /// format.</param>
+        /// <param name="palette">an optional palette for indexed formats, may be NULL.</param>
+        /// <param name="r">a pointer filled in with the red component, may be NULL.</param>
+        /// <param name="g">a pointer filled in with the green component, may be NULL.</param>
+        /// <param name="b">a pointer filled in with the blue component, may be NULL.</param>
+        /// <param name="a">a pointer filled in with the alpha component, may be NULL.</param>
+        /// <remarks>
+        /// <para>This function uses the entire 8-bit [0..255] range when converting color
+        /// components from pixel formats with less than 8-bits per RGB component
+        /// (e.g., a completely white pixel in 16-bit RGB565 format would return [0xff,
+        /// 0xff, 0xff] not [0xf8, 0xfc, 0xf8]).</para>
+        /// <para>If the surface has no alpha component, the alpha will be returned as 0xff
+        /// (100% opaque).</para>
+        /// <para>It is safe to call this function from any thread, as long as
+        /// the palette is not modified.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetPixelFormatDetails"/>
+        /// <seealso cref="SDL_GetRGB"/>
+        /// <seealso cref="SDL_MapRGB"/>
+        /// <seealso cref="SDL_MapRGBA"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRGBA")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_GetRGBA(uint pixelvalue, sdl3.SDL_PixelFormatDetails* format, sdl3.SDL_Palette* palette, out byte r, out byte g, out byte b, out byte a);
     }
 }

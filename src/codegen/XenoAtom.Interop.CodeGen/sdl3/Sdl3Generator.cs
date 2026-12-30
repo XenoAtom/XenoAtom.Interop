@@ -230,11 +230,13 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
             ProcessStruct(csStruct, abi);
         }
 
-        foreach (var csFunction in csCompilation.AllFunctions.ToList())
+        var csFunctions = csCompilation.AllFunctions.ToList();
+        var objects = GetObjects(csFunctions);
+        foreach (var csFunction in csFunctions)
         {
             CheckSystem(csFunction, abi);
             ProcessBoolArgumentsFunction(csFunction);
-            CreateStringOverloads(csFunction);
+            CreatePointerOverloads(csFunction, CreateStringOverloads(csFunction), objects);
         }
 
         foreach (var csFile in csCompilation.Members.OfType<CSharpGeneratedFile>())
@@ -381,7 +383,8 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
     /// <summary>
     /// Creates the overloads for the texts. A parameter is a pointer, a literal in UTF-8, or characters that are converted. A text that SDL returns is a string.
     /// </summary>
-    private static void CreateStringOverloads(CSharpMethod csFunction)
+    /// <returns>The overloads, or the function itself if it has no text.</returns>
+    private static List<CSharpMethod> CreateStringOverloads(CSharpMethod csFunction)
     {
         var cppFunction = (CppFunction)csFunction.CppElement!;
         var texts = new List<int>();
@@ -396,9 +399,10 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
         var csTextReturnType = GetTextReturnType(cppFunction);
         if (csTextReturnType == null && texts.Count == 0)
         {
-            return;
+            return [csFunction];
         }
 
+        var csOverloads = new List<CSharpMethod>();
         var members = ((ICSharpContainer)csFunction.Parent!).Members;
         var index = members.IndexOf(csFunction) + 1;
 
@@ -424,6 +428,7 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
                 Add(i => i == texts[0]);
             }
         }
+        return csOverloads;
 
         void Add(Func<int, bool> isUtf8)
         {
@@ -443,6 +448,7 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
             }
 
             members.Insert(index++, csOverload);
+            csOverloads.Add(csOverload);
         }
     }
 

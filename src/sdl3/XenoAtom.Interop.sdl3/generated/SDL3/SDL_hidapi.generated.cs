@@ -407,6 +407,37 @@ namespace XenoAtom.Interop
         public static partial int SDL_hid_write(sdl3.SDL_hid_device dev, byte* data, nuint length);
         
         /// <summary>
+        /// Write an Output report to a HID device.
+        /// </summary>
+        /// <param name="dev">a device handle returned from SDL_hid_open().</param>
+        /// <param name="data">the data to send, including the report number as the first
+        /// byte.</param>
+        /// <returns>the actual number of bytes written and -1 on on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>The first byte of `data` must contain the Report ID. For devices which only
+        /// support a single report, this must be set to 0x0. The remaining bytes
+        /// contain the report data. Since the Report ID is mandatory, calls to
+        /// SDL_hid_write() will always contain one more byte than the report contains.
+        /// For example, if a hid report is 16 bytes long, 17 bytes must be passed to
+        /// SDL_hid_write(), the Report ID (or 0x0, for devices with a single report),
+        /// followed by the report data (16 bytes). In this example, the length passed
+        /// in would be 17.</para>
+        /// <para>SDL_hid_write() will send the data on the first OUT endpoint, if one
+        /// exists. If it does not, it will send the data through the Control Endpoint
+        /// (Endpoint 0).</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_hid_write(sdl3.SDL_hid_device dev, ReadOnlySpan<byte> data)
+        {
+            fixed (byte* data_ = data)
+            {
+                return SDL_hid_write(dev, data_, (nuint)data.Length);
+            }
+        }
+        
+        /// <summary>
         /// Read an Input report from a HID device with timeout.
         /// </summary>
         /// <param name="dev">a device handle returned from SDL_hid_open().</param>
@@ -430,6 +461,30 @@ namespace XenoAtom.Interop
         public static partial int SDL_hid_read_timeout(sdl3.SDL_hid_device dev, byte* data, nuint length, int milliseconds);
         
         /// <summary>
+        /// Read an Input report from a HID device with timeout.
+        /// </summary>
+        /// <param name="dev">a device handle returned from SDL_hid_open().</param>
+        /// <param name="data">a buffer to put the read data into.</param>
+        /// <param name="milliseconds">timeout in milliseconds or -1 for blocking wait.</param>
+        /// <returns>the actual number of bytes read and -1 on on failure; call
+        /// SDL_GetError() for more information. If no packet was available to
+        /// be read within the timeout period, this function returns 0.</returns>
+        /// <remarks>
+        /// <para>Input reports are returned to the host through the INTERRUPT IN endpoint.
+        /// The first byte will contain the Report number if the device uses numbered
+        /// reports.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_hid_read_timeout(sdl3.SDL_hid_device dev, Span<byte> data, int milliseconds)
+        {
+            fixed (byte* data_ = data)
+            {
+                return SDL_hid_read_timeout(dev, data_, (nuint)data.Length, milliseconds);
+            }
+        }
+        
+        /// <summary>
         /// Read an Input report from a HID device.
         /// </summary>
         /// <param name="dev">a device handle returned from SDL_hid_open().</param>
@@ -451,6 +506,30 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_hid_read")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int SDL_hid_read(sdl3.SDL_hid_device dev, byte* data, nuint length);
+        
+        /// <summary>
+        /// Read an Input report from a HID device.
+        /// </summary>
+        /// <param name="dev">a device handle returned from SDL_hid_open().</param>
+        /// <param name="data">a buffer to put the read data into.</param>
+        /// <returns>the actual number of bytes read and -1 on failure; call
+        /// SDL_GetError() for more information. If no packet was available to
+        /// be read and the handle is in non-blocking mode, this function
+        /// returns 0.</returns>
+        /// <remarks>
+        /// <para>Input reports are returned to the host through the INTERRUPT IN endpoint.
+        /// The first byte will contain the Report number if the device uses numbered
+        /// reports.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_hid_read(sdl3.SDL_hid_device dev, Span<byte> data)
+        {
+            fixed (byte* data_ = data)
+            {
+                return SDL_hid_read(dev, data_, (nuint)data.Length);
+            }
+        }
         
         /// <summary>
         /// Set the device handle to be non-blocking.
@@ -500,6 +579,35 @@ namespace XenoAtom.Interop
         public static partial int SDL_hid_send_feature_report(sdl3.SDL_hid_device dev, byte* data, nuint length);
         
         /// <summary>
+        /// Send a Feature report to the device.
+        /// </summary>
+        /// <param name="dev">a device handle returned from SDL_hid_open().</param>
+        /// <param name="data">the data to send, including the report number as the first
+        /// byte.</param>
+        /// <returns>the actual number of bytes written and -1 on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Feature reports are sent over the Control endpoint as a Set_Report
+        /// transfer. The first byte of `data` must contain the Report ID. For devices
+        /// which only support a single report, this must be set to 0x0. The remaining
+        /// bytes contain the report data. Since the Report ID is mandatory, calls to
+        /// SDL_hid_send_feature_report() will always contain one more byte than the
+        /// report contains. For example, if a hid report is 16 bytes long, 17 bytes
+        /// must be passed to SDL_hid_send_feature_report(): the Report ID (or 0x0, for
+        /// devices which do not use numbered reports), followed by the report data (16
+        /// bytes). In this example, the length passed in would be 17.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_hid_send_feature_report(sdl3.SDL_hid_device dev, ReadOnlySpan<byte> data)
+        {
+            fixed (byte* data_ = data)
+            {
+                return SDL_hid_send_feature_report(dev, data_, (nuint)data.Length);
+            }
+        }
+        
+        /// <summary>
         /// Get a feature report from a HID device.
         /// </summary>
         /// <param name="dev">a device handle returned from SDL_hid_open().</param>
@@ -525,6 +633,33 @@ namespace XenoAtom.Interop
         public static partial int SDL_hid_get_feature_report(sdl3.SDL_hid_device dev, byte* data, nuint length);
         
         /// <summary>
+        /// Get a feature report from a HID device.
+        /// </summary>
+        /// <param name="dev">a device handle returned from SDL_hid_open().</param>
+        /// <param name="data">a buffer to put the read data into, including the Report ID.
+        /// Set the first byte of `data` to the Report ID of the report to
+        /// be read, or set it to zero if your device does not use numbered
+        /// reports.</param>
+        /// <returns>the number of bytes read plus one for the report ID (which is
+        /// still in the first byte), or -1 on on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>Set the first byte of `data` to the Report ID of the report to be read.
+        /// Make sure to allow space for this extra byte in `data`. Upon return, the
+        /// first byte will still contain the Report ID, and the report data will start
+        /// in data[1].</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_hid_get_feature_report(sdl3.SDL_hid_device dev, Span<byte> data)
+        {
+            fixed (byte* data_ = data)
+            {
+                return SDL_hid_get_feature_report(dev, data_, (nuint)data.Length);
+            }
+        }
+        
+        /// <summary>
         /// Get an input report from a HID device.
         /// </summary>
         /// <param name="dev">a device handle returned from SDL_hid_open().</param>
@@ -548,6 +683,33 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_hid_get_input_report")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int SDL_hid_get_input_report(sdl3.SDL_hid_device dev, byte* data, nuint length);
+        
+        /// <summary>
+        /// Get an input report from a HID device.
+        /// </summary>
+        /// <param name="dev">a device handle returned from SDL_hid_open().</param>
+        /// <param name="data">a buffer to put the read data into, including the Report ID.
+        /// Set the first byte of `data` to the Report ID of the report to
+        /// be read, or set it to zero if your device does not use numbered
+        /// reports.</param>
+        /// <returns>the number of bytes read plus one for the report ID (which is
+        /// still in the first byte), or -1 on on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>Set the first byte of `data` to the Report ID of the report to be read.
+        /// Make sure to allow space for this extra byte in `data`. Upon return, the
+        /// first byte will still contain the Report ID, and the report data will start
+        /// in data[1].</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_hid_get_input_report(sdl3.SDL_hid_device dev, Span<byte> data)
+        {
+            fixed (byte* data_ = data)
+            {
+                return SDL_hid_get_input_report(dev, data_, (nuint)data.Length);
+            }
+        }
         
         /// <summary>
         /// Close a HID device.
@@ -642,6 +804,27 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_hid_get_report_descriptor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int SDL_hid_get_report_descriptor(sdl3.SDL_hid_device dev, byte* buf, nuint buf_size);
+        
+        /// <summary>
+        /// Get a report descriptor from a HID device.
+        /// </summary>
+        /// <param name="dev">a device handle returned from SDL_hid_open().</param>
+        /// <param name="buf">the buffer to copy descriptor into.</param>
+        /// <returns>the number of bytes actually copied or -1 on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>User has to provide a preallocated buffer where descriptor will be copied
+        /// to. The recommended size for a preallocated buffer is 4096 bytes.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int SDL_hid_get_report_descriptor(sdl3.SDL_hid_device dev, Span<byte> buf)
+        {
+            fixed (byte* buf_ = buf)
+            {
+                return SDL_hid_get_report_descriptor(dev, buf_, (nuint)buf.Length);
+            }
+        }
         
         /// <summary>
         /// Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers.

@@ -321,6 +321,27 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_TrayEntry* SDL_GetTrayEntries(sdl3.SDL_TrayMenu menu, int* count);
         
         /// <summary>
+        /// Returns a list of entries in the menu, in order.
+        /// </summary>
+        /// <param name="menu">The menu to get entries from.</param>
+        /// <param name="count">An optional pointer to obtain the number of entries in the
+        /// menu.</param>
+        /// <returns>a NULL-terminated list of entries within the given menu. The
+        /// pointer becomes invalid when any function that inserts or deletes
+        /// entries in the menu is called.</returns>
+        /// <remarks>
+        /// <para>This function should be called on the thread that created the
+        /// tray.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RemoveTrayEntry"/>
+        /// <seealso cref="SDL_InsertTrayEntryAt"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTrayEntries")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_TrayEntry* SDL_GetTrayEntries(sdl3.SDL_TrayMenu menu, out int count);
+        
+        /// <summary>
         /// Removes a tray entry.
         /// </summary>
         /// <param name="entry">The entry to be deleted.</param>

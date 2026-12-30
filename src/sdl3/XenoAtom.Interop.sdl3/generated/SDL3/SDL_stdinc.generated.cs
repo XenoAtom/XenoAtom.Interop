@@ -341,6 +341,26 @@ namespace XenoAtom.Interop
         public static partial void SDL_GetOriginalMemoryFunctions(sdl3.SDL_malloc_func* malloc_func, sdl3.SDL_calloc_func* calloc_func, sdl3.SDL_realloc_func* realloc_func, sdl3.SDL_free_func* free_func);
         
         /// <summary>
+        /// Get the original set of SDL memory functions.
+        /// </summary>
+        /// <param name="malloc_func">filled with malloc function.</param>
+        /// <param name="calloc_func">filled with calloc function.</param>
+        /// <param name="realloc_func">filled with realloc function.</param>
+        /// <param name="free_func">filled with free function.</param>
+        /// <remarks>
+        /// <para>This is what SDL_malloc and friends will use by default, if there has been
+        /// no call to SDL_SetMemoryFunctions. This is not necessarily using the C
+        /// runtime's `malloc` functions behind the scenes! Different platforms and
+        /// build configurations might do any number of unexpected things.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetOriginalMemoryFunctions")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_GetOriginalMemoryFunctions(out sdl3.SDL_malloc_func malloc_func, out sdl3.SDL_calloc_func calloc_func, out sdl3.SDL_realloc_func realloc_func, out sdl3.SDL_free_func free_func);
+        
+        /// <summary>
         /// Get the current set of SDL memory functions.
         /// </summary>
         /// <param name="malloc_func">filled with malloc function.</param>
@@ -359,6 +379,26 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetMemoryFunctions")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_GetMemoryFunctions(sdl3.SDL_malloc_func* malloc_func, sdl3.SDL_calloc_func* calloc_func, sdl3.SDL_realloc_func* realloc_func, sdl3.SDL_free_func* free_func);
+        
+        /// <summary>
+        /// Get the current set of SDL memory functions.
+        /// </summary>
+        /// <param name="malloc_func">filled with malloc function.</param>
+        /// <param name="calloc_func">filled with calloc function.</param>
+        /// <param name="realloc_func">filled with realloc function.</param>
+        /// <param name="free_func">filled with free function.</param>
+        /// <remarks>
+        /// <para>This does not hold a lock, so do not call this in the
+        /// unlikely event of a background thread calling
+        /// SDL_SetMemoryFunctions simultaneously.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetMemoryFunctions"/>
+        /// <seealso cref="SDL_GetOriginalMemoryFunctions"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetMemoryFunctions")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_GetMemoryFunctions(out sdl3.SDL_malloc_func malloc_func, out sdl3.SDL_calloc_func calloc_func, out sdl3.SDL_realloc_func realloc_func, out sdl3.SDL_free_func free_func);
         
         /// <summary>
         /// Replace SDL's memory allocation functions with a custom set.
@@ -1050,6 +1090,45 @@ namespace XenoAtom.Interop
         public static partial uint SDL_StepUTF8(byte** pstr, nuint* pslen);
         
         /// <summary>
+        /// Decode a UTF-8 string, one Unicode codepoint at a time.
+        /// </summary>
+        /// <param name="pstr">a pointer to a UTF-8 string pointer to be read and adjusted.</param>
+        /// <param name="pslen">a pointer to the number of bytes in the string, to be read and
+        /// adjusted. NULL is allowed.</param>
+        /// <returns>the first Unicode codepoint in the string.</returns>
+        /// <remarks>
+        /// <para>This will return the first Unicode codepoint in the UTF-8 encoded string in
+        /// `*pstr`, and then advance `*pstr` past any consumed bytes before returning.</para>
+        /// <para>It will not access more than `*pslen` bytes from the string. `*pslen` will
+        /// be adjusted, as well, subtracting the number of bytes consumed.</para>
+        /// <para>`pslen` is allowed to be NULL, in which case the string _must_ be
+        /// NULL-terminated, as the function will blindly read until it sees the NULL
+        /// char.</para>
+        /// <para>if `*pslen` is zero, it assumes the end of string is reached and returns a
+        /// zero codepoint regardless of the contents of the string buffer.</para>
+        /// <para>If the resulting codepoint is zero (a NULL terminator), or `*pslen` is
+        /// zero, it will not advance `*pstr` or `*pslen` at all.</para>
+        /// <para>Generally this function is called in a loop until it returns zero,
+        /// adjusting its parameters each iteration.</para>
+        /// <para>If an invalid UTF-8 sequence is encountered, this function returns
+        /// SDL_INVALID_UNICODE_CODEPOINT and advances the string/length by one byte
+        /// (which is to say, a multibyte sequence might produce several
+        /// SDL_INVALID_UNICODE_CODEPOINT returns before it syncs to the next valid
+        /// UTF-8 sequence).</para>
+        /// <para>Several things can generate invalid UTF-8 sequences, including overlong
+        /// encodings, the use of UTF-16 surrogate values, and truncated data. Please
+        /// refer to
+        /// [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
+        /// for details.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_StepUTF8")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial uint SDL_StepUTF8(ref byte* pstr, ref nuint pslen);
+        
+        /// <summary>
         /// Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
         /// </summary>
         /// <param name="start">a pointer to the beginning of the UTF-8 string.</param>
@@ -1131,7 +1210,63 @@ namespace XenoAtom.Interop
         /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_StepBackUTF8")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial uint SDL_StepBackUTF8([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 start, ref byte* pstr);
+        
+        /// <summary>
+        /// Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
+        /// </summary>
+        /// <param name="start">a pointer to the beginning of the UTF-8 string.</param>
+        /// <param name="pstr">a pointer to a UTF-8 string pointer to be read and adjusted.</param>
+        /// <returns>the previous Unicode codepoint in the string.</returns>
+        /// <remarks>
+        /// <para>This will go to the start of the previous Unicode codepoint in the string,
+        /// move `*pstr` to that location and return that codepoint.</para>
+        /// <para>If `*pstr` is already at the start of the string), it will not advance
+        /// `*pstr` at all.</para>
+        /// <para>Generally this function is called in a loop until it returns zero,
+        /// adjusting its parameter each iteration.</para>
+        /// <para>If an invalid UTF-8 sequence is encountered, this function returns
+        /// SDL_INVALID_UNICODE_CODEPOINT.</para>
+        /// <para>Several things can generate invalid UTF-8 sequences, including overlong
+        /// encodings, the use of UTF-16 surrogate values, and truncated data. Please
+        /// refer to
+        /// [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
+        /// for details.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_StepBackUTF8")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial uint SDL_StepBackUTF8([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> start, byte** pstr);
+        
+        /// <summary>
+        /// Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
+        /// </summary>
+        /// <param name="start">a pointer to the beginning of the UTF-8 string.</param>
+        /// <param name="pstr">a pointer to a UTF-8 string pointer to be read and adjusted.</param>
+        /// <returns>the previous Unicode codepoint in the string.</returns>
+        /// <remarks>
+        /// <para>This will go to the start of the previous Unicode codepoint in the string,
+        /// move `*pstr` to that location and return that codepoint.</para>
+        /// <para>If `*pstr` is already at the start of the string), it will not advance
+        /// `*pstr` at all.</para>
+        /// <para>Generally this function is called in a loop until it returns zero,
+        /// adjusting its parameter each iteration.</para>
+        /// <para>If an invalid UTF-8 sequence is encountered, this function returns
+        /// SDL_INVALID_UNICODE_CODEPOINT.</para>
+        /// <para>Several things can generate invalid UTF-8 sequences, including overlong
+        /// encodings, the use of UTF-16 surrogate values, and truncated data. Please
+        /// refer to
+        /// [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
+        /// for details.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_StepBackUTF8")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial uint SDL_StepBackUTF8([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> start, ref byte* pstr);
         
         /// <summary>
         /// Convert a single Unicode codepoint to UTF-8.
@@ -1287,6 +1422,38 @@ namespace XenoAtom.Interop
         public static partial int SDL_rand_r(ulong* state, int n);
         
         /// <summary>
+        /// Generate a pseudo-random number less than n for positive n
+        /// </summary>
+        /// <param name="state">a pointer to the current random number state, this may not be
+        /// NULL.</param>
+        /// <param name="n">the number of possible outcomes. n must be positive.</param>
+        /// <returns>a random value in the range of [0 .. n-1].</returns>
+        /// <remarks>
+        /// <para>The method used is faster and of better quality than `rand() % n`. Odds are
+        /// roughly 99.9% even for n = 1 million. Evenness is better for smaller n, and
+        /// much worse as n gets bigger.</para>
+        /// <para>Example: to simulate a d6 use `SDL_rand_r(state, 6) + 1` The +1 converts
+        /// 0..5 to 1..6</para>
+        /// <para>If you want to generate a pseudo-random number in the full range of Sint32,
+        /// you should use: (Sint32)SDL_rand_bits_r(state)</para>
+        /// <para>There are no guarantees as to the quality of the random sequence produced,
+        /// and this should not be used for security (cryptography, passwords) or where
+        /// money is on the line (loot-boxes, casinos). There are many random number
+        /// libraries available with different characteristics and you should pick one
+        /// of those to meet any serious needs.</para>
+        /// <para>This function is thread-safe, as long as the state pointer
+        /// isn't shared between threads.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_rand"/>
+        /// <seealso cref="SDL_rand_bits_r"/>
+        /// <seealso cref="SDL_randf_r"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_rand_r")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int SDL_rand_r(ref ulong state, int n);
+        
+        /// <summary>
         /// Generate a uniform pseudo-random floating point number less than 1.0
         /// </summary>
         /// <param name="state">a pointer to the current random number state, this may not be
@@ -1313,6 +1480,32 @@ namespace XenoAtom.Interop
         public static partial float SDL_randf_r(ulong* state);
         
         /// <summary>
+        /// Generate a uniform pseudo-random floating point number less than 1.0
+        /// </summary>
+        /// <param name="state">a pointer to the current random number state, this may not be
+        /// NULL.</param>
+        /// <returns>a random value in the range of [0.0, 1.0).</returns>
+        /// <remarks>
+        /// <para>If you want reproducible output, be sure to initialize with SDL_srand()
+        /// first.</para>
+        /// <para>There are no guarantees as to the quality of the random sequence produced,
+        /// and this should not be used for security (cryptography, passwords) or where
+        /// money is on the line (loot-boxes, casinos). There are many random number
+        /// libraries available with different characteristics and you should pick one
+        /// of those to meet any serious needs.</para>
+        /// <para>This function is thread-safe, as long as the state pointer
+        /// isn't shared between threads.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_rand_bits_r"/>
+        /// <seealso cref="SDL_rand_r"/>
+        /// <seealso cref="SDL_randf"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_randf_r")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial float SDL_randf_r(ref ulong state);
+        
+        /// <summary>
         /// Generate 32 pseudo-random bits.
         /// </summary>
         /// <param name="state">a pointer to the current random number state, this may not be
@@ -1335,5 +1528,29 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_rand_bits_r")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial uint SDL_rand_bits_r(ulong* state);
+        
+        /// <summary>
+        /// Generate 32 pseudo-random bits.
+        /// </summary>
+        /// <param name="state">a pointer to the current random number state, this may not be
+        /// NULL.</param>
+        /// <returns>a random value in the range of [0-SDL_MAX_UINT32].</returns>
+        /// <remarks>
+        /// <para>You likely want to use SDL_rand_r() to get a psuedo-random number instead.</para>
+        /// <para>There are no guarantees as to the quality of the random sequence produced,
+        /// and this should not be used for security (cryptography, passwords) or where
+        /// money is on the line (loot-boxes, casinos). There are many random number
+        /// libraries available with different characteristics and you should pick one
+        /// of those to meet any serious needs.</para>
+        /// <para>This function is thread-safe, as long as the state pointer
+        /// isn't shared between threads.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_rand_r"/>
+        /// <seealso cref="SDL_randf_r"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_rand_bits_r")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial uint SDL_rand_bits_r(ref ulong state);
     }
 }

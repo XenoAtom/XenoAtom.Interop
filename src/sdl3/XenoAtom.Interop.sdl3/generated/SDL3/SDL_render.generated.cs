@@ -629,7 +629,55 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateWindowAndRenderer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_CreateWindowAndRenderer([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 title, int width, int height, sdl3.SDL_WindowFlags window_flags, out sdl3.SDL_Window window, out sdl3.SDL_Renderer renderer);
+        
+        /// <summary>
+        /// Create a window and default renderer.
+        /// </summary>
+        /// <param name="title">the title of the window, in UTF-8 encoding.</param>
+        /// <param name="width">the width of the window.</param>
+        /// <param name="height">the height of the window.</param>
+        /// <param name="window_flags">the flags used to create the window (see
+        /// SDL_CreateWindow()).</param>
+        /// <param name="window">a pointer filled with the window, or NULL on error.</param>
+        /// <param name="renderer">a pointer filled with the renderer, or NULL on error.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateRenderer"/>
+        /// <seealso cref="SDL_CreateWindow"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateWindowAndRenderer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_CreateWindowAndRenderer([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> title, int width, int height, sdl3.SDL_WindowFlags window_flags, sdl3.SDL_Window* window, sdl3.SDL_Renderer* renderer);
+        
+        /// <summary>
+        /// Create a window and default renderer.
+        /// </summary>
+        /// <param name="title">the title of the window, in UTF-8 encoding.</param>
+        /// <param name="width">the width of the window.</param>
+        /// <param name="height">the height of the window.</param>
+        /// <param name="window_flags">the flags used to create the window (see
+        /// SDL_CreateWindow()).</param>
+        /// <param name="window">a pointer filled with the window, or NULL on error.</param>
+        /// <param name="renderer">a pointer filled with the renderer, or NULL on error.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateRenderer"/>
+        /// <seealso cref="SDL_CreateWindow"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateWindowAndRenderer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_CreateWindowAndRenderer([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> title, int width, int height, sdl3.SDL_WindowFlags window_flags, out sdl3.SDL_Window window, out sdl3.SDL_Renderer renderer);
         
         /// <summary>
         /// Create a 2D rendering context for a window.
@@ -1025,6 +1073,29 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRenderOutputSize(sdl3.SDL_Renderer renderer, int* w, int* h);
         
         /// <summary>
+        /// Get the output size in pixels of a rendering context.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="w">a pointer filled in with the width in pixels.</param>
+        /// <param name="h">a pointer filled in with the height in pixels.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This returns the true output size in pixels, ignoring any render targets or
+        /// logical size and presentation.</para>
+        /// <para>For the output size of the current rendering target, with logical size
+        /// adjustments, use SDL_GetCurrentRenderOutputSize() instead.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetCurrentRenderOutputSize"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderOutputSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderOutputSize(sdl3.SDL_Renderer renderer, out int w, out int h);
+        
+        /// <summary>
         /// Get the current output size in pixels of a rendering context.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -1046,6 +1117,29 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetCurrentRenderOutputSize(sdl3.SDL_Renderer renderer, int* w, int* h);
+        
+        /// <summary>
+        /// Get the current output size in pixels of a rendering context.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="w">a pointer filled in with the current width.</param>
+        /// <param name="h">a pointer filled in with the current height.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>If a rendering target is active, this will return the size of the rendering
+        /// target in pixels, otherwise return the value of SDL_GetRenderOutputSize().</para>
+        /// <para>Rendering target or not, the output will be adjusted by the current logical
+        /// presentation state, dictated by SDL_SetRenderLogicalPresentation().</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetRenderOutputSize"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetCurrentRenderOutputSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetCurrentRenderOutputSize(sdl3.SDL_Renderer renderer, out int w, out int h);
         
         /// <summary>
         /// Create a texture for a rendering context.
@@ -1334,6 +1428,26 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetTextureSize(sdl3.SDL_Texture* texture, float* w, float* h);
         
         /// <summary>
+        /// Get the size of a texture, as floating point values.
+        /// </summary>
+        /// <param name="texture">the texture to query.</param>
+        /// <param name="w">a pointer filled in with the width of the texture in pixels. This
+        /// argument can be NULL if you don't need this information.</param>
+        /// <param name="h">a pointer filled in with the height of the texture in pixels. This
+        /// argument can be NULL if you don't need this information.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextureSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextureSize(sdl3.SDL_Texture* texture, out float w, out float h);
+        
+        /// <summary>
         /// Set the palette used by a texture.
         /// </summary>
         /// <param name="texture">the texture to update.</param>
@@ -1462,6 +1576,28 @@ namespace XenoAtom.Interop
         /// <para>This function should only be called on the main thread.</para>
         /// 
         /// </remarks>
+        /// <seealso cref="SDL_GetTextureAlphaMod"/>
+        /// <seealso cref="SDL_GetTextureColorModFloat"/>
+        /// <seealso cref="SDL_SetTextureColorMod"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextureColorMod")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextureColorMod(sdl3.SDL_Texture* texture, out byte r, out byte g, out byte b);
+        
+        /// <summary>
+        /// Get the additional color value multiplied into render copy operations.
+        /// </summary>
+        /// <param name="texture">the texture to query.</param>
+        /// <param name="r">a pointer filled in with the current red color value.</param>
+        /// <param name="g">a pointer filled in with the current green color value.</param>
+        /// <param name="b">a pointer filled in with the current blue color value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
         /// <seealso cref="SDL_GetTextureAlphaModFloat"/>
         /// <seealso cref="SDL_GetTextureColorMod"/>
         /// <seealso cref="SDL_SetTextureColorModFloat"/>
@@ -1470,6 +1606,28 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetTextureColorModFloat(sdl3.SDL_Texture* texture, float* r, float* g, float* b);
+        
+        /// <summary>
+        /// Get the additional color value multiplied into render copy operations.
+        /// </summary>
+        /// <param name="texture">the texture to query.</param>
+        /// <param name="r">a pointer filled in with the current red color value.</param>
+        /// <param name="g">a pointer filled in with the current green color value.</param>
+        /// <param name="b">a pointer filled in with the current blue color value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetTextureAlphaModFloat"/>
+        /// <seealso cref="SDL_GetTextureColorMod"/>
+        /// <seealso cref="SDL_SetTextureColorModFloat"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextureColorModFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextureColorModFloat(sdl3.SDL_Texture* texture, out float r, out float g, out float b);
         
         /// <summary>
         /// Set an additional alpha value multiplied into render copy operations.
@@ -1552,6 +1710,26 @@ namespace XenoAtom.Interop
         /// <para>This function should only be called on the main thread.</para>
         /// 
         /// </remarks>
+        /// <seealso cref="SDL_GetTextureAlphaModFloat"/>
+        /// <seealso cref="SDL_GetTextureColorMod"/>
+        /// <seealso cref="SDL_SetTextureAlphaMod"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextureAlphaMod")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextureAlphaMod(sdl3.SDL_Texture* texture, out byte alpha);
+        
+        /// <summary>
+        /// Get the additional alpha value multiplied into render copy operations.
+        /// </summary>
+        /// <param name="texture">the texture to query.</param>
+        /// <param name="alpha">a pointer filled in with the current alpha value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
         /// <seealso cref="SDL_GetTextureAlphaMod"/>
         /// <seealso cref="SDL_GetTextureColorModFloat"/>
         /// <seealso cref="SDL_SetTextureAlphaModFloat"/>
@@ -1560,6 +1738,26 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetTextureAlphaModFloat(sdl3.SDL_Texture* texture, float* alpha);
+        
+        /// <summary>
+        /// Get the additional alpha value multiplied into render copy operations.
+        /// </summary>
+        /// <param name="texture">the texture to query.</param>
+        /// <param name="alpha">a pointer filled in with the current alpha value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetTextureAlphaMod"/>
+        /// <seealso cref="SDL_GetTextureColorModFloat"/>
+        /// <seealso cref="SDL_SetTextureAlphaModFloat"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextureAlphaModFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextureAlphaModFloat(sdl3.SDL_Texture* texture, out float alpha);
         
         /// <summary>
         /// Set the blend mode for a texture, used by SDL_RenderTexture().
@@ -1602,6 +1800,24 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetTextureBlendMode(sdl3.SDL_Texture* texture, sdl3.SDL_BlendMode* blendMode);
         
         /// <summary>
+        /// Get the blend mode used for texture copy operations.
+        /// </summary>
+        /// <param name="texture">the texture to query.</param>
+        /// <param name="blendMode">a pointer filled in with the current SDL_BlendMode.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetTextureBlendMode"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextureBlendMode")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextureBlendMode(sdl3.SDL_Texture* texture, out sdl3.SDL_BlendMode blendMode);
+        
+        /// <summary>
         /// Set the scale mode used for texture scale operations.
         /// </summary>
         /// <param name="texture">the texture to update.</param>
@@ -1640,6 +1856,24 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetTextureScaleMode(sdl3.SDL_Texture* texture, sdl3.SDL_ScaleMode* scaleMode);
         
         /// <summary>
+        /// Get the scale mode used for texture scale operations.
+        /// </summary>
+        /// <param name="texture">the texture to query.</param>
+        /// <param name="scaleMode">a pointer filled in with the current scale mode.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetTextureScaleMode"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextureScaleMode")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextureScaleMode(sdl3.SDL_Texture* texture, out sdl3.SDL_ScaleMode scaleMode);
+        
+        /// <summary>
         /// Update the given texture rectangle with new pixel data.
         /// </summary>
         /// <param name="texture">the texture to update.</param>
@@ -1671,6 +1905,39 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_UpdateTexture(sdl3.SDL_Texture* texture, sdl3.SDL_Rect* rect, void* pixels, int pitch);
+        
+        /// <summary>
+        /// Update the given texture rectangle with new pixel data.
+        /// </summary>
+        /// <param name="texture">the texture to update.</param>
+        /// <param name="rect">an SDL_Rect structure representing the area to update, or NULL
+        /// to update the entire texture.</param>
+        /// <param name="pixels">the raw pixel data in the format of the texture.</param>
+        /// <param name="pitch">the number of bytes in a row of pixel data, including padding
+        /// between lines.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The pixel data must be in the pixel format of the texture, which can be
+        /// queried using the SDL_PROP_TEXTURE_FORMAT_NUMBER property.</para>
+        /// <para>This is a fairly slow function, intended for use with static textures that
+        /// do not change often.</para>
+        /// <para>If the texture is intended to be updated often, it is preferred to create
+        /// the texture as streaming and use the locking functions referenced below.
+        /// While this function will work with streaming textures, for optimization
+        /// reasons you may not get the pixels back if you lock the texture afterward.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LockTexture"/>
+        /// <seealso cref="SDL_UnlockTexture"/>
+        /// <seealso cref="SDL_UpdateNVTexture"/>
+        /// <seealso cref="SDL_UpdateYUVTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UpdateTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_UpdateTexture(sdl3.SDL_Texture* texture, in sdl3.SDL_Rect rect, void* pixels, int pitch);
         
         /// <summary>
         /// Update a rectangle within a planar YV12 or IYUV texture with new pixel
@@ -1706,6 +1973,39 @@ namespace XenoAtom.Interop
         public static partial bool SDL_UpdateYUVTexture(sdl3.SDL_Texture* texture, sdl3.SDL_Rect* rect, byte* Yplane, int Ypitch, byte* Uplane, int Upitch, byte* Vplane, int Vpitch);
         
         /// <summary>
+        /// Update a rectangle within a planar YV12 or IYUV texture with new pixel
+        /// data.
+        /// </summary>
+        /// <param name="texture">the texture to update.</param>
+        /// <param name="rect">a pointer to the rectangle of pixels to update, or NULL to
+        /// update the entire texture.</param>
+        /// <param name="Yplane">the raw pixel data for the Y plane.</param>
+        /// <param name="Ypitch">the number of bytes between rows of pixel data for the Y
+        /// plane.</param>
+        /// <param name="Uplane">the raw pixel data for the U plane.</param>
+        /// <param name="Upitch">the number of bytes between rows of pixel data for the U
+        /// plane.</param>
+        /// <param name="Vplane">the raw pixel data for the V plane.</param>
+        /// <param name="Vpitch">the number of bytes between rows of pixel data for the V
+        /// plane.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>You can use SDL_UpdateTexture() as long as your pixel data is a contiguous
+        /// block of Y and U/V planes in the proper order, but this function is
+        /// available if your pixel data is not contiguous.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_UpdateNVTexture"/>
+        /// <seealso cref="SDL_UpdateTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UpdateYUVTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_UpdateYUVTexture(sdl3.SDL_Texture* texture, in sdl3.SDL_Rect rect, byte* Yplane, int Ypitch, byte* Uplane, int Upitch, byte* Vplane, int Vpitch);
+        
+        /// <summary>
         /// Update a rectangle within a planar NV12 or NV21 texture with new pixels.
         /// </summary>
         /// <param name="texture">the texture to update.</param>
@@ -1733,6 +2033,35 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_UpdateNVTexture(sdl3.SDL_Texture* texture, sdl3.SDL_Rect* rect, byte* Yplane, int Ypitch, byte* UVplane, int UVpitch);
+        
+        /// <summary>
+        /// Update a rectangle within a planar NV12 or NV21 texture with new pixels.
+        /// </summary>
+        /// <param name="texture">the texture to update.</param>
+        /// <param name="rect">a pointer to the rectangle of pixels to update, or NULL to
+        /// update the entire texture.</param>
+        /// <param name="Yplane">the raw pixel data for the Y plane.</param>
+        /// <param name="Ypitch">the number of bytes between rows of pixel data for the Y
+        /// plane.</param>
+        /// <param name="UVplane">the raw pixel data for the UV plane.</param>
+        /// <param name="UVpitch">the number of bytes between rows of pixel data for the UV
+        /// plane.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>You can use SDL_UpdateTexture() as long as your pixel data is a contiguous
+        /// block of NV12/21 planes in the proper order, but this function is available
+        /// if your pixel data is not contiguous.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_UpdateTexture"/>
+        /// <seealso cref="SDL_UpdateYUVTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UpdateNVTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_UpdateNVTexture(sdl3.SDL_Texture* texture, in sdl3.SDL_Rect rect, byte* Yplane, int Ypitch, byte* UVplane, int UVpitch);
         
         /// <summary>
         /// Lock a portion of the texture for **write-only** pixel access.
@@ -1767,6 +2096,70 @@ namespace XenoAtom.Interop
         public static partial bool SDL_LockTexture(sdl3.SDL_Texture* texture, sdl3.SDL_Rect* rect, void** pixels, int* pitch);
         
         /// <summary>
+        /// Lock a portion of the texture for **write-only** pixel access.
+        /// </summary>
+        /// <param name="texture">the texture to lock for access, which was created with
+        /// `SDL_TEXTUREACCESS_STREAMING`.</param>
+        /// <param name="rect">an SDL_Rect structure representing the area to lock for access;
+        /// NULL to lock the entire texture.</param>
+        /// <param name="pixels">this is filled in with a pointer to the locked pixels,
+        /// appropriately offset by the locked area.</param>
+        /// <param name="pitch">this is filled in with the pitch of the locked pixels; the
+        /// pitch is the length of one row in bytes.</param>
+        /// <returns>true on success or false if the texture is not valid or was not
+        /// created with `SDL_TEXTUREACCESS_STREAMING`; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>As an optimization, the pixels made available for editing don't necessarily
+        /// contain the old texture data. This is a write-only operation, and if you
+        /// need to keep a copy of the texture data you should do that at the
+        /// application level.</para>
+        /// <para>You must use SDL_UnlockTexture() to unlock the pixels and apply any
+        /// changes.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LockTextureToSurface"/>
+        /// <seealso cref="SDL_UnlockTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LockTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_LockTexture(sdl3.SDL_Texture* texture, sdl3.SDL_Rect* rect, out void* pixels, out int pitch);
+        
+        /// <summary>
+        /// Lock a portion of the texture for **write-only** pixel access.
+        /// </summary>
+        /// <param name="texture">the texture to lock for access, which was created with
+        /// `SDL_TEXTUREACCESS_STREAMING`.</param>
+        /// <param name="rect">an SDL_Rect structure representing the area to lock for access;
+        /// NULL to lock the entire texture.</param>
+        /// <param name="pixels">this is filled in with a pointer to the locked pixels,
+        /// appropriately offset by the locked area.</param>
+        /// <param name="pitch">this is filled in with the pitch of the locked pixels; the
+        /// pitch is the length of one row in bytes.</param>
+        /// <returns>true on success or false if the texture is not valid or was not
+        /// created with `SDL_TEXTUREACCESS_STREAMING`; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>As an optimization, the pixels made available for editing don't necessarily
+        /// contain the old texture data. This is a write-only operation, and if you
+        /// need to keep a copy of the texture data you should do that at the
+        /// application level.</para>
+        /// <para>You must use SDL_UnlockTexture() to unlock the pixels and apply any
+        /// changes.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LockTextureToSurface"/>
+        /// <seealso cref="SDL_UnlockTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LockTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_LockTexture(sdl3.SDL_Texture* texture, in sdl3.SDL_Rect rect, out void* pixels, out int pitch);
+        
+        /// <summary>
         /// Lock a portion of the texture for **write-only** pixel access, and expose
         /// it as a SDL surface.
         /// </summary>
@@ -1799,6 +2192,74 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_LockTextureToSurface(sdl3.SDL_Texture* texture, sdl3.SDL_Rect* rect, sdl3.SDL_Surface** surface);
+        
+        /// <summary>
+        /// Lock a portion of the texture for **write-only** pixel access, and expose
+        /// it as a SDL surface.
+        /// </summary>
+        /// <param name="texture">the texture to lock for access, which must be created with
+        /// `SDL_TEXTUREACCESS_STREAMING`.</param>
+        /// <param name="rect">a pointer to the rectangle to lock for access. If the rect is
+        /// NULL, the entire texture will be locked.</param>
+        /// <param name="surface">a pointer to an SDL surface of size **rect**. Don't assume
+        /// any specific pixel content.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Besides providing an SDL_Surface instead of raw pixel data, this function
+        /// operates like SDL_LockTexture.</para>
+        /// <para>As an optimization, the pixels made available for editing don't necessarily
+        /// contain the old texture data. This is a write-only operation, and if you
+        /// need to keep a copy of the texture data you should do that at the
+        /// application level.</para>
+        /// <para>You must use SDL_UnlockTexture() to unlock the pixels and apply any
+        /// changes.</para>
+        /// <para>The returned surface is freed internally after calling SDL_UnlockTexture()
+        /// or SDL_DestroyTexture(). The caller should not free it.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LockTexture"/>
+        /// <seealso cref="SDL_UnlockTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LockTextureToSurface")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_LockTextureToSurface(sdl3.SDL_Texture* texture, sdl3.SDL_Rect* rect, out sdl3.SDL_Surface* surface);
+        
+        /// <summary>
+        /// Lock a portion of the texture for **write-only** pixel access, and expose
+        /// it as a SDL surface.
+        /// </summary>
+        /// <param name="texture">the texture to lock for access, which must be created with
+        /// `SDL_TEXTUREACCESS_STREAMING`.</param>
+        /// <param name="rect">a pointer to the rectangle to lock for access. If the rect is
+        /// NULL, the entire texture will be locked.</param>
+        /// <param name="surface">a pointer to an SDL surface of size **rect**. Don't assume
+        /// any specific pixel content.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Besides providing an SDL_Surface instead of raw pixel data, this function
+        /// operates like SDL_LockTexture.</para>
+        /// <para>As an optimization, the pixels made available for editing don't necessarily
+        /// contain the old texture data. This is a write-only operation, and if you
+        /// need to keep a copy of the texture data you should do that at the
+        /// application level.</para>
+        /// <para>You must use SDL_UnlockTexture() to unlock the pixels and apply any
+        /// changes.</para>
+        /// <para>The returned surface is freed internally after calling SDL_UnlockTexture()
+        /// or SDL_DestroyTexture(). The caller should not free it.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LockTexture"/>
+        /// <seealso cref="SDL_UnlockTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LockTextureToSurface")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_LockTextureToSurface(sdl3.SDL_Texture* texture, in sdl3.SDL_Rect rect, out sdl3.SDL_Surface* surface);
         
         /// <summary>
         /// Unlock a texture, uploading the changes to video memory, if needed.
@@ -1934,6 +2395,31 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRenderLogicalPresentation(sdl3.SDL_Renderer renderer, int* w, int* h, sdl3.SDL_RendererLogicalPresentation* mode);
         
         /// <summary>
+        /// Get device independent resolution and presentation mode for rendering.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="w">an int filled with the logical presentation width.</param>
+        /// <param name="h">an int filled with the logical presentation height.</param>
+        /// <param name="mode">a variable filled with the logical presentation mode being
+        /// used.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function gets the width and height of the logical rendering output, or
+        /// 0 if a logical resolution is not enabled.</para>
+        /// <para>Each render target has its own logical presentation state. This function
+        /// gets the state for the current render target.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderLogicalPresentation"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderLogicalPresentation")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderLogicalPresentation(sdl3.SDL_Renderer renderer, out int w, out int h, out sdl3.SDL_RendererLogicalPresentation mode);
+        
+        /// <summary>
         /// Get the final presentation rectangle for rendering.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -1957,6 +2443,31 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRenderLogicalPresentationRect(sdl3.SDL_Renderer renderer, sdl3.SDL_FRect* rect);
+        
+        /// <summary>
+        /// Get the final presentation rectangle for rendering.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="rect">a pointer filled in with the final presentation rectangle, may
+        /// be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function returns the calculated rectangle used for logical
+        /// presentation, based on the presentation mode and output size. If logical
+        /// presentation is disabled, it will fill the rectangle with the output size,
+        /// in pixels.</para>
+        /// <para>Each render target has its own logical presentation state. This function
+        /// gets the rectangle for the current render target.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderLogicalPresentation"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderLogicalPresentationRect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderLogicalPresentationRect(sdl3.SDL_Renderer renderer, out sdl3.SDL_FRect rect);
         
         /// <summary>
         /// Get a point in render coordinates when given a point in window coordinates.
@@ -1984,6 +2495,33 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderCoordinatesFromWindow(sdl3.SDL_Renderer renderer, float window_x, float window_y, float* x, float* y);
+        
+        /// <summary>
+        /// Get a point in render coordinates when given a point in window coordinates.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="window_x">the x coordinate in window coordinates.</param>
+        /// <param name="window_y">the y coordinate in window coordinates.</param>
+        /// <param name="x">a pointer filled with the x coordinate in render coordinates.</param>
+        /// <param name="y">a pointer filled with the y coordinate in render coordinates.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This takes into account several states:</para>
+        /// <para>- The window dimensions.
+        /// - The logical presentation settings (SDL_SetRenderLogicalPresentation)
+        /// - The scale (SDL_SetRenderScale)
+        /// - The viewport (SDL_SetRenderViewport)</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderLogicalPresentation"/>
+        /// <seealso cref="SDL_SetRenderScale"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderCoordinatesFromWindow")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderCoordinatesFromWindow(sdl3.SDL_Renderer renderer, float window_x, float window_y, out float x, out float y);
         
         /// <summary>
         /// Get a point in window coordinates when given a point in render coordinates.
@@ -2014,6 +2552,36 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderCoordinatesToWindow(sdl3.SDL_Renderer renderer, float x, float y, float* window_x, float* window_y);
+        
+        /// <summary>
+        /// Get a point in window coordinates when given a point in render coordinates.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="x">the x coordinate in render coordinates.</param>
+        /// <param name="y">the y coordinate in render coordinates.</param>
+        /// <param name="window_x">a pointer filled with the x coordinate in window
+        /// coordinates.</param>
+        /// <param name="window_y">a pointer filled with the y coordinate in window
+        /// coordinates.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This takes into account several states:</para>
+        /// <para>- The window dimensions.
+        /// - The logical presentation settings (SDL_SetRenderLogicalPresentation)
+        /// - The scale (SDL_SetRenderScale)
+        /// - The viewport (SDL_SetRenderViewport)</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderLogicalPresentation"/>
+        /// <seealso cref="SDL_SetRenderScale"/>
+        /// <seealso cref="SDL_SetRenderViewport"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderCoordinatesToWindow")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderCoordinatesToWindow(sdl3.SDL_Renderer renderer, float x, float y, out float window_x, out float window_y);
         
         /// <summary>
         /// Convert the coordinates in an event to render coordinates.
@@ -2048,6 +2616,38 @@ namespace XenoAtom.Interop
         public static partial bool SDL_ConvertEventToRenderCoordinates(sdl3.SDL_Renderer renderer, sdl3.SDL_Event* @event);
         
         /// <summary>
+        /// Convert the coordinates in an event to render coordinates.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="event">the event to modify.</param>
+        /// <returns>true if the event is converted or doesn't need conversion, or
+        /// false on failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This takes into account several states:</para>
+        /// <para>- The window dimensions.
+        /// - The logical presentation settings (SDL_SetRenderLogicalPresentation)
+        /// - The scale (SDL_SetRenderScale)
+        /// - The viewport (SDL_SetRenderViewport)</para>
+        /// <para>Various event types are converted with this function: mouse, touch, pen,
+        /// etc.</para>
+        /// <para>Touch coordinates are converted from normalized coordinates in the window
+        /// to non-normalized rendering coordinates.</para>
+        /// <para>Relative mouse coordinates (xrel and yrel event fields) are _also_
+        /// converted. Applications that do not want these fields converted should use
+        /// SDL_RenderCoordinatesFromWindow() on the specific event fields instead of
+        /// converting the entire event structure.</para>
+        /// <para>Once converted, coordinates may be outside the rendering area.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderCoordinatesFromWindow"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ConvertEventToRenderCoordinates")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ConvertEventToRenderCoordinates(sdl3.SDL_Renderer renderer, ref sdl3.SDL_Event @event);
+        
+        /// <summary>
         /// Set the drawing area for rendering on the current target.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -2074,6 +2674,32 @@ namespace XenoAtom.Interop
         public static partial bool SDL_SetRenderViewport(sdl3.SDL_Renderer renderer, sdl3.SDL_Rect* rect);
         
         /// <summary>
+        /// Set the drawing area for rendering on the current target.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="rect">the SDL_Rect structure representing the drawing area, or NULL
+        /// to set the viewport to the entire target.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Drawing will clip to this area (separately from any clipping done with
+        /// SDL_SetRenderClipRect), and the top left of the area will become coordinate
+        /// (0, 0) for future drawing commands.</para>
+        /// <para>The area's width and height must be &gt;= 0.</para>
+        /// <para>Each render target has its own viewport. This function sets the viewport
+        /// for the current render target.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetRenderViewport"/>
+        /// <seealso cref="SDL_RenderViewportSet"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetRenderViewport")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_SetRenderViewport(sdl3.SDL_Renderer renderer, in sdl3.SDL_Rect rect);
+        
+        /// <summary>
         /// Get the drawing area for the current target.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -2093,6 +2719,27 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRenderViewport(sdl3.SDL_Renderer renderer, sdl3.SDL_Rect* rect);
+        
+        /// <summary>
+        /// Get the drawing area for the current target.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="rect">an SDL_Rect structure filled in with the current drawing area.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Each render target has its own viewport. This function gets the viewport
+        /// for the current render target.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderViewportSet"/>
+        /// <seealso cref="SDL_SetRenderViewport"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderViewport")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderViewport(sdl3.SDL_Renderer renderer, out sdl3.SDL_Rect rect);
         
         /// <summary>
         /// Return whether an explicit rectangle was set as the viewport.
@@ -2141,6 +2788,30 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRenderSafeArea(sdl3.SDL_Renderer renderer, sdl3.SDL_Rect* rect);
         
         /// <summary>
+        /// Get the safe area for rendering within the current viewport.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="rect">a pointer filled in with the area that is safe for interactive
+        /// content.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Some devices have portions of the screen which are partially obscured or
+        /// not interactive, possibly due to on-screen controls, curved edges, camera
+        /// notches, TV overscan, etc. This function provides the area of the current
+        /// viewport which is safe to have interactible content. You should continue
+        /// rendering into the rest of the render target, but it should not contain
+        /// visually important or interactible content.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderSafeArea")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderSafeArea(sdl3.SDL_Renderer renderer, out sdl3.SDL_Rect rect);
+        
+        /// <summary>
         /// Set the clip rectangle for rendering on the specified target.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -2163,6 +2834,28 @@ namespace XenoAtom.Interop
         public static partial bool SDL_SetRenderClipRect(sdl3.SDL_Renderer renderer, sdl3.SDL_Rect* rect);
         
         /// <summary>
+        /// Set the clip rectangle for rendering on the specified target.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="rect">an SDL_Rect structure representing the clip area, relative to
+        /// the viewport, or NULL to disable clipping.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Each render target has its own clip rectangle. This function sets the
+        /// cliprect for the current render target.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetRenderClipRect"/>
+        /// <seealso cref="SDL_RenderClipEnabled"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetRenderClipRect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_SetRenderClipRect(sdl3.SDL_Renderer renderer, in sdl3.SDL_Rect rect);
+        
+        /// <summary>
         /// Get the clip rectangle for the current target.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -2183,6 +2876,28 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRenderClipRect(sdl3.SDL_Renderer renderer, sdl3.SDL_Rect* rect);
+        
+        /// <summary>
+        /// Get the clip rectangle for the current target.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="rect">an SDL_Rect structure filled in with the current clipping area
+        /// or an empty rectangle if clipping is disabled.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Each render target has its own clip rectangle. This function gets the
+        /// cliprect for the current render target.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderClipEnabled"/>
+        /// <seealso cref="SDL_SetRenderClipRect"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderClipRect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderClipRect(sdl3.SDL_Renderer renderer, out sdl3.SDL_Rect rect);
         
         /// <summary>
         /// Get whether clipping is enabled on the given render target.
@@ -2251,6 +2966,27 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRenderScale(sdl3.SDL_Renderer renderer, float* scaleX, float* scaleY);
+        
+        /// <summary>
+        /// Get the drawing scale for the current target.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="scaleX">a pointer filled in with the horizontal scaling factor.</param>
+        /// <param name="scaleY">a pointer filled in with the vertical scaling factor.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Each render target has its own scale. This function gets the scale for the
+        /// current render target.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderScale"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderScale")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderScale(sdl3.SDL_Renderer renderer, out float scaleX, out float scaleY);
         
         /// <summary>
         /// Set the color used for drawing operations.
@@ -2341,6 +3077,32 @@ namespace XenoAtom.Interop
         /// <param name="b">a pointer filled in with the blue value used to draw on the
         /// rendering target.</param>
         /// <param name="a">a pointer filled in with the alpha value used to draw on the
+        /// rendering target; usually `SDL_ALPHA_OPAQUE` (255).</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetRenderDrawColorFloat"/>
+        /// <seealso cref="SDL_SetRenderDrawColor"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderDrawColor")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderDrawColor(sdl3.SDL_Renderer renderer, out byte r, out byte g, out byte b, out byte a);
+        
+        /// <summary>
+        /// Get the color used for drawing operations (Rect, Line and Clear).
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="r">a pointer filled in with the red value used to draw on the
+        /// rendering target.</param>
+        /// <param name="g">a pointer filled in with the green value used to draw on the
+        /// rendering target.</param>
+        /// <param name="b">a pointer filled in with the blue value used to draw on the
+        /// rendering target.</param>
+        /// <param name="a">a pointer filled in with the alpha value used to draw on the
         /// rendering target.</param>
         /// <returns>true on success or false on failure; call SDL_GetError() for more
         /// information.</returns>
@@ -2355,6 +3117,32 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRenderDrawColorFloat(sdl3.SDL_Renderer renderer, float* r, float* g, float* b, float* a);
+        
+        /// <summary>
+        /// Get the color used for drawing operations (Rect, Line and Clear).
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="r">a pointer filled in with the red value used to draw on the
+        /// rendering target.</param>
+        /// <param name="g">a pointer filled in with the green value used to draw on the
+        /// rendering target.</param>
+        /// <param name="b">a pointer filled in with the blue value used to draw on the
+        /// rendering target.</param>
+        /// <param name="a">a pointer filled in with the alpha value used to draw on the
+        /// rendering target.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderDrawColorFloat"/>
+        /// <seealso cref="SDL_GetRenderDrawColor"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderDrawColorFloat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderDrawColorFloat(sdl3.SDL_Renderer renderer, out float r, out float g, out float b, out float a);
         
         /// <summary>
         /// Set the color scale used for render operations.
@@ -2399,6 +3187,24 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRenderColorScale(sdl3.SDL_Renderer renderer, float* scale);
         
         /// <summary>
+        /// Get the color scale used for render operations.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="scale">a pointer filled in with the current color scale value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderColorScale"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderColorScale")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderColorScale(sdl3.SDL_Renderer renderer, out float scale);
+        
+        /// <summary>
         /// Set the blend mode used for drawing operations.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -2436,6 +3242,24 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRenderDrawBlendMode(sdl3.SDL_Renderer renderer, sdl3.SDL_BlendMode* blendMode);
+        
+        /// <summary>
+        /// Get the blend mode used for drawing operations.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="blendMode">a pointer filled in with the current SDL_BlendMode.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderDrawBlendMode"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderDrawBlendMode")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderDrawBlendMode(sdl3.SDL_Renderer renderer, out sdl3.SDL_BlendMode blendMode);
         
         /// <summary>
         /// Clear the current rendering target with the drawing color.
@@ -2497,6 +3321,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_RenderPoints(sdl3.SDL_Renderer renderer, sdl3.SDL_FPoint* points, int count);
         
         /// <summary>
+        /// Draw multiple points on the current rendering target at subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should draw multiple points.</param>
+        /// <param name="points">the points to draw.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderPoint"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_RenderPoints(sdl3.SDL_Renderer renderer, ReadOnlySpan<sdl3.SDL_FPoint> points)
+        {
+            fixed (sdl3.SDL_FPoint* points_ = points)
+            {
+                return SDL_RenderPoints(renderer, points_, points.Length);
+            }
+        }
+        
+        /// <summary>
         /// Draw a line on the current rendering target at subpixel precision.
         /// </summary>
         /// <param name="renderer">the renderer which should draw a line.</param>
@@ -2538,6 +3383,28 @@ namespace XenoAtom.Interop
         public static partial bool SDL_RenderLines(sdl3.SDL_Renderer renderer, sdl3.SDL_FPoint* points, int count);
         
         /// <summary>
+        /// Draw a series of connected lines on the current rendering target at
+        /// subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should draw multiple lines.</param>
+        /// <param name="points">the points along the lines.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderLine"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_RenderLines(sdl3.SDL_Renderer renderer, ReadOnlySpan<sdl3.SDL_FPoint> points)
+        {
+            fixed (sdl3.SDL_FPoint* points_ = points)
+            {
+                return SDL_RenderLines(renderer, points_, points.Length);
+            }
+        }
+        
+        /// <summary>
         /// Draw a rectangle on the current rendering target at subpixel precision.
         /// </summary>
         /// <param name="renderer">the renderer which should draw a rectangle.</param>
@@ -2555,6 +3422,25 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderRect(sdl3.SDL_Renderer renderer, sdl3.SDL_FRect* rect);
+        
+        /// <summary>
+        /// Draw a rectangle on the current rendering target at subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should draw a rectangle.</param>
+        /// <param name="rect">a pointer to the destination rectangle, or NULL to outline the
+        /// entire rendering target.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderRects"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderRect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderRect(sdl3.SDL_Renderer renderer, in sdl3.SDL_FRect rect);
         
         /// <summary>
         /// Draw some number of rectangles on the current rendering target at subpixel
@@ -2577,6 +3463,28 @@ namespace XenoAtom.Interop
         public static partial bool SDL_RenderRects(sdl3.SDL_Renderer renderer, sdl3.SDL_FRect* rects, int count);
         
         /// <summary>
+        /// Draw some number of rectangles on the current rendering target at subpixel
+        /// precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should draw multiple rectangles.</param>
+        /// <param name="rects">a pointer to an array of destination rectangles.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderRect"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_RenderRects(sdl3.SDL_Renderer renderer, ReadOnlySpan<sdl3.SDL_FRect> rects)
+        {
+            fixed (sdl3.SDL_FRect* rects_ = rects)
+            {
+                return SDL_RenderRects(renderer, rects_, rects.Length);
+            }
+        }
+        
+        /// <summary>
         /// Fill a rectangle on the current rendering target with the drawing color at
         /// subpixel precision.
         /// </summary>
@@ -2597,6 +3505,26 @@ namespace XenoAtom.Interop
         public static partial bool SDL_RenderFillRect(sdl3.SDL_Renderer renderer, sdl3.SDL_FRect* rect);
         
         /// <summary>
+        /// Fill a rectangle on the current rendering target with the drawing color at
+        /// subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should fill a rectangle.</param>
+        /// <param name="rect">a pointer to the destination rectangle, or NULL for the entire
+        /// rendering target.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderFillRects"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderFillRect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderFillRect(sdl3.SDL_Renderer renderer, in sdl3.SDL_FRect rect);
+        
+        /// <summary>
         /// Fill some number of rectangles on the current rendering target with the
         /// drawing color at subpixel precision.
         /// </summary>
@@ -2615,6 +3543,28 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderFillRects(sdl3.SDL_Renderer renderer, sdl3.SDL_FRect* rects, int count);
+        
+        /// <summary>
+        /// Fill some number of rectangles on the current rendering target with the
+        /// drawing color at subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should fill multiple rectangles.</param>
+        /// <param name="rects">a pointer to an array of destination rectangles.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderFillRect"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_RenderFillRects(sdl3.SDL_Renderer renderer, ReadOnlySpan<sdl3.SDL_FRect> rects)
+        {
+            fixed (sdl3.SDL_FRect* rects_ = rects)
+            {
+                return SDL_RenderFillRects(renderer, rects_, rects.Length);
+            }
+        }
         
         /// <summary>
         /// Copy a portion of the texture to the current rendering target at subpixel
@@ -2639,6 +3589,30 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderTexture(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, sdl3.SDL_FRect* srcrect, sdl3.SDL_FRect* dstrect);
+        
+        /// <summary>
+        /// Copy a portion of the texture to the current rendering target at subpixel
+        /// precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should copy parts of a texture.</param>
+        /// <param name="texture">the source texture.</param>
+        /// <param name="srcrect">a pointer to the source rectangle, or NULL for the entire
+        /// texture.</param>
+        /// <param name="dstrect">a pointer to the destination rectangle, or NULL for the
+        /// entire rendering target.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderTextureRotated"/>
+        /// <seealso cref="SDL_RenderTextureTiled"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderTexture")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderTexture(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, in sdl3.SDL_FRect srcrect, in sdl3.SDL_FRect dstrect);
         
         /// <summary>
         /// Copy a portion of the source texture to the current rendering target, with
@@ -2672,6 +3646,36 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// Copy a portion of the source texture to the current rendering target, with
+        /// rotation and flipping, at subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should copy parts of a texture.</param>
+        /// <param name="texture">the source texture.</param>
+        /// <param name="srcrect">a pointer to the source rectangle, or NULL for the entire
+        /// texture.</param>
+        /// <param name="dstrect">a pointer to the destination rectangle, or NULL for the
+        /// entire rendering target.</param>
+        /// <param name="angle">an angle in degrees that indicates the rotation that will be
+        /// applied to dstrect, rotating it in a clockwise direction.</param>
+        /// <param name="center">a pointer to a point indicating the point around which
+        /// dstrect will be rotated (if NULL, rotation will be done
+        /// around dstrect.w/2, dstrect.h/2).</param>
+        /// <param name="flip">an SDL_FlipMode value stating which flipping actions should be
+        /// performed on the texture.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderTextureRotated")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderTextureRotated(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, in sdl3.SDL_FRect srcrect, in sdl3.SDL_FRect dstrect, double angle, in sdl3.SDL_FPoint center, sdl3.SDL_FlipMode flip);
+        
+        /// <summary>
+        /// Copy a portion of the source texture to the current rendering target, with
         /// affine transform, at subpixel precision.
         /// </summary>
         /// <param name="renderer">the renderer which should copy parts of a texture.</param>
@@ -2701,6 +3705,36 @@ namespace XenoAtom.Interop
         public static partial bool SDL_RenderTextureAffine(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, sdl3.SDL_FRect* srcrect, sdl3.SDL_FPoint* origin, sdl3.SDL_FPoint* right, sdl3.SDL_FPoint* down);
         
         /// <summary>
+        /// Copy a portion of the source texture to the current rendering target, with
+        /// affine transform, at subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should copy parts of a texture.</param>
+        /// <param name="texture">the source texture.</param>
+        /// <param name="srcrect">a pointer to the source rectangle, or NULL for the entire
+        /// texture.</param>
+        /// <param name="origin">a pointer to a point indicating where the top-left corner of
+        /// srcrect should be mapped to, or NULL for the rendering
+        /// target's origin.</param>
+        /// <param name="right">a pointer to a point indicating where the top-right corner of
+        /// srcrect should be mapped to, or NULL for the rendering
+        /// target's top-right corner.</param>
+        /// <param name="down">a pointer to a point indicating where the bottom-left corner of
+        /// srcrect should be mapped to, or NULL for the rendering target's
+        /// bottom-left corner.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>You may only call this function from the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderTextureAffine")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderTextureAffine(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, in sdl3.SDL_FRect srcrect, in sdl3.SDL_FPoint origin, in sdl3.SDL_FPoint right, in sdl3.SDL_FPoint down);
+        
+        /// <summary>
         /// Tile a portion of the texture to the current rendering target at subpixel
         /// precision.
         /// </summary>
@@ -2727,6 +3761,34 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderTextureTiled(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, sdl3.SDL_FRect* srcrect, float scale, sdl3.SDL_FRect* dstrect);
+        
+        /// <summary>
+        /// Tile a portion of the texture to the current rendering target at subpixel
+        /// precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should copy parts of a texture.</param>
+        /// <param name="texture">the source texture.</param>
+        /// <param name="srcrect">a pointer to the source rectangle, or NULL for the entire
+        /// texture.</param>
+        /// <param name="scale">the scale used to transform srcrect into the destination
+        /// rectangle, e.g. a 32x32 texture with a scale of 2 would fill
+        /// 64x64 tiles.</param>
+        /// <param name="dstrect">a pointer to the destination rectangle, or NULL for the
+        /// entire rendering target.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The pixels in `srcrect` will be repeated as many times as needed to
+        /// completely fill `dstrect`.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderTexture"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderTextureTiled")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderTextureTiled(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, in sdl3.SDL_FRect srcrect, float scale, in sdl3.SDL_FRect dstrect);
         
         /// <summary>
         /// Perform a scaled copy using the 9-grid algorithm to the current rendering
@@ -2781,6 +3843,42 @@ namespace XenoAtom.Interop
         /// corner of `dstrect`, or 0.0f for an unscaled copy.</param>
         /// <param name="dstrect">a pointer to the destination rectangle, or NULL for the
         /// entire rendering target.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The pixels in the texture are split into a 3x3 grid, using the different
+        /// corner sizes for each corner, and the sides and center making up the
+        /// remaining pixels. The corners are then scaled using `scale` and fit into
+        /// the corners of the destination rectangle. The sides and center are then
+        /// stretched into place to cover the remaining destination rectangle.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderTexture"/>
+        /// <seealso cref="SDL_RenderTexture9GridTiled"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderTexture9Grid")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderTexture9Grid(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, in sdl3.SDL_FRect srcrect, float left_width, float right_width, float top_height, float bottom_height, float scale, in sdl3.SDL_FRect dstrect);
+        
+        /// <summary>
+        /// Perform a scaled copy using the 9-grid algorithm to the current rendering
+        /// target at subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should copy parts of a texture.</param>
+        /// <param name="texture">the source texture.</param>
+        /// <param name="srcrect">the SDL_Rect structure representing the rectangle to be used
+        /// for the 9-grid, or NULL to use the entire texture.</param>
+        /// <param name="left_width">the width, in pixels, of the left corners in `srcrect`.</param>
+        /// <param name="right_width">the width, in pixels, of the right corners in `srcrect`.</param>
+        /// <param name="top_height">the height, in pixels, of the top corners in `srcrect`.</param>
+        /// <param name="bottom_height">the height, in pixels, of the bottom corners in
+        /// `srcrect`.</param>
+        /// <param name="scale">the scale used to transform the corner of `srcrect` into the
+        /// corner of `dstrect`, or 0.0f for an unscaled copy.</param>
+        /// <param name="dstrect">a pointer to the destination rectangle, or NULL for the
+        /// entire rendering target.</param>
         /// <param name="tileScale">the scale used to transform the borders and center of
         /// `srcrect` into the borders and middle of `dstrect`, or
         /// 1.0f for an unscaled copy.</param>
@@ -2802,6 +3900,45 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderTexture9GridTiled(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, sdl3.SDL_FRect* srcrect, float left_width, float right_width, float top_height, float bottom_height, float scale, sdl3.SDL_FRect* dstrect, float tileScale);
+        
+        /// <summary>
+        /// Perform a scaled copy using the 9-grid algorithm to the current rendering
+        /// target at subpixel precision.
+        /// </summary>
+        /// <param name="renderer">the renderer which should copy parts of a texture.</param>
+        /// <param name="texture">the source texture.</param>
+        /// <param name="srcrect">the SDL_Rect structure representing the rectangle to be used
+        /// for the 9-grid, or NULL to use the entire texture.</param>
+        /// <param name="left_width">the width, in pixels, of the left corners in `srcrect`.</param>
+        /// <param name="right_width">the width, in pixels, of the right corners in `srcrect`.</param>
+        /// <param name="top_height">the height, in pixels, of the top corners in `srcrect`.</param>
+        /// <param name="bottom_height">the height, in pixels, of the bottom corners in
+        /// `srcrect`.</param>
+        /// <param name="scale">the scale used to transform the corner of `srcrect` into the
+        /// corner of `dstrect`, or 0.0f for an unscaled copy.</param>
+        /// <param name="dstrect">a pointer to the destination rectangle, or NULL for the
+        /// entire rendering target.</param>
+        /// <param name="tileScale">the scale used to transform the borders and center of
+        /// `srcrect` into the borders and middle of `dstrect`, or
+        /// 1.0f for an unscaled copy.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The pixels in the texture are split into a 3x3 grid, using the different
+        /// corner sizes for each corner, and the sides and center making up the
+        /// remaining pixels. The corners are then scaled using `scale` and fit into
+        /// the corners of the destination rectangle. The sides and center are then
+        /// tiled into place to cover the remaining destination rectangle.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderTexture"/>
+        /// <seealso cref="SDL_RenderTexture9Grid"/>
+        /// <since>This function is available since SDL 3.4.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderTexture9GridTiled")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_RenderTexture9GridTiled(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, in sdl3.SDL_FRect srcrect, float left_width, float right_width, float top_height, float bottom_height, float scale, in sdl3.SDL_FRect dstrect, float tileScale);
         
         /// <summary>
         /// Render a list of triangles, optionally using a texture and indices into the
@@ -2829,6 +3966,35 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_RenderGeometry(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, sdl3.SDL_Vertex* vertices, int num_vertices, int* indices, int num_indices);
+        
+        /// <summary>
+        /// Render a list of triangles, optionally using a texture and indices into the
+        /// vertex array Color and alpha modulation is done per vertex
+        /// (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored).
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="texture">(optional) The SDL texture to use.</param>
+        /// <param name="vertices">vertices.</param>
+        /// <param name="indices">(optional) An array of integer indices into the 'vertices'
+        /// array, if NULL all vertices will be rendered in sequential
+        /// order.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_RenderGeometryRaw"/>
+        /// <seealso cref="SDL_SetRenderTextureAddressMode"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_RenderGeometry(sdl3.SDL_Renderer renderer, sdl3.SDL_Texture* texture, ReadOnlySpan<sdl3.SDL_Vertex> vertices, ReadOnlySpan<int> indices)
+        {
+            fixed (sdl3.SDL_Vertex* vertices_ = vertices)
+            fixed (int* indices_ = indices)
+            {
+                return SDL_RenderGeometry(renderer, texture, vertices_, vertices.Length, indices_, indices.Length);
+            }
+        }
         
         /// <summary>
         /// Render a list of triangles, optionally using a texture and indices into the
@@ -2909,6 +4075,29 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetRenderTextureAddressMode(sdl3.SDL_Renderer renderer, sdl3.SDL_TextureAddressMode* u_mode, sdl3.SDL_TextureAddressMode* v_mode);
         
         /// <summary>
+        /// Get the texture addressing mode used in SDL_RenderGeometry().
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="u_mode">a pointer filled in with the SDL_TextureAddressMode to use
+        /// for horizontal texture coordinates in SDL_RenderGeometry(),
+        /// may be NULL.</param>
+        /// <param name="v_mode">a pointer filled in with the SDL_TextureAddressMode to use
+        /// for vertical texture coordinates in SDL_RenderGeometry(), may
+        /// be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderTextureAddressMode"/>
+        /// <since>This function is available since SDL 3.4.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderTextureAddressMode")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderTextureAddressMode(sdl3.SDL_Renderer renderer, out sdl3.SDL_TextureAddressMode u_mode, out sdl3.SDL_TextureAddressMode v_mode);
+        
+        /// <summary>
         /// Read pixels from the current rendering target.
         /// </summary>
         /// <param name="renderer">the rendering context.</param>
@@ -2933,6 +4122,32 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderReadPixels")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_Surface* SDL_RenderReadPixels(sdl3.SDL_Renderer renderer, sdl3.SDL_Rect* rect);
+        
+        /// <summary>
+        /// Read pixels from the current rendering target.
+        /// </summary>
+        /// <param name="renderer">the rendering context.</param>
+        /// <param name="rect">an SDL_Rect structure representing the area to read, which will
+        /// be clipped to the current viewport, or NULL for the entire
+        /// viewport.</param>
+        /// <returns>a new SDL_Surface on success or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>The returned surface contains pixels inside the desired area clipped to the
+        /// current viewport, and should be freed with SDL_DestroySurface().</para>
+        /// <para>Note that this returns the actual pixels on the screen, so if you are using
+        /// logical presentation you should use SDL_GetRenderLogicalPresentationRect()
+        /// to get the area containing your content.</para>
+        /// <para>**WARNING**: This is a very slow operation, and should not be used
+        /// frequently. If you're using this on the main rendering target, it should be
+        /// called after rendering and before SDL_RenderPresent().</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_RenderReadPixels")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Surface* SDL_RenderReadPixels(sdl3.SDL_Renderer renderer, in sdl3.SDL_Rect rect);
         
         /// <summary>
         /// Update the screen with any rendering performed since the previous call.
@@ -3163,6 +4378,25 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetRenderVSync(sdl3.SDL_Renderer renderer, int* vsync);
+        
+        /// <summary>
+        /// Get VSync of the given renderer.
+        /// </summary>
+        /// <param name="renderer">the renderer to toggle.</param>
+        /// <param name="vsync">an int filled with the current vertical refresh sync interval.
+        /// See SDL_SetRenderVSync() for the meaning of the value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetRenderVSync"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRenderVSync")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetRenderVSync(sdl3.SDL_Renderer renderer, out int vsync);
         
         /// <summary>
         /// Draw debug text to an SDL_Renderer.
@@ -3399,6 +4633,26 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetDefaultTextureScaleMode(sdl3.SDL_Renderer renderer, sdl3.SDL_ScaleMode* scale_mode);
         
         /// <summary>
+        /// Get default texture scale mode of the given renderer.
+        /// </summary>
+        /// <param name="renderer">the renderer to get data from.</param>
+        /// <param name="scale_mode">a SDL_ScaleMode filled with current default scale mode.
+        /// See SDL_SetDefaultTextureScaleMode() for the meaning of
+        /// the value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetDefaultTextureScaleMode"/>
+        /// <since>This function is available since SDL 3.4.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDefaultTextureScaleMode")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetDefaultTextureScaleMode(sdl3.SDL_Renderer renderer, out sdl3.SDL_ScaleMode scale_mode);
+        
+        /// <summary>
         /// Create custom GPU render state.
         /// </summary>
         /// <param name="renderer">the renderer to use.</param>
@@ -3417,6 +4671,26 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPURenderState")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_GPURenderState SDL_CreateGPURenderState(sdl3.SDL_Renderer renderer, sdl3.SDL_GPURenderStateCreateInfo* createinfo);
+        
+        /// <summary>
+        /// Create custom GPU render state.
+        /// </summary>
+        /// <param name="renderer">the renderer to use.</param>
+        /// <param name="createinfo">a struct describing the GPU render state to create.</param>
+        /// <returns>a custom GPU render state or NULL on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>This function should be called on the thread that created the
+        /// renderer.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetGPURenderStateFragmentUniforms"/>
+        /// <seealso cref="SDL_SetGPURenderState"/>
+        /// <seealso cref="SDL_DestroyGPURenderState"/>
+        /// <since>This function is available since SDL 3.4.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateGPURenderState")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GPURenderState SDL_CreateGPURenderState(sdl3.SDL_Renderer renderer, in sdl3.SDL_GPURenderStateCreateInfo createinfo);
         
         /// <summary>
         /// Set fragment shader uniform variables in a custom GPU render state.

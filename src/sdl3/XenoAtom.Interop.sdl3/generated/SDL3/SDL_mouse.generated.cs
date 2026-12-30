@@ -406,6 +406,51 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_MouseID* SDL_GetMice(int* count);
         
         /// <summary>
+        /// Get a list of currently connected mice.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of mice returned, may be
+        /// NULL.</param>
+        /// <returns>a 0 terminated array of mouse instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>Note that this will include any device or virtual driver that includes
+        /// mouse functionality, including some game controllers, KVM switches, etc.
+        /// You should wait for input from a device before you consider it actively in
+        /// use.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetMouseNameForID"/>
+        /// <seealso cref="SDL_HasMouse"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetMice")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_MouseID* SDL_GetMice(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected mice.
+        /// </summary>
+        /// <returns>an array of mouse instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Note that this will include any device or virtual driver that includes
+        /// mouse functionality, including some game controllers, KVM switches, etc.
+        /// You should wait for input from a device before you consider it actively in
+        /// use.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetMouseNameForID"/>
+        /// <seealso cref="SDL_HasMouse"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_MouseID[]? SDL_GetMice()
+        {
+            var items = SDL_GetMice(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the name of a mouse.
         /// </summary>
         /// <param name="instance_id">the mouse instance ID.</param>
@@ -484,6 +529,36 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_MouseButtonFlags SDL_GetMouseState(float* x, float* y);
         
         /// <summary>
+        /// Query SDL's cache for the synchronous mouse button state and the
+        /// window-relative SDL-cursor position.
+        /// </summary>
+        /// <param name="x">a pointer to receive the SDL-cursor's x-position from the focused
+        /// window's top left corner, can be NULL if unused.</param>
+        /// <param name="y">a pointer to receive the SDL-cursor's y-position from the focused
+        /// window's top left corner, can be NULL if unused.</param>
+        /// <returns>a 32-bit bitmask of the button state that can be bitwise-compared
+        /// against the SDL_BUTTON_MASK(X) macro.</returns>
+        /// <remarks>
+        /// <para>This function returns the cached synchronous state as SDL understands it
+        /// from the last pump of the event queue.</para>
+        /// <para>To query the platform for immediate asynchronous state, use
+        /// SDL_GetGlobalMouseState.</para>
+        /// <para>Passing non-NULL pointers to `x` or `y` will write the destination with
+        /// respective x or y coordinates relative to the focused window.</para>
+        /// <para>In Relative Mode, the SDL-cursor's position usually contradicts the
+        /// platform-cursor's position as manually calculated from
+        /// SDL_GetGlobalMouseState() and SDL_GetWindowPosition.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetGlobalMouseState"/>
+        /// <seealso cref="SDL_GetRelativeMouseState"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetMouseState")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_MouseButtonFlags SDL_GetMouseState(out float x, out float y);
+        
+        /// <summary>
         /// Query the platform for the asynchronous mouse button state and the
         /// desktop-relative platform-cursor position.
         /// </summary>
@@ -518,6 +593,40 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_MouseButtonFlags SDL_GetGlobalMouseState(float* x, float* y);
         
         /// <summary>
+        /// Query the platform for the asynchronous mouse button state and the
+        /// desktop-relative platform-cursor position.
+        /// </summary>
+        /// <param name="x">a pointer to receive the platform-cursor's x-position from the
+        /// desktop's top left corner, can be NULL if unused.</param>
+        /// <param name="y">a pointer to receive the platform-cursor's y-position from the
+        /// desktop's top left corner, can be NULL if unused.</param>
+        /// <returns>a 32-bit bitmask of the button state that can be bitwise-compared
+        /// against the SDL_BUTTON_MASK(X) macro.</returns>
+        /// <remarks>
+        /// <para>This function immediately queries the platform for the most recent
+        /// asynchronous state, more costly than retrieving SDL's cached state in
+        /// SDL_GetMouseState().</para>
+        /// <para>Passing non-NULL pointers to `x` or `y` will write the destination with
+        /// respective x or y coordinates relative to the desktop.</para>
+        /// <para>In Relative Mode, the platform-cursor's position usually contradicts the
+        /// SDL-cursor's position as manually calculated from SDL_GetMouseState() and
+        /// SDL_GetWindowPosition.</para>
+        /// <para>This function can be useful if you need to track the mouse outside of a
+        /// specific window and SDL_CaptureMouse() doesn't fit your needs. For example,
+        /// it could be useful if you need to track the mouse while dragging a window,
+        /// where coordinates relative to a window might not be in sync at all times.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CaptureMouse"/>
+        /// <seealso cref="SDL_GetMouseState"/>
+        /// <seealso cref="SDL_GetGlobalMouseState"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGlobalMouseState")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_MouseButtonFlags SDL_GetGlobalMouseState(out float x, out float y);
+        
+        /// <summary>
         /// Query SDL's cache for the synchronous mouse button state and accumulated
         /// mouse delta since last call.
         /// </summary>
@@ -548,6 +657,38 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRelativeMouseState")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_MouseButtonFlags SDL_GetRelativeMouseState(float* x, float* y);
+        
+        /// <summary>
+        /// Query SDL's cache for the synchronous mouse button state and accumulated
+        /// mouse delta since last call.
+        /// </summary>
+        /// <param name="x">a pointer to receive the x mouse delta accumulated since last
+        /// call, can be NULL if unused.</param>
+        /// <param name="y">a pointer to receive the y mouse delta accumulated since last
+        /// call, can be NULL if unused.</param>
+        /// <returns>a 32-bit bitmask of the button state that can be bitwise-compared
+        /// against the SDL_BUTTON_MASK(X) macro.</returns>
+        /// <remarks>
+        /// <para>This function returns the cached synchronous state as SDL understands it
+        /// from the last pump of the event queue.</para>
+        /// <para>To query the platform for immediate asynchronous state, use
+        /// SDL_GetGlobalMouseState.</para>
+        /// <para>Passing non-NULL pointers to `x` or `y` will write the destination with
+        /// respective x or y deltas accumulated since the last call to this function
+        /// (or since event initialization).</para>
+        /// <para>This function is useful for reducing overhead by processing relative mouse
+        /// inputs in one go per-frame instead of individually per-event, at the
+        /// expense of losing the order between events within the frame (e.g. quickly
+        /// pressing and releasing a button within the same frame).</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetMouseState"/>
+        /// <seealso cref="SDL_GetGlobalMouseState"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetRelativeMouseState")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_MouseButtonFlags SDL_GetRelativeMouseState(out float x, out float y);
         
         /// <summary>
         /// Move the mouse cursor to the given position within the window.
@@ -821,6 +962,54 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateAnimatedCursor")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_Cursor SDL_CreateAnimatedCursor(sdl3.SDL_CursorFrameInfo* frames, int frame_count, int hot_x, int hot_y);
+        
+        /// <summary>
+        /// Create an animated color cursor.
+        /// </summary>
+        /// <param name="frames">an array of cursor images composing the animation.</param>
+        /// <param name="hot_x">the x position of the cursor hot spot.</param>
+        /// <param name="hot_y">the y position of the cursor hot spot.</param>
+        /// <returns>the new cursor on success or NULL on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>Animated cursors are composed of a sequential array of frames, specified as
+        /// surfaces and durations in an array of SDL_CursorFrameInfo structs. The hot
+        /// spot coordinates are universal to all frames, and all frames must have the
+        /// same dimensions.</para>
+        /// <para>Frame durations are specified in milliseconds. A duration of 0 implies an
+        /// infinite frame time, and the animation will stop on that frame. To create a
+        /// one-shot animation, set the duration of the last frame in the sequence to
+        /// 0.</para>
+        /// <para>If this function is passed surfaces with alternate representations added
+        /// with SDL_AddSurfaceAlternateImage(), the surfaces will be interpreted as
+        /// the content to be used for 100% display scale, and the alternate
+        /// representations will be used for high DPI situations. For example, if the
+        /// original surfaces are 32x32, then on a 2x macOS display or 200% display
+        /// scale on Windows, a 64x64 version of the image will be used, if available.
+        /// If a matching version of the image isn't available, the closest larger size
+        /// image will be downscaled to the appropriate size and be used instead, if
+        /// available. Otherwise, the closest smaller image will be upscaled and be
+        /// used instead.</para>
+        /// <para>If the underlying platform does not support animated cursors, this function
+        /// will fall back to creating a static color cursor using the first frame in
+        /// the sequence.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_AddSurfaceAlternateImage"/>
+        /// <seealso cref="SDL_CreateCursor"/>
+        /// <seealso cref="SDL_CreateColorCursor"/>
+        /// <seealso cref="SDL_CreateSystemCursor"/>
+        /// <seealso cref="SDL_DestroyCursor"/>
+        /// <seealso cref="SDL_SetCursor"/>
+        /// <since>This function is available since SDL 3.4.0.</since>
+        public static sdl3.SDL_Cursor SDL_CreateAnimatedCursor(Span<sdl3.SDL_CursorFrameInfo> frames, int hot_x, int hot_y)
+        {
+            fixed (sdl3.SDL_CursorFrameInfo* frames_ = frames)
+            {
+                return SDL_CreateAnimatedCursor(frames_, frames.Length, hot_x, hot_y);
+            }
+        }
         
         /// <summary>
         /// Create a system cursor.

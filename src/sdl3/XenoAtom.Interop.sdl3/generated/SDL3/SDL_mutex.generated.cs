@@ -790,6 +790,29 @@ namespace XenoAtom.Interop
         public static partial bool SDL_ShouldInit(sdl3.SDL_InitState* state);
         
         /// <summary>
+        /// Return whether initialization should be done.
+        /// </summary>
+        /// <param name="state">the initialization state to check.</param>
+        /// <returns>true if initialization needs to be done, false otherwise.</returns>
+        /// <remarks>
+        /// <para>This function checks the passed in state and if initialization should be
+        /// done, sets the status to `SDL_INIT_STATUS_INITIALIZING` and returns true.
+        /// If another thread is already modifying this state, it will wait until
+        /// that's done before returning.</para>
+        /// <para>If this function returns true, the calling code must call
+        /// SDL_SetInitialized() to complete the initialization.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetInitialized"/>
+        /// <seealso cref="SDL_ShouldQuit"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ShouldInit")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ShouldInit(ref sdl3.SDL_InitState state);
+        
+        /// <summary>
         /// Return whether cleanup should be done.
         /// </summary>
         /// <param name="state">the initialization state to check.</param>
@@ -811,6 +834,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_ShouldQuit(sdl3.SDL_InitState* state);
         
         /// <summary>
+        /// Return whether cleanup should be done.
+        /// </summary>
+        /// <param name="state">the initialization state to check.</param>
+        /// <returns>true if cleanup needs to be done, false otherwise.</returns>
+        /// <remarks>
+        /// <para>This function checks the passed in state and if cleanup should be done,
+        /// sets the status to `SDL_INIT_STATUS_UNINITIALIZING` and returns true.</para>
+        /// <para>If this function returns true, the calling code must call
+        /// SDL_SetInitialized() to complete the cleanup.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetInitialized"/>
+        /// <seealso cref="SDL_ShouldInit"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ShouldQuit")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ShouldQuit(ref sdl3.SDL_InitState state);
+        
+        /// <summary>
         /// Finish an initialization state transition.
         /// </summary>
         /// <param name="state">the initialization state to check.</param>
@@ -828,5 +872,24 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetInitialized")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_SetInitialized(sdl3.SDL_InitState* state, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool initialized);
+        
+        /// <summary>
+        /// Finish an initialization state transition.
+        /// </summary>
+        /// <param name="state">the initialization state to check.</param>
+        /// <param name="initialized">the new initialization state.</param>
+        /// <remarks>
+        /// <para>This function sets the status of the passed in state to
+        /// `SDL_INIT_STATUS_INITIALIZED` or `SDL_INIT_STATUS_UNINITIALIZED` and allows
+        /// any threads waiting for the status to proceed.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_ShouldInit"/>
+        /// <seealso cref="SDL_ShouldQuit"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetInitialized")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_SetInitialized(ref sdl3.SDL_InitState state, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool initialized);
     }
 }

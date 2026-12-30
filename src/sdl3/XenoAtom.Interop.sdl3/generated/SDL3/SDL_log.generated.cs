@@ -1110,6 +1110,24 @@ namespace XenoAtom.Interop
         public static partial void SDL_GetLogOutputFunction(sdl3.SDL_LogOutputFunction* callback, void** userdata);
         
         /// <summary>
+        /// Get the current log output function.
+        /// </summary>
+        /// <param name="callback">an SDL_LogOutputFunction filled in with the current log
+        /// callback.</param>
+        /// <param name="userdata">a pointer filled in with the pointer that is passed to
+        /// `callback`.</param>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDefaultLogOutputFunction"/>
+        /// <seealso cref="SDL_SetLogOutputFunction"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetLogOutputFunction")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_GetLogOutputFunction(out sdl3.SDL_LogOutputFunction callback, out void* userdata);
+        
+        /// <summary>
         /// Replace the default log output function with one of your own.
         /// </summary>
         /// <param name="callback">an SDL_LogOutputFunction to call instead of the default.</param>

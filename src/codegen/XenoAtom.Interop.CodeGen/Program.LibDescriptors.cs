@@ -373,8 +373,7 @@ partial class Program
                 var window = SDL_CreateWindowWithProperties(properties);
                 SDL_DestroyProperties(properties);
 
-                SDL_Event e;
-                while (SDL_WaitEvent(&e) && e.type != SDL_EventType.SDL_EVENT_QUIT)
+                while (SDL_WaitEvent(out var e) && e.type != SDL_EventType.SDL_EVENT_QUIT)
                 {
                 }
 
@@ -382,9 +381,11 @@ partial class Program
                 SDL_Quit();
                 ```
 
-                - The functions are the ones of SDL, with its names and its pointers. The ones with the names of the C library, such as `SDL_strlen`, are not there.
+                - The functions are the ones of SDL, with its names. The ones with the names of the C library, such as `SDL_strlen`, are not there.
                 - A text is a `string` or a `ReadOnlySpan<char>`, a literal in UTF-8 such as `"Hello"u8`, that is passed without a copy, or a `byte*`. The constants `SDL_PROP_*` and `SDL_HINT_*` are literals in UTF-8.
                 - A function that returns a text returns a `string`. The function with the pointer has the same name with `_` at the end.
+                - Each function has the pointers of C, to pass `null` where SDL accepts it, and an overload without them: `out` for a value that SDL writes, `ref` for one that it also reads, `in` for a structure that it only reads, and a span for an array and its count. An `out` value is not cleared before the call: use it only if the function succeeds.
+                - An array that SDL allocates for the caller is an array of .NET, or `null` on failure: `SDL_GetDisplays()`. Of the overload with the count, free it with `SDL_free`.
                 - The macros with the values of a type are an enum with the name of this type: `SDL_WindowFlags.SDL_WINDOW_RESIZABLE`.
                 - A callback is a function pointer to a static method with the attribute `[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]`: `SDL_AddEventWatch(new(&OnEvent), null)`. A `bool` of C is a `byte` in such a method.
 

@@ -266,6 +266,26 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetDXGIOutputInfo(sdl3.SDL_DisplayID displayID, int* adapterIndex, int* outputIndex);
         
         /// <summary>
+        /// Get the DXGI Adapter and Output indices for the specified display.
+        /// </summary>
+        /// <param name="displayID">the instance of the display to query.</param>
+        /// <param name="adapterIndex">a pointer to be filled in with the adapter index.</param>
+        /// <param name="outputIndex">a pointer to be filled in with the output index.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The DXGI Adapter and Output indices can be passed to `EnumAdapters` and
+        /// `EnumOutputs` respectively to get the objects required to create a DX10 or
+        /// DX11 device and swap chain.</para>
+        /// <para>This function only works with Windows. The library of the other systems has it too, but there it does nothing, or returns an error.</para>
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDXGIOutputInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetDXGIOutputInfo(sdl3.SDL_DisplayID displayID, out int adapterIndex, out int outputIndex);
+        
+        /// <summary>
         /// Set a callback for every X11 event.
         /// </summary>
         /// <param name="callback">the SDL_X11EventHook function to call.</param>

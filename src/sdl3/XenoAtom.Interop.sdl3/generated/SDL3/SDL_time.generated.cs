@@ -163,6 +163,29 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetDateTimeLocalePreferences(sdl3.SDL_DateFormat* dateFormat, sdl3.SDL_TimeFormat* timeFormat);
         
         /// <summary>
+        /// Gets the current preferred date and time format for the system locale.
+        /// </summary>
+        /// <param name="dateFormat">a pointer to the SDL_DateFormat to hold the returned date
+        /// format, may be NULL.</param>
+        /// <param name="timeFormat">a pointer to the SDL_TimeFormat to hold the returned time
+        /// format, may be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This might be a "slow" call that has to query the operating system. It's
+        /// best to ask for this once and save the results. However, the preferred
+        /// formats can change, usually because the user has changed a system
+        /// preference outside of your program.</para>
+        /// <para>This function is not thread safe.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDateTimeLocalePreferences")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetDateTimeLocalePreferences(out sdl3.SDL_DateFormat dateFormat, out sdl3.SDL_TimeFormat timeFormat);
+        
+        /// <summary>
         /// Gets the current value of the system realtime clock in nanoseconds since
         /// Jan 1, 1970 in Universal Coordinated Time (UTC).
         /// </summary>
@@ -178,6 +201,23 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetCurrentTime(long* ticks);
+        
+        /// <summary>
+        /// Gets the current value of the system realtime clock in nanoseconds since
+        /// Jan 1, 1970 in Universal Coordinated Time (UTC).
+        /// </summary>
+        /// <param name="ticks">the SDL_Time to hold the returned tick count.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetCurrentTime")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetCurrentTime(out long ticks);
         
         /// <summary>
         /// Converts an SDL_Time in nanoseconds since the epoch to a calendar time in
@@ -201,6 +241,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_TimeToDateTime(long ticks, sdl3.SDL_DateTime* dt, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool localTime);
         
         /// <summary>
+        /// Converts an SDL_Time in nanoseconds since the epoch to a calendar time in
+        /// the SDL_DateTime format.
+        /// </summary>
+        /// <param name="ticks">the SDL_Time to be converted.</param>
+        /// <param name="dt">the resulting SDL_DateTime.</param>
+        /// <param name="localTime">the resulting SDL_DateTime will be expressed in local time
+        /// if true, otherwise it will be in Universal Coordinated
+        /// Time (UTC).</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_TimeToDateTime")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_TimeToDateTime(long ticks, out sdl3.SDL_DateTime dt, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool localTime);
+        
+        /// <summary>
         /// Converts a calendar time to an SDL_Time in nanoseconds since the epoch.
         /// </summary>
         /// <param name="dt">the source SDL_DateTime.</param>
@@ -220,6 +281,25 @@ namespace XenoAtom.Interop
         public static partial bool SDL_DateTimeToTime(sdl3.SDL_DateTime* dt, long* ticks);
         
         /// <summary>
+        /// Converts a calendar time to an SDL_Time in nanoseconds since the epoch.
+        /// </summary>
+        /// <param name="dt">the source SDL_DateTime.</param>
+        /// <param name="ticks">the resulting SDL_Time.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function ignores the day_of_week member of the SDL_DateTime struct, so
+        /// it may remain unset.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_DateTimeToTime")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_DateTimeToTime(in sdl3.SDL_DateTime dt, out long ticks);
+        
+        /// <summary>
         /// Converts an SDL time into a Windows FILETIME (100-nanosecond intervals
         /// since January 1, 1601).
         /// </summary>
@@ -237,6 +317,25 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_TimeToWindows")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_TimeToWindows(long ticks, uint* dwLowDateTime, uint* dwHighDateTime);
+        
+        /// <summary>
+        /// Converts an SDL time into a Windows FILETIME (100-nanosecond intervals
+        /// since January 1, 1601).
+        /// </summary>
+        /// <param name="ticks">the time to convert.</param>
+        /// <param name="dwLowDateTime">a pointer filled in with the low portion of the
+        /// Windows FILETIME value.</param>
+        /// <param name="dwHighDateTime">a pointer filled in with the high portion of the
+        /// Windows FILETIME value.</param>
+        /// <remarks>
+        /// <para>This function fills in the two 32-bit values of the FILETIME structure.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_TimeToWindows")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_TimeToWindows(long ticks, out uint dwLowDateTime, out uint dwHighDateTime);
         
         /// <summary>
         /// Converts a Windows FILETIME (100-nanosecond intervals since January 1,

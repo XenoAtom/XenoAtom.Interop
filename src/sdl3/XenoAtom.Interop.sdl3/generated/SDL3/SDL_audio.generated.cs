@@ -509,6 +509,59 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_AudioDeviceID* SDL_GetAudioPlaybackDevices(int* count);
         
         /// <summary>
+        /// Get a list of currently-connected audio playback devices.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of devices returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of device instance IDs or NULL on error; call
+        /// SDL_GetError() for more information. This should be freed with
+        /// SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>This returns of list of available devices that play sound, perhaps to
+        /// speakers or headphones ("playback" devices). If you want devices that
+        /// record audio, like a microphone ("recording" devices), use
+        /// SDL_GetAudioRecordingDevices() instead.</para>
+        /// <para>This only returns a list of physical devices; it will not have any device
+        /// IDs returned by SDL_OpenAudioDevice().</para>
+        /// <para>If this function returns NULL, to signify an error, `*count` will be set to
+        /// zero.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_OpenAudioDevice"/>
+        /// <seealso cref="SDL_GetAudioRecordingDevices"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioPlaybackDevices")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_AudioDeviceID* SDL_GetAudioPlaybackDevices(out int count);
+        
+        /// <summary>
+        /// Get a list of currently-connected audio playback devices.
+        /// </summary>
+        /// <returns>an array of device instance IDs or NULL on error; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This returns of list of available devices that play sound, perhaps to
+        /// speakers or headphones ("playback" devices). If you want devices that
+        /// record audio, like a microphone ("recording" devices), use
+        /// SDL_GetAudioRecordingDevices() instead.</para>
+        /// <para>This only returns a list of physical devices; it will not have any device
+        /// IDs returned by SDL_OpenAudioDevice().</para>
+        /// <para>If this function returns NULL, to signify an error, `*count` will be set to
+        /// zero.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_OpenAudioDevice"/>
+        /// <seealso cref="SDL_GetAudioRecordingDevices"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_AudioDeviceID[]? SDL_GetAudioPlaybackDevices()
+        {
+            var items = SDL_GetAudioPlaybackDevices(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get a list of currently-connected audio recording devices.
         /// </summary>
         /// <param name="count">a pointer filled in with the number of devices returned, may
@@ -534,6 +587,59 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioRecordingDevices")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_AudioDeviceID* SDL_GetAudioRecordingDevices(int* count);
+        
+        /// <summary>
+        /// Get a list of currently-connected audio recording devices.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of devices returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of device instance IDs, or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>This returns of list of available devices that record audio, like a
+        /// microphone ("recording" devices). If you want devices that play sound,
+        /// perhaps to speakers or headphones ("playback" devices), use
+        /// SDL_GetAudioPlaybackDevices() instead.</para>
+        /// <para>This only returns a list of physical devices; it will not have any device
+        /// IDs returned by SDL_OpenAudioDevice().</para>
+        /// <para>If this function returns NULL, to signify an error, `*count` will be set to
+        /// zero.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_OpenAudioDevice"/>
+        /// <seealso cref="SDL_GetAudioPlaybackDevices"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioRecordingDevices")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_AudioDeviceID* SDL_GetAudioRecordingDevices(out int count);
+        
+        /// <summary>
+        /// Get a list of currently-connected audio recording devices.
+        /// </summary>
+        /// <returns>an array of device instance IDs, or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This returns of list of available devices that record audio, like a
+        /// microphone ("recording" devices). If you want devices that play sound,
+        /// perhaps to speakers or headphones ("playback" devices), use
+        /// SDL_GetAudioPlaybackDevices() instead.</para>
+        /// <para>This only returns a list of physical devices; it will not have any device
+        /// IDs returned by SDL_OpenAudioDevice().</para>
+        /// <para>If this function returns NULL, to signify an error, `*count` will be set to
+        /// zero.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_OpenAudioDevice"/>
+        /// <seealso cref="SDL_GetAudioPlaybackDevices"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_AudioDeviceID[]? SDL_GetAudioRecordingDevices()
+        {
+            var items = SDL_GetAudioRecordingDevices(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Get the human-readable name of a specific audio device.
@@ -620,6 +726,39 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetAudioDeviceFormat(sdl3.SDL_AudioDeviceID devid, sdl3.SDL_AudioSpec* spec, int* sample_frames);
         
         /// <summary>
+        /// Get the current audio format of a specific audio device.
+        /// </summary>
+        /// <param name="devid">the instance ID of the device to query.</param>
+        /// <param name="spec">on return, will be filled with device details.</param>
+        /// <param name="sample_frames">pointer to store device buffer size, in sample frames.
+        /// Can be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>For an opened device, this will report the format the device is currently
+        /// using. If the device isn't yet opened, this will report the device's
+        /// preferred format (or a reasonable default if this can't be determined).</para>
+        /// <para>You may also specify SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK or
+        /// SDL_AUDIO_DEVICE_DEFAULT_RECORDING here, which is useful for getting a
+        /// reasonable recommendation before opening the system-recommended default
+        /// device.</para>
+        /// <para>You can also use this to request the current device buffer size. This is
+        /// specified in sample frames and represents the amount of data SDL will feed
+        /// to the physical hardware in each chunk. This can be converted to
+        /// milliseconds of audio with the following equation:</para>
+        /// <para>`ms = (int) ((((Sint64) frames) * 1000) / spec.freq);`</para>
+        /// <para>Buffer size is only important if you need low-level control over the audio
+        /// playback timing. Most apps do not need this.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioDeviceFormat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetAudioDeviceFormat(sdl3.SDL_AudioDeviceID devid, out sdl3.SDL_AudioSpec spec, out int sample_frames);
+        
+        /// <summary>
         /// Get the current channel map of an audio device.
         /// </summary>
         /// <param name="devid">the instance ID of the device to query.</param>
@@ -640,6 +779,50 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioDeviceChannelMap")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int* SDL_GetAudioDeviceChannelMap(sdl3.SDL_AudioDeviceID devid, int* count);
+        
+        /// <summary>
+        /// Get the current channel map of an audio device.
+        /// </summary>
+        /// <param name="devid">the instance ID of the device to query.</param>
+        /// <param name="count">On output, set to number of channels in the map. Can be NULL.</param>
+        /// <returns>an array of the current channel mapping, with as many elements as
+        /// the current output spec's channels, or NULL if default. This
+        /// should be freed with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>Audio devices usually have no remapping applied. This is represented by
+        /// returning NULL, and does not signify an error.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamInputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioDeviceChannelMap")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int* SDL_GetAudioDeviceChannelMap(sdl3.SDL_AudioDeviceID devid, out int count);
+        
+        /// <summary>
+        /// Get the current channel map of an audio device.
+        /// </summary>
+        /// <param name="devid">the instance ID of the device to query.</param>
+        /// <returns>an array of the current channel mapping, with as many elements as
+        /// the current output spec's channels, or NULL if default.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>Audio devices usually have no remapping applied. This is represented by
+        /// returning NULL, and does not signify an error.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamInputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int[]? SDL_GetAudioDeviceChannelMap(sdl3.SDL_AudioDeviceID devid)
+        {
+            var items = SDL_GetAudioDeviceChannelMap(devid, out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Open a specific audio device.
@@ -708,6 +891,74 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_OpenAudioDevice")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_AudioDeviceID SDL_OpenAudioDevice(sdl3.SDL_AudioDeviceID devid, sdl3.SDL_AudioSpec* spec);
+        
+        /// <summary>
+        /// Open a specific audio device.
+        /// </summary>
+        /// <param name="devid">the device instance id to open, or
+        /// SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK or
+        /// SDL_AUDIO_DEVICE_DEFAULT_RECORDING for the most reasonable
+        /// default device.</param>
+        /// <param name="spec">the requested device configuration. Can be NULL to use
+        /// reasonable defaults.</param>
+        /// <returns>the device ID on success or 0 on failure; call SDL_GetError() for
+        /// more information.</returns>
+        /// <remarks>
+        /// <para>You can open both playback and recording devices through this function.
+        /// Playback devices will take data from bound audio streams, mix it, and send
+        /// it to the hardware. Recording devices will feed any bound audio streams
+        /// with a copy of any incoming data.</para>
+        /// <para>An opened audio device starts out with no audio streams bound. To start
+        /// audio playing, bind a stream and supply audio data to it. Unlike SDL2,
+        /// there is no audio callback; you only bind audio streams and make sure they
+        /// have data flowing into them (however, you can simulate SDL2's semantics
+        /// fairly closely by using SDL_OpenAudioDeviceStream instead of this
+        /// function).</para>
+        /// <para>If you don't care about opening a specific device, pass a `devid` of either
+        /// `SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK` or
+        /// `SDL_AUDIO_DEVICE_DEFAULT_RECORDING`. In this case, SDL will try to pick
+        /// the most reasonable default, and may also switch between physical devices
+        /// seamlessly later, if the most reasonable default changes during the
+        /// lifetime of this opened device (user changed the default in the OS's system
+        /// preferences, the default got unplugged so the system jumped to a new
+        /// default, the user plugged in headphones on a mobile device, etc). Unless
+        /// you have a good reason to choose a specific device, this is probably what
+        /// you want.</para>
+        /// <para>You may request a specific format for the audio device, but there is no
+        /// promise the device will honor that request for several reasons. As such,
+        /// it's only meant to be a hint as to what data your app will provide. Audio
+        /// streams will accept data in whatever format you specify and manage
+        /// conversion for you as appropriate. SDL_GetAudioDeviceFormat can tell you
+        /// the preferred format for the device before opening and the actual format
+        /// the device is using after opening.</para>
+        /// <para>It's legal to open the same device ID more than once; each successful open
+        /// will generate a new logical SDL_AudioDeviceID that is managed separately
+        /// from others on the same physical device. This allows libraries to open a
+        /// device separately from the main app and bind its own streams without
+        /// conflicting.</para>
+        /// <para>It is also legal to open a device ID returned by a previous call to this
+        /// function; doing so just creates another logical device on the same physical
+        /// device. This may be useful for making logical groupings of audio streams.</para>
+        /// <para>This function returns the opened device ID on success. This is a new,
+        /// unique SDL_AudioDeviceID that represents a logical device.</para>
+        /// <para>Some backends might offer arbitrary devices (for example, a networked audio
+        /// protocol that can connect to an arbitrary server). For these, as a change
+        /// from SDL2, you should open a default device ID and use an SDL hint to
+        /// specify the target if you care, or otherwise let the backend figure out a
+        /// reasonable default. Most backends don't offer anything like this, and often
+        /// this would be an end user setting an environment variable for their custom
+        /// need, and not something an application should specifically manage.</para>
+        /// <para>When done with an audio device, possibly at the end of the app's life, one
+        /// should call SDL_CloseAudioDevice() on the returned device id.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CloseAudioDevice"/>
+        /// <seealso cref="SDL_GetAudioDeviceFormat"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_OpenAudioDevice")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_AudioDeviceID SDL_OpenAudioDevice(sdl3.SDL_AudioDeviceID devid, in sdl3.SDL_AudioSpec spec);
         
         /// <summary>
         /// Determine if an audio device is physical (instead of logical).
@@ -941,6 +1192,46 @@ namespace XenoAtom.Interop
         public static partial bool SDL_BindAudioStreams(sdl3.SDL_AudioDeviceID devid, sdl3.SDL_AudioStream* streams, int num_streams);
         
         /// <summary>
+        /// Bind a list of audio streams to an audio device.
+        /// </summary>
+        /// <param name="devid">an audio device to bind a stream to.</param>
+        /// <param name="streams">an array of audio streams to bind.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Audio data will flow through any bound streams. For a playback device, data
+        /// for all bound streams will be mixed together and fed to the device. For a
+        /// recording device, a copy of recorded data will be provided to each bound
+        /// stream.</para>
+        /// <para>Audio streams can only be bound to an open device. This operation is
+        /// atomic--all streams bound in the same call will start processing at the
+        /// same time, so they can stay in sync. Also: either all streams will be bound
+        /// or none of them will be.</para>
+        /// <para>It is an error to bind an already-bound stream; it must be explicitly
+        /// unbound first.</para>
+        /// <para>Binding a stream to a device will set its output format for playback
+        /// devices, and its input format for recording devices, so they match the
+        /// device's settings. The caller is welcome to change the other end of the
+        /// stream's format at any time with SDL_SetAudioStreamFormat(). If the other
+        /// end of the stream's format has never been set (the audio stream was created
+        /// with a NULL audio spec), this function will set it to match the device
+        /// end's format.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_BindAudioStreams"/>
+        /// <seealso cref="SDL_UnbindAudioStream"/>
+        /// <seealso cref="SDL_GetAudioStreamDevice"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_BindAudioStreams(sdl3.SDL_AudioDeviceID devid, ReadOnlySpan<sdl3.SDL_AudioStream> streams)
+        {
+            fixed (sdl3.SDL_AudioStream* streams_ = streams)
+            {
+                return SDL_BindAudioStreams(devid, streams_, streams.Length);
+            }
+        }
+        
+        /// <summary>
         /// Bind a single audio stream to an audio device.
         /// </summary>
         /// <param name="devid">an audio device to bind a stream to.</param>
@@ -983,6 +1274,29 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UnbindAudioStreams")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_UnbindAudioStreams(sdl3.SDL_AudioStream* streams, int num_streams);
+        
+        /// <summary>
+        /// Unbind a list of audio streams from their audio devices.
+        /// </summary>
+        /// <param name="streams">an array of audio streams to unbind. Can be NULL or contain
+        /// NULL.</param>
+        /// <remarks>
+        /// <para>The streams being unbound do not all have to be on the same device. All
+        /// streams on the same device will be unbound atomically (data will stop
+        /// flowing through all unbound streams on the same device at the same time).</para>
+        /// <para>Unbinding a stream that isn't bound to a device is a legal no-op.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_BindAudioStreams"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static void SDL_UnbindAudioStreams(ReadOnlySpan<sdl3.SDL_AudioStream> streams)
+        {
+            fixed (sdl3.SDL_AudioStream* streams_ = streams)
+            {
+                SDL_UnbindAudioStreams(streams_, streams.Length);
+            }
+        }
         
         /// <summary>
         /// Unbind a single audio stream from its audio device.
@@ -1052,6 +1366,35 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_AudioStream SDL_CreateAudioStream(sdl3.SDL_AudioSpec* src_spec, sdl3.SDL_AudioSpec* dst_spec);
         
         /// <summary>
+        /// Create a new audio stream.
+        /// </summary>
+        /// <param name="src_spec">the format details of the input audio. May be NULL.</param>
+        /// <param name="dst_spec">the format details of the output audio. May be NULL.</param>
+        /// <returns>a new audio stream on success or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Note that `src_spec` or `dst_spec` may be NULL, but any attempts to
+        /// put or get data from an audio stream will fail until it has valid
+        /// specs assigned to both ends of the stream. Specs can be assigned later
+        /// through SDL_SetAudioStreamFormat(), or binding the stream to an audio
+        /// device (which will set the format of only the input or output,
+        /// depending on what kind of device the stream was bound to).</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PutAudioStreamData"/>
+        /// <seealso cref="SDL_GetAudioStreamData"/>
+        /// <seealso cref="SDL_GetAudioStreamAvailable"/>
+        /// <seealso cref="SDL_FlushAudioStream"/>
+        /// <seealso cref="SDL_ClearAudioStream"/>
+        /// <seealso cref="SDL_SetAudioStreamFormat"/>
+        /// <seealso cref="SDL_DestroyAudioStream"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateAudioStream")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_AudioStream SDL_CreateAudioStream(in sdl3.SDL_AudioSpec src_spec, in sdl3.SDL_AudioSpec dst_spec);
+        
+        /// <summary>
         /// Get the properties associated with an audio stream.
         /// </summary>
         /// <param name="stream">the SDL_AudioStream to query.</param>
@@ -1096,6 +1439,26 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetAudioStreamFormat(sdl3.SDL_AudioStream stream, sdl3.SDL_AudioSpec* src_spec, sdl3.SDL_AudioSpec* dst_spec);
         
         /// <summary>
+        /// Query the current format of an audio stream.
+        /// </summary>
+        /// <param name="stream">the SDL_AudioStream to query.</param>
+        /// <param name="src_spec">where to store the input audio format; ignored if NULL.</param>
+        /// <param name="dst_spec">where to store the output audio format; ignored if NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamFormat"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioStreamFormat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetAudioStreamFormat(sdl3.SDL_AudioStream stream, out sdl3.SDL_AudioSpec src_spec, out sdl3.SDL_AudioSpec dst_spec);
+        
+        /// <summary>
         /// Change the input and output formats of an audio stream.
         /// </summary>
         /// <param name="stream">the stream the format is being changed.</param>
@@ -1132,6 +1495,44 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_SetAudioStreamFormat(sdl3.SDL_AudioStream stream, sdl3.SDL_AudioSpec* src_spec, sdl3.SDL_AudioSpec* dst_spec);
+        
+        /// <summary>
+        /// Change the input and output formats of an audio stream.
+        /// </summary>
+        /// <param name="stream">the stream the format is being changed.</param>
+        /// <param name="src_spec">the new format of the audio input; if NULL, it is not
+        /// changed.</param>
+        /// <param name="dst_spec">the new format of the audio output; if NULL, it is not
+        /// changed.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Future calls to and SDL_GetAudioStreamAvailable and SDL_GetAudioStreamData
+        /// will reflect the new format, and future calls to SDL_PutAudioStreamData
+        /// must provide data in the new input formats.</para>
+        /// <para>Data that was previously queued in the stream will still be operated on in
+        /// the format that was current when it was added, which is to say you can put
+        /// the end of a sound file in one format to a stream, change formats for the
+        /// next sound file, and start putting that new data while the previous sound
+        /// file is still queued, and everything will still play back correctly.</para>
+        /// <para>If a stream is bound to a device, then the format of the side of the stream
+        /// bound to a device cannot be changed (src_spec for recording devices,
+        /// dst_spec for playback devices). Attempts to make a change to this side will
+        /// be ignored, but this will not report an error. The other side's format can
+        /// be changed.</para>
+        /// <para>`src_spec` and `dst_spec` may each be NULL; a NULL spec signals not to
+        /// change the current format for that side of the stream.</para>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetAudioStreamFormat"/>
+        /// <seealso cref="SDL_SetAudioStreamFrequencyRatio"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetAudioStreamFormat")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_SetAudioStreamFormat(sdl3.SDL_AudioStream stream, in sdl3.SDL_AudioSpec src_spec, in sdl3.SDL_AudioSpec dst_spec);
         
         /// <summary>
         /// Get the frequency ratio of an audio stream.
@@ -1246,6 +1647,52 @@ namespace XenoAtom.Interop
         public static partial int* SDL_GetAudioStreamInputChannelMap(sdl3.SDL_AudioStream stream, int* count);
         
         /// <summary>
+        /// Get the current input channel map of an audio stream.
+        /// </summary>
+        /// <param name="stream">the SDL_AudioStream to query.</param>
+        /// <param name="count">On output, set to number of channels in the map. Can be NULL.</param>
+        /// <returns>an array of the current channel mapping, with as many elements as
+        /// the current output spec's channels, or NULL if default. This
+        /// should be freed with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>Audio streams default to no remapping applied. This is represented by
+        /// returning NULL, and does not signify an error.</para>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamInputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioStreamInputChannelMap")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int* SDL_GetAudioStreamInputChannelMap(sdl3.SDL_AudioStream stream, out int count);
+        
+        /// <summary>
+        /// Get the current input channel map of an audio stream.
+        /// </summary>
+        /// <param name="stream">the SDL_AudioStream to query.</param>
+        /// <returns>an array of the current channel mapping, with as many elements as
+        /// the current output spec's channels, or NULL if default.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>Audio streams default to no remapping applied. This is represented by
+        /// returning NULL, and does not signify an error.</para>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamInputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int[]? SDL_GetAudioStreamInputChannelMap(sdl3.SDL_AudioStream stream)
+        {
+            var items = SDL_GetAudioStreamInputChannelMap(stream, out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the current output channel map of an audio stream.
         /// </summary>
         /// <param name="stream">the SDL_AudioStream to query.</param>
@@ -1267,6 +1714,52 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioStreamOutputChannelMap")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int* SDL_GetAudioStreamOutputChannelMap(sdl3.SDL_AudioStream stream, int* count);
+        
+        /// <summary>
+        /// Get the current output channel map of an audio stream.
+        /// </summary>
+        /// <param name="stream">the SDL_AudioStream to query.</param>
+        /// <param name="count">On output, set to number of channels in the map. Can be NULL.</param>
+        /// <returns>an array of the current channel mapping, with as many elements as
+        /// the current output spec's channels, or NULL if default. This
+        /// should be freed with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>Audio streams default to no remapping applied. This is represented by
+        /// returning NULL, and does not signify an error.</para>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamInputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAudioStreamOutputChannelMap")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int* SDL_GetAudioStreamOutputChannelMap(sdl3.SDL_AudioStream stream, out int count);
+        
+        /// <summary>
+        /// Get the current output channel map of an audio stream.
+        /// </summary>
+        /// <param name="stream">the SDL_AudioStream to query.</param>
+        /// <returns>an array of the current channel mapping, with as many elements as
+        /// the current output spec's channels, or NULL if default.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>Audio streams default to no remapping applied. This is represented by
+        /// returning NULL, and does not signify an error.</para>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamInputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static int[]? SDL_GetAudioStreamOutputChannelMap(sdl3.SDL_AudioStream stream)
+        {
+            var items = SDL_GetAudioStreamOutputChannelMap(stream, out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Set the current input channel map of an audio stream.
@@ -1322,6 +1815,61 @@ namespace XenoAtom.Interop
         public static partial bool SDL_SetAudioStreamInputChannelMap(sdl3.SDL_AudioStream stream, int* chmap, int count);
         
         /// <summary>
+        /// Set the current input channel map of an audio stream.
+        /// </summary>
+        /// <param name="stream">the SDL_AudioStream to change.</param>
+        /// <param name="chmap">the new channel map, NULL to reset to default.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>The input channel map reorders data that is added to a stream via
+        /// SDL_PutAudioStreamData. Future calls to SDL_PutAudioStreamData must provide
+        /// data in the new channel order.</para>
+        /// <para>Each item in the array represents an input channel, and its value is the
+        /// channel that it should be remapped to. To reverse a stereo signal's left
+        /// and right values, you'd have an array of `{ 1, 0 }`. It is legal to remap
+        /// multiple channels to the same thing, so `{ 1, 1 }` would duplicate the
+        /// right channel to both channels of a stereo signal. An element in the
+        /// channel map set to -1 instead of a valid channel will mute that channel,
+        /// setting it to a silence value.</para>
+        /// <para>You cannot change the number of channels through a channel map, just
+        /// reorder/mute them.</para>
+        /// <para>Data that was previously queued in the stream will still be operated on in
+        /// the order that was current when it was added, which is to say you can put
+        /// the end of a sound file in one order to a stream, change orders for the
+        /// next sound file, and start putting that new data while the previous sound
+        /// file is still queued, and everything will still play back correctly.</para>
+        /// <para>Audio streams default to no remapping applied. Passing a NULL channel map
+        /// is legal, and turns off remapping.</para>
+        /// <para>SDL will copy the channel map; the caller does not have to save this array
+        /// after this call.</para>
+        /// <para>If `count` is not equal to the current number of channels in the audio
+        /// stream's format, this will fail. This is a safety measure to make sure a
+        /// race condition hasn't changed the format while this call is setting the
+        /// channel map.</para>
+        /// <para>Unlike attempting to change the stream's format, the input channel map on a
+        /// stream bound to a recording device is permitted to change at any time; any
+        /// data added to the stream from the device after this call will have the new
+        /// mapping, but previously-added data will still have the prior mapping.</para>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running. Don't change the
+        /// stream's format to have a different number of channels from a
+        /// different thread at the same time, though!</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamOutputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_SetAudioStreamInputChannelMap(sdl3.SDL_AudioStream stream, ReadOnlySpan<int> chmap)
+        {
+            fixed (int* chmap_ = chmap)
+            {
+                return SDL_SetAudioStreamInputChannelMap(stream, chmap_, chmap.Length);
+            }
+        }
+        
+        /// <summary>
         /// Set the current output channel map of an audio stream.
         /// </summary>
         /// <param name="stream">the SDL_AudioStream to change.</param>
@@ -1371,6 +1919,59 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_SetAudioStreamOutputChannelMap(sdl3.SDL_AudioStream stream, int* chmap, int count);
+        
+        /// <summary>
+        /// Set the current output channel map of an audio stream.
+        /// </summary>
+        /// <param name="stream">the SDL_AudioStream to change.</param>
+        /// <param name="chmap">the new channel map, NULL to reset to default.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Channel maps are optional; most things do not need them, instead passing
+        /// data in the [order that SDL expects](CategoryAudio#channel-layouts).</para>
+        /// <para>The output channel map reorders data that is leaving a stream via
+        /// SDL_GetAudioStreamData.</para>
+        /// <para>Each item in the array represents an input channel, and its value is the
+        /// channel that it should be remapped to. To reverse a stereo signal's left
+        /// and right values, you'd have an array of `{ 1, 0 }`. It is legal to remap
+        /// multiple channels to the same thing, so `{ 1, 1 }` would duplicate the
+        /// right channel to both channels of a stereo signal. An element in the
+        /// channel map set to -1 instead of a valid channel will mute that channel,
+        /// setting it to a silence value.</para>
+        /// <para>You cannot change the number of channels through a channel map, just
+        /// reorder/mute them.</para>
+        /// <para>The output channel map can be changed at any time, as output remapping is
+        /// applied during SDL_GetAudioStreamData.</para>
+        /// <para>Audio streams default to no remapping applied. Passing a NULL channel map
+        /// is legal, and turns off remapping.</para>
+        /// <para>SDL will copy the channel map; the caller does not have to save this array
+        /// after this call.</para>
+        /// <para>If `count` is not equal to the current number of channels in the audio
+        /// stream's format, this will fail. This is a safety measure to make sure a
+        /// race condition hasn't changed the format while this call is setting the
+        /// channel map.</para>
+        /// <para>Unlike attempting to change the stream's format, the output channel map on
+        /// a stream bound to a recording device is permitted to change at any time;
+        /// any data added to the stream after this call will have the new mapping, but
+        /// previously-added data will still have the prior mapping. When the channel
+        /// map doesn't match the hardware's channel layout, SDL will convert the data
+        /// before feeding it to the device for playback.</para>
+        /// <para>It is safe to call this function from any thread, as it holds
+        /// a stream-specific mutex while running. Don't change the
+        /// stream's format to have a different number of channels from a
+        /// a different thread at the same time, though!</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAudioStreamInputChannelMap"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_SetAudioStreamOutputChannelMap(sdl3.SDL_AudioStream stream, ReadOnlySpan<int> chmap)
+        {
+            fixed (int* chmap_ = chmap)
+            {
+                return SDL_SetAudioStreamOutputChannelMap(stream, chmap_, chmap.Length);
+            }
+        }
         
         /// <summary>
         /// Add data to the stream.
@@ -1910,6 +2511,60 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_AudioStream SDL_OpenAudioDeviceStream(sdl3.SDL_AudioDeviceID devid, sdl3.SDL_AudioSpec* spec, sdl3.SDL_AudioStreamCallback callback, void* userdata);
         
         /// <summary>
+        /// Convenience function for straightforward audio init for the common case.
+        /// </summary>
+        /// <param name="devid">an audio device to open, or SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK
+        /// or SDL_AUDIO_DEVICE_DEFAULT_RECORDING.</param>
+        /// <param name="spec">the audio stream's data format. Can be NULL.</param>
+        /// <param name="callback">a callback where the app will provide new data for
+        /// playback, or receive new data for recording. Can be NULL,
+        /// in which case the app will need to call
+        /// SDL_PutAudioStreamData or SDL_GetAudioStreamData as
+        /// necessary.</param>
+        /// <param name="userdata">app-controlled pointer passed to callback. Can be NULL.
+        /// Ignored if callback is NULL.</param>
+        /// <returns>an audio stream on success, ready to use, or NULL on failure; call
+        /// SDL_GetError() for more information. When done with this stream,
+        /// call SDL_DestroyAudioStream to free resources and close the
+        /// device.</returns>
+        /// <remarks>
+        /// <para>If all your app intends to do is provide a single source of PCM audio, this
+        /// function allows you to do all your audio setup in a single call.</para>
+        /// <para>This is also intended to be a clean means to migrate apps from SDL2.</para>
+        /// <para>This function will open an audio device, create a stream and bind it.
+        /// Unlike other methods of setup, the audio device will be closed when this
+        /// stream is destroyed, so the app can treat the returned SDL_AudioStream as
+        /// the only object needed to manage audio playback.</para>
+        /// <para>Also unlike other functions, the audio device begins paused. This is to map
+        /// more closely to SDL2-style behavior, since there is no extra step here to
+        /// bind a stream to begin audio flowing. The audio device should be resumed
+        /// with SDL_ResumeAudioStreamDevice().</para>
+        /// <para>This function works with both playback and recording devices.</para>
+        /// <para>The `spec` parameter represents the app's side of the audio stream. That
+        /// is, for recording audio, this will be the output format, and for playing
+        /// audio, this will be the input format. If spec is NULL, the system will
+        /// choose the format, and the app can use SDL_GetAudioStreamFormat() to obtain
+        /// this information later.</para>
+        /// <para>If you don't care about opening a specific audio device, you can (and
+        /// probably _should_), use SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK for playback and
+        /// SDL_AUDIO_DEVICE_DEFAULT_RECORDING for recording.</para>
+        /// <para>One can optionally provide a callback function; if NULL, the app is
+        /// expected to queue audio data for playback (or unqueue audio data if
+        /// capturing). Otherwise, the callback will begin to fire once the device is
+        /// unpaused.</para>
+        /// <para>Destroying the returned stream with SDL_DestroyAudioStream will also close
+        /// the audio device associated with this stream.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetAudioStreamDevice"/>
+        /// <seealso cref="SDL_ResumeAudioStreamDevice"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_OpenAudioDeviceStream")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_AudioStream SDL_OpenAudioDeviceStream(sdl3.SDL_AudioDeviceID devid, in sdl3.SDL_AudioSpec spec, sdl3.SDL_AudioStreamCallback callback, void* userdata);
+        
+        /// <summary>
         /// Set a callback that fires when data is about to be fed to an audio device.
         /// </summary>
         /// <param name="devid">the ID of an opened audio device.</param>
@@ -2043,6 +2698,91 @@ namespace XenoAtom.Interop
         public static partial bool SDL_LoadWAV_IO(sdl3.SDL_IOStream src, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool closeio, sdl3.SDL_AudioSpec* spec, byte** audio_buf, uint* audio_len);
         
         /// <summary>
+        /// Load the audio data of a WAVE file into memory.
+        /// </summary>
+        /// <param name="src">the data source for the WAVE data.</param>
+        /// <param name="closeio">if true, calls SDL_CloseIO() on `src` before returning, even
+        /// in the case of an error.</param>
+        /// <param name="spec">a pointer to an SDL_AudioSpec that will be set to the WAVE
+        /// data's format details on successful return.</param>
+        /// <param name="audio_buf">a pointer filled with the audio data, allocated by the
+        /// function.</param>
+        /// <param name="audio_len">a pointer filled with the length of the audio data buffer
+        /// in bytes.</param>
+        /// <returns>true on success. `audio_buf` will be filled with a pointer to an
+        /// allocated buffer containing the audio data, and `audio_len` is
+        /// filled with the length of that audio buffer in bytes.</returns>
+        /// <remarks>
+        /// <para>Loading a WAVE file requires `src`, `spec`, `audio_buf` and `audio_len` to
+        /// be valid pointers. The entire data portion of the file is then loaded into
+        /// memory and decoded if necessary.</para>
+        /// <para>Supported formats are RIFF WAVE files with the formats PCM (8, 16, 24, and
+        /// 32 bits), IEEE Float (32 bits), Microsoft ADPCM and IMA ADPCM (4 bits), and
+        /// A-law and mu-law (8 bits). Other formats are currently unsupported and
+        /// cause an error.</para>
+        /// <para>This is designed as a convenience function for loading audio from trusted
+        /// sources. Crashes or other issues with invalid content should not be
+        /// considered security issues. If you want to load arbitrary audio you should
+        /// use an audio loading library designed with security in mind.</para>
+        /// <para>If this function succeeds, the return value is zero and the pointer to the
+        /// audio data allocated by the function is written to `audio_buf` and its
+        /// length in bytes to `audio_len`. The SDL_AudioSpec members `freq`,
+        /// `channels`, and `format` are set to the values of the audio data in the
+        /// buffer.</para>
+        /// <para>It's necessary to use SDL_free() to free the audio data returned in
+        /// `audio_buf` when it is no longer used.</para>
+        /// <para>Because of the underspecification of the .WAV format, there are many
+        /// problematic files in the wild that cause issues with strict decoders. To
+        /// provide compatibility with these files, this decoder is lenient in regards
+        /// to the truncation of the file, the fact chunk, and the size of the RIFF
+        /// chunk. The hints `SDL_HINT_WAVE_RIFF_CHUNK_SIZE`,
+        /// `SDL_HINT_WAVE_TRUNCATION`, and `SDL_HINT_WAVE_FACT_CHUNK` can be used to
+        /// tune the behavior of the loading process.</para>
+        /// <para>Any file that is invalid (due to truncation, corruption, or wrong values in
+        /// the headers), too big, or unsupported causes an error. Additionally, any
+        /// critical I/O error from the data source will terminate the loading process
+        /// with an error. The function returns NULL on error and in all cases (with
+        /// the exception of `src` being NULL), an appropriate error message will be
+        /// set.</para>
+        /// <para>It is required that the data source supports seeking.</para>
+        /// <para>Example:</para>
+        /// <para>```c
+        /// SDL_LoadWAV_IO(SDL_IOFromFile("sample.wav", "rb"), true, 
+        /// &amp;spec
+        /// , 
+        /// &amp;buf
+        /// , 
+        /// &amp;len
+        /// );
+        /// ```</para>
+        /// <para>Note that the SDL_LoadWAV function does this same thing for you, but in a
+        /// less messy way:</para>
+        /// <para>```c
+        /// SDL_LoadWAV("sample.wav", 
+        /// &amp;spec
+        /// , 
+        /// &amp;buf
+        /// , 
+        /// &amp;len
+        /// );
+        /// ```</para>
+        /// <para>This function returns false if the .WAV file cannot be opened,
+        /// uses an unknown data format, or is corrupt; call SDL_GetError()
+        /// for more information.</para>
+        /// <para>When the application is done with the data returned in
+        /// `audio_buf`, it should call SDL_free() to dispose of it.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_free"/>
+        /// <seealso cref="SDL_LoadWAV"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadWAV_IO")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_LoadWAV_IO(sdl3.SDL_IOStream src, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool closeio, out sdl3.SDL_AudioSpec spec, out byte* audio_buf, out uint audio_len);
+        
+        /// <summary>
         /// Loads a WAV from a file path.
         /// </summary>
         /// <param name="path">the file path of the WAV file to open.</param>
@@ -2154,7 +2894,83 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadWAV")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_LoadWAV([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 path, out sdl3.SDL_AudioSpec spec, out byte* audio_buf, out uint audio_len);
+        
+        /// <summary>
+        /// Loads a WAV from a file path.
+        /// </summary>
+        /// <param name="path">the file path of the WAV file to open.</param>
+        /// <param name="spec">a pointer to an SDL_AudioSpec that will be set to the WAVE
+        /// data's format details on successful return.</param>
+        /// <param name="audio_buf">a pointer filled with the audio data, allocated by the
+        /// function.</param>
+        /// <param name="audio_len">a pointer filled with the length of the audio data buffer
+        /// in bytes.</param>
+        /// <returns>true on success. `audio_buf` will be filled with a pointer to an
+        /// allocated buffer containing the audio data, and `audio_len` is
+        /// filled with the length of that audio buffer in bytes.</returns>
+        /// <remarks>
+        /// <para>This is designed as a convenience function for loading audio from trusted
+        /// sources. Crashes or other issues with invalid content should not be
+        /// considered security issues. If you want to load arbitrary audio you should
+        /// use an audio loading library designed with security in mind.</para>
+        /// <para>This is a convenience function that is effectively the same as:</para>
+        /// <para>```c
+        /// SDL_LoadWAV_IO(SDL_IOFromFile(path, "rb"), true, spec, audio_buf, audio_len);
+        /// ```</para>
+        /// <para>This function returns false if the .WAV file cannot be opened,
+        /// uses an unknown data format, or is corrupt; call SDL_GetError()
+        /// for more information.</para>
+        /// <para>When the application is done with the data returned in
+        /// `audio_buf`, it should call SDL_free() to dispose of it.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_free"/>
+        /// <seealso cref="SDL_LoadWAV_IO"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadWAV")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_LoadWAV([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, sdl3.SDL_AudioSpec* spec, byte** audio_buf, uint* audio_len);
+        
+        /// <summary>
+        /// Loads a WAV from a file path.
+        /// </summary>
+        /// <param name="path">the file path of the WAV file to open.</param>
+        /// <param name="spec">a pointer to an SDL_AudioSpec that will be set to the WAVE
+        /// data's format details on successful return.</param>
+        /// <param name="audio_buf">a pointer filled with the audio data, allocated by the
+        /// function.</param>
+        /// <param name="audio_len">a pointer filled with the length of the audio data buffer
+        /// in bytes.</param>
+        /// <returns>true on success. `audio_buf` will be filled with a pointer to an
+        /// allocated buffer containing the audio data, and `audio_len` is
+        /// filled with the length of that audio buffer in bytes.</returns>
+        /// <remarks>
+        /// <para>This is designed as a convenience function for loading audio from trusted
+        /// sources. Crashes or other issues with invalid content should not be
+        /// considered security issues. If you want to load arbitrary audio you should
+        /// use an audio loading library designed with security in mind.</para>
+        /// <para>This is a convenience function that is effectively the same as:</para>
+        /// <para>```c
+        /// SDL_LoadWAV_IO(SDL_IOFromFile(path, "rb"), true, spec, audio_buf, audio_len);
+        /// ```</para>
+        /// <para>This function returns false if the .WAV file cannot be opened,
+        /// uses an unknown data format, or is corrupt; call SDL_GetError()
+        /// for more information.</para>
+        /// <para>When the application is done with the data returned in
+        /// `audio_buf`, it should call SDL_free() to dispose of it.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_free"/>
+        /// <seealso cref="SDL_LoadWAV_IO"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadWAV")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_LoadWAV([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> path, out sdl3.SDL_AudioSpec spec, out byte* audio_buf, out uint audio_len);
         
         /// <summary>
         /// Mix audio data in a specified format.
@@ -2221,6 +3037,37 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ConvertAudioSamples(sdl3.SDL_AudioSpec* src_spec, byte* src_data, int src_len, sdl3.SDL_AudioSpec* dst_spec, byte** dst_data, int* dst_len);
+        
+        /// <summary>
+        /// Convert some audio data of one format to another format.
+        /// </summary>
+        /// <param name="src_spec">the format details of the input audio.</param>
+        /// <param name="src_data">the audio data to be converted.</param>
+        /// <param name="src_len">the len of src_data.</param>
+        /// <param name="dst_spec">the format details of the output audio.</param>
+        /// <param name="dst_data">will be filled with a pointer to converted audio data,
+        /// which should be freed with SDL_free(). On error, it will be
+        /// NULL.</param>
+        /// <param name="dst_len">will be filled with the len of dst_data.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Please note that this function is for convenience, but should not be used
+        /// to resample audio in blocks, as it will introduce audio artifacts on the
+        /// boundaries. You should only use this function if you are converting audio
+        /// data in its entirety in one call. If you want to convert audio in smaller
+        /// chunks, use an SDL_AudioStream, which is designed for this situation.</para>
+        /// <para>Internally, this function creates and destroys an SDL_AudioStream on each
+        /// use, so it's also less efficient than using one directly, if you need to
+        /// convert multiple times.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ConvertAudioSamples")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ConvertAudioSamples(in sdl3.SDL_AudioSpec src_spec, byte* src_data, int src_len, in sdl3.SDL_AudioSpec dst_spec, out byte* dst_data, out int dst_len);
         
         /// <summary>
         /// Get the human readable name of an audio format.

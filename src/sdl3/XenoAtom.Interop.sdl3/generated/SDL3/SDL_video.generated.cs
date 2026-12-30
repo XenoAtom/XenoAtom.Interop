@@ -1305,6 +1305,39 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_DisplayID* SDL_GetDisplays(int* count);
         
         /// <summary>
+        /// Get a list of currently connected displays.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of displays returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of display instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDisplays")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_DisplayID* SDL_GetDisplays(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected displays.
+        /// </summary>
+        /// <returns>an array of display instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_DisplayID[]? SDL_GetDisplays()
+        {
+            var items = SDL_GetDisplays(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Return the primary display.
         /// </summary>
         /// <returns>the instance ID of the primary display on success or 0 on failure;
@@ -1406,6 +1439,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetDisplayBounds(sdl3.SDL_DisplayID displayID, sdl3.SDL_Rect* rect);
         
         /// <summary>
+        /// Get the desktop area represented by a display.
+        /// </summary>
+        /// <param name="displayID">the instance ID of the display to query.</param>
+        /// <param name="rect">the SDL_Rect structure filled in with the display bounds.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The primary display is often located at (0,0), but may be placed at a
+        /// different location depending on monitor layout.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDisplayUsableBounds"/>
+        /// <seealso cref="SDL_GetDisplays"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDisplayBounds")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetDisplayBounds(sdl3.SDL_DisplayID displayID, out sdl3.SDL_Rect rect);
+        
+        /// <summary>
         /// Get the usable desktop area represented by a display, in screen
         /// coordinates.
         /// </summary>
@@ -1430,6 +1484,32 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetDisplayUsableBounds(sdl3.SDL_DisplayID displayID, sdl3.SDL_Rect* rect);
+        
+        /// <summary>
+        /// Get the usable desktop area represented by a display, in screen
+        /// coordinates.
+        /// </summary>
+        /// <param name="displayID">the instance ID of the display to query.</param>
+        /// <param name="rect">the SDL_Rect structure filled in with the display bounds.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This is the same area as SDL_GetDisplayBounds() reports, but with portions
+        /// reserved by the system removed. For example, on Apple's macOS, this
+        /// subtracts the area occupied by the menu bar and dock.</para>
+        /// <para>Setting a window to be fullscreen generally bypasses these unusable areas,
+        /// so these are good guidelines for the maximum space available to a
+        /// non-fullscreen window.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDisplayBounds"/>
+        /// <seealso cref="SDL_GetDisplays"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDisplayUsableBounds")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetDisplayUsableBounds(sdl3.SDL_DisplayID displayID, out sdl3.SDL_Rect rect);
         
         /// <summary>
         /// Get the orientation of a display when it is unrotated.
@@ -1517,6 +1597,58 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_DisplayMode** SDL_GetFullscreenDisplayModes(sdl3.SDL_DisplayID displayID, int* count);
         
         /// <summary>
+        /// Get a list of fullscreen display modes available on a display.
+        /// </summary>
+        /// <param name="displayID">the instance ID of the display to query.</param>
+        /// <param name="count">a pointer filled in with the number of display modes returned,
+        /// may be NULL.</param>
+        /// <returns>a NULL terminated array of display mode pointers or NULL on
+        /// failure; call SDL_GetError() for more information. This is a
+        /// single allocation that should be freed with SDL_free() when it is
+        /// no longer needed.</returns>
+        /// <remarks>
+        /// <para>The display modes are sorted in this priority:</para>
+        /// <para>- w -&gt; largest to smallest
+        /// - h -&gt; largest to smallest
+        /// - bits per pixel -&gt; more colors to fewer colors
+        /// - packed pixel layout -&gt; largest to smallest
+        /// - refresh rate -&gt; highest to lowest
+        /// - pixel density -&gt; lowest to highest</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDisplays"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetFullscreenDisplayModes")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_DisplayMode** SDL_GetFullscreenDisplayModes(sdl3.SDL_DisplayID displayID, out int count);
+        
+        /// <summary>
+        /// Get a list of fullscreen display modes available on a display.
+        /// </summary>
+        /// <param name="displayID">the instance ID of the display to query.</param>
+        /// <returns>an array of display mode pointers or NULL on
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>The display modes are sorted in this priority:</para>
+        /// <para>- w -&gt; largest to smallest
+        /// - h -&gt; largest to smallest
+        /// - bits per pixel -&gt; more colors to fewer colors
+        /// - packed pixel layout -&gt; largest to smallest
+        /// - refresh rate -&gt; highest to lowest
+        /// - pixel density -&gt; lowest to highest</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDisplays"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_DisplayMode[]? SDL_GetFullscreenDisplayModes(sdl3.SDL_DisplayID displayID)
+        {
+            var items = SDL_GetFullscreenDisplayModes(displayID, out var items_count);
+            return ToValuesAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the closest match to the requested display mode.
         /// </summary>
         /// <param name="displayID">the instance ID of the display to query.</param>
@@ -1547,6 +1679,38 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetClosestFullscreenDisplayMode(sdl3.SDL_DisplayID displayID, int w, int h, float refresh_rate, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool include_high_density_modes, sdl3.SDL_DisplayMode* closest);
+        
+        /// <summary>
+        /// Get the closest match to the requested display mode.
+        /// </summary>
+        /// <param name="displayID">the instance ID of the display to query.</param>
+        /// <param name="w">the width in pixels of the desired display mode.</param>
+        /// <param name="h">the height in pixels of the desired display mode.</param>
+        /// <param name="refresh_rate">the refresh rate of the desired display mode, or 0.0f
+        /// for the desktop refresh rate.</param>
+        /// <param name="include_high_density_modes">boolean to include high density modes in
+        /// the search.</param>
+        /// <param name="closest">a pointer filled in with the closest display mode equal to
+        /// or larger than the desired mode.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The available display modes are scanned and `closest` is filled in with the
+        /// closest mode matching the requested mode and returned. The mode format and
+        /// refresh rate default to the desktop mode if they are set to 0. The modes
+        /// are scanned with size being first priority, format being second priority,
+        /// and finally checking the refresh rate. If all the available modes are too
+        /// small, then false is returned.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDisplays"/>
+        /// <seealso cref="SDL_GetFullscreenDisplayModes"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetClosestFullscreenDisplayMode")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetClosestFullscreenDisplayMode(sdl3.SDL_DisplayID displayID, int w, int h, float refresh_rate, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool include_high_density_modes, out sdl3.SDL_DisplayMode closest);
         
         /// <summary>
         /// Get information about the desktop's display mode.
@@ -1608,6 +1772,23 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_DisplayID SDL_GetDisplayForPoint(sdl3.SDL_Point* point);
         
         /// <summary>
+        /// Get the display containing a point.
+        /// </summary>
+        /// <param name="point">the point to query.</param>
+        /// <returns>the instance ID of the display containing the point or 0 on
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDisplayBounds"/>
+        /// <seealso cref="SDL_GetDisplays"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDisplayForPoint")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_DisplayID SDL_GetDisplayForPoint(in sdl3.SDL_Point point);
+        
+        /// <summary>
         /// Get the display primarily containing a rect.
         /// </summary>
         /// <param name="rect">the rect to query.</param>
@@ -1624,6 +1805,24 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDisplayForRect")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_DisplayID SDL_GetDisplayForRect(sdl3.SDL_Rect* rect);
+        
+        /// <summary>
+        /// Get the display primarily containing a rect.
+        /// </summary>
+        /// <param name="rect">the rect to query.</param>
+        /// <returns>the instance ID of the display entirely containing the rect or
+        /// closest to the center of the rect on success or 0 on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetDisplayBounds"/>
+        /// <seealso cref="SDL_GetDisplays"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetDisplayForRect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_DisplayID SDL_GetDisplayForRect(in sdl3.SDL_Rect rect);
         
         /// <summary>
         /// Get the display associated with a window.
@@ -1721,6 +1920,40 @@ namespace XenoAtom.Interop
         public static partial bool SDL_SetWindowFullscreenMode(sdl3.SDL_Window window, sdl3.SDL_DisplayMode* mode);
         
         /// <summary>
+        /// Set the display mode to use when a window is visible and fullscreen.
+        /// </summary>
+        /// <param name="window">the window to affect.</param>
+        /// <param name="mode">a pointer to the display mode to use, which can be NULL for
+        /// borderless fullscreen desktop mode, or one of the fullscreen
+        /// modes returned by SDL_GetFullscreenDisplayModes() to set an
+        /// exclusive fullscreen mode.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This only affects the display mode used when the window is fullscreen. To
+        /// change the window size when the window is not fullscreen, use
+        /// SDL_SetWindowSize().</para>
+        /// <para>If the window is currently in the fullscreen state, this request is
+        /// asynchronous on some windowing systems and the new mode dimensions may not
+        /// be applied immediately upon the return of this function. If an immediate
+        /// change is required, call SDL_SyncWindow() to block until the changes have
+        /// taken effect.</para>
+        /// <para>When the new mode takes effect, an SDL_EVENT_WINDOW_RESIZED and/or an
+        /// SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED event will be emitted with the new mode
+        /// dimensions.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetWindowFullscreenMode"/>
+        /// <seealso cref="SDL_SetWindowFullscreen"/>
+        /// <seealso cref="SDL_SyncWindow"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetWindowFullscreenMode")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_SetWindowFullscreenMode(sdl3.SDL_Window window, in sdl3.SDL_DisplayMode mode);
+        
+        /// <summary>
         /// Query the display mode to use when a window is visible at fullscreen.
         /// </summary>
         /// <param name="window">the window to query.</param>
@@ -1755,6 +1988,40 @@ namespace XenoAtom.Interop
         public static partial void* SDL_GetWindowICCProfile(sdl3.SDL_Window window, nuint* size);
         
         /// <summary>
+        /// Get the raw ICC profile data for the screen the window is currently on.
+        /// </summary>
+        /// <param name="window">the window to query.</param>
+        /// <param name="size">the size of the ICC profile.</param>
+        /// <returns>the raw ICC profile data on success or NULL on failure; call
+        /// SDL_GetError() for more information. This should be freed with
+        /// SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowICCProfile")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_GetWindowICCProfile(sdl3.SDL_Window window, out nuint size);
+        
+        /// <summary>
+        /// Get the raw ICC profile data for the screen the window is currently on.
+        /// </summary>
+        /// <param name="window">the window to query.</param>
+        /// <returns>the raw ICC profile data on success or NULL on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static byte[]? SDL_GetWindowICCProfile(sdl3.SDL_Window window)
+        {
+            var items = SDL_GetWindowICCProfile(window, out var items_count);
+            return ToArrayAndFree((byte*)items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the pixel format associated with the window.
         /// </summary>
         /// <param name="window">the window to query.</param>
@@ -1787,6 +2054,40 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindows")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_Window* SDL_GetWindows(int* count);
+        
+        /// <summary>
+        /// Get a list of valid windows.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of windows returned, may
+        /// be NULL.</param>
+        /// <returns>a NULL terminated array of SDL_Window pointers or NULL on failure;
+        /// call SDL_GetError() for more information. This is a single
+        /// allocation that should be freed with SDL_free() when it is no
+        /// longer needed.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindows")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Window* SDL_GetWindows(out int count);
+        
+        /// <summary>
+        /// Get a list of valid windows.
+        /// </summary>
+        /// <returns>an array of SDL_Window pointers or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_Window[]? SDL_GetWindows()
+        {
+            var items = SDL_GetWindows(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Create a window with the specified dimensions and flags.
@@ -2608,6 +2909,31 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetWindowPosition(sdl3.SDL_Window window, int* x, int* y);
         
         /// <summary>
+        /// Get the position of a window.
+        /// </summary>
+        /// <param name="window">the window to query.</param>
+        /// <param name="x">a pointer filled in with the x position of the window, may be
+        /// NULL.</param>
+        /// <param name="y">a pointer filled in with the y position of the window, may be
+        /// NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This is the current position of the window as last reported by the
+        /// windowing system.</para>
+        /// <para>If you do not need the value for one of the positions a NULL may be passed
+        /// in the `x` or `y` parameter.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetWindowPosition"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowPosition")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowPosition(sdl3.SDL_Window window, out int x, out int y);
+        
+        /// <summary>
         /// Request that the size of a window's client area be set.
         /// </summary>
         /// <param name="window">the window to change.</param>
@@ -2668,6 +2994,31 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetWindowSize(sdl3.SDL_Window window, int* w, int* h);
         
         /// <summary>
+        /// Get the size of a window's client area.
+        /// </summary>
+        /// <param name="window">the window to query the width and height from.</param>
+        /// <param name="w">a pointer filled in with the width of the window, may be NULL.</param>
+        /// <param name="h">a pointer filled in with the height of the window, may be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The window pixel size may differ from its window coordinate size if the
+        /// window is on a high pixel density display. Use SDL_GetWindowSizeInPixels()
+        /// or SDL_GetRenderOutputSize() to get the real client area size in pixels.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetRenderOutputSize"/>
+        /// <seealso cref="SDL_GetWindowSizeInPixels"/>
+        /// <seealso cref="SDL_SetWindowSize"/>
+        /// <seealso cref="SDL_EVENT_WINDOW_RESIZED"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowSize(sdl3.SDL_Window window, out int w, out int h);
+        
+        /// <summary>
         /// Get the safe area for this window.
         /// </summary>
         /// <param name="window">the window to query.</param>
@@ -2690,6 +3041,30 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetWindowSafeArea(sdl3.SDL_Window window, sdl3.SDL_Rect* rect);
+        
+        /// <summary>
+        /// Get the safe area for this window.
+        /// </summary>
+        /// <param name="window">the window to query.</param>
+        /// <param name="rect">a pointer filled in with the client area that is safe for
+        /// interactive content.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Some devices have portions of the screen which are partially obscured or
+        /// not interactive, possibly due to on-screen controls, curved edges, camera
+        /// notches, TV overscan, etc. This function provides the area of the window
+        /// which is safe to have interactable content. You should continue rendering
+        /// into the rest of the window, but it should not contain visually important
+        /// or interactable content.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowSafeArea")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowSafeArea(sdl3.SDL_Window window, out sdl3.SDL_Rect rect);
         
         /// <summary>
         /// Request that the aspect ratio of a window's client area be set.
@@ -2752,6 +3127,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetWindowAspectRatio(sdl3.SDL_Window window, float* min_aspect, float* max_aspect);
         
         /// <summary>
+        /// Get the aspect ratio of a window's client area.
+        /// </summary>
+        /// <param name="window">the window to query the width and height from.</param>
+        /// <param name="min_aspect">a pointer filled in with the minimum aspect ratio of the
+        /// window, may be NULL.</param>
+        /// <param name="max_aspect">a pointer filled in with the maximum aspect ratio of the
+        /// window, may be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetWindowAspectRatio"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowAspectRatio")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowAspectRatio(sdl3.SDL_Window window, out float min_aspect, out float max_aspect);
+        
+        /// <summary>
         /// Get the size of a window's borders (decorations) around the client area.
         /// </summary>
         /// <param name="window">the window to query the size values of the border
@@ -2788,6 +3184,42 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetWindowBordersSize(sdl3.SDL_Window window, int* top, int* left, int* bottom, int* right);
         
         /// <summary>
+        /// Get the size of a window's borders (decorations) around the client area.
+        /// </summary>
+        /// <param name="window">the window to query the size values of the border
+        /// (decorations) from.</param>
+        /// <param name="top">pointer to variable for storing the size of the top border; NULL
+        /// is permitted.</param>
+        /// <param name="left">pointer to variable for storing the size of the left border;
+        /// NULL is permitted.</param>
+        /// <param name="bottom">pointer to variable for storing the size of the bottom
+        /// border; NULL is permitted.</param>
+        /// <param name="right">pointer to variable for storing the size of the right border;
+        /// NULL is permitted.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Note: If this function fails (returns false), the size values will be
+        /// initialized to 0, 0, 0, 0 (if a non-NULL pointer is provided), as if the
+        /// window in question was borderless.</para>
+        /// <para>Note: This function may fail on systems where the window has not yet been
+        /// decorated by the display server (for example, immediately after calling
+        /// SDL_CreateWindow). It is recommended that you wait at least until the
+        /// window has been presented and composited, so that the window system has a
+        /// chance to decorate the window and provide the border dimensions to SDL.</para>
+        /// <para>This function also returns false if getting the information is not
+        /// supported.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetWindowSize"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowBordersSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowBordersSize(sdl3.SDL_Window window, out int top, out int left, out int bottom, out int right);
+        
+        /// <summary>
         /// Get the size of a window's client area, in pixels.
         /// </summary>
         /// <param name="window">the window from which the drawable size should be queried.</param>
@@ -2808,6 +3240,28 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetWindowSizeInPixels(sdl3.SDL_Window window, int* w, int* h);
+        
+        /// <summary>
+        /// Get the size of a window's client area, in pixels.
+        /// </summary>
+        /// <param name="window">the window from which the drawable size should be queried.</param>
+        /// <param name="w">a pointer to variable for storing the width in pixels, may be
+        /// NULL.</param>
+        /// <param name="h">a pointer to variable for storing the height in pixels, may be
+        /// NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateWindow"/>
+        /// <seealso cref="SDL_GetWindowSize"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowSizeInPixels")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowSizeInPixels(sdl3.SDL_Window window, out int w, out int h);
         
         /// <summary>
         /// Set the minimum size of a window's client area.
@@ -2852,6 +3306,28 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetWindowMinimumSize(sdl3.SDL_Window window, int* w, int* h);
         
         /// <summary>
+        /// Get the minimum size of a window's client area.
+        /// </summary>
+        /// <param name="window">the window to query.</param>
+        /// <param name="w">a pointer filled in with the minimum width of the window, may be
+        /// NULL.</param>
+        /// <param name="h">a pointer filled in with the minimum height of the window, may be
+        /// NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetWindowMaximumSize"/>
+        /// <seealso cref="SDL_SetWindowMinimumSize"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowMinimumSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowMinimumSize(sdl3.SDL_Window window, out int w, out int h);
+        
+        /// <summary>
         /// Set the maximum size of a window's client area.
         /// </summary>
         /// <param name="window">the window to change.</param>
@@ -2892,6 +3368,28 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetWindowMaximumSize(sdl3.SDL_Window window, int* w, int* h);
+        
+        /// <summary>
+        /// Get the maximum size of a window's client area.
+        /// </summary>
+        /// <param name="window">the window to query.</param>
+        /// <param name="w">a pointer filled in with the maximum width of the window, may be
+        /// NULL.</param>
+        /// <param name="h">a pointer filled in with the maximum height of the window, may be
+        /// NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetWindowMinimumSize"/>
+        /// <seealso cref="SDL_SetWindowMaximumSize"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowMaximumSize")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowMaximumSize(sdl3.SDL_Window window, out int w, out int h);
         
         /// <summary>
         /// Set the border state of a window.
@@ -3284,6 +3782,25 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetWindowSurfaceVSync(sdl3.SDL_Window window, int* vsync);
         
         /// <summary>
+        /// Get VSync for the window surface.
+        /// </summary>
+        /// <param name="window">the window to query.</param>
+        /// <param name="vsync">an int filled with the current vertical refresh sync interval.
+        /// See SDL_SetWindowSurfaceVSync() for the meaning of the value.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetWindowSurfaceVSync"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetWindowSurfaceVSync")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetWindowSurfaceVSync(sdl3.SDL_Window window, out int vsync);
+        
+        /// <summary>
         /// Copy the window surface to the screen.
         /// </summary>
         /// <param name="window">the window to update.</param>
@@ -3331,6 +3848,36 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_UpdateWindowSurfaceRects(sdl3.SDL_Window window, sdl3.SDL_Rect* rects, int numrects);
+        
+        /// <summary>
+        /// Copy areas of the window surface to the screen.
+        /// </summary>
+        /// <param name="window">the window to update.</param>
+        /// <param name="rects">an array of SDL_Rect structures representing areas of the
+        /// surface to copy, in pixels.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This is the function you use to reflect changes to portions of the surface
+        /// on the screen.</para>
+        /// <para>This function is equivalent to the SDL 1.2 API SDL_UpdateRects().</para>
+        /// <para>Note that this function will update _at least_ the rectangles specified,
+        /// but this is only intended as an optimization; in practice, this might
+        /// update more of the screen (or all of the screen!), depending on what method
+        /// SDL uses to send pixels to the system.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetWindowSurface"/>
+        /// <seealso cref="SDL_UpdateWindowSurface"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_UpdateWindowSurfaceRects(sdl3.SDL_Window window, ReadOnlySpan<sdl3.SDL_Rect> rects)
+        {
+            fixed (sdl3.SDL_Rect* rects_ = rects)
+            {
+                return SDL_UpdateWindowSurfaceRects(window, rects_, rects.Length);
+            }
+        }
         
         /// <summary>
         /// Destroy the surface associated with the window.
@@ -3474,6 +4021,29 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_SetWindowMouseRect(sdl3.SDL_Window window, sdl3.SDL_Rect* rect);
+        
+        /// <summary>
+        /// Confines the cursor to the specified area of a window.
+        /// </summary>
+        /// <param name="window">the window that will be associated with the barrier.</param>
+        /// <param name="rect">a rectangle area in window-relative coordinates. If NULL the
+        /// barrier for the specified window will be destroyed.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Note that this does NOT grab the cursor, it only defines the area a cursor
+        /// is restricted to when the window has mouse focus.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetWindowMouseRect"/>
+        /// <seealso cref="SDL_GetWindowMouseGrab"/>
+        /// <seealso cref="SDL_SetWindowMouseGrab"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetWindowMouseRect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_SetWindowMouseRect(sdl3.SDL_Window window, in sdl3.SDL_Rect rect);
         
         /// <summary>
         /// Get the mouse confinement rectangle of a window.
@@ -4305,6 +4875,28 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GL_GetAttribute(sdl3.SDL_GLAttr attr, int* value);
         
         /// <summary>
+        /// Get the actual value for an attribute from the current context.
+        /// </summary>
+        /// <param name="attr">the OpenGL attribute to query.</param>
+        /// <param name="value">a pointer filled in with the current value of `attr`.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>SDL's GL attributes are global state, and while you can use related
+        /// functions from any thread, you should only use them to prepare a single GL
+        /// context at a time.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GL_ResetAttributes"/>
+        /// <seealso cref="SDL_GL_SetAttribute"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GL_GetAttribute")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GL_GetAttribute(sdl3.SDL_GLAttr attr, out int value);
+        
+        /// <summary>
         /// Create an OpenGL context for an OpenGL window, and make it current.
         /// </summary>
         /// <param name="window">the window to associate with the context.</param>
@@ -4507,6 +5099,29 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GL_GetSwapInterval(int* interval);
+        
+        /// <summary>
+        /// Get the swap interval for the current OpenGL context.
+        /// </summary>
+        /// <param name="interval">output interval value. 0 if there is no vertical retrace
+        /// synchronization, 1 if the buffer swap is synchronized with
+        /// the vertical retrace, and -1 if late swaps happen
+        /// immediately instead of waiting for the next retrace.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>If the system can't determine the swap interval, or there isn't a valid
+        /// current context, this function will set *interval to 0 as a safe default.</para>
+        /// <para>It is safe to call this function from any thread (as long as
+        /// a unique GL context was made current for that thread).</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GL_SetSwapInterval"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GL_GetSwapInterval")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GL_GetSwapInterval(out int interval);
         
         /// <summary>
         /// Update a window with OpenGL rendering.

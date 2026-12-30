@@ -627,6 +627,34 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_IOStream SDL_OpenIO(sdl3.SDL_IOStreamInterface* iface, void* userdata);
         
         /// <summary>
+        /// Create a custom SDL_IOStream.
+        /// </summary>
+        /// <param name="iface">the interface that implements this SDL_IOStream, initialized
+        /// using SDL_INIT_INTERFACE().</param>
+        /// <param name="userdata">the pointer that will be passed to the interface functions.</param>
+        /// <returns>a pointer to the allocated memory on success or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Applications do not need to use this function unless they are providing
+        /// their own SDL_IOStream implementation. If you just need an SDL_IOStream to
+        /// read/write a common data source, you should use the built-in
+        /// implementations in SDL, like SDL_IOFromFile() or SDL_IOFromMem(), etc.</para>
+        /// <para>This function makes a copy of `iface` and the caller does not need to keep
+        /// it around after this call.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CloseIO"/>
+        /// <seealso cref="SDL_INIT_INTERFACE"/>
+        /// <seealso cref="SDL_IOFromConstMem"/>
+        /// <seealso cref="SDL_IOFromFile"/>
+        /// <seealso cref="SDL_IOFromMem"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_OpenIO")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_IOStream SDL_OpenIO(in sdl3.SDL_IOStreamInterface iface, void* userdata);
+        
+        /// <summary>
         /// Close and free an allocated SDL_IOStream structure.
         /// </summary>
         /// <param name="context">SDL_IOStream structure to close.</param>
@@ -925,6 +953,56 @@ namespace XenoAtom.Interop
         public static partial void* SDL_LoadFile_IO(sdl3.SDL_IOStream src, nuint* datasize, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool closeio);
         
         /// <summary>
+        /// Load all the data from an SDL data stream.
+        /// </summary>
+        /// <param name="src">the SDL_IOStream to read all available data from.</param>
+        /// <param name="datasize">a pointer filled in with the number of bytes read, may be
+        /// NULL.</param>
+        /// <param name="closeio">if true, calls SDL_CloseIO() on `src` before returning, even
+        /// in the case of an error.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para>The data should be freed with SDL_free().</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LoadFile"/>
+        /// <seealso cref="SDL_SaveFile_IO"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadFile_IO")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_LoadFile_IO(sdl3.SDL_IOStream src, out nuint datasize, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool closeio);
+        
+        /// <summary>
+        /// Load all the data from an SDL data stream.
+        /// </summary>
+        /// <param name="src">the SDL_IOStream to read all available data from.</param>
+        /// <param name="closeio">if true, calls SDL_CloseIO() on `src` before returning, even
+        /// in the case of an error.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para></para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LoadFile"/>
+        /// <seealso cref="SDL_SaveFile_IO"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static byte[]? SDL_LoadFile_IO(sdl3.SDL_IOStream src, bool closeio)
+        {
+            var items = SDL_LoadFile_IO(src, out var items_count, closeio);
+            return ToArrayAndFree((byte*)items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Load all the data from a file path.
         /// </summary>
         /// <param name="file">the path to read all available data from.</param>
@@ -988,7 +1066,97 @@ namespace XenoAtom.Interop
         /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadFile")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_LoadFile([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(ReadOnlyMemoryUtf8Marshaller))] ReadOnlyMemoryUtf8 file, out nuint datasize);
+        
+        /// <summary>
+        /// Load all the data from a file path.
+        /// </summary>
+        /// <param name="file">the path to read all available data from.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para></para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LoadFile_IO"/>
+        /// <seealso cref="SDL_SaveFile"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static byte[]? SDL_LoadFile(ReadOnlyMemoryUtf8 file)
+        {
+            var items = SDL_LoadFile(file, out var items_count);
+            return ToArrayAndFree((byte*)items, (int)items_count);
+        }
+        
+        /// <summary>
+        /// Load all the data from a file path.
+        /// </summary>
+        /// <param name="file">the path to read all available data from.</param>
+        /// <param name="datasize">if not NULL, will store the number of bytes read.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para>The data should be freed with SDL_free().</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LoadFile_IO"/>
+        /// <seealso cref="SDL_SaveFile"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadFile")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void* SDL_LoadFile([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> file, nuint* datasize);
+        
+        /// <summary>
+        /// Load all the data from a file path.
+        /// </summary>
+        /// <param name="file">the path to read all available data from.</param>
+        /// <param name="datasize">if not NULL, will store the number of bytes read.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para>The data should be freed with SDL_free().</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LoadFile_IO"/>
+        /// <seealso cref="SDL_SaveFile"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LoadFile")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_LoadFile([global::System.Runtime.InteropServices.Marshalling.MarshalUsing(typeof(Utf8CustomMarshaller))] ReadOnlySpan<char> file, out nuint datasize);
+        
+        /// <summary>
+        /// Load all the data from a file path.
+        /// </summary>
+        /// <param name="file">the path to read all available data from.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para></para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LoadFile_IO"/>
+        /// <seealso cref="SDL_SaveFile"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static byte[]? SDL_LoadFile(ReadOnlySpan<char> file)
+        {
+            var items = SDL_LoadFile(file, out var items_count);
+            return ToArrayAndFree((byte*)items, (int)items_count);
+        }
         
         /// <summary>
         /// Save all the data into an SDL data stream.
@@ -1098,6 +1266,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_ReadU8(sdl3.SDL_IOStream src, byte* value);
         
         /// <summary>
+        /// Use this function to read a byte from an SDL_IOStream.
+        /// </summary>
+        /// <param name="src">the SDL_IOStream to read from.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on success or false on failure or EOF; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadU8")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadU8(sdl3.SDL_IOStream src, out byte value);
+        
+        /// <summary>
         /// Use this function to read a signed byte from an SDL_IOStream.
         /// </summary>
         /// <param name="src">the SDL_IOStream to read from.</param>
@@ -1117,6 +1306,27 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ReadS8(sdl3.SDL_IOStream src, byte* value);
+        
+        /// <summary>
+        /// Use this function to read a signed byte from an SDL_IOStream.
+        /// </summary>
+        /// <param name="src">the SDL_IOStream to read from.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS8")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadS8(sdl3.SDL_IOStream src, out byte value);
         
         /// <summary>
         /// Use this function to read 16 bits of little-endian data from an
@@ -1161,10 +1371,58 @@ namespace XenoAtom.Interop
         /// 
         /// </remarks>
         /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadU16LE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadU16LE(sdl3.SDL_IOStream src, out ushort value);
+        
+        /// <summary>
+        /// Use this function to read 16 bits of little-endian data from an
+        /// SDL_IOStream and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS16LE")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ReadS16LE(sdl3.SDL_IOStream src, short* value);
+        
+        /// <summary>
+        /// Use this function to read 16 bits of little-endian data from an
+        /// SDL_IOStream and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS16LE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadS16LE(sdl3.SDL_IOStream src, out short value);
         
         /// <summary>
         /// Use this function to read 16 bits of big-endian data from an SDL_IOStream
@@ -1209,10 +1467,58 @@ namespace XenoAtom.Interop
         /// 
         /// </remarks>
         /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadU16BE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadU16BE(sdl3.SDL_IOStream src, out ushort value);
+        
+        /// <summary>
+        /// Use this function to read 16 bits of big-endian data from an SDL_IOStream
+        /// and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS16BE")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ReadS16BE(sdl3.SDL_IOStream src, short* value);
+        
+        /// <summary>
+        /// Use this function to read 16 bits of big-endian data from an SDL_IOStream
+        /// and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS16BE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadS16BE(sdl3.SDL_IOStream src, out short value);
         
         /// <summary>
         /// Use this function to read 32 bits of little-endian data from an
@@ -1257,10 +1563,58 @@ namespace XenoAtom.Interop
         /// 
         /// </remarks>
         /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadU32LE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadU32LE(sdl3.SDL_IOStream src, out uint value);
+        
+        /// <summary>
+        /// Use this function to read 32 bits of little-endian data from an
+        /// SDL_IOStream and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS32LE")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ReadS32LE(sdl3.SDL_IOStream src, int* value);
+        
+        /// <summary>
+        /// Use this function to read 32 bits of little-endian data from an
+        /// SDL_IOStream and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS32LE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadS32LE(sdl3.SDL_IOStream src, out int value);
         
         /// <summary>
         /// Use this function to read 32 bits of big-endian data from an SDL_IOStream
@@ -1305,10 +1659,58 @@ namespace XenoAtom.Interop
         /// 
         /// </remarks>
         /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadU32BE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadU32BE(sdl3.SDL_IOStream src, out uint value);
+        
+        /// <summary>
+        /// Use this function to read 32 bits of big-endian data from an SDL_IOStream
+        /// and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS32BE")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ReadS32BE(sdl3.SDL_IOStream src, int* value);
+        
+        /// <summary>
+        /// Use this function to read 32 bits of big-endian data from an SDL_IOStream
+        /// and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS32BE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadS32BE(sdl3.SDL_IOStream src, out int value);
         
         /// <summary>
         /// Use this function to read 64 bits of little-endian data from an
@@ -1353,10 +1755,58 @@ namespace XenoAtom.Interop
         /// 
         /// </remarks>
         /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadU64LE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadU64LE(sdl3.SDL_IOStream src, out ulong value);
+        
+        /// <summary>
+        /// Use this function to read 64 bits of little-endian data from an
+        /// SDL_IOStream and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS64LE")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ReadS64LE(sdl3.SDL_IOStream src, long* value);
+        
+        /// <summary>
+        /// Use this function to read 64 bits of little-endian data from an
+        /// SDL_IOStream and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS64LE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadS64LE(sdl3.SDL_IOStream src, out long value);
         
         /// <summary>
         /// Use this function to read 64 bits of big-endian data from an SDL_IOStream
@@ -1401,10 +1851,58 @@ namespace XenoAtom.Interop
         /// 
         /// </remarks>
         /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadU64BE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadU64BE(sdl3.SDL_IOStream src, out ulong value);
+        
+        /// <summary>
+        /// Use this function to read 64 bits of big-endian data from an SDL_IOStream
+        /// and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS64BE")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_ReadS64BE(sdl3.SDL_IOStream src, long* value);
+        
+        /// <summary>
+        /// Use this function to read 64 bits of big-endian data from an SDL_IOStream
+        /// and return in native format.
+        /// </summary>
+        /// <param name="src">the stream from which to read data.</param>
+        /// <param name="value">a pointer filled in with the data read.</param>
+        /// <returns>true on successful read or false on failure; call SDL_GetError()
+        /// for more information.</returns>
+        /// <remarks>
+        /// <para>SDL byteswaps the data only if necessary, so the data returned will be in
+        /// the native byte order.</para>
+        /// <para>This function will return false when the data stream is completely read,
+        /// and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+        /// and the stream is not at EOF, SDL_GetIOStatus() will return a different
+        /// error value and SDL_GetError() will offer a human-readable message.</para>
+        /// <para>Do not use the same SDL_IOStream from two threads at once.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS64BE")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_ReadS64BE(sdl3.SDL_IOStream src, out long value);
         
         /// <summary>
         /// Use this function to write a byte to an SDL_IOStream.

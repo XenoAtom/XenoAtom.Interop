@@ -151,11 +151,192 @@ public unsafe class SdlTests
     }
 
     [TestMethod]
+    public void Events_ArriveWithoutPointers()
+    {
+        // SDL writes nothing before its initialization: the overload must not clear the 128 bytes either
+        SdlSession.RequireLibrary();
+        var e = new SDL_Event { user = { code = 42 } };
+        Assert.IsFalse(SDL_PollEvent(out e));
+        Assert.AreEqual(42, e.user.code);
+
+        using var session = new SdlSession();
+        SDL_FlushEvents(SDL_EventType.SDL_EVENT_FIRST, SDL_EventType.SDL_EVENT_LAST);
+
+        for (var i = 1; i <= 5; i++)
+        {
+            var sent = new SDL_Event { user = { type = SDL_EventType.SDL_EVENT_USER, code = i } };
+            Assert.IsTrue(SDL_PushEvent(ref sent), SDL_GetError());
+            Assert.AreNotEqual(0ul, sent.user.timestamp);
+        }
+        Assert.IsTrue(SDL_PollEvent(out e));
+        Assert.AreEqual((SDL_EventType.SDL_EVENT_USER, 1), (e.type, e.user.code));
+        Assert.IsTrue(SDL_WaitEvent(out e));
+        Assert.AreEqual(2, e.user.code);
+        Assert.IsTrue(SDL_WaitEventTimeout(out e, 0));
+        Assert.AreEqual(3, e.user.code);
+
+        var events = new SDL_Event[3];
+        Assert.AreEqual(2, SDL_PeepEvents(events, SDL_EventAction.SDL_GETEVENT, SDL_EventType.SDL_EVENT_USER, SDL_EventType.SDL_EVENT_USER));
+        Assert.AreEqual((4, 5, 0), (events[0].user.code, events[1].user.code, events[2].user.code));
+    }
+
+    [TestMethod]
+    public void Window_WorksWithoutPointers()
+    {
+        using var session = new SdlSession();
+        Assert.IsTrue(SDL_CreateWindowAndRenderer("window", 320, 200, SDL_WindowFlags.SDL_WINDOW_RESIZABLE, out var window, out var renderer), SDL_GetError());
+
+        Assert.IsTrue(SDL_GetWindowSize(window, out var width, out var height));
+        Assert.AreEqual((320, 200), (width, height));
+        Assert.IsTrue(SDL_GetWindowSizeInPixels(window, out width, out height));
+        Assert.AreEqual((320, 200), (width, height));
+        Assert.IsTrue(SDL_SetWindowMinimumSize(window, 10, 20));
+        Assert.IsTrue(SDL_GetWindowMinimumSize(window, out width, out height));
+        Assert.AreEqual((10, 20), (width, height));
+        Assert.IsTrue(SDL_SetWindowMaximumSize(window, 1000, 2000));
+        Assert.IsTrue(SDL_GetWindowMaximumSize(window, out width, out height));
+        Assert.AreEqual((1000, 2000), (width, height));
+
+        int x, y;
+        Assert.IsTrue(SDL_GetWindowPosition(window, &x, &y));
+        Assert.IsTrue(SDL_GetWindowPosition(window, out var left, out var top));
+        Assert.AreEqual((x, y), (left, top));
+        // The driver has no borders: the function fails, and sets the sizes to 0
+        SDL_GetWindowBordersSize(window, out top, out left, out var bottom, out var right);
+        Assert.AreEqual((0, 0, 0, 0), (top, left, bottom, right));
+
+        Assert.IsTrue(SDL_SetTextInputArea(window, new SDL_Rect { x = 1, y = 2, w = 3, h = 4 }, 5), SDL_GetError());
+        Assert.IsTrue(SDL_GetTextInputArea(window, out var area, out var cursor));
+        Assert.AreEqual((1, 2, 3, 4, 5), (area.x, area.y, area.w, area.h, cursor));
+
+        Assert.IsTrue(SDL_SetRenderDrawColor(renderer, 1, 2, 3, 4));
+        Assert.IsTrue(SDL_GetRenderDrawColor(renderer, out var r, out var g, out var b, out var a));
+        Assert.AreEqual((1, 2, 3, 4), (r, g, b, a));
+        Assert.IsTrue(SDL_RenderFillRects(renderer, [new() { w = 1, h = 1 }, new() { x = 2, w = 1, h = 1 }]), SDL_GetError());
+        SDL_DestroyRenderer(renderer);
+
+        Assert.IsFalse(SDL_GetWindowSurface(window) == null, SDL_GetError());
+        Assert.IsTrue(SDL_UpdateWindowSurfaceRects(window, [new() { w = 10, h = 10 }, new() { x = 20, w = 10, h = 10 }]), SDL_GetError());
+
+        var second = SDL_CreateWindow("second"u8, 100, 100, SDL_WindowFlags.SDL_WINDOW_HIDDEN);
+        CollectionAssert.AreEquivalent(new[] { window, second }, SDL_GetWindows());
+        SDL_DestroyWindow(second);
+        SDL_DestroyWindow(window);
+        CollectionAssert.AreEqual(Array.Empty<SDL_Window>(), SDL_GetWindows());
+    }
+
+    [TestMethod]
+    public void Displays_AreAnArray()
+    {
+        using var session = new SdlSession();
+        var pointer = SDL_GetDisplays(out var count);
+        var displays = SDL_GetDisplays();
+        CollectionAssert.AreEqual(new ReadOnlySpan<SDL_DisplayID>(pointer, count).ToArray(), displays);
+        SDL_free(pointer);
+        Assert.AreEqual(SDL_GetPrimaryDisplay(), displays![0]);
+
+        Assert.IsTrue(SDL_GetDisplayBounds(displays[0], out var bounds));
+        Assert.IsTrue(SDL_GetDisplayUsableBounds(displays[0], out var usableBounds));
+        Assert.IsGreaterThan(0, bounds.w);
+        Assert.AreEqual((bounds.w, bounds.h), (usableBounds.w, usableBounds.h));
+        Assert.AreEqual(displays[0], SDL_GetDisplayForPoint(new SDL_Point { x = bounds.x + 1, y = bounds.y + 1 }));
+        Assert.AreEqual(displays[0], SDL_GetDisplayForRect(in bounds));
+
+        // The driver has no other mode, and nothing for a display that doesn't exist
+        CollectionAssert.AreEqual(Array.Empty<SDL_DisplayMode>(), SDL_GetFullscreenDisplayModes(displays[0]));
+        Assert.IsNull(SDL_GetFullscreenDisplayModes(new SDL_DisplayID(12345)));
+        Assert.AreNotEqual("", SDL_GetError());
+    }
+
+    [TestMethod]
+    public void Bindings_AreCopiedFromTheirPointers()
+    {
+        SdlSession.RequireLibrary();
+        Assert.IsTrue(SDL_Init(SDL_InitFlags.SDL_INIT_GAMEPAD), SDL_GetError());
+        try
+        {
+            var description = new SDL_VirtualJoystickDesc
+            {
+                version = (uint)sizeof(SDL_VirtualJoystickDesc),
+                type = (ushort)SDL_JoystickType.SDL_JOYSTICK_TYPE_GAMEPAD,
+                naxes = (ushort)SDL_GamepadAxis.SDL_GAMEPAD_AXIS_COUNT,
+                nbuttons = (ushort)SDL_GamepadButton.SDL_GAMEPAD_BUTTON_COUNT,
+            };
+            var id = SDL_AttachVirtualJoystick(in description);
+            Assert.AreNotEqual(0u, id.Value, SDL_GetError());
+            Assert.Contains(id, SDL_GetGamepads()!);
+
+            var gamepad = SDL_OpenGamepad(id);
+            Assert.AreNotEqual(0, gamepad.Handle, SDL_GetError());
+            var pointers = SDL_GetGamepadBindings(gamepad, out var count);
+            var expected = Enumerable.Range(0, count).Select(i => (pointers[i]->output_type, pointers[i]->output.button, pointers[i]->input.button)).ToArray();
+            SDL_free(pointers);
+            Assert.IsGreaterThan(10, count);
+            CollectionAssert.AreEqual(expected, SDL_GetGamepadBindings(gamepad)!.Select(x => (x.output_type, x.output.button, x.input.button)).ToArray());
+
+            SDL_CloseGamepad(gamepad);
+            Assert.IsTrue(SDL_DetachVirtualJoystick(id));
+        }
+        finally
+        {
+            SDL_Quit();
+        }
+    }
+
+    [TestMethod]
+    public void Rectangles_AreValues()
+    {
+        SdlSession.RequireLibrary();
+        ReadOnlySpan<SDL_Point> points = [new() { x = 1, y = 2 }, new() { x = 11, y = 22 }, new() { x = 100, y = 100 }];
+        Assert.IsTrue(SDL_GetRectEnclosingPoints(points, null, out var all));
+        Assert.AreEqual((1, 2, 100, 99), (all.x, all.y, all.w, all.h));
+        Assert.IsTrue(SDL_GetRectEnclosingPoints(points, new SDL_Rect { w = 50, h = 50 }, out var clipped));
+        Assert.AreEqual((1, 2, 11, 21), (clipped.x, clipped.y, clipped.w, clipped.h));
+
+        Assert.IsTrue(SDL_GetRectIntersection(all, new SDL_Rect { x = 50, y = 60, w = 500, h = 500 }, out var intersection));
+        Assert.AreEqual((50, 60, 51, 41), (intersection.x, intersection.y, intersection.w, intersection.h));
+
+        // SDL reads and writes the ends of the line
+        int x1 = -10, y1 = 5, x2 = 10, y2 = 5;
+        Assert.IsTrue(SDL_GetRectAndLineIntersection(new SDL_Rect { w = 5, h = 10 }, ref x1, ref y1, ref x2, ref y2));
+        Assert.AreEqual((0, 5, 4, 5), (x1, y1, x2, y2));
+    }
+
+    [TestMethod]
+    public void Files_AreAnArray()
+    {
+        SdlSession.RequireLibrary();
+        var folder = Directory.CreateTempSubdirectory("sdl3");
+        try
+        {
+            foreach (var name in (string[])["1.txt", "ü.txt", "2.bin"])
+            {
+                File.WriteAllText(Path.Combine(folder.FullName, name), name);
+            }
+
+            var files = SDL_GlobDirectory(folder.FullName, "*.txt", default);
+            CollectionAssert.AreEquivalent(new[] { "1.txt", "ü.txt" }, files);
+            CollectionAssert.AreEqual(Array.Empty<string>(), SDL_GlobDirectory(folder.FullName, "*.none", default));
+            Assert.IsNull(SDL_GlobDirectory(Path.Combine(folder.FullName, "missing"), "*", default));
+
+            CollectionAssert.AreEqual("2.bin"u8.ToArray(), SDL_LoadFile(Path.Combine(folder.FullName, "2.bin")));
+            Assert.IsTrue(SDL_GetPathInfo(Path.Combine(folder.FullName, "2.bin"), out var info), SDL_GetError());
+            Assert.AreEqual((SDL_PathType.SDL_PATHTYPE_FILE, 5ul), (info.type, info.size));
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [TestMethod]
     public void Text_ThatSdlAllocates_IsAString()
     {
         using var session = new SdlSession();
         Assert.IsTrue(SDL_SetClipboardText(Text), SDL_GetError());
         Assert.AreEqual(Text, SDL_GetClipboardText());
+        Assert.Contains("text/plain;charset=utf-8", SDL_GetClipboardMimeTypes()!);
+        CollectionAssert.AreEqual(System.Text.Encoding.UTF8.GetBytes(Text), SDL_GetClipboardData("text/plain;charset=utf-8"));
         Assert.IsTrue(SDL_SetClipboardText("utf-8"u8), SDL_GetError());
         Assert.AreEqual("utf-8", SDL_GetClipboardText());
     }
@@ -174,20 +355,19 @@ public unsafe class SdlTests
     public void Thread_AndProcess_Run()
     {
         SdlSession.RequireLibrary();
-        int status;
         var thread = SDL_CreateThread(new(&OnThread), "thread"u8, (void*)7);
         Assert.AreNotEqual(0, thread.Handle, SDL_GetError());
-        SDL_WaitThread(thread, &status);
+        SDL_WaitThread(thread, out var status);
         Assert.AreEqual(7, status);
 
         string[] args = OperatingSystem.IsWindows() ? ["cmd.exe", "/c", "echo hello"] : ["/bin/echo", "hello"];
         var process = SDL_CreateProcess(args, true);
         Assert.AreNotEqual(0, process.Handle, SDL_GetError());
-        nuint size;
-        var output = SDL_ReadProcess(process, &size, &status);
-        Assert.AreEqual("hello", Marshal.PtrToStringUTF8((nint)output, (int)size).Trim());
+        var output = SDL_ReadProcess(process, out status);
+        Assert.AreEqual("hello", System.Text.Encoding.UTF8.GetString(output!).Trim());
         Assert.AreEqual(0, status);
-        SDL_free(output);
+        Assert.IsTrue(SDL_WaitProcess(process, true, out status));
+        Assert.AreEqual(0, status);
         SDL_DestroyProcess(process);
     }
 
@@ -228,6 +408,13 @@ public unsafe class SdlTests
             var e = new SDL_Event { type = SDL_EventType.SDL_EVENT_USER };
             SDL_PushEvent(&e);
             while (SDL_PollEvent(&e))
+            {
+            }
+
+            SDL_GetWindowSize(window, out width, out height);
+            SDL_SetTextInputArea(window, new SDL_Rect { w = width }, 0);
+            SDL_PushEvent(ref e);
+            while (SDL_PollEvent(out e))
             {
             }
         }

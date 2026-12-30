@@ -74,8 +74,10 @@ public unsafe class AbiTests
     [TestMethod]
     public void Functions_HaveTheParametersOfC()
     {
+        // The overloads without pointers have the same name
         var methods = typeof(sdl3).GetMethods(BindingFlags.Static | BindingFlags.Public)
-            .Where(x => x.ReturnType != typeof(string) && !x.GetParameters().Any(p => TextTypes.Contains(p.ParameterType)))
+            .Where(x => x.ReturnType != typeof(string) && !x.ReturnType.IsArray
+                        && !x.GetParameters().Any(p => TextTypes.Contains(p.ParameterType) || p.ParameterType.IsByRef || IsSpan(p.ParameterType)))
             .ToLookup(x => x.Name.TrimEnd('_'));
 
         Check("function", 1100, (name, value) =>
@@ -85,6 +87,8 @@ public unsafe class AbiTests
             var sizes = string.Join(' ', types.Select(x => x == typeof(void) ? 0 : SizeOf(x)));
             return sizes == value.Replace("p", IntPtr.Size.ToString(CultureInfo.InvariantCulture)) ? null : sizes;
         });
+
+        static bool IsSpan(Type type) => type.IsGenericType && (type.GetGenericTypeDefinition() == typeof(Span<>) || type.GetGenericTypeDefinition() == typeof(ReadOnlySpan<>));
     }
 
     [TestMethod]

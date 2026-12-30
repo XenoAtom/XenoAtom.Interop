@@ -313,6 +313,64 @@ namespace XenoAtom.Interop
         public static partial void* SDL_ReadProcess(sdl3.SDL_Process process, nuint* datasize, int* exitcode);
         
         /// <summary>
+        /// Read all the output from a process.
+        /// </summary>
+        /// <param name="process">The process to read.</param>
+        /// <param name="datasize">a pointer filled in with the number of bytes read, may be
+        /// NULL.</param>
+        /// <param name="exitcode">a pointer filled in with the process exit code if the
+        /// process has exited, may be NULL.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>If a process was created with I/O enabled, you can use this function to
+        /// read the output. This function blocks until the process is complete,
+        /// capturing all output, and providing the process exit code.</para>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para>The data should be freed with SDL_free().</para>
+        /// <para>This function is not thread safe.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateProcess"/>
+        /// <seealso cref="SDL_CreateProcessWithProperties"/>
+        /// <seealso cref="SDL_DestroyProcess"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadProcess")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_ReadProcess(sdl3.SDL_Process process, out nuint datasize, out int exitcode);
+        
+        /// <summary>
+        /// Read all the output from a process.
+        /// </summary>
+        /// <param name="process">The process to read.</param>
+        /// <param name="exitcode">a pointer filled in with the process exit code if the
+        /// process has exited, may be NULL.</param>
+        /// <returns>the data or NULL on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>If a process was created with I/O enabled, you can use this function to
+        /// read the output. This function blocks until the process is complete,
+        /// capturing all output, and providing the process exit code.</para>
+        /// <para>The data is allocated with a zero byte at the end (null terminated) for
+        /// convenience. This extra byte is not included in the value reported via
+        /// `datasize`.</para>
+        /// <para></para>
+        /// <para>This function is not thread safe.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateProcess"/>
+        /// <seealso cref="SDL_CreateProcessWithProperties"/>
+        /// <seealso cref="SDL_DestroyProcess"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static byte[]? SDL_ReadProcess(sdl3.SDL_Process process, out int exitcode)
+        {
+            var items = SDL_ReadProcess(process, out var items_count, out exitcode);
+            return ToArrayAndFree((byte*)items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the SDL_IOStream associated with process standard input.
         /// </summary>
         /// <param name="process">The process to get the input stream for.</param>
@@ -416,6 +474,38 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_WaitProcess(sdl3.SDL_Process process, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool block, int* exitcode);
+        
+        /// <summary>
+        /// Wait for a process to finish.
+        /// </summary>
+        /// <param name="process">The process to wait for.</param>
+        /// <param name="block">If true, block until the process finishes; otherwise, report
+        /// on the process' status.</param>
+        /// <param name="exitcode">a pointer filled in with the process exit code if the
+        /// process has exited, may be NULL.</param>
+        /// <returns>true if the process exited, false otherwise.</returns>
+        /// <remarks>
+        /// <para>This can be called multiple times to get the status of a process.</para>
+        /// <para>The exit code will be the exit code of the process if it terminates
+        /// normally, a negative signal if it terminated due to a signal, or -255
+        /// otherwise. It will not be changed if the process is still running.</para>
+        /// <para>If you create a process with standard output piped to the application
+        /// (`pipe_stdio` being true) then you should read all of the process output
+        /// before calling SDL_WaitProcess(). If you don't do this the process might be
+        /// blocked indefinitely waiting for output to be read and SDL_WaitProcess()
+        /// will never return true;</para>
+        /// <para>This function is not thread safe.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateProcess"/>
+        /// <seealso cref="SDL_CreateProcessWithProperties"/>
+        /// <seealso cref="SDL_KillProcess"/>
+        /// <seealso cref="SDL_DestroyProcess"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_WaitProcess")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_WaitProcess(sdl3.SDL_Process process, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] bool block, out int exitcode);
         
         /// <summary>
         /// Destroy a previously created process object.

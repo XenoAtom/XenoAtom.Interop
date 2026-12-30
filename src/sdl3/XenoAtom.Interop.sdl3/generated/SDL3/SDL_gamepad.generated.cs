@@ -816,6 +816,40 @@ namespace XenoAtom.Interop
         public static partial byte** SDL_GetGamepadMappings(int* count);
         
         /// <summary>
+        /// Get the current gamepad mappings.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of mappings returned, can
+        /// be NULL.</param>
+        /// <returns>an array of the mapping strings, NULL-terminated, or NULL on
+        /// failure; call SDL_GetError() for more information. This is a
+        /// single allocation that should be freed with SDL_free() when it is
+        /// no longer needed.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGamepadMappings")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial byte** SDL_GetGamepadMappings(out int count);
+        
+        /// <summary>
+        /// Get the current gamepad mappings.
+        /// </summary>
+        /// <returns>an array of the mapping strings, NULL-terminated, or NULL on
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static string[]? SDL_GetGamepadMappings()
+        {
+            var items = SDL_GetGamepadMappings(out var items_count);
+            return ToStringsAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the gamepad mapping string for a given GUID.
         /// </summary>
         /// <param name="guid">a structure containing the GUID for which a mapping is desired.</param>
@@ -991,6 +1025,43 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGamepads")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_JoystickID* SDL_GetGamepads(int* count);
+        
+        /// <summary>
+        /// Get a list of currently connected gamepads.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of gamepads returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of joystick instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasGamepad"/>
+        /// <seealso cref="SDL_OpenGamepad"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGamepads")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_JoystickID* SDL_GetGamepads(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected gamepads.
+        /// </summary>
+        /// <returns>an array of joystick instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasGamepad"/>
+        /// <seealso cref="SDL_OpenGamepad"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_JoystickID[]? SDL_GetGamepads()
+        {
+            var items = SDL_GetGamepads(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Check if the given joystick is supported by the gamepad interface.
@@ -1629,6 +1700,29 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_PowerState SDL_GetGamepadPowerInfo(sdl3.SDL_Gamepad gamepad, int* percent);
         
         /// <summary>
+        /// Get the battery state of a gamepad.
+        /// </summary>
+        /// <param name="gamepad">the gamepad object to query.</param>
+        /// <param name="percent">a pointer filled in with the percentage of battery life
+        /// left, between 0 and 100, or NULL to ignore. This will be
+        /// filled in with -1 we can't determine a value or there is no
+        /// battery.</param>
+        /// <returns>the current battery state.</returns>
+        /// <remarks>
+        /// <para>You should never take a battery status as absolute truth. Batteries
+        /// (especially failing batteries) are delicate hardware, and the values
+        /// reported here are best estimates based on what that hardware reports. It's
+        /// not uncommon for older batteries to lose stored power much faster than it
+        /// reports, or completely drain when reporting it has 20 percent left, etc.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGamepadPowerInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_PowerState SDL_GetGamepadPowerInfo(sdl3.SDL_Gamepad gamepad, out int percent);
+        
+        /// <summary>
         /// Check if a gamepad has been opened and is currently connected.
         /// </summary>
         /// <param name="gamepad">a gamepad identifier previously returned by
@@ -1718,6 +1812,41 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGamepadBindings")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_GamepadBinding** SDL_GetGamepadBindings(sdl3.SDL_Gamepad gamepad, int* count);
+        
+        /// <summary>
+        /// Get the SDL joystick layer bindings for a gamepad.
+        /// </summary>
+        /// <param name="gamepad">a gamepad.</param>
+        /// <param name="count">a pointer filled in with the number of bindings returned.</param>
+        /// <returns>a NULL terminated array of pointers to bindings or NULL on
+        /// failure; call SDL_GetError() for more information. This is a
+        /// single allocation that should be freed with SDL_free() when it is
+        /// no longer needed.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGamepadBindings")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_GamepadBinding** SDL_GetGamepadBindings(sdl3.SDL_Gamepad gamepad, out int count);
+        
+        /// <summary>
+        /// Get the SDL joystick layer bindings for a gamepad.
+        /// </summary>
+        /// <param name="gamepad">a gamepad.</param>
+        /// <returns>an array of pointers to bindings or NULL on
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_GamepadBinding[]? SDL_GetGamepadBindings(sdl3.SDL_Gamepad gamepad)
+        {
+            var items = SDL_GetGamepadBindings(gamepad, out var items_count);
+            return ToValuesAndFree(items, (int)items_count);
+        }
         
         /// <summary>
         /// Manually pump gamepad updates if not using the loop.
@@ -2202,6 +2331,32 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetGamepadTouchpadFinger(sdl3.SDL_Gamepad gamepad, int touchpad, int finger, bool* down, float* x, float* y, float* pressure);
         
         /// <summary>
+        /// Get the current state of a finger on a touchpad on a gamepad.
+        /// </summary>
+        /// <param name="gamepad">a gamepad.</param>
+        /// <param name="touchpad">a touchpad.</param>
+        /// <param name="finger">a finger.</param>
+        /// <param name="down">a pointer filled with true if the finger is down, false
+        /// otherwise, may be NULL.</param>
+        /// <param name="x">a pointer filled with the x position, normalized 0 to 1, with the
+        /// origin in the upper left, may be NULL.</param>
+        /// <param name="y">a pointer filled with the y position, normalized 0 to 1, with the
+        /// origin in the upper left, may be NULL.</param>
+        /// <param name="pressure">a pointer filled with pressure value, may be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetNumGamepadTouchpadFingers"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetGamepadTouchpadFinger")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetGamepadTouchpadFinger(sdl3.SDL_Gamepad gamepad, int touchpad, int finger, [global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)] out bool down, out float x, out float y, out float pressure);
+        
+        /// <summary>
         /// Return whether a gamepad has a particular sensor.
         /// </summary>
         /// <param name="gamepad">the gamepad to query.</param>
@@ -2292,6 +2447,29 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetGamepadSensorData(sdl3.SDL_Gamepad gamepad, sdl3.SDL_SensorType type, float* data, int num_values);
+        
+        /// <summary>
+        /// Get the current state of a gamepad sensor.
+        /// </summary>
+        /// <param name="gamepad">the gamepad to query.</param>
+        /// <param name="type">the type of sensor to query.</param>
+        /// <param name="data">a pointer filled with the current sensor state.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>The number of values and interpretation of the data is sensor dependent.
+        /// See the remarks in SDL_SensorType for details for each type of sensor.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_GetGamepadSensorData(sdl3.SDL_Gamepad gamepad, sdl3.SDL_SensorType type, Span<float> data)
+        {
+            fixed (float* data_ = data)
+            {
+                return SDL_GetGamepadSensorData(gamepad, type, data_, data.Length);
+            }
+        }
         
         /// <summary>
         /// Start a rumble effect on a gamepad.

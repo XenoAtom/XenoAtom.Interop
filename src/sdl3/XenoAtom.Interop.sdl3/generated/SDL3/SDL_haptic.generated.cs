@@ -895,6 +895,33 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_HapticID* SDL_GetHaptics(int* count);
         
         /// <summary>
+        /// Get a list of currently connected haptic devices.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of haptic devices
+        /// returned, may be NULL.</param>
+        /// <returns>a 0 terminated array of haptic device instance IDs or NULL on
+        /// failure; call SDL_GetError() for more information. This should be
+        /// freed with SDL_free() when it is no longer needed.</returns>
+        /// <seealso cref="SDL_OpenHaptic"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetHaptics")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_HapticID* SDL_GetHaptics(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected haptic devices.
+        /// </summary>
+        /// <returns>an array of haptic device instance IDs or NULL on
+        /// failure; call SDL_GetError() for more information.</returns>
+        /// <seealso cref="SDL_OpenHaptic"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_HapticID[]? SDL_GetHaptics()
+        {
+            var items = SDL_GetHaptics(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the implementation dependent name of a haptic device.
         /// </summary>
         /// <param name="instance_id">the haptic device instance ID.</param>
@@ -1152,6 +1179,20 @@ namespace XenoAtom.Interop
         public static partial bool SDL_HapticEffectSupported(sdl3.SDL_Haptic haptic, sdl3.SDL_HapticEffect* effect);
         
         /// <summary>
+        /// Check to see if an effect is supported by a haptic device.
+        /// </summary>
+        /// <param name="haptic">the SDL_Haptic device to query.</param>
+        /// <param name="effect">the desired effect to query.</param>
+        /// <returns>true if the effect is supported or false if it isn't.</returns>
+        /// <seealso cref="SDL_CreateHapticEffect"/>
+        /// <seealso cref="SDL_GetHapticFeatures"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_HapticEffectSupported")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_HapticEffectSupported(sdl3.SDL_Haptic haptic, in sdl3.SDL_HapticEffect effect);
+        
+        /// <summary>
         /// Create a new haptic effect on a specified device.
         /// </summary>
         /// <param name="haptic">an SDL_Haptic device to create the effect on.</param>
@@ -1166,6 +1207,22 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateHapticEffect")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_HapticEffectID SDL_CreateHapticEffect(sdl3.SDL_Haptic haptic, sdl3.SDL_HapticEffect* effect);
+        
+        /// <summary>
+        /// Create a new haptic effect on a specified device.
+        /// </summary>
+        /// <param name="haptic">an SDL_Haptic device to create the effect on.</param>
+        /// <param name="effect">an SDL_HapticEffect structure containing the properties of
+        /// the effect to create.</param>
+        /// <returns>the ID of the effect on success or -1 on failure; call
+        /// SDL_GetError() for more information.</returns>
+        /// <seealso cref="SDL_DestroyHapticEffect"/>
+        /// <seealso cref="SDL_RunHapticEffect"/>
+        /// <seealso cref="SDL_UpdateHapticEffect"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CreateHapticEffect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_HapticEffectID SDL_CreateHapticEffect(sdl3.SDL_Haptic haptic, in sdl3.SDL_HapticEffect effect);
         
         /// <summary>
         /// Update the properties of an effect.
@@ -1190,6 +1247,30 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_UpdateHapticEffect(sdl3.SDL_Haptic haptic, sdl3.SDL_HapticEffectID effect, sdl3.SDL_HapticEffect* data);
+        
+        /// <summary>
+        /// Update the properties of an effect.
+        /// </summary>
+        /// <param name="haptic">the SDL_Haptic device that has the effect.</param>
+        /// <param name="effect">the identifier of the effect to update.</param>
+        /// <param name="data">an SDL_HapticEffect structure containing the new effect
+        /// properties to use.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Can be used dynamically, although behavior when dynamically changing
+        /// direction may be strange. Specifically the effect may re-upload itself and
+        /// start playing from the start. You also cannot change the type either when
+        /// running SDL_UpdateHapticEffect().</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CreateHapticEffect"/>
+        /// <seealso cref="SDL_RunHapticEffect"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UpdateHapticEffect")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_UpdateHapticEffect(sdl3.SDL_Haptic haptic, sdl3.SDL_HapticEffectID effect, in sdl3.SDL_HapticEffect data);
         
         /// <summary>
         /// Run the haptic effect on its associated haptic device.

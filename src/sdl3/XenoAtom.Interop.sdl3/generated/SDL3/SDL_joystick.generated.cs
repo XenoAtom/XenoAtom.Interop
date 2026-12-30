@@ -422,6 +422,43 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_JoystickID* SDL_GetJoysticks(int* count);
         
         /// <summary>
+        /// Get a list of currently connected joysticks.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of joysticks returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of joystick instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasJoystick"/>
+        /// <seealso cref="SDL_OpenJoystick"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetJoysticks")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_JoystickID* SDL_GetJoysticks(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected joysticks.
+        /// </summary>
+        /// <returns>an array of joystick instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_HasJoystick"/>
+        /// <seealso cref="SDL_OpenJoystick"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_JoystickID[]? SDL_GetJoysticks()
+        {
+            var items = SDL_GetJoysticks(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the implementation dependent name of a joystick.
         /// </summary>
         /// <param name="instance_id">the joystick instance ID.</param>
@@ -688,6 +725,37 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_JoystickID SDL_AttachVirtualJoystick(sdl3.SDL_VirtualJoystickDesc* desc);
         
         /// <summary>
+        /// Attach a new virtual joystick.
+        /// </summary>
+        /// <param name="desc">joystick description, initialized using SDL_INIT_INTERFACE().</param>
+        /// <returns>the joystick instance ID, or 0 on failure; call SDL_GetError() for
+        /// more information.</returns>
+        /// <remarks>
+        /// <para>Apps can create virtual joysticks, that exist without hardware directly
+        /// backing them, and have program-supplied inputs. Once attached, a virtual
+        /// joystick looks like any other joystick that SDL can access. These can be
+        /// used to make other things look like joysticks, or provide pre-recorded
+        /// input, etc.</para>
+        /// <para>Once attached, the app can send joystick inputs to the new virtual joystick
+        /// using SDL_SetJoystickVirtualAxis(), etc.</para>
+        /// <para>When no longer needed, the virtual joystick can be removed by calling
+        /// SDL_DetachVirtualJoystick().</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_DetachVirtualJoystick"/>
+        /// <seealso cref="SDL_SetJoystickVirtualAxis"/>
+        /// <seealso cref="SDL_SetJoystickVirtualButton"/>
+        /// <seealso cref="SDL_SetJoystickVirtualBall"/>
+        /// <seealso cref="SDL_SetJoystickVirtualHat"/>
+        /// <seealso cref="SDL_SetJoystickVirtualTouchpad"/>
+        /// <seealso cref="SDL_SetJoystickVirtualSensorData"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AttachVirtualJoystick")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_JoystickID SDL_AttachVirtualJoystick(in sdl3.SDL_VirtualJoystickDesc desc);
+        
+        /// <summary>
         /// Detach a virtual joystick.
         /// </summary>
         /// <param name="instance_id">the joystick instance ID, previously returned from
@@ -901,6 +969,39 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_SendJoystickVirtualSensorData(sdl3.SDL_Joystick joystick, sdl3.SDL_SensorType type, ulong sensor_timestamp, float* data, int num_values);
+        
+        /// <summary>
+        /// Send a sensor update for an opened virtual joystick.
+        /// </summary>
+        /// <param name="joystick">the virtual joystick on which to set state.</param>
+        /// <param name="type">the type of the sensor on the virtual joystick to update.</param>
+        /// <param name="sensor_timestamp">a 64-bit timestamp in nanoseconds associated with
+        /// the sensor reading.</param>
+        /// <param name="data">the data associated with the sensor reading.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Please note that values set here will not be applied until the next call to
+        /// SDL_UpdateJoysticks, which can either be called directly, or can be called
+        /// indirectly through various other SDL APIs, including, but not limited to
+        /// the following: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+        /// SDL_WaitEvent.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetJoystickVirtualAxis"/>
+        /// <seealso cref="SDL_SetJoystickVirtualButton"/>
+        /// <seealso cref="SDL_SetJoystickVirtualBall"/>
+        /// <seealso cref="SDL_SetJoystickVirtualHat"/>
+        /// <seealso cref="SDL_SetJoystickVirtualTouchpad"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static bool SDL_SendJoystickVirtualSensorData(sdl3.SDL_Joystick joystick, sdl3.SDL_SensorType type, ulong sensor_timestamp, ReadOnlySpan<float> data)
+        {
+            fixed (float* data_ = data)
+            {
+                return SDL_SendJoystickVirtualSensorData(joystick, type, sensor_timestamp, data_, data.Length);
+            }
+        }
         
         /// <summary>
         /// Get the properties associated with a joystick.
@@ -1184,6 +1285,28 @@ namespace XenoAtom.Interop
         public static partial void SDL_GetJoystickGUIDInfo(sdl3.SDL_GUID guid, ushort* vendor, ushort* product, ushort* version, ushort* crc16);
         
         /// <summary>
+        /// Get the device information encoded in a SDL_GUID structure.
+        /// </summary>
+        /// <param name="guid">the SDL_GUID you wish to get info about.</param>
+        /// <param name="vendor">a pointer filled in with the device VID, or 0 if not
+        /// available.</param>
+        /// <param name="product">a pointer filled in with the device PID, or 0 if not
+        /// available.</param>
+        /// <param name="version">a pointer filled in with the device version, or 0 if not
+        /// available.</param>
+        /// <param name="crc16">a pointer filled in with a CRC used to distinguish different
+        /// products with the same VID/PID, or 0 if not available.</param>
+        /// <remarks>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetJoystickGUIDForID"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetJoystickGUIDInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_GetJoystickGUIDInfo(sdl3.SDL_GUID guid, out ushort vendor, out ushort product, out ushort version, out ushort crc16);
+        
+        /// <summary>
         /// Get the status of a specified joystick.
         /// </summary>
         /// <param name="joystick">the joystick to query.</param>
@@ -1391,6 +1514,25 @@ namespace XenoAtom.Interop
         public static partial bool SDL_GetJoystickAxisInitialState(sdl3.SDL_Joystick joystick, int axis, short* state);
         
         /// <summary>
+        /// Get the initial state of an axis control on a joystick.
+        /// </summary>
+        /// <param name="joystick">an SDL_Joystick structure containing joystick information.</param>
+        /// <param name="axis">the axis to query; the axis indices start at index 0.</param>
+        /// <param name="state">upon return, the initial value is supplied here.</param>
+        /// <returns>true if this axis has any initial value, or false if not.</returns>
+        /// <remarks>
+        /// <para>The state is a value ranging from -32768 to 32767.</para>
+        /// <para>The axis indices start at index 0.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetJoystickAxisInitialState")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetJoystickAxisInitialState(sdl3.SDL_Joystick joystick, int axis, out short state);
+        
+        /// <summary>
         /// Get the ball axis change since the last poll.
         /// </summary>
         /// <param name="joystick">the SDL_Joystick to query.</param>
@@ -1412,6 +1554,29 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetJoystickBall(sdl3.SDL_Joystick joystick, int ball, int* dx, int* dy);
+        
+        /// <summary>
+        /// Get the ball axis change since the last poll.
+        /// </summary>
+        /// <param name="joystick">the SDL_Joystick to query.</param>
+        /// <param name="ball">the ball index to query; ball indices start at index 0.</param>
+        /// <param name="dx">stores the difference in the x axis position since the last poll.</param>
+        /// <param name="dy">stores the difference in the y axis position since the last poll.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Trackballs can only return relative motion since the last call to
+        /// SDL_GetJoystickBall(), these motion deltas are placed into `dx` and `dy`.</para>
+        /// <para>Most joysticks do not have trackballs.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetNumJoystickBalls"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetJoystickBall")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetJoystickBall(sdl3.SDL_Joystick joystick, int ball, out int dx, out int dy);
         
         /// <summary>
         /// Get the current state of a POV hat on a joystick.
@@ -1596,5 +1761,29 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetJoystickPowerInfo")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_PowerState SDL_GetJoystickPowerInfo(sdl3.SDL_Joystick joystick, int* percent);
+        
+        /// <summary>
+        /// Get the battery state of a joystick.
+        /// </summary>
+        /// <param name="joystick">the joystick to query.</param>
+        /// <param name="percent">a pointer filled in with the percentage of battery life
+        /// left, between 0 and 100, or NULL to ignore. This will be
+        /// filled in with -1 we can't determine a value or there is no
+        /// battery.</param>
+        /// <returns>the current battery state or `SDL_POWERSTATE_ERROR` on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>You should never take a battery status as absolute truth. Batteries
+        /// (especially failing batteries) are delicate hardware, and the values
+        /// reported here are best estimates based on what that hardware reports. It's
+        /// not uncommon for older batteries to lose stored power much faster than it
+        /// reports, or completely drain when reporting it has 20 percent left, etc.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetJoystickPowerInfo")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_PowerState SDL_GetJoystickPowerInfo(sdl3.SDL_Joystick joystick, out int percent);
     }
 }

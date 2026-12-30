@@ -244,6 +244,51 @@ namespace XenoAtom.Interop
         public static partial sdl3.SDL_KeyboardID* SDL_GetKeyboards(int* count);
         
         /// <summary>
+        /// Get a list of currently connected keyboards.
+        /// </summary>
+        /// <param name="count">a pointer filled in with the number of keyboards returned, may
+        /// be NULL.</param>
+        /// <returns>a 0 terminated array of keyboards instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information. This should be freed
+        /// with SDL_free() when it is no longer needed.</returns>
+        /// <remarks>
+        /// <para>Note that this will include any device or virtual driver that includes
+        /// keyboard functionality, including some mice, KVM switches, motherboard
+        /// power buttons, etc. You should wait for input from a device before you
+        /// consider it actively in use.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetKeyboardNameForID"/>
+        /// <seealso cref="SDL_HasKeyboard"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetKeyboards")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_KeyboardID* SDL_GetKeyboards(out int count);
+        
+        /// <summary>
+        /// Get a list of currently connected keyboards.
+        /// </summary>
+        /// <returns>an array of keyboards instance IDs or NULL on failure;
+        /// call SDL_GetError() for more information.</returns>
+        /// <remarks>
+        /// <para>Note that this will include any device or virtual driver that includes
+        /// keyboard functionality, including some mice, KVM switches, motherboard
+        /// power buttons, etc. You should wait for input from a device before you
+        /// consider it actively in use.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetKeyboardNameForID"/>
+        /// <seealso cref="SDL_HasKeyboard"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        public static sdl3.SDL_KeyboardID[]? SDL_GetKeyboards()
+        {
+            var items = SDL_GetKeyboards(out var items_count);
+            return ToArrayAndFree(items, (int)items_count);
+        }
+        
+        /// <summary>
         /// Get the name of a keyboard.
         /// </summary>
         /// <param name="instance_id">the keyboard instance ID.</param>
@@ -325,6 +370,41 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetKeyboardState")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial bool* SDL_GetKeyboardState(int* numkeys);
+        
+        /// <summary>
+        /// Get a snapshot of the current state of the keyboard.
+        /// </summary>
+        /// <param name="numkeys">if non-NULL, receives the length of the returned array.</param>
+        /// <returns>a pointer to an array of key states.</returns>
+        /// <remarks>
+        /// <para>The pointer returned is a pointer to an internal SDL array. It will be
+        /// valid for the whole lifetime of the application and should not be freed by
+        /// the caller.</para>
+        /// <para>A array element with a value of true means that the key is pressed and a
+        /// value of false means that it is not. Indexes into this array are obtained
+        /// by using SDL_Scancode values.</para>
+        /// <para>Use SDL_PumpEvents() to update the state array.</para>
+        /// <para>This function gives you the current state after all events have been
+        /// processed, so if a key or button has been pressed and released before you
+        /// process events, then the pressed state will never show up in the
+        /// SDL_GetKeyboardState() calls.</para>
+        /// <para>Note: This function doesn't take into account whether shift has been
+        /// pressed or not.</para>
+        /// <para>Note that this function is "thread safe," in that calling it from two
+        /// threads at once will return the same array and that it won't be reallocated
+        /// or free'd without warning, as more events arrive, the contents of this
+        /// array may change without warning or any sort of thread synchronization. For
+        /// apps that need precision, it is better to use the key events in the SDL
+        /// event queue.</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_PumpEvents"/>
+        /// <seealso cref="SDL_ResetKeyboard"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetKeyboardState")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial bool* SDL_GetKeyboardState(out int numkeys);
         
         /// <summary>
         /// Clear the state of the keyboard.
@@ -419,6 +499,27 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetScancodeFromKey")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial sdl3.SDL_Scancode SDL_GetScancodeFromKey(sdl3.SDL_Keycode key, sdl3.SDL_Keymod* modstate);
+        
+        /// <summary>
+        /// Get the scancode corresponding to the given key code according to the
+        /// current keyboard layout.
+        /// </summary>
+        /// <param name="key">the desired SDL_Keycode to query.</param>
+        /// <param name="modstate">a pointer to the modifier state that would be used when the
+        /// scancode generates this key, may be NULL.</param>
+        /// <returns>the SDL_Scancode that corresponds to the given SDL_Keycode.</returns>
+        /// <remarks>
+        /// <para>Note that there may be multiple scancode+modifier states that can generate
+        /// this keycode, this will just return the first one found.</para>
+        /// <para>This function is not thread safe.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetKeyFromScancode"/>
+        /// <seealso cref="SDL_GetScancodeName"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetScancodeFromKey")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial sdl3.SDL_Scancode SDL_GetScancodeFromKey(sdl3.SDL_Keycode key, out sdl3.SDL_Keymod modstate);
         
         /// <summary>
         /// Set a human-readable name for a scancode.
@@ -832,6 +933,30 @@ namespace XenoAtom.Interop
         public static partial bool SDL_SetTextInputArea(sdl3.SDL_Window window, sdl3.SDL_Rect* rect, int cursor);
         
         /// <summary>
+        /// Set the area used to type Unicode text input.
+        /// </summary>
+        /// <param name="window">the window for which to set the text input area.</param>
+        /// <param name="rect">the SDL_Rect representing the text input area, in window
+        /// coordinates, or NULL to clear it.</param>
+        /// <param name="cursor">the offset of the current cursor location relative to
+        /// `rect-&gt;x`, in window coordinates.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>Native input methods may place a window with word suggestions near the
+        /// cursor, without covering the text being entered.</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetTextInputArea"/>
+        /// <seealso cref="SDL_StartTextInput"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetTextInputArea")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_SetTextInputArea(sdl3.SDL_Window window, in sdl3.SDL_Rect rect, int cursor);
+        
+        /// <summary>
         /// Get the area used to type Unicode text input.
         /// </summary>
         /// <param name="window">the window for which to query the text input area.</param>
@@ -852,6 +977,28 @@ namespace XenoAtom.Interop
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
         public static partial bool SDL_GetTextInputArea(sdl3.SDL_Window window, sdl3.SDL_Rect* rect, int* cursor);
+        
+        /// <summary>
+        /// Get the area used to type Unicode text input.
+        /// </summary>
+        /// <param name="window">the window for which to query the text input area.</param>
+        /// <param name="rect">a pointer to an SDL_Rect filled in with the text input area,
+        /// may be NULL.</param>
+        /// <param name="cursor">a pointer to the offset of the current cursor location
+        /// relative to `rect-&gt;x`, may be NULL.</param>
+        /// <returns>true on success or false on failure; call SDL_GetError() for more
+        /// information.</returns>
+        /// <remarks>
+        /// <para>This returns the values previously set by SDL_SetTextInputArea().</para>
+        /// <para>This function should only be called on the main thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetTextInputArea"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetTextInputArea")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_GetTextInputArea(sdl3.SDL_Window window, out sdl3.SDL_Rect rect, out int cursor);
         
         /// <summary>
         /// Check whether the platform has screen keyboard support.

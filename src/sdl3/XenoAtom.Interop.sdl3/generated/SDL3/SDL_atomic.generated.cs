@@ -99,6 +99,25 @@ namespace XenoAtom.Interop
         public static partial bool SDL_TryLockSpinlock(int* @lock);
         
         /// <summary>
+        /// Try to lock a spin lock by setting it to a non-zero value.
+        /// </summary>
+        /// <param name="lock">a pointer to a lock variable.</param>
+        /// <returns>true if the lock succeeded, false if the lock is already held.</returns>
+        /// <remarks>
+        /// <para>***Please note that spinlocks are dangerous if you don't know what you're
+        /// doing. Please be careful using any sort of spinlock!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LockSpinlock"/>
+        /// <seealso cref="SDL_UnlockSpinlock"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_TryLockSpinlock")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_TryLockSpinlock(ref int @lock);
+        
+        /// <summary>
         /// Lock a spin lock by setting it to a non-zero value.
         /// </summary>
         /// <param name="lock">a pointer to a lock variable.</param>
@@ -114,6 +133,23 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LockSpinlock")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_LockSpinlock(int* @lock);
+        
+        /// <summary>
+        /// Lock a spin lock by setting it to a non-zero value.
+        /// </summary>
+        /// <param name="lock">a pointer to a lock variable.</param>
+        /// <remarks>
+        /// <para>***Please note that spinlocks are dangerous if you don't know what you're
+        /// doing. Please be careful using any sort of spinlock!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_TryLockSpinlock"/>
+        /// <seealso cref="SDL_UnlockSpinlock"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_LockSpinlock")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_LockSpinlock(ref int @lock);
         
         /// <summary>
         /// Unlock a spin lock by setting it to 0.
@@ -132,6 +168,24 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UnlockSpinlock")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void SDL_UnlockSpinlock(int* @lock);
+        
+        /// <summary>
+        /// Unlock a spin lock by setting it to 0.
+        /// </summary>
+        /// <param name="lock">a pointer to a lock variable.</param>
+        /// <remarks>
+        /// <para>Always returns immediately.</para>
+        /// <para>***Please note that spinlocks are dangerous if you don't know what you're
+        /// doing. Please be careful using any sort of spinlock!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_LockSpinlock"/>
+        /// <seealso cref="SDL_TryLockSpinlock"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_UnlockSpinlock")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void SDL_UnlockSpinlock(ref int @lock);
         
         /// <summary>
         /// Insert a memory release barrier (function version).
@@ -197,6 +251,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_CompareAndSwapAtomicInt(sdl3.SDL_AtomicInt* a, int oldval, int newval);
         
         /// <summary>
+        /// Set an atomic variable to a new value if it is currently an old value.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicInt variable to be modified.</param>
+        /// <param name="oldval">the old value.</param>
+        /// <param name="newval">the new value.</param>
+        /// <returns>true if the atomic variable was set, false otherwise.</returns>
+        /// <remarks>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetAtomicInt"/>
+        /// <seealso cref="SDL_SetAtomicInt"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CompareAndSwapAtomicInt")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_CompareAndSwapAtomicInt(ref sdl3.SDL_AtomicInt a, int oldval, int newval);
+        
+        /// <summary>
         /// Set an atomic variable to a value.
         /// </summary>
         /// <param name="a">a pointer to an SDL_AtomicInt variable to be modified.</param>
@@ -216,6 +291,25 @@ namespace XenoAtom.Interop
         public static partial int SDL_SetAtomicInt(sdl3.SDL_AtomicInt* a, int v);
         
         /// <summary>
+        /// Set an atomic variable to a value.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicInt variable to be modified.</param>
+        /// <param name="v">the desired value.</param>
+        /// <returns>the previous value of the atomic variable.</returns>
+        /// <remarks>
+        /// <para>This function also acts as a full memory barrier.</para>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetAtomicInt"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetAtomicInt")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int SDL_SetAtomicInt(ref sdl3.SDL_AtomicInt a, int v);
+        
+        /// <summary>
         /// Get the value of an atomic variable.
         /// </summary>
         /// <param name="a">a pointer to an SDL_AtomicInt variable.</param>
@@ -231,6 +325,23 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAtomicInt")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int SDL_GetAtomicInt(sdl3.SDL_AtomicInt* a);
+        
+        /// <summary>
+        /// Get the value of an atomic variable.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicInt variable.</param>
+        /// <returns>the current value of an atomic variable.</returns>
+        /// <remarks>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAtomicInt"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAtomicInt")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int SDL_GetAtomicInt(ref sdl3.SDL_AtomicInt a);
         
         /// <summary>
         /// Add to an atomic variable.
@@ -251,6 +362,26 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AddAtomicInt")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial int SDL_AddAtomicInt(sdl3.SDL_AtomicInt* a, int v);
+        
+        /// <summary>
+        /// Add to an atomic variable.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicInt variable to be modified.</param>
+        /// <param name="v">the desired value to add.</param>
+        /// <returns>the previous value of the atomic variable.</returns>
+        /// <remarks>
+        /// <para>This function also acts as a full memory barrier.</para>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_AtomicDecRef"/>
+        /// <seealso cref="SDL_AtomicIncRef"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AddAtomicInt")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial int SDL_AddAtomicInt(ref sdl3.SDL_AtomicInt a, int v);
         
         /// <summary>
         /// Set an atomic variable to a new value if it is currently an old value.
@@ -274,6 +405,27 @@ namespace XenoAtom.Interop
         public static partial bool SDL_CompareAndSwapAtomicU32(sdl3.SDL_AtomicU32* a, uint oldval, uint newval);
         
         /// <summary>
+        /// Set an atomic variable to a new value if it is currently an old value.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicU32 variable to be modified.</param>
+        /// <param name="oldval">the old value.</param>
+        /// <param name="newval">the new value.</param>
+        /// <returns>true if the atomic variable was set, false otherwise.</returns>
+        /// <remarks>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetAtomicU32"/>
+        /// <seealso cref="SDL_SetAtomicU32"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CompareAndSwapAtomicU32")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_CompareAndSwapAtomicU32(ref sdl3.SDL_AtomicU32 a, uint oldval, uint newval);
+        
+        /// <summary>
         /// Set an atomic variable to a value.
         /// </summary>
         /// <param name="a">a pointer to an SDL_AtomicU32 variable to be modified.</param>
@@ -293,6 +445,25 @@ namespace XenoAtom.Interop
         public static partial uint SDL_SetAtomicU32(sdl3.SDL_AtomicU32* a, uint v);
         
         /// <summary>
+        /// Set an atomic variable to a value.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicU32 variable to be modified.</param>
+        /// <param name="v">the desired value.</param>
+        /// <returns>the previous value of the atomic variable.</returns>
+        /// <remarks>
+        /// <para>This function also acts as a full memory barrier.</para>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_GetAtomicU32"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetAtomicU32")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial uint SDL_SetAtomicU32(ref sdl3.SDL_AtomicU32 a, uint v);
+        
+        /// <summary>
         /// Get the value of an atomic variable.
         /// </summary>
         /// <param name="a">a pointer to an SDL_AtomicU32 variable.</param>
@@ -308,6 +479,23 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAtomicU32")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial uint SDL_GetAtomicU32(sdl3.SDL_AtomicU32* a);
+        
+        /// <summary>
+        /// Get the value of an atomic variable.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicU32 variable.</param>
+        /// <returns>the current value of an atomic variable.</returns>
+        /// <remarks>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_SetAtomicU32"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAtomicU32")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial uint SDL_GetAtomicU32(ref sdl3.SDL_AtomicU32 a);
         
         /// <summary>
         /// Add to an atomic variable.
@@ -326,6 +514,24 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AddAtomicU32")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial uint SDL_AddAtomicU32(sdl3.SDL_AtomicU32* a, int v);
+        
+        /// <summary>
+        /// Add to an atomic variable.
+        /// </summary>
+        /// <param name="a">a pointer to an SDL_AtomicU32 variable to be modified.</param>
+        /// <param name="v">the desired value to add or subtract.</param>
+        /// <returns>the previous value of the atomic variable.</returns>
+        /// <remarks>
+        /// <para>This function also acts as a full memory barrier.</para>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <since>This function is available since SDL 3.4.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_AddAtomicU32")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial uint SDL_AddAtomicU32(ref sdl3.SDL_AtomicU32 a, int v);
         
         /// <summary>
         /// Set a pointer to a new value if it is currently an old value.
@@ -350,6 +556,28 @@ namespace XenoAtom.Interop
         public static partial bool SDL_CompareAndSwapAtomicPointer(void** a, void* oldval, void* newval);
         
         /// <summary>
+        /// Set a pointer to a new value if it is currently an old value.
+        /// </summary>
+        /// <param name="a">a pointer to a pointer.</param>
+        /// <param name="oldval">the old pointer value.</param>
+        /// <param name="newval">the new pointer value.</param>
+        /// <returns>true if the pointer was set, false otherwise.</returns>
+        /// <remarks>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CompareAndSwapAtomicInt"/>
+        /// <seealso cref="SDL_GetAtomicPointer"/>
+        /// <seealso cref="SDL_SetAtomicPointer"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_CompareAndSwapAtomicPointer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
+        public static partial bool SDL_CompareAndSwapAtomicPointer(ref void* a, void* oldval, void* newval);
+        
+        /// <summary>
         /// Set a pointer to a value atomically.
         /// </summary>
         /// <param name="a">a pointer to a pointer.</param>
@@ -369,6 +597,25 @@ namespace XenoAtom.Interop
         public static partial void* SDL_SetAtomicPointer(void** a, void* v);
         
         /// <summary>
+        /// Set a pointer to a value atomically.
+        /// </summary>
+        /// <param name="a">a pointer to a pointer.</param>
+        /// <param name="v">the desired pointer value.</param>
+        /// <returns>the previous value of the pointer.</returns>
+        /// <remarks>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CompareAndSwapAtomicPointer"/>
+        /// <seealso cref="SDL_GetAtomicPointer"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_SetAtomicPointer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_SetAtomicPointer(ref void* a, void* v);
+        
+        /// <summary>
         /// Get the value of a pointer atomically.
         /// </summary>
         /// <param name="a">a pointer to a pointer.</param>
@@ -385,5 +632,23 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAtomicPointer")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         public static partial void* SDL_GetAtomicPointer(void** a);
+        
+        /// <summary>
+        /// Get the value of a pointer atomically.
+        /// </summary>
+        /// <param name="a">a pointer to a pointer.</param>
+        /// <returns>the current value of a pointer.</returns>
+        /// <remarks>
+        /// <para>***Note: If you don't know what this function is for, you shouldn't use
+        /// it!***</para>
+        /// <para>It is safe to call this function from any thread.</para>
+        /// 
+        /// </remarks>
+        /// <seealso cref="SDL_CompareAndSwapAtomicPointer"/>
+        /// <seealso cref="SDL_SetAtomicPointer"/>
+        /// <since>This function is available since SDL 3.2.0.</since>
+        [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_GetAtomicPointer")]
+        [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
+        public static partial void* SDL_GetAtomicPointer(ref void* a);
     }
 }
