@@ -18,6 +18,7 @@
     <File Path="../.github/workflows/ci_build_libgit2.yml" />
     <File Path="../.github/workflows/ci_build_libkmod.yml" />
     <File Path="../.github/workflows/ci_build_libshaderc.yml" />
+    <File Path="../.github/workflows/ci_build_moltenvk.yml" />
     <File Path="../.github/workflows/ci_build_musl.yml" />
     <File Path="../.github/workflows/ci_build_sdl3.yml" />
     <File Path="../.github/workflows/ci_build_sqlite.yml" />
@@ -31,6 +32,7 @@
     <File Path="../.github/workflows/ci_publish_libgit2.yml" />
     <File Path="../.github/workflows/ci_publish_libkmod.yml" />
     <File Path="../.github/workflows/ci_publish_libshaderc.yml" />
+    <File Path="../.github/workflows/ci_publish_moltenvk.yml" />
     <File Path="../.github/workflows/ci_publish_musl.yml" />
     <File Path="../.github/workflows/ci_publish_sdl3.yml" />
     <File Path="../.github/workflows/ci_publish_sqlite.yml" />
@@ -90,6 +92,11 @@
     <File Path="libshaderc/dotnet-releaser.toml" />
     <Project Path="libshaderc/XenoAtom.Interop.libshaderc.Tests/XenoAtom.Interop.libshaderc.Tests.csproj" />
     <Project Path="libshaderc/XenoAtom.Interop.libshaderc/XenoAtom.Interop.libshaderc.csproj" />
+  </Folder>
+  <Folder Name="/20-libraries/moltenvk/">
+    <File Path="moltenvk/dotnet-releaser.toml" />
+    <Project Path="moltenvk/XenoAtom.Interop.moltenvk.Tests/XenoAtom.Interop.moltenvk.Tests.csproj" />
+    <Project Path="moltenvk/XenoAtom.Interop.moltenvk/XenoAtom.Interop.moltenvk.csproj" />
   </Folder>
   <Folder Name="/20-libraries/musl/">
     <File Path="musl/dotnet-releaser.toml" />

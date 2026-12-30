@@ -1,0 +1,14 @@
+The native files of MoltenVK 1.4.2. The generator of XenoAtom.Interop writes this file.
+
+https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos.tar
+SHA-256 f95765a6229cb7b915990a2890ce12ebe36a730b021545d3d52ae69ce4c4024e
+
+runtimes/osx-arm64/native/libMoltenVK.dylib
+  from    MoltenVK/MoltenVK/dynamic/dylib/macOS/libMoltenVK.dylib
+  release aef00b13bcc808adf15b85bef9ae67393d92be7ed5dfe41cad16fa809e4a4c5f
+  package 2d6104e391b035d3a512751d2e8e054f6d783ce68ddf6c53611907234ff05193, the part for arm64 of this universal file
+
+runtimes/osx-x64/native/libMoltenVK.dylib
+  from    MoltenVK/MoltenVK/dynamic/dylib/macOS/libMoltenVK.dylib
+  release aef00b13bcc808adf15b85bef9ae67393d92be7ed5dfe41cad16fa809e4a4c5f
+  package c36de464416650072a13deb06a4ced0d88e2ca9565f6d4562ffccf3128ce9ded, the part for x86_64 of this universal file

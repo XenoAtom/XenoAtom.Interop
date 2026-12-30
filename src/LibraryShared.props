@@ -27,7 +27,7 @@
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>
     <!-- Special configurable variable -->
-    <XenoAtomNoInterop>false</XenoAtomNoInterop>
+    <XenoAtomNoInterop Condition="'$(XenoAtomNoInterop)' == ''">false</XenoAtomNoInterop>
     <XenoAtomNoMinVer>false</XenoAtomNoMinVer>
   </PropertyGroup>
 
@@ -51,8 +51,8 @@
 
   <!-- The native binaries of a package that has some. The generator writes these files. -->
   <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/native-files.txt')">
-    <None Include="runtimes\**" Pack="true" PackagePath="runtimes\" />
-    <None Include="licenses\**" Pack="true" PackagePath="licenses\" />
+    <None Include="runtimes\**" Pack="true" PackagePath="runtimes" />
+    <None Include="licenses\**" Pack="true" PackagePath="licenses" />
     <None Include="native-files.txt" Pack="true" PackagePath="\" />
   </ItemGroup>
 

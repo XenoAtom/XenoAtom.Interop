@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props" />
+
+  <ItemGroup>
+    <ProjectReference Include="..\XenoAtom.Interop.moltenvk\XenoAtom.Interop.moltenvk.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <!-- Exercise the actual NuGet layout, including the license files and the absence of a managed library. -->
+  <Target Name="PrepareTestPackage" AfterTargets="Build">
+    <RemoveDir Directories="$(TargetDir)moltenvk-packages;$(TargetDir)package" />
+    <MSBuild Projects="@(ProjectReference)" Targets="Pack"
+             Properties="NoBuild=true;PackageOutputPath=$(TargetDir)moltenvk-packages" />
+    <ItemGroup>
+      <TestPackage Include="$(TargetDir)moltenvk-packages/*.nupkg" />
+    </ItemGroup>
+    <Unzip SourceFiles="@(TestPackage)" DestinationFolder="$(TargetDir)package" />
+  </Target>
+
+</Project>

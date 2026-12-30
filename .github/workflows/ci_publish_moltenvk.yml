@@ -1,0 +1,25 @@
+name: ci_publish_moltenvk
+
+on:
+  push:
+    tags:
+      - "moltenvk/*"
+    paths:
+    - 'src/*.props'
+    - 'src/moltenvk/**'
+  pull_request:
+
+jobs:
+  build:
+    permissions:
+      id-token: write
+      actions: write
+      contents: write
+    runs-on: 'ubuntu-latest'
+    steps:
+#GITHUB_ACTION_PRE_STEP
+      - name: "Build, Test and Publish moltenvk"
+        uses: xoofx/.github/.github/actions/dotnet-releaser-action@main
+        with:
+          dotnet-releaser-path: 'src/moltenvk/dotnet-releaser.toml'
+#GITHUB_ACTION_POST_STEP

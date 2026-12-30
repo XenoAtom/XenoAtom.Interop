@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <XenoAtomNoInterop>true</XenoAtomNoInterop>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)../../LibraryShared.props" />
+
+  <PropertyGroup>
+    <Description>Native libraries of MoltenVK 1.4.2 for Vulkan on macOS (Apple silicon and Intel).</Description>
+    <PackageTags>moltenvk;vulkan;metal;macos;graphics;native</PackageTags>
+    <MinVerTagPrefix>moltenvk/</MinVerTagPrefix>
+    <PackageLicenseExpression>BSD-2-Clause AND Apache-2.0</PackageLicenseExpression>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../../license.txt" Pack="true" PackagePath="licenses/LICENSE-BSD-2-Clause.txt" />
+  </ItemGroup>
+
+</Project>
