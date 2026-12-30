@@ -11,9 +11,6 @@ using static XenoAtom.Interop.accesskit;
 [TestClass]
 public unsafe class NodeTests
 {
-    [TestInitialize]
-    public void Initialize() => NativeLibraryTests.RequireLibrary();
-
     [TestMethod]
     public void Texts_AreCharactersOrUtf8()
     {

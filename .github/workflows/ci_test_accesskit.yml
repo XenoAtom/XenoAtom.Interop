@@ -1,6 +1,6 @@
 name: ci_test_accesskit
 
-# The tests of accesskit with its native library on the systems that ci_build_accesskit (Linux x64) doesn't cover. Linux ARM64 has no library: the binding says so.
+# The tests of accesskit with its native library on the systems that ci_build_accesskit (Linux x64) doesn't cover.
 # It only runs when a person starts it.
 
 on:

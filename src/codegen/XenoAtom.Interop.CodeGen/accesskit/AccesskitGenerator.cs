@@ -20,6 +20,7 @@ namespace XenoAtom.Interop.CodeGen.accesskit;
 /// </summary>
 /// <remarks>
 /// Alpine Linux doesn't have AccessKit: the header and the native binaries come from its official release, see <see cref="NativeRelease"/>.
+/// The binaries that the release doesn't have are built from its source.
 /// </remarks>
 internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorBase(descriptor)
 {
@@ -138,11 +139,20 @@ internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorB
 
     protected override string GetNativeVersionMarkdown() =>
         $"""
-         This package has the native binaries of AccessKit, because no other package has them for .NET. They are the files of its [official release]({Descriptor.Release!.PageUrl}), for {string.Join(", ", NativeFiles.Select(x => $"`{x.RuntimeIdentifier}`"))}. The file [`{HashesFileName}`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/accesskit/{ManagedPackageName}/{HashesFileName}) has their hashes.
+         This package has the native binaries of AccessKit, because no other package has them for .NET. The file [`{HashesFileName}`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/accesskit/{ManagedPackageName}/{HashesFileName}) has their hashes, and how each one was made.
 
-         - An application that is published for one runtime identifier only gets the file of this one: about 0.8 MB on macOS, 0.4 MB on Windows and 2 MB on Linux.
-         - The file for Linux has 23 MB in the release, because of its debug information. It is removed here with `{StripCommand}`, and nothing else is changed.
-         - The release has no file for Linux on Arm, and none for Alpine Linux. Check with `accesskit.TryLoad()` before the first call: it returns `false` when there is no library.
+         | System | Origin | Needs |
+         | ------ | ------ | ----- |
+         | {string.Join(", ", ReleaseFiles.Where(x => !x.RuntimeIdentifier.StartsWith("linux", StringComparison.Ordinal)).Select(x => $"`{x.RuntimeIdentifier}`"))} | [official release]({Descriptor.Release!.PageUrl}) | |
+         | `linux-x64` | [official release]({Descriptor.Release.PageUrl}), without its debug information | glibc 2.34 |
+         | `linux-arm64` | built by XenoAtom.Interop | glibc 2.18 |
+         | `linux-musl-x64`, `linux-musl-arm64` | built by XenoAtom.Interop | musl, `libgcc` |
+
+         - An application that is published for one runtime identifier only gets the file of this one: about 0.8 MB on macOS, 0.4 MB on Windows and up to 2 MB on Linux.
+         - The file for `linux-x64` has 23 MB in the release, because of its debug information. It is removed here with `{StripCommand}`, and nothing else is changed.
+         - The release has no file for Linux on Arm, and none for Alpine Linux. These files are built from the source of the same version, without a change, and have the same functions.
+         - `linux-x64` works from Debian 12 and Ubuntu 22.04 on. On these two, `ldd` says ``weak version `GLIBC_2.39' not found`` about it: it does no harm, and .NET loads it without a message. Debian 11 and Ubuntu 20.04 have an older glibc, and can't load the library.
+         - Check with `accesskit.TryLoad()` before the first call: it returns `false` when there is no library for the system, or when the system can't load it.
          - The native binaries have the licenses of AccessKit: MIT or Apache 2.0, and BSD-3-Clause for the parts that come from Chromium. They are in the folder `licenses` of the package.
 
          To load another library, set `accesskit.AccesskitDllImporterResolver` before the first call.

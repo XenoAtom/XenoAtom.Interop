@@ -3,7 +3,6 @@
 // See license.txt file in the project root for full license information.
 
 using System.Diagnostics;
-using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 
 namespace XenoAtom.Interop.Tests;
@@ -13,46 +12,32 @@ using static XenoAtom.Interop.accesskit;
 [TestClass]
 public class NativeLibraryTests
 {
-    /// <summary>
-    /// The systems that the release has no file for.
-    /// </summary>
-    internal static bool IsSupported => !OperatingSystem.IsLinux() || (RuntimeInformation.ProcessArchitecture == Architecture.X64 && !TestPlatform.IsMuslLinux);
-
-    internal static void RequireLibrary()
-    {
-        if (!IsSupported)
-        {
-            Assert.Inconclusive("AccessKit has no library for this system.");
-        }
-    }
-
     [TestMethod]
-    public void TryLoad_FindsTheLibraryOfEachSupportedSystem() => Assert.AreEqual(IsSupported, TryLoad());
+    public void TryLoad_FindsTheLibraryOfThisSystem() => Assert.IsTrue(TryLoad());
 
     [TestMethod]
     public void Files_HaveTheHashesOfTheList()
     {
         var folder = Path.Combine(AppContext.BaseDirectory, "package");
         var entries = File.ReadAllText(Path.Combine(folder, "native-files.txt")).ReplaceLineEndings("\n").Split("\n\n").Skip(2).ToList();
-        Assert.HasCount(6, entries);
-        Assert.HasCount(6, Directory.GetFiles(Path.Combine(folder, "runtimes"), "*", SearchOption.AllDirectories));
+        Assert.HasCount(9, entries);
+        Assert.HasCount(9, Directory.GetFiles(Path.Combine(folder, "runtimes"), "*", SearchOption.AllDirectories));
 
         foreach (var entry in entries)
         {
             var lines = entry.Trim().Split('\n').Select(x => x.Trim()).ToArray();
-            var release = lines[2]["release ".Length..];
-            var package = lines[3]["package ".Length..];
+            var package = GetValue(lines, "package ");
             var hash = Convert.ToHexStringLower(SHA256.HashData(File.ReadAllBytes(Path.Combine(folder, lines[0]))));
-            Assert.AreEqual(package == "the same" ? release : package.Split(',')[0], hash, lines[0]);
+            Assert.AreEqual(package == "the same" ? GetValue(lines, "release ") : package.Split(',')[0], hash, lines[0]);
         }
     }
+
+    private static string GetValue(string[] lines, string name) => lines.Single(x => x.StartsWith(name, StringComparison.Ordinal))[name.Length..];
 
     [TestMethod]
     [Timeout(60_000)]
     public void Adapter_GivesTheTreeToTheSystem()
     {
-        RequireLibrary();
-
         var startInfo = new ProcessStartInfo(Environment.ProcessPath is { } path && Path.GetFileNameWithoutExtension(path) == "dotnet" ? path : "dotnet")
         {
             ArgumentList = { Path.Combine(AppContext.BaseDirectory, "XenoAtom.Interop.accesskit.AdapterCheck.dll") },

@@ -41,7 +41,11 @@ public static unsafe partial class accesskit
     /// <summary>
     /// Loads the native library, if there is one for this system. Without it, each call throws a <see cref="DllNotFoundException"/>.
     /// </summary>
-    /// <returns><c>false</c> if there is no library, for example on Linux on Arm.</returns>
+    /// <returns><c>false</c> if there is no library, or if the system can't load it.</returns>
+    /// <remarks>
+    /// The package has a library for Windows (x64, x86, Arm64), macOS (x64, Arm64), and Linux with glibc or musl (x64, Arm64).
+    /// The one for Linux x64 needs glibc 2.34: Debian 11 and Ubuntu 20.04 have an older one, and can't load it.
+    /// </remarks>
     public static bool TryLoad() => ResolveLibrary(LibraryName, typeof(accesskit).Assembly, null) != 0;
 
     /// <summary>

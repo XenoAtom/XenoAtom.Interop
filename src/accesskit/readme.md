@@ -43,11 +43,20 @@ accesskit_tree_update_free(update);
 
 ## 📦 Native Binaries
 
-This package has the native binaries of AccessKit, because no other package has them for .NET. They are the files of its [official release](https://github.com/AccessKit/accesskit-c/releases/tag/0.24.0), for `win-x64`, `win-x86`, `win-arm64`, `osx-x64`, `osx-arm64`, `linux-x64`. The file [`native-files.txt`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/accesskit/XenoAtom.Interop.accesskit/native-files.txt) has their hashes.
+This package has the native binaries of AccessKit, because no other package has them for .NET. The file [`native-files.txt`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/accesskit/XenoAtom.Interop.accesskit/native-files.txt) has their hashes, and how each one was made.
 
-- An application that is published for one runtime identifier only gets the file of this one: about 0.8 MB on macOS, 0.4 MB on Windows and 2 MB on Linux.
-- The file for Linux has 23 MB in the release, because of its debug information. It is removed here with `strip --strip-unneeded`, and nothing else is changed.
-- The release has no file for Linux on Arm, and none for Alpine Linux. Check with `accesskit.TryLoad()` before the first call: it returns `false` when there is no library.
+| System | Origin | Needs |
+| ------ | ------ | ----- |
+| `win-x64`, `win-x86`, `win-arm64`, `osx-x64`, `osx-arm64` | [official release](https://github.com/AccessKit/accesskit-c/releases/tag/0.24.0) | |
+| `linux-x64` | [official release](https://github.com/AccessKit/accesskit-c/releases/tag/0.24.0), without its debug information | glibc 2.34 |
+| `linux-arm64` | built by XenoAtom.Interop | glibc 2.18 |
+| `linux-musl-x64`, `linux-musl-arm64` | built by XenoAtom.Interop | musl, `libgcc` |
+
+- An application that is published for one runtime identifier only gets the file of this one: about 0.8 MB on macOS, 0.4 MB on Windows and up to 2 MB on Linux.
+- The file for `linux-x64` has 23 MB in the release, because of its debug information. It is removed here with `strip --strip-unneeded`, and nothing else is changed.
+- The release has no file for Linux on Arm, and none for Alpine Linux. These files are built from the source of the same version, without a change, and have the same functions.
+- `linux-x64` works from Debian 12 and Ubuntu 22.04 on. On these two, `ldd` says ``weak version `GLIBC_2.39' not found`` about it: it does no harm, and .NET loads it without a message. Debian 11 and Ubuntu 20.04 have an older glibc, and can't load the library.
+- Check with `accesskit.TryLoad()` before the first call: it returns `false` when there is no library for the system, or when the system can't load it.
 - The native binaries have the licenses of AccessKit: MIT or Apache 2.0, and BSD-3-Clause for the parts that come from Chromium. They are in the folder `licenses` of the package.
 
 To load another library, set `accesskit.AccesskitDllImporterResolver` before the first call.

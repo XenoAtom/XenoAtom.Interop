@@ -32,3 +32,24 @@ runtimes/linux-x64/native/libaccesskit.so
   from    lib/linux/x86_64/shared/libaccesskit.so
   release 9b2df9b4d289d74777e54294517c92c682e8f0933b5b3cce7fbe91aa88a7b751
   package 414fd98f1c489a207c96702fffcfeee8dcc784c6cb52f5bf81f4392406b4d45b, after strip --strip-unneeded
+
+runtimes/linux-arm64/native/libaccesskit.so
+  built   by XenoAtom.Interop, the release has no file for this system
+  source  https://github.com/AccessKit/accesskit-c, tag 0.24.0, commit ce2ce6f463609c61b96f4b35bb7d85b609c15f1c
+  image   rust:1.45.2-slim-stretch@sha256:552b4153ba23ac427ad35f67a4343c899dc15456feaa2eaec514be7e3c826329, linux/arm64
+  command rustup toolchain install 1.100.1 --profile minimal --no-self-update && rustup default 1.100.1 && CARGO_PROFILE_RELEASE_DEBUG=false CARGO_PROFILE_RELEASE_STRIP=symbols cargo build --release --locked --target aarch64-unknown-linux-gnu
+  package e8567e5ff664ac42bba6e4673ab501686d2d274236db4712777a52c8b89669e7
+
+runtimes/linux-musl-x64/native/libaccesskit.so
+  built   by XenoAtom.Interop, the release has no file for this system
+  source  https://github.com/AccessKit/accesskit-c, tag 0.24.0, commit ce2ce6f463609c61b96f4b35bb7d85b609c15f1c
+  image   rust:1.100.1-alpine3.25@sha256:1906bb6dd3d6de828a5b0707f06fb35c1f1de4e79c3bceb0193df54e7caa6d32, linux/arm64
+  command rustup target add x86_64-unknown-linux-musl && apk add --no-cache --no-scripts --initdb --root /x64 --arch x86_64 --keys-dir /usr/share/apk/keys/x86_64 --repositories-file /etc/apk/repositories musl-dev libgcc && ln -s libgcc_s.so.1 /x64/usr/lib/libgcc_s.so && RUSTFLAGS='-C target-feature=-crt-static -C linker=rust-lld -C link-self-contained=yes -L native=/x64/usr/lib' CARGO_PROFILE_RELEASE_DEBUG=false CARGO_PROFILE_RELEASE_STRIP=symbols cargo build --release --locked --target x86_64-unknown-linux-musl
+  package b1962d32cab379fa174c5d12a9fc81f7be08a06515610b9d7433f8568290c55d
+
+runtimes/linux-musl-arm64/native/libaccesskit.so
+  built   by XenoAtom.Interop, the release has no file for this system
+  source  https://github.com/AccessKit/accesskit-c, tag 0.24.0, commit ce2ce6f463609c61b96f4b35bb7d85b609c15f1c
+  image   rust:1.100.1-alpine3.25@sha256:1906bb6dd3d6de828a5b0707f06fb35c1f1de4e79c3bceb0193df54e7caa6d32, linux/arm64
+  command RUSTFLAGS='-C target-feature=-crt-static' CARGO_PROFILE_RELEASE_DEBUG=false CARGO_PROFILE_RELEASE_STRIP=symbols cargo build --release --locked --target aarch64-unknown-linux-musl
+  package 8de862b6aee3da97f35b88058ddc2ab351b2f40247ae00c677368417d9984753

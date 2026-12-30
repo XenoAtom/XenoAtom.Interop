@@ -1,5 +1,5 @@
 <Project>
-  <!-- A reference to the project, instead of the package, doesn't bring the native file of the system. There is none for some systems. -->
+  <!-- A reference to the project, instead of the package, doesn't bring the native file of the system. -->
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)XenoAtom.Interop.accesskit\runtimes\$(NETCoreSdkPortableRuntimeIdentifier)\native\*" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
