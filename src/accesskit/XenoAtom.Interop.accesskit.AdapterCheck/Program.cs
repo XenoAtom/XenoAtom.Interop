@@ -13,6 +13,9 @@ namespace XenoAtom.Interop.AdapterCheck;
 /// Gives a tree with one button to the adapter of the system, changes it, and frees everything, several times.
 /// It writes "ok" at the end.
 /// </summary>
+/// <remarks>
+/// With the argument <c>--screen-reader</c> on Linux, it waits for a client of AT-SPI, see <c>screen-reader.py</c>.
+/// </remarks>
 internal static unsafe class Program
 {
     internal const ulong WindowId = 1;
@@ -22,8 +25,15 @@ internal static unsafe class Program
     internal static int Activations;
     internal static readonly List<(accesskit_action Action, ulong Target)> Actions = [];
 
-    private static int Main()
+    private static int Main(string[] args)
     {
+        if (args is ["--screen-reader"])
+        {
+            LinuxCheck.RunWithScreenReader();
+            Console.WriteLine("ok");
+            return 0;
+        }
+
         for (var i = 0; i < 10; i++)
         {
             Label = "Save";
