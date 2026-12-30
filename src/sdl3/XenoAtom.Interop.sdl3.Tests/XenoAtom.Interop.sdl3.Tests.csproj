@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props"/>
+
+  <ItemGroup>
+    <ProjectReference Include="..\XenoAtom.Interop.sdl3\XenoAtom.Interop.sdl3.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="sdl3_abi.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <NativeFilesProject>..\XenoAtom.Interop.sdl3</NativeFilesProject>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)../../NativeFiles.props" />
+
+</Project>
