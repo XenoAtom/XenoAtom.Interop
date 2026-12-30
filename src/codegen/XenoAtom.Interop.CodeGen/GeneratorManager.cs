@@ -107,6 +107,11 @@ public class GeneratorManager
                 newReadme.AppendLine($"The C/C++ header files from the [Alpine Linux](https://www.alpinelinux.org/) `{ApkManager.Version}` were used to generated automatically the .NET P/Invoke bindings.");
                 foreach (var libDescriptor in LibDescriptors.Where(x => x.Release != null))
                 {
+                    if (libDescriptor.IsNativeOnly)
+                    {
+                        newReadme.AppendLine($"The native binaries of `{libDescriptor.Name}` come from its [official release]({libDescriptor.Release!.PageUrl}).");
+                        continue;
+                    }
                     newReadme.AppendLine($"The header files and the native binaries of `{libDescriptor.Name}` come from its [official release]({libDescriptor.Release!.PageUrl}). The binaries that the release doesn't have {libDescriptor.Release.OtherBinaries}.");
                 }
                 newReadme.AppendLine();

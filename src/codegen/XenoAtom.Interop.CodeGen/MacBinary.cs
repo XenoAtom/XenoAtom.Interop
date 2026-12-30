@@ -92,6 +92,22 @@ internal static class MacBinary
     }
 
     /// <summary>
+    /// Splits a signed universal library and checks the signature when the Apple tools are available.
+    /// </summary>
+    public static async Task ExtractSignedArchitecture(string universalFile, string architecture, string destination)
+    {
+        if (OperatingSystem.IsMacOS())
+        {
+            await Run(["lipo"], universalFile, "-thin", architecture, "-output", destination);
+            await Run(["codesign"], "-v", destination);
+        }
+        else
+        {
+            ExtractArchitecture(universalFile, architecture, destination);
+        }
+    }
+
+    /// <summary>
     /// Runs the first of these programs that exists.
     /// </summary>
     private static async Task Run(string[] fileNames, params IEnumerable<string> arguments)

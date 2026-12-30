@@ -314,7 +314,7 @@ public abstract class GeneratorBase
         builder.AppendLine();
         builder.AppendLine("## 💻 Usage");
         builder.AppendLine();
-        if (!IsCommonLib)
+        if (!IsCommonLib && !Descriptor.IsNativeOnly)
         {
             builder.AppendLine($"After installing the package, you can access the library through the static class `{ManagedPackageName}`.");
             builder.AppendLine();
@@ -448,6 +448,7 @@ public abstract class GeneratorBase
     {
         var newText = text.Replace("LIBNAME", LibName, StringComparison.Ordinal);
         newText = newText.Replace("LIBSUMMARY", Descriptor.Summary, StringComparison.Ordinal);
+        newText = newText.Replace("LIBLICENSE", Descriptor.LicenseMarkdown, StringComparison.Ordinal);
         newText = newText.Replace("LIBDESCRIPTION", _packageDescriptionMarkdown ?? string.Empty, StringComparison.Ordinal);
 
         if (Descriptor.GitHubActionPreStep != null)

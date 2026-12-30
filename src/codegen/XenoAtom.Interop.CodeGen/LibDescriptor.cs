@@ -31,6 +31,10 @@ public record LibDescriptor
 
     public bool HasGeneratedFolder { get; init; } = true;
 
+    public bool IsNativeOnly => Release != null && !HasGeneratedFolder;
+
+    public string LicenseMarkdown { get; init; } = "This software is released under the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). ";
+
     public string? UsageInCSharp { get; init; }
 
     public string[] SupportedArchitectures { get; init; } = ["all"];

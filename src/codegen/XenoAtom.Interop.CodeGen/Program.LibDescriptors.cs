@@ -9,6 +9,7 @@ using XenoAtom.Interop.CodeGen.libgbm;
 using XenoAtom.Interop.CodeGen.libgit2;
 using XenoAtom.Interop.CodeGen.libkmod;
 using XenoAtom.Interop.CodeGen.libshaderc;
+using XenoAtom.Interop.CodeGen.moltenvk;
 using XenoAtom.Interop.CodeGen.musl;
 using XenoAtom.Interop.CodeGen.sdl3;
 using XenoAtom.Interop.CodeGen.sqlite;
@@ -193,6 +194,40 @@ partial class Program
                             mesa-vulkan-drivers \
                             libvulkan1 \
                             vulkan-tools
+                """
+        },
+        new()
+        {
+            Name = "moltenvk",
+            Summary = "This package supplies the native libraries of MoltenVK 1.4.2 for macOS on Apple silicon and Intel.",
+            CppDescription = "MoltenVK implements Vulkan on top of Metal on macOS.",
+            Url = "https://github.com/KhronosGroup/MoltenVK",
+            Release = new("1.4.2",
+                new("https://github.com/KhronosGroup/MoltenVK/releases/download/v1.4.2/MoltenVK-macos.tar", "f95765a6229cb7b915990a2890ce12ebe36a730b021545d3d52ae69ce4c4024e"),
+                "https://github.com/KhronosGroup/MoltenVK/releases/tag/v1.4.2"),
+            Generator = desc => new MoltenVkGenerator(desc),
+            HasGeneratedFolder = false,
+            SupportedArchitectures = ["osx-arm64", "osx-x64"],
+            LicenseMarkdown = "The MoltenVK binaries use the [Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0). The packaging uses the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). Both licenses are included in the package.",
+            UsageInCSharp =
+                """
+                Add `XenoAtom.Interop.moltenvk` to an application to ship `libMoltenVK.dylib` without requiring a Vulkan SDK. The package has no managed API or dependencies.
+                [XenoAtom.Interop.vulkan](https://www.nuget.org/packages/XenoAtom.Interop.vulkan) 1.4.3 or later finds it automatically. An application or SDK Vulkan loader takes precedence.
+
+                Publish for `osx-arm64` or `osx-x64` to include only the library for that architecture.
+
+                ## Updating MoltenVK
+
+                In `src/codegen/XenoAtom.Interop.CodeGen/Program.LibDescriptors.cs`, update the MoltenVK version, release URLs and SHA-256 of the official `MoltenVK-macos.tar`. Update the version in the package description in the project file.
+                Run these commands from the repository root on macOS.
+
+                ```sh
+                dotnet run --project src/codegen/XenoAtom.Interop.CodeGen -- moltenvk
+                dotnet test src/moltenvk/XenoAtom.Interop.moltenvk.slnx
+                ```
+
+                The generator verifies the archive, copies its Apache-2.0 license, splits the universal library with `lipo -thin`, checks each signature with `codesign -v` and records the hashes in `native-files.txt`.
+                Commit the regenerated files with the version change.
                 """
         },
         new()

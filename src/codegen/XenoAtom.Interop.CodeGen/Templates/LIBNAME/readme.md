@@ -10,7 +10,7 @@ LIBDESCRIPTION
 
 ## 🪪 License
 
-This software is released under the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). 
+LIBLICENSE
 
 ## 🤗 Author
 

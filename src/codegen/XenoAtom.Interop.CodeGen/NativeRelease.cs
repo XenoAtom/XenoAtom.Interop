@@ -17,7 +17,7 @@ namespace XenoAtom.Interop.CodeGen;
 /// An official release of a native library, for a library that Alpine Linux doesn't have, or that has more systems than Alpine Linux.
 /// </summary>
 /// <param name="Version">The version of the native library.</param>
-/// <param name="Archive">The zip file with the headers and the native binaries.</param>
+/// <param name="Archive">The archive of the release.</param>
 /// <param name="PageUrl">The page of the release, for the readme.</param>
 public record NativeRelease(string Version, NativeArchive Archive, string PageUrl)
 {
