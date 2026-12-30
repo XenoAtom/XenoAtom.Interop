@@ -1,0 +1,51 @@
+name: ci_test_accesskit
+
+# The tests of accesskit with its native library on the systems that ci_build_accesskit (Linux x64) doesn't cover. Linux ARM64 has no library: the binding says so.
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/accesskit/**'
+      - '.github/workflows/ci_test_accesskit.yml'
+  pull_request:
+    paths:
+      - 'src/*.props'
+      - 'src/common/UTF8Marshaler.cs'
+      - 'src/accesskit/**'
+      - '.github/workflows/ci_test_accesskit.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-latest
+          - name: Windows ARM64
+            runner: windows-11-arm
+          - name: Linux ARM64
+            runner: ubuntu-24.04-arm
+          - name: macOS ARM64
+            runner: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run the tests
+        run: dotnet test src/accesskit/XenoAtom.Interop.accesskit.Tests/XenoAtom.Interop.accesskit.Tests.csproj -c Release --logger "console;verbosity=normal"

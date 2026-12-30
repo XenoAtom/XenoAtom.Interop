@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="$(MSBuildThisFileDirectory)../../LibraryShared.props"/>
+
+  <PropertyGroup>
+    <Description>This package provides a low-level and modern .NET P/Invoke wrapper around AccessKit, with its native binaries.</Description>
+    <PackageTags>accesskit;accessibility;screen-reader;native;pinvoke;interop</PackageTags>
+    <MinVerTagPrefix>accesskit/</MinVerTagPrefix>
+    <!-- The binding, and the native binaries of AccessKit, which has parts of Chromium -->
+    <PackageLicenseExpression>BSD-2-Clause AND (MIT OR Apache-2.0) AND BSD-3-Clause</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <!-- The generator writes these files -->
+  <ItemGroup>
+    <None Include="runtimes\**" Pack="true" PackagePath="runtimes\" />
+    <None Include="licenses\**" Pack="true" PackagePath="licenses\" />
+    <None Include="native-files.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

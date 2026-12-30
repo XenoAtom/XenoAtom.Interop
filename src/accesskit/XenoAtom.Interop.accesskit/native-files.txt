@@ -1,0 +1,34 @@
+The native files of AccessKit 0.24.0. The generator of XenoAtom.Interop writes this file.
+
+https://github.com/AccessKit/accesskit-c/releases/download/0.24.0/accesskit-c-0.24.0.zip
+SHA-256 648da01c966ad94aef91d15b3af3ffb1f988c137368608b441e3ca4e949cc186
+
+runtimes/win-x64/native/accesskit.dll
+  from    lib/windows/x86_64/msvc/shared/accesskit.dll
+  release 226a299355f6c56c8099ca431d7cce595b6dd13583e6779f5c44186cf4655ac1
+  package the same
+
+runtimes/win-x86/native/accesskit.dll
+  from    lib/windows/x86/msvc/shared/accesskit.dll
+  release 74612b921d831475149843022a20df3c61e6b2208354b9af89442b1ccd70a36f
+  package the same
+
+runtimes/win-arm64/native/accesskit.dll
+  from    lib/windows/arm64/msvc/shared/accesskit.dll
+  release 05a1034b972ebb1907904f8ff5628ac3b82dc63abaa0ec4c125f10924a1927f9
+  package the same
+
+runtimes/osx-x64/native/libaccesskit.dylib
+  from    lib/macos/x86_64/shared/libaccesskit.dylib
+  release c1c3b99eabe74712035ff716f3d78f6aecfb7488758d61352205e8f4aaccb323
+  package the same
+
+runtimes/osx-arm64/native/libaccesskit.dylib
+  from    lib/macos/arm64/shared/libaccesskit.dylib
+  release e0d91d46c2435d59bc71cb6099c9bc4333e6f1c69d1dd00a1be63622e8eb182d
+  package the same
+
+runtimes/linux-x64/native/libaccesskit.so
+  from    lib/linux/x86_64/shared/libaccesskit.so
+  release 9b2df9b4d289d74777e54294517c92c682e8f0933b5b3cce7fbe91aa88a7b751
+  package 414fd98f1c489a207c96702fffcfeee8dcc784c6cb52f5bf81f4392406b4d45b, after strip --strip-unneeded

@@ -96,6 +96,10 @@ public abstract class GeneratorBase
             version = Regex.Replace(version, "-r.*$", string.Empty);
             NativeVersion = version;
         }
+        else if (Descriptor.Release is { } release)
+        {
+            NativeVersion = release.Version;
+        }
 
         GenerateGitHubWorkflows();
 
@@ -196,6 +200,11 @@ public abstract class GeneratorBase
     }
 
     protected abstract Task<CSharpCompilation?> Generate();
+
+    /// <summary>
+    /// Gets the folder with the content of <see cref="LibDescriptor.Release"/>.
+    /// </summary>
+    protected Task<string> ExtractRelease() => Descriptor.Release!.Extract(LibName);
 
     private void GenerateGitHubWorkflows()
     {
@@ -317,44 +326,14 @@ public abstract class GeneratorBase
 
         if (csCompilation != null)
         {
-            // Append the version
-            var packageInfo = Apk.GetPackages(ApkManager.DefaultArch)[Descriptor.ApkDeps[0]];
-
-            builder.AppendLine("## 📦 Compatible Native Binaries");
-            builder.AppendLine();
-            builder.AppendLine($"This library does not provide C native binaries but only P/Invoke .NET bindings to `{LibName}` `{packageInfo.Version}`.");
-            builder.AppendLine();
-            builder.AppendLine("If the native library is already installed on your system, check the version installed. If you are using this library on Alpine Linux, see the compatible version in the [Supported API](#supported-api) section below.");
-            builder.AppendLine("Other OS might require a different setup.");
-            builder.AppendLine();
-
-            if (Descriptor.NativeNuGets != null)
+            if (Descriptor.Release is { } release)
             {
-                builder.AppendLine($"For convenience, you can install an existing NuGet package (outside of XenoAtom.Interop project) that is providing native binaries.");
-                builder.AppendLine($"The following packages were tested and are compatible with **{ManagedPackageName}**:");
-                builder.AppendLine();
-                builder.AppendLine("| NuGet Package with Native Binaries | Version |");
-                builder.AppendLine("|------------------------------------|---------|");
-                foreach (var nativeNuGet in Descriptor.NativeNuGets)
-                {
-                    builder.AppendLine($"| [{nativeNuGet.Name}](https://www.nuget.org/packages/{nativeNuGet.Name}) | `{nativeNuGet.Version}`");
-                }
-                builder.AppendLine();
+                AppendReleaseDescription(builder, release);
             }
-
-            if (GetNativeVersionMarkdown() is { } nativeVersionMarkdown)
+            else
             {
-                builder.AppendLine(nativeVersionMarkdown);
+                AppendApkDescription(builder);
             }
-
-            builder.AppendLine();
-            builder.AppendLine("## 📚 Supported API");
-            builder.AppendLine();
-            builder.AppendLine("> This package is based on the following header version:");
-            builder.AppendLine("> ");
-            builder.AppendLine($"> - {LibName} C include headers: [`{Descriptor.ApkDeps[0]}`]({Apk.GetPackageDescriptionUrl(packageInfo)})");
-            builder.AppendLine($"> - Version: `{packageInfo.Version}`");
-            builder.AppendLine($"> - Distribution: AlpineLinux `{Apk.Version}`");
             builder.AppendLine();
             builder.AppendLine("The following API were automatically generated from the C/C++ code:");
             builder.AppendLine();
@@ -393,6 +372,65 @@ public abstract class GeneratorBase
         }
 
         _packageDescriptionMarkdown = builder.ToString();
+    }
+
+    private void AppendApkDescription(StringBuilder builder)
+    {
+        var packageInfo = Apk.GetPackages(ApkManager.DefaultArch)[Descriptor.ApkDeps[0]];
+
+        builder.AppendLine("## 📦 Compatible Native Binaries");
+        builder.AppendLine();
+        builder.AppendLine($"This library does not provide C native binaries but only P/Invoke .NET bindings to `{LibName}` `{packageInfo.Version}`.");
+        builder.AppendLine();
+        builder.AppendLine("If the native library is already installed on your system, check the version installed. If you are using this library on Alpine Linux, see the compatible version in the [Supported API](#supported-api) section below.");
+        builder.AppendLine("Other OS might require a different setup.");
+        builder.AppendLine();
+
+        if (Descriptor.NativeNuGets != null)
+        {
+            builder.AppendLine($"For convenience, you can install an existing NuGet package (outside of XenoAtom.Interop project) that is providing native binaries.");
+            builder.AppendLine($"The following packages were tested and are compatible with **{ManagedPackageName}**:");
+            builder.AppendLine();
+            builder.AppendLine("| NuGet Package with Native Binaries | Version |");
+            builder.AppendLine("|------------------------------------|---------|");
+            foreach (var nativeNuGet in Descriptor.NativeNuGets)
+            {
+                builder.AppendLine($"| [{nativeNuGet.Name}](https://www.nuget.org/packages/{nativeNuGet.Name}) | `{nativeNuGet.Version}`");
+            }
+            builder.AppendLine();
+        }
+
+        if (GetNativeVersionMarkdown() is { } nativeVersionMarkdown)
+        {
+            builder.AppendLine(nativeVersionMarkdown);
+        }
+
+        builder.AppendLine();
+        builder.AppendLine("## 📚 Supported API");
+        builder.AppendLine();
+        builder.AppendLine("> This package is based on the following header version:");
+        builder.AppendLine("> ");
+        builder.AppendLine($"> - {LibName} C include headers: [`{Descriptor.ApkDeps[0]}`]({Apk.GetPackageDescriptionUrl(packageInfo)})");
+        builder.AppendLine($"> - Version: `{packageInfo.Version}`");
+        builder.AppendLine($"> - Distribution: AlpineLinux `{Apk.Version}`");
+    }
+
+    private void AppendReleaseDescription(StringBuilder builder, NativeRelease release)
+    {
+        builder.AppendLine("## 📦 Native Binaries");
+        builder.AppendLine();
+        if (GetNativeVersionMarkdown() is { } nativeVersionMarkdown)
+        {
+            builder.AppendLine(nativeVersionMarkdown);
+        }
+
+        builder.AppendLine();
+        builder.AppendLine("## 📚 Supported API");
+        builder.AppendLine();
+        builder.AppendLine("> This package is based on the following header version:");
+        builder.AppendLine("> ");
+        builder.AppendLine($"> - {LibName} C include headers: [the official release]({release.PageUrl})");
+        builder.AppendLine($"> - Version: `{release.Version}`");
     }
 
     private string PatchFileName(string text)

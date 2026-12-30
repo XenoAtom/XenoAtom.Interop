@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props"/>
+
+  <ItemGroup>
+    <ProjectReference Include="..\XenoAtom.Interop.accesskit\XenoAtom.Interop.accesskit.csproj" />
+    <ProjectReference Include="..\XenoAtom.Interop.accesskit.AdapterCheck\XenoAtom.Interop.accesskit.AdapterCheck.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\XenoAtom.Interop.accesskit\native-files.txt" Link="package\native-files.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\XenoAtom.Interop.accesskit\runtimes\**" LinkBase="package\runtimes" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Import Project="..\NativeFile.props" />
+
+</Project>

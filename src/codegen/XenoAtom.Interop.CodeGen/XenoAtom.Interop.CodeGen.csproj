@@ -25,6 +25,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="accesskit\sys_includes\**\*.*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Remove="vulkan_sys_includes\**\.*.*" />
     <Content Include="vulkan_sys_includes\**\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

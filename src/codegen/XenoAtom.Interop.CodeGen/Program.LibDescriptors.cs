@@ -1,6 +1,7 @@
 // Copyright (c) Alexandre Mutel. All rights reserved.
 // Licensed under the BSD-Clause 2 license.
 // See license.txt file in the project root for full license information.
+using XenoAtom.Interop.CodeGen.accesskit;
 using XenoAtom.Interop.CodeGen.common;
 using XenoAtom.Interop.CodeGen.harfbuzz;
 using XenoAtom.Interop.CodeGen.libdrm;
@@ -289,6 +290,52 @@ partial class Program
                 - Overloads take and return spans for arrays and texts, and `out`, `ref` or `in` parameters for single values.
                 - A callback is a function pointer to a static method with the attribute `[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]`: `hb_draw_funcs_set_move_to_func(funcs, new(&MoveTo), null, default)`.
                 - `hb_tag_t`, `hb_color_t`, `hb_bool_t` and the handles are types of their own. Code points, glyph indices and positions are plain numbers (`uint` and `int`).
+
+                """
+        },
+        new()
+        {
+            Name = "accesskit",
+            Summary = "This package provides a low-level and modern .NET P/Invoke wrapper around AccessKit, with its native binaries.",
+            CppDescription = "AccessKit gives the user interface of an application to the screen readers of Windows, macOS and Linux.",
+            Url = "https://accesskit.dev/",
+            UrlDocumentation = "https://github.com/AccessKit/accesskit-c",
+            Release = new(
+                "0.24.0",
+                "https://github.com/AccessKit/accesskit-c/releases/download/0.24.0/accesskit-c-0.24.0.zip",
+                "648da01c966ad94aef91d15b3af3ffb1f988c137368608b441e3ca4e949cc186",
+                "https://github.com/AccessKit/accesskit-c/releases/tag/0.24.0"),
+            Generator = desc => new AccesskitGenerator(desc),
+            SupportedArchitectures = ["win-x64", "win-x86", "win-arm64", "osx-x64", "osx-arm64", "linux-x64"],
+            UsageInCSharp =
+                """
+                Example of using this library in C#:
+
+                ```csharp
+                using static XenoAtom.Interop.accesskit;
+
+                // A window with one button
+                var window = accesskit_node_new(accesskit_role.ACCESSKIT_ROLE_WINDOW);
+                accesskit_node_set_children(window, [2]);
+
+                var button = accesskit_node_new(accesskit_role.ACCESSKIT_ROLE_BUTTON);
+                accesskit_node_set_label(button, "Save");
+                accesskit_node_add_action(button, accesskit_action.ACCESSKIT_ACTION_CLICK);
+
+                // The first update has the information about the tree. It owns the nodes and the information.
+                var update = accesskit_tree_update_with_capacity_and_focus(2, 2);
+                accesskit_tree_update_set_tree_info(update, accesskit_tree_info_new(1));
+                accesskit_tree_update_push_node(update, 1, window);
+                accesskit_tree_update_push_node(update, 2, button);
+
+                // Return it from the activation handler of the adapter of the system, or free it
+                accesskit_tree_update_free(update);
+                ```
+
+                - The functions are the ones of AccessKit, with its names and its pointers.
+                - Overloads take spans for arrays and texts. A function that returns a text returns a `string`, and frees the text of AccessKit. The function with the pointer has the same name with `_` at the end.
+                - A callback is a function pointer to a static method with the attribute `[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]`: `accesskit_unix_adapter_new(new(&OnActivation), null, new(&OnAction), null, new(&OnDeactivation), null)`.
+                - Each system has its own adapter. The other functions are the same everywhere.
 
                 """
         },

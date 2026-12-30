@@ -1,0 +1,27 @@
+name: ci_build_accesskit
+
+on:
+  push:
+    branches:
+    - '**'
+    tags-ignore:
+    - '**' 
+    paths:
+    - 'src/*.props'
+    - 'src/accesskit/**'
+  pull_request:
+
+jobs:
+  build:
+    permissions:
+      id-token: write
+      actions: write
+      contents: write
+    runs-on: 'ubuntu-latest'
+    steps:
+#GITHUB_ACTION_PRE_STEP
+      - name: "Build, Test and Pack accesskit"
+        uses: xoofx/.github/.github/actions/dotnet-releaser-action@main
+        with:
+          dotnet-releaser-path: 'src/accesskit/dotnet-releaser.toml'
+#GITHUB_ACTION_POST_STEP

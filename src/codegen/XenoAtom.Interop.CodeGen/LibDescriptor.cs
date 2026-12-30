@@ -22,6 +22,11 @@ public record LibDescriptor
 
     public string[] ApkDeps { get; init; } = [];
 
+    /// <summary>
+    /// Gets the official release that has the headers and the native binaries, for a library that Alpine Linux doesn't have.
+    /// </summary>
+    public NativeRelease? Release { get; init; }
+
     public required Func<LibDescriptor, GeneratorBase>? Generator { get; init; } = null;
 
     public bool HasGeneratedFolder { get; init; } = true;

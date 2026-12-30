@@ -16,7 +16,8 @@ This **XenoAtom.Interop** project provides a set of C# libraries to interop with
   - Fast UTF16 to UTF8 string marshalling with zero allocations (for small strings).
   - [`DllImportResolver`](https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.nativelibrary.setdllimportresolver) support for each library to customize loading the native library.
 - No native binaries are provided, **only the P/Invoke bindings**.
-  - But some 3rd party NuGet packages might provide compatible native libraries. See the list of available compatible packages in each library below.
+  - Except for `accesskit`, because no other package has its native binaries for .NET.
+  - Some 3rd party NuGet packages might provide compatible native libraries. See the list of available compatible packages in each library below.
 - **Simple API XML documentation** is provided for each library whenever possible (extracted from the C/C++ headers).
 - **NativeAOT** Compatible.
 - Supports `net8.0`+
@@ -26,6 +27,7 @@ This **XenoAtom.Interop** project provides a set of C# libraries to interop with
 <!-- XENOATOM_INTEROP BEGIN - DO NOT EDIT: this section below is automatically generated --->
 
 The C/C++ header files from the [Alpine Linux](https://www.alpinelinux.org/) `v3.25` were used to generated automatically the .NET P/Invoke bindings.
+The header files and the native binaries of `accesskit` come from its [official release](https://github.com/AccessKit/accesskit-c/releases/tag/0.24.0).
 
 The following libraries are available:
 
@@ -42,6 +44,7 @@ The following libraries are available:
 | [XenoAtom.Interop.libshaderc](src/libshaderc)<br>libshaderc is a library for compiling GLSL/HLSL to SPIR-V. | [libshaderc](https://github.com/google/shaderc)<br>`2026.1` | `all` | [![Build Status](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_libshaderc.yml/badge.svg)](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_libshaderc.yml)<br>[![NuGet](https://img.shields.io/nuget/v/XenoAtom.Interop.libshaderc.svg)](https://www.nuget.org/packages/XenoAtom.Interop.libshaderc) |
 | [XenoAtom.Interop.libkmod](src/libkmod)<br>libkmod is a library for managing kernel modules. | [libkmod](https://github.com/kmod-project/kmod/)<br>`34.4` | `linux` | [![Build Status](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_libkmod.yml/badge.svg)](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_libkmod.yml)<br>[![NuGet](https://img.shields.io/nuget/v/XenoAtom.Interop.libkmod.svg)](https://www.nuget.org/packages/XenoAtom.Interop.libkmod) |
 | [XenoAtom.Interop.harfbuzz](src/harfbuzz)<br>HarfBuzz is a text shaping library: it selects and positions the glyphs of a font for a Unicode text. | [harfbuzz](https://harfbuzz.github.io/)<br>`15.1.0` | `all` | [![Build Status](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_harfbuzz.yml/badge.svg)](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_harfbuzz.yml)<br>[![NuGet](https://img.shields.io/nuget/v/XenoAtom.Interop.harfbuzz.svg)](https://www.nuget.org/packages/XenoAtom.Interop.harfbuzz) |
+| [XenoAtom.Interop.accesskit](src/accesskit)<br>AccessKit gives the user interface of an application to the screen readers of Windows, macOS and Linux. | [accesskit](https://accesskit.dev/)<br>`0.24.0` | `win-x64`, `win-x86`, `win-arm64`, `osx-x64`, `osx-arm64`, `linux-x64` | [![Build Status](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_accesskit.yml/badge.svg)](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_accesskit.yml)<br>[![NuGet](https://img.shields.io/nuget/v/XenoAtom.Interop.accesskit.svg)](https://www.nuget.org/packages/XenoAtom.Interop.accesskit) |
 
 <!-- XENOATOM_INTEROP END - DO NOT EDIT --->
 
