@@ -102,34 +102,8 @@ internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorB
             CreateOverloads(csFunction);
         }
 
-        // A function that returns a text can return null, and generated code has no annotations without this directive
-        foreach (var csFile in csCompilation.Members.OfType<CSharpGeneratedFile>())
-        {
-            var firstUsing = csFile.Members.ToList().FindIndex(x => x is CSharpUsingDeclaration);
-            csFile.Members.Insert(Math.Max(0, firstUsing), new CSharpLineElement("#nullable enable"));
-            AnnotateEquals(csFile);
-        }
-
+        EnableNullable(csCompilation);
         return csCompilation;
-    }
-
-    /// <summary>
-    /// The structs for the callbacks override Equals without the annotation of the base method.
-    /// </summary>
-    private static void AnnotateEquals(ICSharpContainer csContainer)
-    {
-        foreach (var csMember in csContainer.Members)
-        {
-            if (csMember is CSharpLineElement csLine)
-            {
-                var text = csLine.Text;
-                csLine.Text = () => text().Replace("Equals(object obj)", "Equals(object? obj)");
-            }
-            else if (csMember is ICSharpContainer csInner)
-            {
-                AnnotateEquals(csInner);
-            }
-        }
     }
 
     protected override string? GetNoteForCppFunction(CppFunction cppFunction) => GetSystem(cppFunction);

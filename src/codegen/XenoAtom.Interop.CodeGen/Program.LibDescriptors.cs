@@ -10,6 +10,7 @@ using XenoAtom.Interop.CodeGen.libgit2;
 using XenoAtom.Interop.CodeGen.libkmod;
 using XenoAtom.Interop.CodeGen.libshaderc;
 using XenoAtom.Interop.CodeGen.musl;
+using XenoAtom.Interop.CodeGen.sdl3;
 using XenoAtom.Interop.CodeGen.sqlite;
 using XenoAtom.Interop.CodeGen.vulkan;
 using XenoAtom.Interop.CodeGen.zlib;
@@ -337,6 +338,55 @@ partial class Program
                 - Overloads take spans for arrays and texts. A function that returns a text returns a `string`, and frees the text of AccessKit. The function with the pointer has the same name with `_` at the end.
                 - A callback is a function pointer to a static method with the attribute `[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]`: `accesskit_unix_adapter_new(new(&OnActivation), null, new(&OnAction), null, new(&OnDeactivation), null)`.
                 - Each system has its own adapter. The other functions are the same everywhere.
+
+                """
+        },
+        new()
+        {
+            Name = "sdl3",
+            Summary = "This package provides a low-level and modern .NET P/Invoke wrapper around SDL 3, with its native binaries.",
+            CppDescription = "SDL gives an application windows, events, input devices, audio and graphics on all systems.",
+            Url = "https://www.libsdl.org/",
+            UrlDocumentation = "https://wiki.libsdl.org/SDL3/FrontPage",
+            Release = new("3.4.22",
+                new("https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-devel-3.4.22-VC.zip", "8e2abf2c6a0d91593b1cc9af6da5368f916da7fc8defae1bb1921247ba30954b"),
+                "https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22")
+            {
+                MacDiskImage = new("https://github.com/libsdl-org/SDL/releases/download/release-3.4.22/SDL3-3.4.22.dmg", "9f5e89a9280b25ed82fc74f647d56fc75e5aac10da3e79851db43c9725365231")
+            },
+            Generator = desc => new Sdl3Generator(desc),
+            SupportedArchitectures = ["win-x64", "win-x86", "win-arm64", "osx-x64", "osx-arm64"],
+            UsageInCSharp =
+                """
+                Example of using this library in C#:
+
+                ```csharp
+                using static XenoAtom.Interop.sdl3;
+
+                if (!SDL_Init(SDL_InitFlags.SDL_INIT_VIDEO)) throw new InvalidOperationException(SDL_GetError());
+
+                var properties = SDL_CreateProperties();
+                SDL_SetStringProperty(properties, SDL_PROP_WINDOW_CREATE_TITLE_STRING, "Hello");
+                SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, 640);
+                SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, 480);
+                SDL_SetNumberProperty(properties, SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER, (long)SDL_WindowFlags.SDL_WINDOW_RESIZABLE);
+                var window = SDL_CreateWindowWithProperties(properties);
+                SDL_DestroyProperties(properties);
+
+                SDL_Event e;
+                while (SDL_WaitEvent(&e) && e.type != SDL_EventType.SDL_EVENT_QUIT)
+                {
+                }
+
+                SDL_DestroyWindow(window);
+                SDL_Quit();
+                ```
+
+                - The functions are the ones of SDL, with its names and its pointers. The ones with the names of the C library, such as `SDL_strlen`, are not there.
+                - A text is a `string` or a `ReadOnlySpan<char>`, a literal in UTF-8 such as `"Hello"u8`, that is passed without a copy, or a `byte*`. The constants `SDL_PROP_*` and `SDL_HINT_*` are literals in UTF-8.
+                - A function that returns a text returns a `string`. The function with the pointer has the same name with `_` at the end.
+                - The macros with the values of a type are an enum with the name of this type: `SDL_WindowFlags.SDL_WINDOW_RESIZABLE`.
+                - A callback is a function pointer to a static method with the attribute `[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]`: `SDL_AddEventWatch(new(&OnEvent), null)`. A `bool` of C is a `byte` in such a method.
 
                 """
         },
