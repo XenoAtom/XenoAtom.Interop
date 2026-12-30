@@ -1,0 +1,46 @@
+name: ci_test_sdl3
+
+# The tests of sdl3 with its native library on the systems that ci_build_sdl3 (Linux x64) doesn't cover, and with windows on Linux.
+# It only runs when a person starts it.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x64
+            runner: windows-latest
+          - name: Windows ARM64
+            runner: windows-11-arm
+          - name: Linux x64
+            runner: ubuntu-24.04
+            run: tests/run-with-displays.sh
+          - name: Linux ARM64
+            runner: ubuntu-24.04-arm
+            run: tests/run-with-displays.sh
+          - name: macOS ARM64
+            runner: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Install .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install the displays
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xvfb weston
+
+      - name: Run the tests
+        run: ${{ matrix.run }} dotnet test src/sdl3/XenoAtom.Interop.sdl3.Tests/XenoAtom.Interop.sdl3.Tests.csproj -c Release --logger "console;verbosity=normal"

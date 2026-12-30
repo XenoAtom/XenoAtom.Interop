@@ -12,7 +12,7 @@ param(
     [ValidateSet("x64", "arm64", "all")]
     [string]$Arch = "all",
 
-    [ValidateSet("all", "common", "musl", "libdrm", "libgbm", "libkmod", "libgit2", "sqlite", "zlib", "vulkan", "libshaderc", "harfbuzz", "accesskit")]
+    [ValidateSet("all", "common", "musl", "libdrm", "libgbm", "libkmod", "libgit2", "sqlite", "zlib", "vulkan", "libshaderc", "harfbuzz", "accesskit", "sdl3")]
     [string]$Library = "all",
 
     [string]$Configuration = "Release",

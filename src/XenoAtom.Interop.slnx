@@ -39,6 +39,7 @@
     <File Path="../.github/workflows/ci_test_accesskit.yml" />
     <File Path="../.github/workflows/ci_test_alpine.yml" />
     <File Path="../.github/workflows/ci_test_harfbuzz.yml" />
+    <File Path="../.github/workflows/ci_test_sdl3.yml" />
   </Folder>
   <Folder Name="/10-codegen/">
     <Project Path="codegen/XenoAtom.Interop.CodeGen/XenoAtom.Interop.CodeGen.csproj" />
