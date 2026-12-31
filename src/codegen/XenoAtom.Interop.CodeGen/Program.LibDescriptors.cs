@@ -208,7 +208,7 @@ partial class Program
             Generator = desc => new MoltenVkGenerator(desc),
             HasGeneratedFolder = false,
             SupportedArchitectures = ["osx-arm64", "osx-x64"],
-            LicenseMarkdown = "The MoltenVK binaries use the [Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0). The packaging uses the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). Both licenses are included in the package.",
+            LicenseMarkdown = "The MoltenVK binaries use the [Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0). The packaging uses the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). Both licenses are included in the package, with the notices of the libraries in MoltenVK in `THIRD-PARTY-NOTICES.txt`: an application has to ship them too.",
             UsageInCSharp =
                 """
                 Add `XenoAtom.Interop.moltenvk` to an application to ship `libMoltenVK.dylib` without requiring a Vulkan SDK. The package has no managed API or dependencies.
@@ -226,7 +226,7 @@ partial class Program
                 dotnet test src/moltenvk/XenoAtom.Interop.moltenvk.slnx
                 ```
 
-                The generator verifies the archive, copies its Apache-2.0 license, splits the universal library with `lipo -thin`, checks each signature with `codesign -v` and records the hashes in `native-files.txt`.
+                The generator verifies the archive, copies its Apache-2.0 license, downloads the notices of the libraries in it, splits the universal library with `lipo -thin`, checks each signature with `codesign -v` and records the hashes in `native-files.txt`.
                 Commit the regenerated files with the version change.
                 """
         },

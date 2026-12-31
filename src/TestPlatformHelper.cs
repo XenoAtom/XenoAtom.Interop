@@ -122,12 +122,16 @@ internal static class TestPlatform
     }
 
     /// <summary>
-    /// Checks that the native binaries of the package are the ones of its list. The project of the tests imports NativeFiles.props.
+    /// Checks that the native binaries of the package are the ones of its list, and that the notices are for the same version. The project of the tests imports NativeFiles.props.
     /// </summary>
     public static void CheckNativeFiles(int count)
     {
         var folder = Path.Combine(AppContext.BaseDirectory, "package");
-        var entries = File.ReadAllText(Path.Combine(folder, "native-files.txt")).ReplaceLineEndings("\n").Split("\n\n").Where(x => x.StartsWith("runtimes/", StringComparison.Ordinal)).ToList();
+        var list = File.ReadAllText(Path.Combine(folder, "native-files.txt")).ReplaceLineEndings("\n");
+        var title = list[list.IndexOf("native files of ", StringComparison.Ordinal)..list.IndexOf(". ", StringComparison.Ordinal)];
+        StringAssert.Contains(File.ReadLines(Path.Combine(folder, "licenses", "THIRD-PARTY-NOTICES.txt")).First(), $"{title}. ");
+
+        var entries = list.Split("\n\n").Where(x => x.StartsWith("runtimes/", StringComparison.Ordinal)).ToList();
         Assert.HasCount(count, entries);
         Assert.HasCount(count, Directory.GetFiles(Path.Combine(folder, "runtimes"), "*", SearchOption.AllDirectories));
 

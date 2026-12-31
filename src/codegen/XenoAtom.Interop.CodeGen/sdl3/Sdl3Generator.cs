@@ -309,7 +309,7 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
          - The files for glibc use Wayland from `libwayland` 1.20 on, as in Ubuntu 22.04. With an older one, SDL uses X11.
          - The files for musl are built without D-Bus. There, SDL doesn't know if the theme of the system is dark, has file dialogs only with `zenity`, and has input methods through X11 (XIM) and Wayland, but not directly with IBus or Fcitx.
          - The library comes from the default search of .NET. To load another one, use `NativeLibrary.SetDllImportResolver` with the assembly of the binding and the name `SDL3`.
-         - The license of SDL is in the folder `licenses` of the package.
+         - The license of SDL is in the folder `licenses` of the package. Its file `THIRD-PARTY-NOTICES.txt` has those of the work of others in SDL: an application has to ship them too.
          """;
 
     private static string FormatSystems(IEnumerable<string> runtimeIdentifiers) => string.Join(", ", runtimeIdentifiers.Select(x => $"`{x}`"));

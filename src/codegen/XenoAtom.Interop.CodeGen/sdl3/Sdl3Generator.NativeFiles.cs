@@ -100,6 +100,7 @@ partial class Sdl3Generator
 
         files.CopyLicenses(releaseFolder, "LICENSE.txt");
         await files.Save();
+        await UpdateNotices();
     }
 
     private static void ExtractFile(string archive, string path, string destination)

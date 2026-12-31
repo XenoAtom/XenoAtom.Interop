@@ -24,13 +24,13 @@ dotnet run --project src/codegen/XenoAtom.Interop.CodeGen -- moltenvk
 dotnet test src/moltenvk/XenoAtom.Interop.moltenvk.slnx
 ```
 
-The generator verifies the archive, copies its Apache-2.0 license, splits the universal library with `lipo -thin`, checks each signature with `codesign -v` and records the hashes in `native-files.txt`.
+The generator verifies the archive, copies its Apache-2.0 license, downloads the notices of the libraries in it, splits the universal library with `lipo -thin`, checks each signature with `codesign -v` and records the hashes in `native-files.txt`.
 Commit the regenerated files with the version change.
 
 
 ## 🪪 License
 
-The MoltenVK binaries use the [Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0). The packaging uses the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). Both licenses are included in the package.
+The MoltenVK binaries use the [Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0). The packaging uses the [BSD-2-Clause license](https://opensource.org/licenses/BSD-2-Clause). Both licenses are included in the package, with the notices of the libraries in MoltenVK in `THIRD-PARTY-NOTICES.txt`: an application has to ship them too.
 
 ## 🤗 Author
 

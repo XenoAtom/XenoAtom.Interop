@@ -8,6 +8,7 @@
   <!-- The files of the package, for TestPlatform.CheckNativeFiles -->
   <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
     <None Include="$(NativeFilesProject)\native-files.txt" Link="package\native-files.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(NativeFilesProject)\licenses\THIRD-PARTY-NOTICES.txt" Link="package\licenses\THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
     <None Include="$(NativeFilesProject)\runtimes\**" LinkBase="package\runtimes" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

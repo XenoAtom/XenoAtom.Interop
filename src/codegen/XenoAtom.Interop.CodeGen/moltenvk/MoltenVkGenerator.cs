@@ -9,7 +9,7 @@ using CppAst.CodeGen.CSharp;
 
 namespace XenoAtom.Interop.CodeGen.moltenvk;
 
-internal class MoltenVkGenerator(LibDescriptor descriptor) : GeneratorBase(descriptor)
+internal partial class MoltenVkGenerator(LibDescriptor descriptor) : GeneratorBase(descriptor)
 {
     private const string Library = "MoltenVK/MoltenVK/dynamic/dylib/macOS/libMoltenVK.dylib";
 
@@ -38,6 +38,7 @@ internal class MoltenVkGenerator(LibDescriptor descriptor) : GeneratorBase(descr
             await Make("osx-arm64", "arm64");
             await Make("osx-x64", "x86_64");
             await files.Save();
+            await UpdateNotices();
 
             Task Make(string rid, string architecture) =>
                 files.Make(rid, Path.GetFileName(Library), origin, $", the part for {architecture} of this universal file",

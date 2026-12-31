@@ -38,6 +38,7 @@ internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorB
     {
         var releaseFolder = await ExtractRelease();
         await UpdateNativeFiles(releaseFolder);
+        await UpdateNotices();
 
         var includeFolder = Path.Combine(releaseFolder, "include");
         var csOptions = new CSharpConverterOptions()
@@ -127,7 +128,7 @@ internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorB
          - The release has no file for Linux on Arm, and none for Alpine Linux. These files are built from the source of the same version, without a change, and have the same functions.
          - `linux-x64` works from Debian 12 and Ubuntu 22.04 on. On these two, `ldd` says ``weak version `GLIBC_2.39' not found`` about it: it does no harm, and .NET loads it without a message. Debian 11 and Ubuntu 20.04 have an older glibc, and can't load the library.
          - Check with `accesskit.TryLoad()` before the first call: it returns `false` when there is no library for the system, or when the system can't load it.
-         - The native binaries have the licenses of AccessKit: MIT or Apache 2.0, and BSD-3-Clause for the parts that come from Chromium. They are in the folder `licenses` of the package.
+         - The native binaries have the licenses of AccessKit: MIT or Apache 2.0, and BSD-3-Clause for the parts that come from Chromium. They are in the folder `licenses` of the package. Its file `THIRD-PARTY-NOTICES.txt` has those of the crates that are compiled into them: an application has to ship them too.
 
          To load another library, set `accesskit.AccesskitDllImporterResolver` before the first call.
          """;
