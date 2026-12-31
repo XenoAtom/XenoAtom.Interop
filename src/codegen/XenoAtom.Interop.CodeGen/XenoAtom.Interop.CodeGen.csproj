@@ -21,7 +21,6 @@
 
   <ItemGroup>
     <PackageReference Include="CppAst.CodeGen" />
-    <!--<ProjectReference Include="..\..\..\..\..\CppAst.CodeGen\src\CppAst.CodeGen\CppAst.CodeGen.csproj" />-->
   </ItemGroup>
 
   <ItemGroup>
