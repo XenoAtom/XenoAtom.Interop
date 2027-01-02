@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using CppAst;
@@ -139,7 +140,6 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
                 e => e.Map<CppClass>("_drmServerInfo").Discard(),
                 e => e.Map<CppFunction>("drmSetServerInfo").Discard(),
 
-                e => e.Map<CppClass>("__va_list_tag").Discard(), // discard __va_list_tag
             }
         };
 
@@ -149,9 +149,10 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
         typeDefConverter.StandardCTypes.Add("__kernel_size_t", () => CSharpPrimitiveType.UIntPtr());
         typeDefConverter.StandardCTypes.Add("gid_t", () => CSharpPrimitiveType.UInt());
         typeDefConverter.StandardCTypes.Add("mode_t", () => CSharpPrimitiveType.UInt());
-        typeDefConverter.StandardCTypes.Add("dev_t", () => CSharpPrimitiveType.UIntPtr());
+        typeDefConverter.StandardCTypes.Add("dev_t", () => CSharpPrimitiveType.ULong());
 
         csOptions.Plugins.Add(new CustomTypedefConverterPlugin());
+        csOptions.Plugins.Add(new CommentConverterPlugin());
 
         foreach (var folder in sysFolders)
         {
@@ -170,20 +171,7 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
             Path.Combine(libdrmIncludeFolder, "xf86drmMode.h"),
         };
 
-        var csCompilation = CSharpConverter.Convert(files, csOptions);
-
-        {
-            foreach (var message in csCompilation.Diagnostics.Messages)
-            {
-                Console.Error.WriteLine(message);
-            }
-
-            if (csCompilation.HasErrors)
-            {
-                Console.Error.WriteLine("Unexpected parsing errors");
-                Environment.Exit(1);
-            }
-        }
+        var csCompilation = ConvertHeaders(files, csOptions);
 
         foreach (var csFunction in csCompilation.AllFunctions)
         {
@@ -208,6 +196,40 @@ internal partial class LibdrmGenerator(LibDescriptor descriptor) : GeneratorBase
         }
     }
 
+
+    /// <summary>
+    /// The comment of a member starts with its name, as in `@crtc_id: Object ID`. The default converter takes it for a command of Doxygen,
+    /// and only removes the name.
+    /// </summary>
+    private class CommentConverterPlugin : ICSharpConverterPlugin
+    {
+        public void Register(CSharpConverter converter, CSharpConverterPipeline pipeline) => pipeline.CommentConverters.Add(ConvertComment);
+
+        private static CSharpComment? ConvertComment(CSharpConverter converter, CppElement element, CSharpElement context)
+        {
+            var csComment = DefaultCommentConverter.ConvertComment(converter, element, context);
+            var csSummary = csComment?.Children.OfType<CSharpXmlComment>().FirstOrDefault(x => x.TagName == "summary");
+            if (csSummary?.Children.FirstOrDefault() is not CSharpTextComment csText || (!csText.Text.StartsWith(':') && !csText.Text.StartsWith("- ", StringComparison.Ordinal)))
+            {
+                return csComment;
+            }
+
+            csText.Text = csText.Text[1..].TrimStart();
+            if (csText.Text.Length == 0)
+            {
+                // The name is alone on its line: the first paragraph after it is the summary
+                csSummary.Children.Clear();
+                var csRemarks = csComment!.Children.OfType<CSharpXmlComment>().FirstOrDefault(x => x.TagName == "remarks");
+                if (csRemarks != null)
+                {
+                    csSummary.Children.Add(csRemarks.Children[0]);
+                    csRemarks.Children.RemoveAt(0);
+                }
+                csComment.Children.RemoveAll(x => x is CSharpXmlComment { Children.Count: 0 });
+            }
+            return csComment;
+        }
+    }
 
     private class CustomTypedefConverterPlugin : ICSharpConverterPlugin
     {

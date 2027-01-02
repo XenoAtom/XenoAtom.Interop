@@ -99,8 +99,6 @@ internal partial class HarfbuzzGenerator(LibDescriptor descriptor) : GeneratorBa
                 e => e.MapMacroToConst("HB_OT_SHAPE_BUFFER_FORMAT_SERIAL", "unsigned int"),
 
                 e => e.Map<CppEnum>("hb_ot_name_id_predefined_t").Name("hb_ot_name_id_t"),
-
-                e => e.Map<CppClass>("__va_list_tag").Discard(),
             },
         };
 
@@ -116,18 +114,7 @@ internal partial class HarfbuzzGenerator(LibDescriptor descriptor) : GeneratorBa
             Path.Combine(includeFolder, "hb-ot.h"),
         };
 
-        var csCompilation = CSharpConverter.Convert(files, csOptions)!;
-
-        foreach (var message in csCompilation.Diagnostics.Messages)
-        {
-            Console.Error.WriteLine(message);
-        }
-
-        if (csCompilation.HasErrors)
-        {
-            Console.Error.WriteLine("Unexpected parsing errors");
-            Environment.Exit(1);
-        }
+        var csCompilation = ConvertHeaders(files, csOptions);
 
         var csClasses = csCompilation.Members.OfType<CSharpGeneratedFile>().Select(x => x.GetLibClassFromGeneratedFile()).ToList();
         RemovePrivateEnumItems(csClasses);

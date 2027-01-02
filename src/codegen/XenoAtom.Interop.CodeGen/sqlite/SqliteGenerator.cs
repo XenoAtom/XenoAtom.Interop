@@ -49,7 +49,6 @@ internal partial class SqliteGenerator(LibDescriptor descriptor) : GeneratorBase
                 e => e.MapMacroToConst("SQLITE_SOURCE_ID", "char*"),
                 e => e.MapMacroToConst("SQLITE_VERSION_NUMBER", "int"),
                 e => e.MapMacroToConst("SQLITE_SCM_.*", "char*"),
-                e => e.Map<CppClass>("__va_list_tag").Discard(), // discard __va_list_tag
                 e => e.Map<CppParameter>(".*::ppStmt").ByRef(CSharpRefKind.Out),
                 e => e.Map<CppParameter>("sqlite3_prepare.*::pzTail").ByRef(CSharpRefKind.Out),
                 e => e.Map<CppParameter>("sqlite3_open.*::ppDb").ByRef(CSharpRefKind.Out),
@@ -107,20 +106,7 @@ internal partial class SqliteGenerator(LibDescriptor descriptor) : GeneratorBase
             Path.Combine(mainInclude, "sqlite3.h"),
         };
 
-        var csCompilation = CSharpConverter.Convert(files, csOptions);
-
-        {
-            foreach (var message in csCompilation.Diagnostics.Messages)
-            {
-                Console.Error.WriteLine(message);
-            }
-
-            if (csCompilation.HasErrors)
-            {
-                Console.Error.WriteLine("Unexpected parsing errors");
-                Environment.Exit(1);
-            }
-        }
+        var csCompilation = ConvertHeaders(files, csOptions);
 
         // Transform all pointers to z_stream_s and gzFile_s to ref
         foreach (var function in csCompilation.AllFunctions)

@@ -77,8 +77,6 @@ namespace XenoAtom.Interop.CodeGen.libkmod
                     e => e.Map<CppParameter>("kmod_set_log_fn::log_fn").Type("intptr_t"),
                     //e => e.Map<CppFunction>("kmod_set_log_fn").Discard(),
                     e => e.Map<CppFunction>("vsyslog").Discard(), // discard as it has a va_list
-                    e => e.Map<CppTypedef>("va_list").Discard(), // discard va_list
-                    e => e.Map<CppClass>("__va_list_tag").Discard(), // discard __va_list_tag
                 }
             };
 
@@ -91,20 +89,7 @@ namespace XenoAtom.Interop.CodeGen.libkmod
                 Path.Combine(libkmodIncludeFolder, "libkmod.h"),
             };
 
-            var csCompilation = CSharpConverter.Convert(files, csOptions);
-
-            {
-                foreach (var message in csCompilation.Diagnostics.Messages)
-                {
-                    Console.Error.WriteLine(message);
-                }
-
-                if (csCompilation.HasErrors)
-                {
-                    Console.Error.WriteLine("Unexpected parsing errors");
-                    Environment.Exit(1);
-                }
-            }
+            var csCompilation = ConvertHeaders(files, csOptions);
 
             // Fix enums to flags
             foreach (var csEnum in csCompilation.AllEnums)

@@ -161,7 +161,7 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
                 e => e.Map<CppTypedef>("SDL_CompareCallback(_r)?").Discard(),
                 e => e.Map<CppTypedef>("SDL_iconv_t").Discard(),
                 e => e.Map<CppTypedef>("SDL_GL(Profile|ContextFlag|ContextReleaseFlag|ContextResetNotification)").Discard(),
-                e => e.Map<CppClass>("SDL_iconv_data_t|SDL_alignment_test|__va_list_tag").Discard(),
+                e => e.Map<CppClass>("SDL_iconv_data_t|SDL_alignment_test").Discard(),
                 e => e.Map<CppEnum>("SDL_DUMMY_ENUM").Discard(),
 
                 // The structures of a message of Windows and of an event of X11
@@ -207,18 +207,7 @@ internal partial class Sdl3Generator(LibDescriptor descriptor) : GeneratorBase(d
         ConfigureParser(csOptions, includeFolder);
         csOptions.Defines.AddRange(AllSystemsDefines);
 
-        var csCompilation = CSharpConverter.Convert(headers, csOptions)!;
-
-        foreach (var message in csCompilation.Diagnostics.Messages)
-        {
-            Console.Error.WriteLine(message);
-        }
-
-        if (csCompilation.HasErrors)
-        {
-            Console.Error.WriteLine("Unexpected parsing errors");
-            Environment.Exit(1);
-        }
+        var csCompilation = ConvertHeaders(headers, csOptions);
 
         foreach (var csEnum in csCompilation.AllEnums)
         {

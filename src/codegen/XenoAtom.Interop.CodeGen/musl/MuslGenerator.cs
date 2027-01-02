@@ -357,8 +357,6 @@ internal partial class MuslGenerator : GeneratorBase
                     // syslog.h
                     e => e.MapMacroToConst("LOG_.*", "int"),
                     e => e.Map<CppFunction>("vsyslog").Discard(), // discard as it has a va_list
-                    e => e.Map<CppTypedef>("va_list").Discard(), // discard va_list
-                    e => e.Map<CppClass>("__va_list_tag").Discard(), // discard __va_list_tag
                     // termios.h
                     e => e.MapMacroToConst("NCCS", "int"),
                     // sys/time.h & time.h
@@ -541,19 +539,7 @@ internal partial class MuslGenerator : GeneratorBase
             // Add default c types
             AddDefaultMuslAndKernelCTypes(csOptions);
             
-            var csCompilation = CSharpConverter.Convert(files, csOptions);
-            {
-                foreach (var message in csCompilation.Diagnostics.Messages)
-                {
-                    Console.Error.WriteLine(message);
-                }
-
-                if (csCompilation.HasErrors)
-                {
-                    Console.Error.WriteLine("Unexpected parsing errors");
-                    Environment.Exit(1);
-                }
-            }
+            var csCompilation = ConvertHeaders(files, csOptions);
 
             // Remove duplicates from unitstd.generated.cs
             var cs_unistd = csCompilation.GetLibClassFromGeneratedFile("/unistd.generated.cs");
@@ -1503,6 +1489,8 @@ internal partial class MuslGenerator : GeneratorBase
         typeDefConverter.StandardCTypes.Add("ulong", () => CSharpPrimitiveType.UIntPtr());
 
         typeDefConverter.StandardCTypes.Add("unsigned __int128", () => new CSharpFreeType("global::System.UInt128"));
+        typeDefConverter.StandardCTypes.Add("__int128_t", () => new CSharpFreeType("global::System.Int128"));
+        typeDefConverter.StandardCTypes.Add("__uint128_t", () => new CSharpFreeType("global::System.UInt128"));
 
         return typeDefConverter;
     }

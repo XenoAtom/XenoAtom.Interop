@@ -1340,7 +1340,7 @@ namespace XenoAtom.Interop
         /// &amp;DRM
         /// _IOCTL_GEM_CHANGE_HANDLE ioctl.
         /// @handle : The handle of a gem object.
-        /// @new _handle: An available gem handle.
+        /// @new_handle : An available gem handle.
         /// </summary>
         /// <remarks>
         /// This ioctl changes the handle of a GEM object to the specified one.
@@ -1453,7 +1453,7 @@ namespace XenoAtom.Interop
             public uint pad;
             
             /// <summary>
-            /// _nsec - fence deadline hint
+            /// fence deadline hint
             /// </summary>
             /// <remarks>
             /// Deadline hint, in absolute CLOCK_MONOTONIC, to set on backing
@@ -1489,7 +1489,7 @@ namespace XenoAtom.Interop
             public uint pad;
             
             /// <summary>
-            /// _nsec - fence deadline hint
+            /// fence deadline hint
             /// </summary>
             /// <remarks>
             /// Deadline hint, in absolute CLOCK_MONOTONIC, to set on backing

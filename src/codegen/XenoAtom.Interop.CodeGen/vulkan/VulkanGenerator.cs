@@ -131,14 +131,7 @@ internal partial class VulkanGenerator(LibDescriptor descriptor) : GeneratorBase
             {
                 vulkanInclude
             },
-            // CppAst resolves a typedef of a system header to its underlying type: (u)int64_t would be an (unsigned) long mapped to
-            // nint/nuint like size_t, and int8_t a char mapped to byte. Declaring them again here, after <stdint.h>, keeps their names,
-            // which are mapped to long/ulong/sbyte.
             PreHeaderText = @"
-#include <stdint.h>
-typedef signed char int8_t;
-typedef signed long int64_t;
-typedef unsigned long uint64_t;
 #define LUID unsigned long long
 ",
 
@@ -174,20 +167,7 @@ typedef unsigned long uint64_t;
         var flags64Declarations = File.ReadLines(Path.Combine(vulkanInclude, "vulkan/vulkan_core.h")).Where(x => x.StartsWith("static const Vk", StringComparison.Ordinal));
         File.WriteAllLines(Path.Combine(RepositoryRootFolder, "src", "vulkan", "XenoAtom.Interop.vulkan.Tests", "vulkan_core_flags64.txt"), flags64Declarations);
 
-        var csCompilation = CSharpConverter.Convert(files, csOptions);
-
-        {
-            foreach (var message in csCompilation.Diagnostics.Messages)
-            {
-                Console.Error.WriteLine(message);
-            }
-
-            if (csCompilation.HasErrors)
-            {
-                Console.Error.WriteLine("Unexpected parsing errors");
-                Environment.Exit(1);
-            }
-        }
+        var csCompilation = ConvertHeaders(files, csOptions);
 
         foreach (var csStruct in csCompilation.AllStructs.Distinct())
         {

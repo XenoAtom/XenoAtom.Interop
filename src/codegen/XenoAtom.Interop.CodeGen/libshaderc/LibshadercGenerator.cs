@@ -77,20 +77,7 @@ namespace XenoAtom.Interop.CodeGen.libshaderc
                 Path.Combine(libshadercIncludeFolder, "shaderc/shaderc.h"),
             };
 
-            var csCompilation = CSharpConverter.Convert(files, csOptions);
-
-            {
-                foreach (var message in csCompilation.Diagnostics.Messages)
-                {
-                    Console.Error.WriteLine(message);
-                }
-
-                if (csCompilation.HasErrors)
-                {
-                    Console.Error.WriteLine("Unexpected parsing errors");
-                    Environment.Exit(1);
-                }
-            }
+            var csCompilation = ConvertHeaders(files, csOptions);
 
             foreach (var csFunction in csCompilation.AllFunctions)
             {

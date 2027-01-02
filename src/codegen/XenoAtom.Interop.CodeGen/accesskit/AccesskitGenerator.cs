@@ -75,7 +75,6 @@ internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorB
             {
                 // A variable of the native library. It is written by hand in accesskit.extensions.cs.
                 e => e.Map<CppField>("ACCESSKIT_TREE_ID_ROOT").Discard(),
-                e => e.Map<CppClass>("__va_list_tag").Discard(),
             },
         };
 
@@ -84,18 +83,7 @@ internal partial class AccesskitGenerator(LibDescriptor descriptor) : GeneratorB
         csOptions.AdditionalArguments.Add("-nostdinc");
         csOptions.IncludeFolders.Add(includeFolder);
 
-        var csCompilation = CSharpConverter.Convert([Path.Combine(includeFolder, "accesskit.h")], csOptions)!;
-
-        foreach (var message in csCompilation.Diagnostics.Messages)
-        {
-            Console.Error.WriteLine(message);
-        }
-
-        if (csCompilation.HasErrors)
-        {
-            Console.Error.WriteLine("Unexpected parsing errors");
-            Environment.Exit(1);
-        }
+        var csCompilation = ConvertHeaders([Path.Combine(includeFolder, "accesskit.h")], csOptions);
 
         foreach (var csFunction in csCompilation.AllFunctions.ToList())
         {

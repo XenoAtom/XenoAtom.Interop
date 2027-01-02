@@ -291,20 +291,7 @@ typedef int git_result;
             Path.Combine(communityFolder, "git2", "trace.h")
         };
         
-        var csCompilation = CSharpConverter.Convert(files, csOptions);
-
-        {
-            foreach (var message in csCompilation.Diagnostics.Messages)
-            {
-                Console.Error.WriteLine(message);
-            }
-
-            if (csCompilation.HasErrors)
-            {
-                Console.Error.WriteLine("Unexpected parsing errors");
-                Environment.Exit(1);    
-            }
-        }
+        var csCompilation = ConvertHeaders(files, csOptions);
 
         var structsWithStringMarshalling = new List<CSharpStruct>();
 

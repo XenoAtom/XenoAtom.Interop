@@ -166,19 +166,19 @@ namespace XenoAtom.Interop
         public enum drm_colorop_type : uint
         {
             /// <summary>
-            /// _COLOROP_1D_CURVE:
+            /// enum string "1D Curve"
             /// </summary>
             /// <remarks>
-            /// enum string "1D Curve"A 1D curve that is being applied to all color channels. The
+            /// A 1D curve that is being applied to all color channels. The
             /// curve is specified via the CURVE_1D_TYPE colorop property.
             /// </remarks>
             DRM_COLOROP_1D_CURVE = unchecked((uint)0),
             
             /// <summary>
-            /// _COLOROP_1D_LUT:
+            /// enum string "1D LUT"
             /// </summary>
             /// <remarks>
-            /// enum string "1D LUT"A simple 1D LUT of uniformly spaced 
+            /// A simple 1D LUT of uniformly spaced 
             /// &amp;drm
             /// _color_lut32 entries,
             /// packed into a blob via the DATA property. The driver's
@@ -188,10 +188,10 @@ namespace XenoAtom.Interop
             DRM_COLOROP_1D_LUT = unchecked((uint)1),
             
             /// <summary>
-            /// _COLOROP_CTM_3X4:
+            /// enum string "3x4 Matrix"
             /// </summary>
             /// <remarks>
-            /// enum string "3x4 Matrix"A 3x4 matrix. Its values are specified via the
+            /// A 3x4 matrix. Its values are specified via the
             /// &amp;drm
             /// _color_ctm_3x4 struct provided via the DATA property.The DATA blob is a float[12]:
             /// out   matrix          in
@@ -202,20 +202,20 @@ namespace XenoAtom.Interop
             DRM_COLOROP_CTM_3X4 = unchecked((uint)2),
             
             /// <summary>
-            /// _COLOROP_MULTIPLIER:
+            /// enum string "Multiplier"
             /// </summary>
             /// <remarks>
-            /// enum string "Multiplier"A simple multiplier, applied to all color values. The
+            /// A simple multiplier, applied to all color values. The
             /// multiplier is specified as a S31.32 via the MULTIPLIER
             /// property.
             /// </remarks>
             DRM_COLOROP_MULTIPLIER = unchecked((uint)3),
             
             /// <summary>
-            /// _COLOROP_3D_LUT:
+            /// enum string "3D LUT"
             /// </summary>
             /// <remarks>
-            /// enum string "3D LUT"A 3D LUT of 
+            /// A 3D LUT of 
             /// &amp;drm
             /// _color_lut32 entries,
             /// packed into a blob via the DATA property. The driver's expected
@@ -232,19 +232,19 @@ namespace XenoAtom.Interop
         }
         
         /// <summary>
-        /// _COLOROP_1D_CURVE:
+        /// enum string "1D Curve"
         /// </summary>
         /// <remarks>
-        /// enum string "1D Curve"A 1D curve that is being applied to all color channels. The
+        /// A 1D curve that is being applied to all color channels. The
         /// curve is specified via the CURVE_1D_TYPE colorop property.
         /// </remarks>
         public const libdrm.drm_colorop_type DRM_COLOROP_1D_CURVE = drm_colorop_type.DRM_COLOROP_1D_CURVE;
         
         /// <summary>
-        /// _COLOROP_1D_LUT:
+        /// enum string "1D LUT"
         /// </summary>
         /// <remarks>
-        /// enum string "1D LUT"A simple 1D LUT of uniformly spaced 
+        /// A simple 1D LUT of uniformly spaced 
         /// &amp;drm
         /// _color_lut32 entries,
         /// packed into a blob via the DATA property. The driver's
@@ -254,10 +254,10 @@ namespace XenoAtom.Interop
         public const libdrm.drm_colorop_type DRM_COLOROP_1D_LUT = drm_colorop_type.DRM_COLOROP_1D_LUT;
         
         /// <summary>
-        /// _COLOROP_CTM_3X4:
+        /// enum string "3x4 Matrix"
         /// </summary>
         /// <remarks>
-        /// enum string "3x4 Matrix"A 3x4 matrix. Its values are specified via the
+        /// A 3x4 matrix. Its values are specified via the
         /// &amp;drm
         /// _color_ctm_3x4 struct provided via the DATA property.The DATA blob is a float[12]:
         /// out   matrix          in
@@ -268,20 +268,20 @@ namespace XenoAtom.Interop
         public const libdrm.drm_colorop_type DRM_COLOROP_CTM_3X4 = drm_colorop_type.DRM_COLOROP_CTM_3X4;
         
         /// <summary>
-        /// _COLOROP_MULTIPLIER:
+        /// enum string "Multiplier"
         /// </summary>
         /// <remarks>
-        /// enum string "Multiplier"A simple multiplier, applied to all color values. The
+        /// A simple multiplier, applied to all color values. The
         /// multiplier is specified as a S31.32 via the MULTIPLIER
         /// property.
         /// </remarks>
         public const libdrm.drm_colorop_type DRM_COLOROP_MULTIPLIER = drm_colorop_type.DRM_COLOROP_MULTIPLIER;
         
         /// <summary>
-        /// _COLOROP_3D_LUT:
+        /// enum string "3D LUT"
         /// </summary>
         /// <remarks>
-        /// enum string "3D LUT"A 3D LUT of 
+        /// A 3D LUT of 
         /// &amp;drm
         /// _color_lut32 entries,
         /// packed into a blob via the DATA property. The driver's expected
@@ -302,20 +302,14 @@ namespace XenoAtom.Interop
         public enum drm_colorop_lut3d_interpolation_type : uint
         {
             /// <summary>
-            /// _COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL:
-            /// </summary>
-            /// <remarks>
             /// Tetrahedral 3DLUT interpolation
-            /// </remarks>
+            /// </summary>
             DRM_COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL = unchecked((uint)0),
         }
         
         /// <summary>
-        /// _COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL:
-        /// </summary>
-        /// <remarks>
         /// Tetrahedral 3DLUT interpolation
-        /// </remarks>
+        /// </summary>
         public const libdrm.drm_colorop_lut3d_interpolation_type DRM_COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL = drm_colorop_lut3d_interpolation_type.DRM_COLOROP_LUT3D_INTERPOLATION_TETRAHEDRAL;
         
         /// <summary>
@@ -324,35 +318,29 @@ namespace XenoAtom.Interop
         public enum drm_colorop_lut1d_interpolation_type : uint
         {
             /// <summary>
-            /// _COLOROP_LUT1D_INTERPOLATION_LINEAR:
-            /// </summary>
-            /// <remarks>
             /// Linear interpolation. Values between points of the LUT will be
             /// linearly interpolated.
-            /// </remarks>
+            /// </summary>
             DRM_COLOROP_LUT1D_INTERPOLATION_LINEAR = unchecked((uint)0),
         }
         
         /// <summary>
-        /// _COLOROP_LUT1D_INTERPOLATION_LINEAR:
-        /// </summary>
-        /// <remarks>
         /// Linear interpolation. Values between points of the LUT will be
         /// linearly interpolated.
-        /// </remarks>
+        /// </summary>
         public const libdrm.drm_colorop_lut1d_interpolation_type DRM_COLOROP_LUT1D_INTERPOLATION_LINEAR = drm_colorop_lut1d_interpolation_type.DRM_COLOROP_LUT1D_INTERPOLATION_LINEAR;
         
         /// <summary>
         /// struct drm_mode_modeinfo - Display mode information.
         /// @clock : pixel clock in kHz
         /// @hdisplay : horizontal display size
-        /// @hsync _start: horizontal sync start
-        /// @hsync _end: horizontal sync end
+        /// @hsync_start : horizontal sync start
+        /// @hsync_end : horizontal sync end
         /// @htotal : horizontal total size
         /// @hskew : horizontal skew
         /// @vdisplay : vertical display size
-        /// @vsync _start: vertical sync start
-        /// @vsync _end: vertical sync end
+        /// @vsync_start : vertical sync start
+        /// @vsync_end : vertical sync end
         /// @vtotal : vertical total size
         /// @vscan : vertical scan
         /// @vrefresh : approximate vertical refresh rate in Hz
@@ -503,32 +491,32 @@ namespace XenoAtom.Interop
         /// </summary>
         /// <remarks>
         /// Userspace can perform a GETPLANE ioctl to retrieve information about a
-        /// plane.To retrieve the number of formats supported, set @count _format_types to zero
-        /// and call the ioctl. @count _format_types will be updated with the value.To retrieve these formats, allocate an array with the memory needed to store
-        /// @count _format_types formats. Point @format _type_ptr to this array and call
-        /// the ioctl again (with @count _format_types still set to the value returned in
+        /// plane.To retrieve the number of formats supported, set @count_format_types to zero
+        /// and call the ioctl. @count_format_types will be updated with the value.To retrieve these formats, allocate an array with the memory needed to store
+        /// @count_format_types formats. Point @format_type_ptr to this array and call
+        /// the ioctl again (with @count_format_types still set to the value returned in
         /// the first ioctl call).
         /// </remarks>
         public partial struct drm_mode_get_plane
         {
             /// <summary>
-            /// @plane _id: Object ID of the plane whose information should be
+            /// @plane_id : Object ID of the plane whose information should be
             /// retrieved. Set by caller.
             /// </summary>
             public uint plane_id;
             
             /// <summary>
-            /// _id: Object ID of the current CRTC.
+            /// Object ID of the current CRTC.
             /// </summary>
             public uint crtc_id;
             
             /// <summary>
-            /// _id: Object ID of the current fb.
+            /// Object ID of the current fb.
             /// </summary>
             public uint fb_id;
             
             /// <summary>
-            /// @possible _crtcs: Bitmask of CRTC's compatible with the plane. CRTC's
+            /// @possible_crtcs : Bitmask of CRTC's compatible with the plane. CRTC's
             /// are created and they receive an index, which corresponds to their
             /// position in the bitmask. Bit N corresponds to
             /// :ref:`CRTC index
@@ -538,17 +526,17 @@ namespace XenoAtom.Interop
             public uint possible_crtcs;
             
             /// <summary>
-            /// _size: Never used.
+            /// Never used.
             /// </summary>
             public uint gamma_size;
             
             /// <summary>
-            /// _format_types: Number of formats.
+            /// Number of formats.
             /// </summary>
             public uint count_format_types;
             
             /// <summary>
-            /// @format _type_ptr: Pointer to ``__u32`` array of formats that are
+            /// @format_type_ptr : Pointer to ``__u32`` array of formats that are
             /// supported by the plane. These formats do not require modifiers.
             /// </summary>
             public ulong format_type_ptr;
@@ -584,14 +572,14 @@ namespace XenoAtom.Interop
         /// User-space can perform a GETCONNECTOR ioctl to retrieve information about a
         /// connector. User-space is expected to retrieve encoders, modes and properties
         /// by performing this ioctl at least twice: the first time to retrieve the
-        /// number of elements, the second time to retrieve the elements themselves.To retrieve the number of elements, set @count _props and @count _encoders to
-        /// zero, set @count _modes to 1, and set @modes _ptr to a temporary struct
-        /// drm_mode_modeinfo element.To retrieve the elements, allocate arrays for @encoders _ptr, @modes _ptr,
-        /// @props _ptr and @prop _values_ptr, then set @count _modes, @count _props and
-        /// @count _encoders to their capacity.Performing the ioctl only twice may be racy: the number of elements may have
+        /// number of elements, the second time to retrieve the elements themselves.To retrieve the number of elements, set @count_props and @count_encoders to
+        /// zero, set @count_modes to 1, and set @modes_ptr to a temporary struct
+        /// drm_mode_modeinfo element.To retrieve the elements, allocate arrays for @encoders_ptr , @modes_ptr ,
+        /// @props_ptr and @prop_values_ptr , then set @count_modes , @count_props and
+        /// @count_encoders to their capacity.Performing the ioctl only twice may be racy: the number of elements may have
         /// changed with a hotplug event in-between the two ioctls. User-space is
         /// expected to retry the last ioctl until the number of elements stabilizes.
-        /// The kernel won't fill any array which doesn't have the expected length.**Force-probing a connector**If the @count _modes field is set to zero and the DRM client is the current
+        /// The kernel won't fill any array which doesn't have the expected length.**Force-probing a connector**If the @count_modes field is set to zero and the DRM client is the current
         /// DRM master, the kernel will perform a forced probe on the connector to
         /// refresh the connector status, modes and EDID. A forced-probe can be slow,
         /// might cause flickering and the ioctl will block.User-space needs to force-probe connectors to ensure their metadata is
@@ -602,52 +590,52 @@ namespace XenoAtom.Interop
         public partial struct drm_mode_get_connector
         {
             /// <summary>
-            /// _ptr: Pointer to ``__u32`` array of object IDs.
+            /// Pointer to ``__u32`` array of object IDs.
             /// </summary>
             public ulong encoders_ptr;
             
             /// <summary>
-            /// _ptr: Pointer to struct drm_mode_modeinfo array.
+            /// Pointer to struct drm_mode_modeinfo array.
             /// </summary>
             public ulong modes_ptr;
             
             /// <summary>
-            /// _ptr: Pointer to ``__u32`` array of property IDs.
+            /// Pointer to ``__u32`` array of property IDs.
             /// </summary>
             public ulong props_ptr;
             
             /// <summary>
-            /// _values_ptr: Pointer to ``__u64`` array of property values.
+            /// Pointer to ``__u64`` array of property values.
             /// </summary>
             public ulong prop_values_ptr;
             
             /// <summary>
-            /// _modes: Number of modes.
+            /// Number of modes.
             /// </summary>
             public uint count_modes;
             
             /// <summary>
-            /// _props: Number of properties.
+            /// Number of properties.
             /// </summary>
             public uint count_props;
             
             /// <summary>
-            /// _encoders: Number of encoders.
+            /// Number of encoders.
             /// </summary>
             public uint count_encoders;
             
             /// <summary>
-            /// _id: Object ID of the current encoder.
+            /// Object ID of the current encoder.
             /// </summary>
             public uint encoder_id;
             
             /// <summary>
-            /// _id: Object ID of the connector.
+            /// Object ID of the connector.
             /// </summary>
             public uint connector_id;
             
             /// <summary>
-            /// _type: Type of the connector.
+            /// Type of the connector.
             /// </summary>
             /// <remarks>
             /// See DRM_MODE_CONNECTOR_* defines.
@@ -655,7 +643,7 @@ namespace XenoAtom.Interop
             public uint connector_type;
             
             /// <summary>
-            /// _type_id: Type-specific connector number.
+            /// Type-specific connector number.
             /// </summary>
             /// <remarks>
             /// This is not an object ID. This is a per-type connector number. Each
@@ -666,7 +654,7 @@ namespace XenoAtom.Interop
             public uint connector_type_id;
             
             /// <summary>
-            /// : Status of the connector.
+            /// Status of the connector.
             /// </summary>
             /// <remarks>
             /// See enum drm_connector_status.
@@ -674,17 +662,17 @@ namespace XenoAtom.Interop
             public uint connection;
             
             /// <summary>
-            /// _width: Width of the connected sink in millimeters.
+            /// Width of the connected sink in millimeters.
             /// </summary>
             public uint mm_width;
             
             /// <summary>
-            /// _height: Height of the connected sink in millimeters.
+            /// Height of the connected sink in millimeters.
             /// </summary>
             public uint mm_height;
             
             /// <summary>
-            /// : Subpixel order of the connected sink.
+            /// Subpixel order of the connected sink.
             /// </summary>
             /// <remarks>
             /// See enum subpixel_order.
@@ -717,47 +705,49 @@ namespace XenoAtom.Interop
         /// <remarks>
         /// User-space can perform a GETPROPERTY ioctl to retrieve information about a
         /// property. The same property may be attached to multiple objects, see
-        /// "Modeset Base Object Abstraction".The meaning of the @values _ptr field changes depending on the property type.
+        /// "Modeset Base Object Abstraction".The meaning of the @values_ptr field changes depending on the property type.
         /// See 
         /// &amp;drm
-        /// _property.flags for more details.The_blob_ptr and @count_enum_blobs fields are only meaningful when theproperty has the type 
+        /// _property.flags for more details.The @enum_blob_ptr and @count_enum_blobs fields are only meaningful when the
+        /// property has the type 
         /// &amp;DRM
         /// _MODE_PROP_ENUM or 
         /// &amp;DRM
         /// _MODE_PROP_BITMASK. For
-        /// backwards compatibility, the kernel will always set @count _enum_blobs to
+        /// backwards compatibility, the kernel will always set @count_enum_blobs to
         /// zero when the property has the type 
         /// &amp;DRM
         /// _MODE_PROP_BLOB. User-space must
         /// ignore these two fields if the property has a different type.User-space is expected to retrieve values and enums by performing this ioctl
         /// at least twice: the first time to retrieve the number of elements, the
-        /// second time to retrieve the elements themselves.To retrieve the number of elements, set @count _values and @count _enum_blobs
-        /// to zero, then call the ioctl. @count _values will be updated with the number
+        /// second time to retrieve the elements themselves.To retrieve the number of elements, set @count_values and @count_enum_blobs to zero, then call the ioctl. @count_values will be updated with the number
         /// of elements. If the property has the type 
         /// &amp;DRM
         /// _MODE_PROP_ENUM or
         /// &amp;DRM
-        /// _MODE_PROP_BITMASK, @count _enum_blobs will be updated as well.To retrieve the elements themselves, allocate an array for @values _ptr and
-        /// set @count _values to its capacity. If the property has the type
+        /// _MODE_PROP_BITMASK, @count_enum_blobs will be updated as well.To retrieve the elements themselves, allocate an array for @values_ptr and
+        /// set @count_values to its capacity. If the property has the type
         /// &amp;DRM
         /// _MODE_PROP_ENUM or 
         /// &amp;DRM
-        /// _MODE_PROP_BITMASK, allocate an array for_blob_ptr and set @count_enum_blobs to its capacity. Calling the ioctlagain will fill the arrays.
+        /// _MODE_PROP_BITMASK, allocate an array for
+        /// @enum_blob_ptr and set @count_enum_blobs to its capacity. Calling the ioctl
+        /// again will fill the arrays.
         /// </remarks>
         public unsafe partial struct drm_mode_get_property
         {
             /// <summary>
-            /// _ptr: Pointer to a ``__u64`` array.
+            /// Pointer to a ``__u64`` array.
             /// </summary>
             public ulong values_ptr;
             
-            /// <remarks>
-            /// _blob_ptr: Pointer to a struct drm_mode_property_enum array.
-            /// </remarks>
+            /// <summary>
+            /// Pointer to a struct drm_mode_property_enum array.
+            /// </summary>
             public ulong enum_blob_ptr;
             
             /// <summary>
-            /// @prop _id: Object ID of the property which should be retrieved. Set
+            /// @prop_id : Object ID of the property which should be retrieved. Set
             /// by the caller.
             /// </summary>
             public uint prop_id;
@@ -776,16 +766,13 @@ namespace XenoAtom.Interop
             public fixed byte name[32];
             
             /// <summary>
-            /// _values: Number of elements in @values _ptr.
+            /// Number of elements in @values_ptr .
             /// </summary>
             public uint count_values;
             
             /// <summary>
-            /// _enum_blobs: Number of elements in
+            /// Number of elements in @enum_blob_ptr .
             /// </summary>
-            /// <remarks>
-            /// _blob_ptr.
-            /// </remarks>
             public uint count_enum_blobs;
         }
         
@@ -859,8 +846,8 @@ namespace XenoAtom.Interop
         /// &amp;DRM
         /// _IOCTL_MODE_ADDFB2
         /// ioctl to register a new frame-buffer. The new frame-buffer object ID will
-        /// be set by the kernel in @fb _id.
-        /// - User-space can set @fb _id and perform a 
+        /// be set by the kernel in @fb_id .
+        /// - User-space can set @fb_id and perform a 
         /// &amp;DRM
         /// _IOCTL_MODE_GETFB2 ioctl to
         /// fetch metadata about an existing frame-buffer.In case of planar formats, this struct allows up to 4 buffer objects with
@@ -883,22 +870,22 @@ namespace XenoAtom.Interop
         public unsafe partial struct drm_mode_fb_cmd2
         {
             /// <summary>
-            /// _id: Object ID of the frame-buffer.
+            /// Object ID of the frame-buffer.
             /// </summary>
             public uint fb_id;
             
             /// <summary>
-            /// : Width of the frame-buffer.
+            /// Width of the frame-buffer.
             /// </summary>
             public uint width;
             
             /// <summary>
-            /// : Height of the frame-buffer.
+            /// Height of the frame-buffer.
             /// </summary>
             public uint height;
             
             /// <summary>
-            /// @pixel _format: FourCC format code, see ``DRM_FORMAT_*`` constants in
+            /// @pixel_format : FourCC format code, see ``DRM_FORMAT_*`` constants in
             /// ``drm_fourcc.h``.
             /// </summary>
             public uint pixel_format;
@@ -919,12 +906,12 @@ namespace XenoAtom.Interop
             public fixed uint handles[4];
             
             /// <summary>
-            /// : Pitch (aka. stride) in bytes, one per plane.
+            /// Pitch (aka. stride) in bytes, one per plane.
             /// </summary>
             public fixed uint pitches[4];
             
             /// <summary>
-            /// : Offset into the buffer in bytes, one per plane.
+            /// Offset into the buffer in bytes, one per plane.
             /// </summary>
             public fixed uint offsets[4];
             
@@ -1160,7 +1147,7 @@ namespace XenoAtom.Interop
             public byte eotf;
             
             /// <summary>
-            /// _type: Static_Metadata_Descriptor_ID.
+            /// Static_Metadata_Descriptor_ID.
             /// </summary>
             public byte metadata_type;
             
@@ -1169,14 +1156,14 @@ namespace XenoAtom.Interop
             public libdrm.hdr_metadata_infoframe.hdr_metadata_infoframe__struct_1 white_point;
             
             /// <summary>
-            /// @max _display_mastering_luminance: Max Mastering Display Luminance.
+            /// @max_display_mastering_luminance : Max Mastering Display Luminance.
             /// This value is coded as an unsigned 16-bit value in units of 1 cd/m2,
             /// where 0x0001 represents 1 cd/m2 and 0xFFFF represents 65535 cd/m2.
             /// </summary>
             public ushort max_display_mastering_luminance;
             
             /// <summary>
-            /// @min _display_mastering_luminance: Min Mastering Display Luminance.
+            /// @min_display_mastering_luminance : Min Mastering Display Luminance.
             /// This value is coded as an unsigned 16-bit value in units of
             /// 0.0001 cd/m2, where 0x0001 represents 0.0001 cd/m2 and 0xFFFF
             /// represents 6.5535 cd/m2.
@@ -1184,14 +1171,14 @@ namespace XenoAtom.Interop
             public ushort min_display_mastering_luminance;
             
             /// <summary>
-            /// @max _cll: Max Content Light Level.
+            /// @max_cll : Max Content Light Level.
             /// This value is coded as an unsigned 16-bit value in units of 1 cd/m2,
             /// where 0x0001 represents 1 cd/m2 and 0xFFFF represents 65535 cd/m2.
             /// </summary>
             public ushort max_cll;
             
             /// <summary>
-            /// @max _fall: Max Frame Average Light Level.
+            /// @max_fall : Max Frame Average Light Level.
             /// This value is coded as an unsigned 16-bit value in units of 1 cd/m2,
             /// where 0x0001 represents 1 cd/m2 and 0xFFFF represents 65535 cd/m2.
             /// </summary>
@@ -1214,12 +1201,12 @@ namespace XenoAtom.Interop
             }
             
             /// <summary>
-            /// _type: Static_Metadata_Descriptor_ID.
+            /// Static_Metadata_Descriptor_ID.
             /// </summary>
             public uint metadata_type;
             
             /// <summary>
-            /// _metadata_type1: HDR Metadata Infoframe.
+            /// HDR Metadata Infoframe.
             /// </summary>
             public libdrm.hdr_output_metadata.hdr_output_metadata__union_0 hdr_output_metadata__field_1;
         }
@@ -1478,19 +1465,19 @@ namespace XenoAtom.Interop
             public ulong data;
             
             /// <summary>
-            /// : Length of data to copy.
+            /// Length of data to copy.
             /// </summary>
             public uint length;
             
             /// <summary>
-            /// _id: Return: new property ID.
+            /// Return: new property ID.
             /// </summary>
             public uint blob_id;
         }
         
         /// <summary>
         /// struct drm_mode_destroy_blob - Destroy user blob
-        /// @blob _id: blob_id to destroy
+        /// @blob_id : blob_id to destroy
         /// </summary>
         /// <remarks>
         /// Destroy a user-created blob property.User-space can release blobs as soon as they do not need to refer to them by
@@ -1508,7 +1495,7 @@ namespace XenoAtom.Interop
         /// struct drm_mode_create_lease - Create lease
         /// </summary>
         /// <remarks>
-        /// Lease mode resources, creating another drm_master.The @object _ids array must reference at least one CRTC, one connector and
+        /// Lease mode resources, creating another drm_master.The @object_ids array must reference at least one CRTC, one connector and
         /// one plane if 
         /// &amp;DRM
         /// _CLIENT_CAP_UNIVERSAL_PLANES is enabled. Alternatively,
@@ -1517,27 +1504,27 @@ namespace XenoAtom.Interop
         public partial struct drm_mode_create_lease
         {
             /// <summary>
-            /// _ids: Pointer to array of object ids (__u32)
+            /// Pointer to array of object ids (__u32)
             /// </summary>
             public ulong object_ids;
             
             /// <summary>
-            /// _count: Number of object ids
+            /// Number of object ids
             /// </summary>
             public uint object_count;
             
             /// <summary>
-            /// : flags for new FD (O_CLOEXEC, etc)
+            /// flags for new FD (O_CLOEXEC, etc)
             /// </summary>
             public uint flags;
             
             /// <summary>
-            /// _id: Return: unique identifier for lessee.
+            /// Return: unique identifier for lessee.
             /// </summary>
             public uint lessee_id;
             
             /// <summary>
-            /// : Return: file descriptor to new drm_master file
+            /// Return: file descriptor to new drm_master file
             /// </summary>
             public uint fd;
         }
@@ -1551,7 +1538,7 @@ namespace XenoAtom.Interop
         public partial struct drm_mode_list_lessees
         {
             /// <summary>
-            /// _lessees: Number of lessees.
+            /// Number of lessees.
             /// </summary>
             /// <remarks>
             /// On input, provides length of the array.
@@ -1568,7 +1555,7 @@ namespace XenoAtom.Interop
             public uint pad;
             
             /// <summary>
-            /// _ptr: Pointer to lessees.
+            /// Pointer to lessees.
             /// </summary>
             /// <remarks>
             /// Pointer to __u64 array of lessee ids
@@ -1585,7 +1572,7 @@ namespace XenoAtom.Interop
         public partial struct drm_mode_get_lease
         {
             /// <summary>
-            /// _objects: Number of leased objects.
+            /// Number of leased objects.
             /// </summary>
             /// <remarks>
             /// On input, provides length of the array.
@@ -1602,7 +1589,7 @@ namespace XenoAtom.Interop
             public uint pad;
             
             /// <summary>
-            /// _ptr: Pointer to objects.
+            /// Pointer to objects.
             /// </summary>
             /// <remarks>
             /// Pointer to __u32 array of object ids.
@@ -1616,7 +1603,7 @@ namespace XenoAtom.Interop
         public partial struct drm_mode_revoke_lease
         {
             /// <summary>
-            /// _id: Unique ID of lessee
+            /// Unique ID of lessee
             /// </summary>
             public uint lessee_id;
         }
@@ -1645,7 +1632,7 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// struct drm_mode_closefb
-        /// @fb _id: Framebuffer ID.
+        /// @fb_id : Framebuffer ID.
         /// </summary>
         /// <par>
         /// : Must be zero.

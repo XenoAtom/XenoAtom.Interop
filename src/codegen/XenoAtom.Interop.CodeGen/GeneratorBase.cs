@@ -151,6 +151,24 @@ public abstract class GeneratorBase
             var codeWriter = new CodeWriter(new CodeWriterOptions(subfs));
             csCompilation.DumpTo(codeWriter);
         }
+
+        CheckGeneratedFiles();
+    }
+
+    /// <summary>
+    /// CppAst.CodeGen writes a type that it cannot convert as `unsupported_type`, and a name as `unsupported_name`, without an error.
+    /// </summary>
+    private void CheckGeneratedFiles()
+    {
+        var unsupported = Directory.EnumerateFiles(GeneratedFolder, "*.cs", SearchOption.AllDirectories)
+            .SelectMany(file => File.ReadLines(file).Select((line, i) => (File: file, Line: i + 1, Text: line.Trim())))
+            .Where(x => x.Text.Contains("unsupported_type", StringComparison.Ordinal) || x.Text.Contains("unsupported_name", StringComparison.Ordinal))
+            .Select(x => $"{Path.GetRelativePath(RepositoryRootFolder, x.File)}({x.Line}): {x.Text}")
+            .ToList();
+        if (unsupported.Count > 0)
+        {
+            throw new InvalidOperationException($"The generated files of {LibName} have types that cannot be converted: map or discard them in the generator{Environment.NewLine}{string.Join(Environment.NewLine, unsupported)}");
+        }
     }
 
     protected virtual string? GetUrlDocumentationForCppFunction(CppFunction cppFunction)
@@ -211,6 +229,32 @@ public abstract class GeneratorBase
     }
 
     protected abstract Task<CSharpCompilation?> Generate();
+
+    /// <summary>
+    /// Converts the header files, and stops the generator if they have errors.
+    /// </summary>
+    protected static CSharpCompilation ConvertHeaders(List<string> files, CSharpConverterOptions csOptions)
+    {
+        // A va_list has no equivalent in C#: a function with one has to be discarded. CppAst gives the typedefs of the system headers that
+        // a function uses as if they were in the headers of the library, also when the function is discarded.
+        csOptions.MappingRules.Add(e => e.Map<CppTypedef>("va_list|__builtin_va_list|__isoc_va_list").Discard());
+        csOptions.MappingRules.Add(e => e.Map<CppClass>("__va_list_tag").Discard());
+
+        var csCompilation = CSharpConverter.Convert(files, csOptions)!;
+
+        foreach (var message in csCompilation.Diagnostics.Messages)
+        {
+            Console.Error.WriteLine(message);
+        }
+
+        if (csCompilation.HasErrors)
+        {
+            Console.Error.WriteLine("Unexpected parsing errors");
+            Environment.Exit(1);
+        }
+
+        return csCompilation;
+    }
 
     /// <summary>
     /// Gets the folder with the content of <see cref="LibDescriptor.Release"/>.

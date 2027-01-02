@@ -20,10 +20,10 @@ namespace XenoAtom.Interop
     {
         /// <summary>
         /// kmod_resources:
-        /// @KMOD _RESOURCES_OK: resources are valid
-        /// @KMOD _RESOURCES_MUST_RELOAD: resources are not valid; to resolve call
+        /// @KMOD_RESOURCES_OK : resources are valid
+        /// @KMOD_RESOURCES_MUST_RELOAD : resources are not valid; to resolve call
         /// kmod_unload_resources() and kmod_load_resources()
-        /// @KMOD _RESOURCES_MUST_RECREATE: resources are not valid; to resolve @ctx must
+        /// @KMOD_RESOURCES_MUST_RECREATE : resources are not valid; to resolve @ctx must
         /// be re-created.
         /// </summary>
         /// <remarks>
@@ -47,11 +47,11 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// kmod_index:
-        /// @KMOD _INDEX_MODULES_DEP: index of module dependencies
-        /// @KMOD _INDEX_MODULES_ALIAS: index of module aliases
-        /// @KMOD _INDEX_MODULES_SYMBOL: index of symbol aliases
-        /// @KMOD _INDEX_MODULES_BUILTIN_ALIAS: index of builtin module aliases
-        /// @KMOD _INDEX_MODULES_BUILTIN: index of builtin module
+        /// @KMOD_INDEX_MODULES_DEP : index of module dependencies
+        /// @KMOD_INDEX_MODULES_ALIAS : index of module aliases
+        /// @KMOD_INDEX_MODULES_SYMBOL : index of symbol aliases
+        /// @KMOD_INDEX_MODULES_BUILTIN_ALIAS : index of builtin module aliases
+        /// @KMOD_INDEX_MODULES_BUILTIN : index of builtin module
         /// @
         /// _KMOD_INDEX_PAD: DO NOT USE; padding to make sure enum is not mapped to char
         /// </summary>
@@ -88,8 +88,8 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// kmod_insert:
-        /// @KMOD _INSERT_FORCE_VERMAGIC: ignore kernel version magic
-        /// @KMOD _INSERT_FORCE_MODVERSION: ignore symbol version hashes
+        /// @KMOD_INSERT_FORCE_VERMAGIC : ignore kernel version magic
+        /// @KMOD_INSERT_FORCE_MODVERSION : ignore symbol version hashes
         /// </summary>
         /// <remarks>
         /// Insertion flags, used by kmod_module_insert_module().
@@ -108,23 +108,23 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// kmod_probe:
-        /// @KMOD _PROBE_FORCE_VERMAGIC: ignore kernel version magic
-        /// @KMOD _PROBE_FORCE_MODVERSION: ignore symbol version hashes
-        /// @KMOD _PROBE_IGNORE_COMMAND: ignore install commands and softdeps configured
+        /// @KMOD_PROBE_FORCE_VERMAGIC : ignore kernel version magic
+        /// @KMOD_PROBE_FORCE_MODVERSION : ignore symbol version hashes
+        /// @KMOD_PROBE_IGNORE_COMMAND : ignore install commands and softdeps configured
         /// in the system
-        /// @KMOD _PROBE_IGNORE_LOADED: do not check whether the module is already
+        /// @KMOD_PROBE_IGNORE_LOADED : do not check whether the module is already
         /// live in the kernel or not
-        /// @KMOD _PROBE_DRY_RUN: dry run, do not insert module, just call the
+        /// @KMOD_PROBE_DRY_RUN : dry run, do not insert module, just call the
         /// associated callback function
-        /// @KMOD _PROBE_FAIL_ON_LOADED: probe will fail if KMOD_PROBE_IGNORE_LOADED is
+        /// @KMOD_PROBE_FAIL_ON_LOADED : probe will fail if KMOD_PROBE_IGNORE_LOADED is
         /// not specified and the module is already live in the kernel
-        /// @KMOD _PROBE_APPLY_BLACKLIST_ALL: prior to probe, apply KMOD_FILTER_BLACKLIST
+        /// @KMOD_PROBE_APPLY_BLACKLIST_ALL : prior to probe, apply KMOD_FILTER_BLACKLIST
         /// filter to this module and its dependencies. If any of them are blacklisted
         /// and the blacklisted module is not live in the kernel, the function returns
         /// early with thus enum
-        /// @KMOD _PROBE_APPLY_BLACKLIST: probe will return early with this enum, if the
+        /// @KMOD_PROBE_APPLY_BLACKLIST : probe will return early with this enum, if the
         /// module is blacklisted
-        /// @KMOD _PROBE_APPLY_BLACKLIST_ALIAS_ONLY: probe will return early with this
+        /// @KMOD_PROBE_APPLY_BLACKLIST_ALIAS_ONLY : probe will return early with this
         /// enum, if the module is an alias and is blacklisted
         /// </summary>
         /// <remarks>
@@ -190,11 +190,11 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// kmod_remove:
-        /// @KMOD _REMOVE_FORCE: force remove module regardless if it's still in
+        /// @KMOD_REMOVE_FORCE : force remove module regardless if it's still in
         /// use by a kernel subsystem or other process; passed directly to the kernel
-        /// @KMOD _REMOVE_NOWAIT: always set, pass O_NONBLOCK to delete_module(2);
+        /// @KMOD_REMOVE_NOWAIT : always set, pass O_NONBLOCK to delete_module(2);
         /// passed directly to the kernel
-        /// @KMOD _REMOVE_NOLOG: when module removal fails, do not log anything; not
+        /// @KMOD_REMOVE_NOLOG : when module removal fails, do not log anything; not
         /// passed to the kernel
         /// </summary>
         /// <remarks>
@@ -218,8 +218,8 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// kmod_filter:
-        /// @KMOD _FILTER_BLACKLIST: filter modules in blacklist out
-        /// @KMOD _FILTER_BUILTIN: filter builtin modules out
+        /// @KMOD_FILTER_BLACKLIST : filter modules in blacklist out
+        /// @KMOD_FILTER_BUILTIN : filter builtin modules out
         /// </summary>
         /// <remarks>
         /// Bitmask defining what gets filtered out, used by kmod_module_apply_filter().
@@ -238,10 +238,10 @@ namespace XenoAtom.Interop
         
         /// <summary>
         /// kmod_module_initstate:
-        /// @KMOD _MODULE_BUILTIN: module is builtin
-        /// @KMOD _MODULE_LIVE: module is live in the kernel
-        /// @KMOD _MODULE_COMING: module is being loaded
-        /// @KMOD _MODULE_GOING: module is being unloaded
+        /// @KMOD_MODULE_BUILTIN : module is builtin
+        /// @KMOD_MODULE_LIVE : module is live in the kernel
+        /// @KMOD_MODULE_COMING : module is being loaded
+        /// @KMOD_MODULE_GOING : module is being unloaded
         /// @
         /// _KMOD_MODULE_PAD: DO NOT USE; padding to make sure enum is not mapped to char
         /// </summary>
@@ -318,7 +318,7 @@ namespace XenoAtom.Interop
         /// defaults to $MODULE_DIRECTORY/`uname -r`. If it's relative,
         /// it's treated as relative to the current working directory.
         /// Otherwise, give an absolute dirname.
-        /// @config _paths: ordered array of paths (directories or files) where
+        /// @config_paths : ordered array of paths (directories or files) where
         /// to load from user-defined configuration parameters such as
         /// alias, blacklists, commands (install, remove). If NULL
         /// defaults to /etc/modprobe.d, /run/modprobe.d,
@@ -341,7 +341,7 @@ namespace XenoAtom.Interop
         /// defaults to $MODULE_DIRECTORY/`uname -r`. If it's relative,
         /// it's treated as relative to the current working directory.
         /// Otherwise, give an absolute dirname.
-        /// @config _paths: ordered array of paths (directories or files) where
+        /// @config_paths : ordered array of paths (directories or files) where
         /// to load from user-defined configuration parameters such as
         /// alias, blacklists, commands (install, remove). If NULL
         /// defaults to /etc/modprobe.d, /run/modprobe.d,
@@ -473,7 +473,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// kmod_set_log_fn:
         /// @ctx : kmod library context
-        /// @log _fn: function to be called for logging messages
+        /// @log_fn : function to be called for logging messages
         /// </summary>
         /// <remarks>
         /// The built-in logging writes to stderr. It can be
@@ -771,9 +771,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// kmod_module_new_from_lookup:
         /// @ctx : kmod library context
-        /// @given _alias: alias to look for
+        /// @given_alias : alias to look for
         /// @list : an empty list where to save the list of modules matching
-        /// @given _alias
+        /// @given_alias
         /// </summary>
         /// <remarks>
         /// Create a new list of kmod modules using an alias or module name and lookup
@@ -805,9 +805,9 @@ namespace XenoAtom.Interop
         /// <summary>
         /// kmod_module_new_from_lookup:
         /// @ctx : kmod library context
-        /// @given _alias: alias to look for
+        /// @given_alias : alias to look for
         /// @list : an empty list where to save the list of modules matching
-        /// @given _alias
+        /// @given_alias
         /// </summary>
         /// <remarks>
         /// Create a new list of kmod modules using an alias or module name and lookup
@@ -1083,14 +1083,14 @@ namespace XenoAtom.Interop
         /// @mod : kmod module
         /// @flags : flags are not passed to the kernel, but instead they dictate the
         /// behavior of this function, valid flags are #kmod_probe
-        /// @extra _options: module's options to pass to the kernel. It applies only
+        /// @extra_options : module's options to pass to the kernel. It applies only
         /// to @mod , not to its dependencies.
-        /// @run _install: function to run when @mod is backed by an install command.
+        /// @run_install : function to run when @mod is backed by an install command.
         /// </summary>
         /// <remarks>
         /// Insert a module in the kernel resolving dependencies, soft dependencies,
-        /// install commands and applying blacklist.If @run _install is NULL, this function will fork and exec by calling
-        /// system(3). Don't pass a NULL argument in @run _install if your binary is
+        /// install commands and applying blacklist.If @run_install is NULL, this function will fork and exec by calling
+        /// system(3). Don't pass a NULL argument in @run_install if your binary is
         /// setuid/setgid (see warning in system(3)). If you need control over the
         /// execution of an install command, give a callback function instead.Returns: 0 on success, &gt; 0 if stopped by a reason given in @flags or 
         /// &lt;
@@ -1098,8 +1098,8 @@ namespace XenoAtom.Interop
         /// failure.Since: 3
         /// </remarks>
         /// <date>
-        /// @date : data to give back to @run _install callback
-        /// @print _action: function to call with the action being taken (install or
+        /// @date : data to give back to @run_install callback
+        /// @print_action : function to call with the action being taken (install or
         /// insmod). It's useful for tools like modprobe when running with verbose
         /// output or in dry-run mode.
         /// </date>
@@ -1112,14 +1112,14 @@ namespace XenoAtom.Interop
         /// @mod : kmod module
         /// @flags : flags are not passed to the kernel, but instead they dictate the
         /// behavior of this function, valid flags are #kmod_probe
-        /// @extra _options: module's options to pass to the kernel. It applies only
+        /// @extra_options : module's options to pass to the kernel. It applies only
         /// to @mod , not to its dependencies.
-        /// @run _install: function to run when @mod is backed by an install command.
+        /// @run_install : function to run when @mod is backed by an install command.
         /// </summary>
         /// <remarks>
         /// Insert a module in the kernel resolving dependencies, soft dependencies,
-        /// install commands and applying blacklist.If @run _install is NULL, this function will fork and exec by calling
-        /// system(3). Don't pass a NULL argument in @run _install if your binary is
+        /// install commands and applying blacklist.If @run_install is NULL, this function will fork and exec by calling
+        /// system(3). Don't pass a NULL argument in @run_install if your binary is
         /// setuid/setgid (see warning in system(3)). If you need control over the
         /// execution of an install command, give a callback function instead.Returns: 0 on success, &gt; 0 if stopped by a reason given in @flags or 
         /// &lt;
@@ -1127,8 +1127,8 @@ namespace XenoAtom.Interop
         /// failure.Since: 3
         /// </remarks>
         /// <date>
-        /// @date : data to give back to @run _install callback
-        /// @print _action: function to call with the action being taken (install or
+        /// @date : data to give back to @run_install callback
+        /// @print_action : function to call with the action being taken (install or
         /// insmod). It's useful for tools like modprobe when running with verbose
         /// output or in dry-run mode.
         /// </date>
@@ -1244,7 +1244,7 @@ namespace XenoAtom.Interop
         /// <summary>
         /// kmod_module_apply_filter:
         /// @ctx : kmod library context
-        /// @filter _type: bitmask to filter modules out, valid types are #kmod_filter
+        /// @filter_type : bitmask to filter modules out, valid types are #kmod_filter
         /// @input : list of kmod_module to be filtered
         /// @output : where to save the new list
         /// </summary>
