@@ -1305,7 +1305,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS8")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public static partial bool SDL_ReadS8(sdl3.SDL_IOStream src, byte* value);
+        public static partial bool SDL_ReadS8(sdl3.SDL_IOStream src, sbyte* value);
         
         /// <summary>
         /// Use this function to read a signed byte from an SDL_IOStream.
@@ -1326,7 +1326,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_ReadS8")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public static partial bool SDL_ReadS8(sdl3.SDL_IOStream src, out byte value);
+        public static partial bool SDL_ReadS8(sdl3.SDL_IOStream src, out sbyte value);
         
         /// <summary>
         /// Use this function to read 16 bits of little-endian data from an
@@ -1936,7 +1936,7 @@ namespace XenoAtom.Interop
         [global::System.Runtime.InteropServices.LibraryImport(LibraryName, EntryPoint = "SDL_WriteS8")]
         [UnmanagedCallConv(CallConvs = new Type[] { typeof(CallConvCdecl) })]
         [return:global::System.Runtime.InteropServices.MarshalAs(UnmanagedType.U1)]
-        public static partial bool SDL_WriteS8(sdl3.SDL_IOStream dst, byte value);
+        public static partial bool SDL_WriteS8(sdl3.SDL_IOStream dst, sbyte value);
         
         /// <summary>
         /// Use this function to write 16 bits in native format to an SDL_IOStream as

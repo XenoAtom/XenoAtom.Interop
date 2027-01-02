@@ -324,6 +324,37 @@ public unsafe class SdlTests
     }
 
     [TestMethod]
+    public void Stream_KeepsTheSignOfAByte()
+    {
+        var stream = SDL_IOFromDynamicMem();
+        Assert.AreNotEqual(0, stream.Handle, SDL_GetError());
+        try
+        {
+            sbyte[] values = [sbyte.MinValue, -5, 0, sbyte.MaxValue];
+            foreach (var value in values)
+            {
+                Assert.IsTrue(SDL_WriteS8(stream, value), SDL_GetError());
+            }
+
+            Assert.AreEqual(0, SDL_SeekIO(stream, 0, SDL_IOWhence.SDL_IO_SEEK_SET));
+            foreach (var expected in values)
+            {
+                Assert.IsTrue(SDL_ReadS8(stream, out var value), SDL_GetError());
+                Assert.AreEqual(expected, value);
+            }
+
+            // The same bits without a sign
+            Assert.AreEqual(1, SDL_SeekIO(stream, 1, SDL_IOWhence.SDL_IO_SEEK_SET));
+            Assert.IsTrue(SDL_ReadU8(stream, out var bits), SDL_GetError());
+            Assert.AreEqual(0xFB, bits);
+        }
+        finally
+        {
+            Assert.IsTrue(SDL_CloseIO(stream), SDL_GetError());
+        }
+    }
+
+    [TestMethod]
     public void Text_ThatSdlAllocates_IsAString()
     {
         using var session = new SdlSession();
