@@ -262,6 +262,7 @@ internal sealed unsafe class SyntheticKmodFixture : IDisposable
         RunTool("depmod", "-b", RootDir, KernelVersion);
 
         // Create modprobe.d/xenotest.conf with all supported directives
+        // libkmod keeps the CR of a line: the literal has it in a checkout of Windows
         File.WriteAllText(ConfigFile, """
             # Synthetic modprobe configuration for XenoAtom.Interop.libkmod tests
             alias xeno-alias-child xeno_child
@@ -272,7 +273,7 @@ internal sealed unsafe class SyntheticKmodFixture : IDisposable
             weakdep xeno_child xeno_extra
             install xeno_base /bin/true --install-base
             remove xeno_base /bin/true --remove-base
-            """);
+            """.ReplaceLineEndings("\n"));
     }
 
     private static void CompileModule(string sourceFile, string outputKo)
