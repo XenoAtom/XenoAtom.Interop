@@ -70,7 +70,7 @@ This package has HarfBuzz for all these systems: a shared library, and a static 
 
 ### NativeAOT
 
-When an application is published with `PublishAot`, HarfBuzz is linked into its executable. There is no file of HarfBuzz to ship, and only the functions that the application uses are added. This needs nothing in the project, also when the package comes through another one.
+When an application is published with `PublishAot`, HarfBuzz is linked into its executable. There is no file of HarfBuzz to ship, and the executable is about 1 MB larger. This needs nothing in the project, also when the package comes through another one.
 
 To ship the shared library instead, turn this off in the project that is published:
 
@@ -95,7 +95,7 @@ var library = NativeLibrary.Load("/opt/homebrew/lib/libharfbuzz.0.dylib");
 harfbuzz.HarfbuzzDllImporterResolver = (libraryName, assembly, searchPath) => library;
 ```
 
-The oldest version that this package is tested with is `15.0.0`. A function that came later has its version in the [Supported API](#-supported-api) below: with an older library, calling it throws an `EntryPointNotFoundException`, and all the others work.
+The oldest version that this package is tested with is `15.0.0`. A function that came later has its version in the [Supported API](#-supported-api) below: with an older library, calling it throws an `EntryPointNotFoundException`. HarfBuzz 15.0 also never ends with some broken fonts.
 
 ## 📚 Supported API
 

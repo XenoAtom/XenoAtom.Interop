@@ -33,7 +33,7 @@ public static class NativeLibraryHelper
         }
 
         var resolver = typeof(harfbuzz).GetMethod("ResolveLibrary", BindingFlags.NonPublic | BindingFlags.Static)!;
-        Handle = (nint)resolver.Invoke(null, ["harfbuzz", typeof(harfbuzz).Assembly, null])!;
+        Handle = (nint)resolver.Invoke(null, ["xenoatom_harfbuzz", typeof(harfbuzz).Assembly, null])!;
         Assert.AreNotEqual(0, Handle, "The native library of HarfBuzz was not found");
 
         Version = Version.Parse(harfbuzz.hb_version_string());

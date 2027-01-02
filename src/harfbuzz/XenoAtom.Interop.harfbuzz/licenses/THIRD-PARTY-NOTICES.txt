@@ -3,6 +3,11 @@ The work of others in the native files of HarfBuzz 15.1.0. The generator of Xeno
   source  https://github.com/harfbuzz/harfbuzz/releases/download/15.1.0/harfbuzz-15.1.0.tar.xz
   SHA-256 0fc7c565443a5f4be7da65ac5ee5bd737d9b158dc908708b7689a0a5796b0c8d
 
+The authors of HarfBuzz
+  license MIT-Modern-Variant
+  systems Windows, macOS, Linux
+  from    the files in src/ of the source of HarfBuzz
+
 Unicode functions of Grigori Goronzy
   license ISC
   systems Windows, macOS, Linux
@@ -22,6 +27,111 @@ Data of Unicode
   license Unicode-3.0
   systems Windows, macOS, Linux
   from    https://www.unicode.org/Public/, for the tables in the source of HarfBuzz
+
+====================================================================================================
+The authors of HarfBuzz
+====================================================================================================
+
+Copyright © 1998-2004 David Turner and Werner Lemberg
+Copyright © 1999 David Turner
+Copyright © 2004,2007,2009 Red Hat, Inc.
+Copyright © 2004,2007,2009,2010 Red Hat, Inc.
+Copyright © 2005 Werner Lemberg
+Copyright © 2006 Behdad Esfahbod
+Copyright © 2007 Chris Wilson
+Copyright © 2007,2008,2009 Red Hat, Inc.
+Copyright © 2007,2008,2009,2010 Red Hat, Inc.
+Copyright © 2009 Keith Stribley
+Copyright © 2009 Red Hat, Inc.
+Copyright © 2009,2010 Red Hat, Inc.
+Copyright © 2010 Google, Inc.
+Copyright © 2010 Red Hat, Inc.
+Copyright © 2010,2011 Google, Inc.
+Copyright © 2010,2011,2012 Google, Inc.
+Copyright © 2010,2011,2012,2013 Google, Inc.
+Copyright © 2010,2011,2013 Google, Inc.
+Copyright © 2010,2012 Google, Inc.
+Copyright © 2010,2012,2013 Google, Inc.
+Copyright © 2011 Codethink Limited
+Copyright © 2011 Google, Inc.
+Copyright © 2011 Martin Hosken
+Copyright © 2011 SIL International
+Copyright © 2011,2012 Google, Inc.
+Copyright © 2011,2012,2013 Google, Inc.
+Copyright © 2011,2012,2014 Google, Inc.
+Copyright © 2011,2014 Google, Inc.
+Copyright © 2012 Google, Inc.
+Copyright © 2012 Mozilla Foundation.
+Copyright © 2012,2013 Google, Inc.
+Copyright © 2012,2013 Mozilla Foundation.
+Copyright © 2012,2017 Google, Inc.
+Copyright © 2012,2018 Google, Inc.
+Copyright © 2013 Google, Inc.
+Copyright © 2013 Red Hat, Inc.
+Copyright © 2013-2015 Alexei Podtelezhnikov
+Copyright © 2014 Google, Inc.
+Copyright © 2015 Google, Inc.
+Copyright © 2015 Mozilla Foundation.
+Copyright © 2015-2019 Ebrahim Byagowi
+Copyright © 2016 Elie Roux <elie.roux@telecom-bretagne.eu>
+Copyright © 2016 Google, Inc.
+Copyright © 2016 Igalia S.L.
+Copyright © 2017 Google, Inc.
+Copyright © 2018 Adobe Inc.
+Copyright © 2018 Ebrahim Byagowi
+Copyright © 2018 Ebrahim Byagowi.
+Copyright © 2018 Google, Inc.
+Copyright © 2018 Khaled Hosny
+Copyright © 2018,2019,2020 Ebrahim Byagowi
+Copyright © 2018-2019 Ebrahim Byagowi
+Copyright © 2019 Adobe Inc.
+Copyright © 2019 Adobe, Inc.
+Copyright © 2019 Ebrahim Byagowi
+Copyright © 2019 Facebook, Inc.
+Copyright © 2019, Facebook Inc.
+Copyright © 2019-2020 Ebrahim Byagowi
+Copyright © 2019-2026 Ebrahim Byagowi
+Copyright © 2020 Ebrahim Byagowi
+Copyright © 2020 Google, Inc.
+Copyright © 2021 Behdad Esfahbod
+Copyright © 2021 Behdad Esfahbod.
+Copyright © 2021 Google, Inc.
+Copyright © 2021 Khaled Hosny
+Copyright © 2021, 2022 Black Foundry
+Copyright © 2022 Behdad Esfahbod
+Copyright © 2022 Google, Inc.
+Copyright © 2022 Matthias Clasen
+Copyright © 2022 Red Hat, Inc
+Copyright © 2022 Red Hat, Inc.
+Copyright © 2023 Behdad Esfahbod
+Copyright © 2023 Google, Inc.
+Copyright © 2024 Adobe, Inc.
+Copyright © 2024 David Corbett
+Copyright © 2024 Google, Inc.
+Copyright © 2025 Behdad Esfahbod
+Copyright © 2025 Google, Inc.
+Copyright © 2025 Skef Iterum
+Copyright © 2026 Behdad Esfahbod
+Copyright © 2026 Google, Inc.
+Copyright © 2026 Khaled Hosny
+
+Permission is hereby granted, without written agreement and without
+license or royalty fees, to use, copy, modify, and distribute this
+software and its documentation for any purpose, provided that the
+above copyright notice and the following two paragraphs appear in
+all copies of this software.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE TO ANY PARTY FOR
+DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES
+ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION, EVEN
+IF THE COPYRIGHT HOLDER HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH
+DAMAGE.
+
+THE COPYRIGHT HOLDER SPECIFICALLY DISCLAIMS ANY WARRANTIES, INCLUDING,
+BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS FOR A PARTICULAR PURPOSE.  THE SOFTWARE PROVIDED HEREUNDER IS
+ON AN "AS IS" BASIS, AND THE COPYRIGHT HOLDER HAS NO OBLIGATION TO
+PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
 
 ====================================================================================================
 Unicode functions of Grigori Goronzy

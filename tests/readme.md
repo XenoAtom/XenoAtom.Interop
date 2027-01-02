@@ -1,6 +1,6 @@
 # Alpine Linux 3.25 Multi-Architecture Real-World Test Suite
 
-This directory provides a Docker-based test harness that executes all `XenoAtom.Interop` test suites against the **real Alpine Linux 3.25 native shared libraries** on both **`x64` (`linux/amd64`)** and **`arm64` (`linux/arm64`)**.
+This directory provides a Docker-based test harness that executes all `XenoAtom.Interop` test suites against the **real Alpine Linux 3.25 native shared libraries** on both **`x64` (`linux/amd64`)** and **`arm64` (`linux/arm64`)**. The suites of `accesskit`, `harfbuzz` and `sdl3` use the files of their packages for musl instead.
 
 ## What is included
 

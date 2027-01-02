@@ -17,13 +17,18 @@ public static unsafe partial class harfbuzz
 {
     private const DllImportSearchPath DefaultDllImportSearchPath = DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.ApplicationDirectory | DllImportSearchPath.UserDirectories | DllImportSearchPath.UseDllDirectoryForDependencies;
 
-    // The targets of the package have this name too, to link the static library with NativeAOT. Then the resolver is not called.
-    private const string LibraryName = "harfbuzz";
-
     /// <summary>
     /// The library of this package. No other library has this name, so an application never gets another one in its place.
     /// </summary>
-    private const string LibraryNamePackage = "xenoatom_harfbuzz";
+    /// <remarks>
+    /// The targets of the package have this name too, to link the static library with NativeAOT. Then the resolver is not called.
+    /// </remarks>
+    private const string LibraryName = "xenoatom_harfbuzz";
+
+    /// <summary>
+    /// The library of the system. It is also the name that <see cref="HarfbuzzDllImporterResolver"/> is called with.
+    /// </summary>
+    private const string LibraryNameSystem = "harfbuzz";
 
     /// <summary>
     /// The library of the packages HarfBuzzSharp.NativeAssets.*, for a system that this package has no library for.
@@ -58,7 +63,7 @@ public static unsafe partial class harfbuzz
             return 0;
         }
 
-        var library = HarfbuzzDllImporterResolver?.Invoke(libraryName, assembly, searchPath) ?? 0;
+        var library = HarfbuzzDllImporterResolver?.Invoke(LibraryNameSystem, assembly, searchPath) ?? 0;
         if (library != 0)
         {
             return library;
@@ -83,12 +88,12 @@ public static unsafe partial class harfbuzz
     {
         if (OperatingSystem.IsWindows())
         {
-            return [LibraryNamePackage, LibraryNameHarfBuzzSharp, LibraryName, "libharfbuzz-0"];
+            return [LibraryName, LibraryNameHarfBuzzSharp, LibraryNameSystem, "libharfbuzz-0"];
         }
 
         return OperatingSystem.IsMacOS()
-            ? [LibraryNamePackage, LibraryNameHarfBuzzSharp, "libharfbuzz.0.dylib", LibraryName]
-            : [LibraryNamePackage, LibraryNameHarfBuzzSharp, "libharfbuzz.so.0", LibraryName];
+            ? [LibraryName, LibraryNameHarfBuzzSharp, "libharfbuzz.0.dylib", LibraryNameSystem]
+            : [LibraryName, LibraryNameHarfBuzzSharp, "libharfbuzz.so.0", LibraryNameSystem];
     }
 
     /// <summary>

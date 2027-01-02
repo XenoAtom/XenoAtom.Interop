@@ -13,6 +13,8 @@
   <!-- The static libraries for NativeAOT. An application that gets this package through another one uses buildTransitive. -->
   <ItemGroup>
     <None Include="buildTransitive\**" Pack="true" PackagePath="build;buildTransitive" />
+    <!-- Android can't use the files for Linux, which NuGet would take for it: this empty file stands for no library -->
+    <None Include="_._" Pack="true" PackagePath="runtimes/linux-bionic-arm64/native;runtimes/linux-bionic-x64/native" />
   </ItemGroup>
 
 </Project>

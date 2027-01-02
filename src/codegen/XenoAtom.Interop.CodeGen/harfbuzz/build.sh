@@ -28,7 +28,7 @@ lower_names() { # folder
 SOURCE=source/src/harfbuzz.cc
 FLAGS="-DNDEBUG -fno-rtti -fno-threadsafe-statics -Wno-everything"
 UNIX_FLAGS="$FLAGS -std=c++17 -O2 -fPIC -fno-exceptions -fvisibility=hidden -fvisibility-inlines-hidden -fstack-protector-strong \
-    -DHAVE_PTHREAD -DHAVE_UNISTD_H -DHAVE_SYS_MMAN_H -DHAVE_MMAP -DHAVE_SYSCONF -DHAVE_NEWLOCALE -DHAVE_USELOCALE"
+    -DHAVE_PTHREAD -DHAVE_UNISTD_H -DHAVE_SYS_MMAN_H -DHAVE_MMAP -DHAVE_MPROTECT -DHAVE_SYSCONF -DHAVE_NEWLOCALE -DHAVE_USELOCALE"
 # The functions of the API are only visible in the shared library: an executable with the static one must not give them to the other libraries of the process
 EXPORT='-DHB_EXTERN=__attribute__((visibility("default")))extern'
 
@@ -63,7 +63,8 @@ build_windows() { # runtime identifier, target of the compiler, architecture of 
     # The runtime of Visual C++ is in the DLL, and the one of C is a part of Windows: there is nothing to install
     lld-link /nologo /dll /Brepro /nodefaultlib /opt:ref /opt:icf $4 "/libpath:$3" "$1/shared.obj" libcmt.lib libvcruntime.lib ucrt.lib kernel32.lib \
         "/implib:$1/import.lib" "/out:out/$1/native/$NAME.dll"
-    llvm-objcopy --strip-debug "$1/$NAME.obj"
+    # The headers of Visual C++ ask the linker for the C++ library, which HarfBuzz doesn't use
+    llvm-objcopy --strip-debug --remove-section=.drectve "$1/$NAME.obj"
     llvm-lib /nologo "/out:out/$1/static/$NAME.lib" "$1/$NAME.obj"
 }
 

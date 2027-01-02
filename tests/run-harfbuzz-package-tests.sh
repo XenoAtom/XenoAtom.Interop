@@ -68,7 +68,8 @@ publish portable & jobs+=($!)
 publish system -r "$RID" --self-contained false & jobs+=($!)
 publish self-contained -r "$RID" --self-contained & jobs+=($!)
 publish single-file -r "$RID" --self-contained -p:PublishSingleFile=true & jobs+=($!)
-publish other-system -r linux-arm --self-contained false & jobs+=($!)
+publish linux-arm -r linux-arm --self-contained false & jobs+=($!)
+publish android -r linux-bionic-arm64 --self-contained false -p:UseAppHost=false & jobs+=($!)
 for job in "${jobs[@]}"; do wait "$job"; done
 
 # NativeAOT uses all the processors
@@ -87,8 +88,9 @@ check "Single file" single-file "$LIBRARY" "$WORK/single-file/App$EXE"
 check "NativeAOT" aot "" "$WORK/aot/App$EXE"
 check "NativeAOT with the shared library" aot-shared "$LIBRARY" "$WORK/aot-shared/App$EXE"
 
-# The package has no library for this system: there is nothing to ship, and nothing to link
-check "For linux-arm" other-system "" true
-[[ "$(dotnet msbuild "$WORK/source-other-system/App" -getItem:DirectPInvoke -p:RuntimeIdentifier=linux-arm -p:PublishAot=true)" != *harfbuzz* ]]
+# The package has no library for these systems: there is nothing to ship, and nothing to link
+check "For linux-arm" linux-arm "" true
+check "For Android" android "" true
+[[ "$(dotnet msbuild "$WORK/source-linux-arm/App" -getItem:DirectPInvoke -p:RuntimeIdentifier=linux-arm -p:PublishAot=true)" != *harfbuzz* ]]
 
 echo "=== The package works on $RID. Size of the executables with NativeAOT: $(wc -c < "$WORK/aot/App$EXE") with HarfBuzz, $(wc -c < "$WORK/aot-shared/App$EXE") without."

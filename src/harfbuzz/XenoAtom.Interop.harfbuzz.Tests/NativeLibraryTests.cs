@@ -44,7 +44,7 @@ public partial class NativeLibraryTests
 
         // The names of the sections, of the libraries and of their versions are in the files as they are
         var text = Encoding.Latin1.GetString(data);
-        foreach (var unexpected in (string[])[".debug_", ".debug$", "__DWARF", ".llvmbc", "__LLVM", ".gnu.lto", "libstdc++", "libc++", "VCRUNTIME", "MSVCP", "libharfbuzz.so"])
+        foreach (var unexpected in (string[])[".debug_", ".debug$", "__DWARF", ".llvmbc", "__LLVM", ".gnu.lto", "libstdc++", "libc++", "VCRUNTIME", "MSVCP", "/DEFAULTLIB", "libharfbuzz.so"])
         {
             Assert.IsFalse(text.Contains(unexpected, StringComparison.Ordinal), $"The file has '{unexpected}'");
         }

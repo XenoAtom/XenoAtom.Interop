@@ -63,7 +63,7 @@ public class NativeFunctionTests
                 requestedName = name;
                 return 123;
             };
-            Assert.AreEqual(123, resolver("harfbuzz", assembly, null));
+            Assert.AreEqual(123, resolver("xenoatom_harfbuzz", assembly, null));
             Assert.AreEqual("harfbuzz", requestedName);
 
             // Not a library of this binding
@@ -73,7 +73,7 @@ public class NativeFunctionTests
 
             // The default library after a function that returns nothing. It is not there if the tests run with the path of a library.
             HarfbuzzDllImporterResolver = (_, _, _) => 0;
-            var library = resolver("harfbuzz", assembly, null);
+            var library = resolver("xenoatom_harfbuzz", assembly, null);
             if (previous is null)
             {
                 Assert.AreEqual(NativeLibraryHelper.Handle, library);
