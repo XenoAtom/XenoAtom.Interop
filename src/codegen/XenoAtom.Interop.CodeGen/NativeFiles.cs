@@ -5,6 +5,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
@@ -70,14 +71,51 @@ internal class NativeFiles
     {
         var (destination, name) = GetDestination(runtimeIdentifier, fileName);
         var entry = AddEntry();
-        if (!File.Exists(destination) || !_previousList.Contains(await GetEntry(), StringComparison.Ordinal))
+        if (!await IsCurrent(destination, name, origin, change))
         {
             await make(destination);
         }
-        entry.Append(await GetEntry());
-
-        async Task<string> GetEntry() => $"\n{name}\n{origin}  package {await GetSha256(destination)}{change}\n";
+        entry.Append(await GetEntry(destination, name, origin, change));
     }
+
+    /// <summary>
+    /// Makes several files at once, as <see cref="Make"/> does for one: all of them again when one is missing or has changed.
+    /// </summary>
+    /// <param name="paths">The paths of the files, as <c>linux-x64/native/libname.so</c>.</param>
+    /// <param name="origin">The lines of the list that say where the files come from.</param>
+    /// <param name="make">Writes the files to the folder that it receives, with these paths.</param>
+    public async Task MakeAll(IEnumerable<string> paths, string origin, Func<string, Task> make)
+    {
+        var files = paths.Select(path => (Path: path, Destination: Path.Combine(_projectFolder, "runtimes", path), Name: $"runtimes/{path}", Entry: AddEntry())).ToList();
+        var areCurrent = await Task.WhenAll(files.Select(file => IsCurrent(file.Destination, file.Name, origin, string.Empty)));
+        if (areCurrent.Contains(false))
+        {
+            var folder = Directory.CreateTempSubdirectory("xenoatom-interop-");
+            try
+            {
+                await make(folder.FullName);
+                foreach (var file in files)
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(file.Destination)!);
+                    File.Copy(Path.Combine(folder.FullName, file.Path), file.Destination, true);
+                }
+            }
+            finally
+            {
+                folder.Delete(true);
+            }
+        }
+
+        foreach (var file in files)
+        {
+            file.Entry.Append(await GetEntry(file.Destination, file.Name, origin, string.Empty));
+        }
+    }
+
+    private async Task<bool> IsCurrent(string file, string name, string origin, string change)
+        => File.Exists(file) && _previousList.Contains(await GetEntry(file, name, origin, change), StringComparison.Ordinal);
+
+    private static async Task<string> GetEntry(string file, string name, string origin, string change) => $"\n{name}\n{origin}  package {await GetSha256(file)}{change}\n";
 
     /// <summary>
     /// Copies the licenses of the native library to the folder <c>licenses</c> of the package.

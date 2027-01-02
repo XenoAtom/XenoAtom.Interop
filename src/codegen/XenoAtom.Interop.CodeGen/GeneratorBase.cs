@@ -101,6 +101,11 @@ public abstract class GeneratorBase
             var version = packageInfo.Version;
             version = Regex.Replace(version, "-r.*$", string.Empty);
             NativeVersion = version;
+
+            if (Descriptor.Release is { } source && source.Version != version)
+            {
+                throw new InvalidOperationException($"The header files of {LibName} have the version {version}, and its native binaries {source.Version}: change the release in the descriptor");
+            }
         }
         else if (Descriptor.Release is { } release)
         {
@@ -332,13 +337,31 @@ public abstract class GeneratorBase
 
         if (csCompilation != null)
         {
-            if (Descriptor.Release is { } release)
+            if (Descriptor.Release != null)
             {
-                AppendReleaseDescription(builder, release);
+                AppendNativeBinaries(builder);
             }
             else
             {
-                AppendApkDescription(builder);
+                AppendCompatibleNativeBinaries(builder);
+            }
+
+            builder.AppendLine();
+            builder.AppendLine("## 📚 Supported API");
+            builder.AppendLine();
+            builder.AppendLine("> This package is based on the following header version:");
+            builder.AppendLine("> ");
+            if (Descriptor.ApkDeps.Length > 0)
+            {
+                var packageInfo = Apk.GetPackages(ApkManager.DefaultArch)[Descriptor.ApkDeps[0]];
+                builder.AppendLine($"> - {LibName} C include headers: [`{Descriptor.ApkDeps[0]}`]({Apk.GetPackageDescriptionUrl(packageInfo)})");
+                builder.AppendLine($"> - Version: `{packageInfo.Version}`");
+                builder.AppendLine($"> - Distribution: AlpineLinux `{Apk.Version}`");
+            }
+            else
+            {
+                builder.AppendLine($"> - {LibName} C include headers: [the official release]({Descriptor.Release!.PageUrl})");
+                builder.AppendLine($"> - Version: `{Descriptor.Release.Version}`");
             }
             builder.AppendLine();
             builder.AppendLine("The following API were automatically generated from the C/C++ code:");
@@ -380,7 +403,7 @@ public abstract class GeneratorBase
         _packageDescriptionMarkdown = builder.ToString();
     }
 
-    private void AppendApkDescription(StringBuilder builder)
+    private void AppendCompatibleNativeBinaries(StringBuilder builder)
     {
         var packageInfo = Apk.GetPackages(ApkManager.DefaultArch)[Descriptor.ApkDeps[0]];
 
@@ -410,18 +433,9 @@ public abstract class GeneratorBase
         {
             builder.AppendLine(nativeVersionMarkdown);
         }
-
-        builder.AppendLine();
-        builder.AppendLine("## 📚 Supported API");
-        builder.AppendLine();
-        builder.AppendLine("> This package is based on the following header version:");
-        builder.AppendLine("> ");
-        builder.AppendLine($"> - {LibName} C include headers: [`{Descriptor.ApkDeps[0]}`]({Apk.GetPackageDescriptionUrl(packageInfo)})");
-        builder.AppendLine($"> - Version: `{packageInfo.Version}`");
-        builder.AppendLine($"> - Distribution: AlpineLinux `{Apk.Version}`");
     }
 
-    private void AppendReleaseDescription(StringBuilder builder, NativeRelease release)
+    private void AppendNativeBinaries(StringBuilder builder)
     {
         builder.AppendLine("## 📦 Native Binaries");
         builder.AppendLine();
@@ -429,14 +443,6 @@ public abstract class GeneratorBase
         {
             builder.AppendLine(nativeVersionMarkdown);
         }
-
-        builder.AppendLine();
-        builder.AppendLine("## 📚 Supported API");
-        builder.AppendLine();
-        builder.AppendLine("> This package is based on the following header version:");
-        builder.AppendLine("> ");
-        builder.AppendLine($"> - {LibName} C include headers: [the official release]({release.PageUrl})");
-        builder.AppendLine($"> - Version: `{release.Version}`");
     }
 
     private string PatchFileName(string text)

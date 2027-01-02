@@ -15,6 +15,7 @@ namespace XenoAtom.Interop.CodeGen;
 
 /// <summary>
 /// An official release of a native library, for a library that Alpine Linux doesn't have, or that has more systems than Alpine Linux.
+/// With packages of Alpine Linux in <see cref="LibDescriptor.ApkDeps"/>, the headers come from them, and the native binaries are built from the release.
 /// </summary>
 /// <param name="Version">The version of the native library.</param>
 /// <param name="Archive">The archive of the release.</param>
@@ -54,15 +55,29 @@ public record NativeRelease(string Version, NativeArchive Archive, string PageUr
     public async Task<string> Extract(string libName)
     {
         var cacheFolder = GetCacheFolder(libName);
-        var zipFile = await Archive.Download(cacheFolder);
+        var archive = await Archive.Download(cacheFolder);
 
-        // Always from the zip file that was just checked
+        // Always from the archive that was just checked
         var contentFolder = Path.Combine(cacheFolder, "content");
         if (Directory.Exists(contentFolder))
         {
             Directory.Delete(contentFolder, true);
         }
-        ZipFile.ExtractToDirectory(zipFile, contentFolder);
+        if (archive.EndsWith(".zip", StringComparison.Ordinal))
+        {
+            ZipFile.ExtractToDirectory(archive, contentFolder);
+        }
+        else
+        {
+            // .NET can't read .tar.xz. The path is relative: some versions of tar take C: for the name of a computer.
+            Directory.CreateDirectory(contentFolder);
+            using var process = Process.Start(new ProcessStartInfo("tar", ["-xf", $"../{Path.GetFileName(archive)}"]) { WorkingDirectory = contentFolder })!;
+            await process.WaitForExitAsync();
+            if (process.ExitCode != 0)
+            {
+                throw new InvalidOperationException($"tar failed with the exit code {process.ExitCode}");
+            }
+        }
 
         // The files are in a folder with the name of the release
         return Directory.GetFileSystemEntries(contentFolder) is [var folder] && Directory.Exists(folder) ? folder : contentFolder;
@@ -82,12 +97,17 @@ public record NativeRelease(string Version, NativeArchive Archive, string PageUr
 public record NativeArchive(string Url, string Sha256)
 {
     /// <summary>
+    /// Gets the name of the file.
+    /// </summary>
+    public string FileName => Path.GetFileName(new Uri(Url).LocalPath);
+
+    /// <summary>
     /// Downloads the file, or takes it from the folder.
     /// </summary>
     /// <returns>The path of the file.</returns>
     public async Task<string> Download(string folder)
     {
-        var file = Path.Combine(folder, Path.GetFileName(new Uri(Url).LocalPath));
+        var file = Path.Combine(folder, FileName);
         if (File.Exists(file) && await NativeFiles.GetSha256(file) == Sha256)
         {
             return file;

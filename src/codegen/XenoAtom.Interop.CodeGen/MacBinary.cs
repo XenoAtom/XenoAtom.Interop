@@ -13,10 +13,30 @@ using System.Threading.Tasks;
 namespace XenoAtom.Interop.CodeGen;
 
 /// <summary>
-/// Reads the native binaries of a release for macOS, on any system.
+/// Reads the native binaries of a release for macOS, on any system, and builds the ones that a release doesn't have.
 /// </summary>
 internal static class MacBinary
 {
+    /// <summary>
+    /// The environment variable with the Mac to build on when this is another system, as <c>user@host</c> for ssh.
+    /// </summary>
+    private const string HostVariable = "XENOATOM_INTEROP_MAC";
+
+    /// <summary>
+    /// Runs a script on macOS: here, or on the computer of <see cref="HostVariable"/>. The files are its standard input and output, as for <see cref="Docker.Run"/>.
+    /// </summary>
+    public static Task RunScript(string script, string source, string destination)
+    {
+        if (OperatingSystem.IsMacOS())
+        {
+            return Docker.RunWithFiles(new("sh", ["-c", script]), source, destination);
+        }
+
+        var host = Environment.GetEnvironmentVariable(HostVariable) ?? throw new InvalidOperationException($"The files for macOS are built on a Mac: run the generator there, or set {HostVariable} to user@host");
+        // The shell of the user can be another one
+        return Docker.RunWithFiles(new("ssh", [host, $"sh -c '{script.Replace("'", "'\\''")}'"]), source, destination);
+    }
+
     /// <summary>
     /// Extracts one file of a disk image (.dmg). macOS can do it, and the other systems need 7-Zip.
     /// </summary>

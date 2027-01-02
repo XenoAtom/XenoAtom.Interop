@@ -17,9 +17,15 @@ internal static class Docker
     /// <summary>
     /// Runs a script in a new container. The files are its standard input and output: Docker doesn't see all folders of the computer.
     /// </summary>
-    public static async Task Run(string platform, string image, string script, string source, string destination)
+    public static Task Run(string platform, string image, string script, string source, string destination)
+        => RunWithFiles(new("docker", ["run", "--rm", "-i", "--platform", platform, image, "sh", "-c", script]), source, destination);
+
+    /// <summary>
+    /// Runs a program with a file as its standard input, and another one as its standard output.
+    /// </summary>
+    public static async Task RunWithFiles(ProcessStartInfo startInfo, string source, string destination)
     {
-        var startInfo = new ProcessStartInfo("docker", ["run", "--rm", "-i", "--platform", platform, image, "sh", "-c", script]) { RedirectStandardInput = true, RedirectStandardOutput = true };
+        startInfo.RedirectStandardInput = startInfo.RedirectStandardOutput = true;
         using var process = Process.Start(startInfo)!;
         await using (var output = File.Create(destination))
         {
@@ -36,7 +42,7 @@ internal static class Docker
         if (process.ExitCode != 0)
         {
             File.Delete(destination);
-            throw new InvalidOperationException($"Docker failed with the exit code {process.ExitCode}");
+            throw new InvalidOperationException($"{startInfo.FileName} failed with the exit code {process.ExitCode}");
         }
     }
 }

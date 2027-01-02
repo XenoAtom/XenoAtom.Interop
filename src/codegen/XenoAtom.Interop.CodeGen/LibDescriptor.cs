@@ -23,7 +23,7 @@ public record LibDescriptor
     public string[] ApkDeps { get; init; } = [];
 
     /// <summary>
-    /// Gets the official release that has the headers and the native binaries, for a library that Alpine Linux doesn't have.
+    /// Gets the official release with the headers and the native binaries, or with the source of the native binaries if <see cref="ApkDeps"/> has the headers.
     /// </summary>
     public NativeRelease? Release { get; init; }
 

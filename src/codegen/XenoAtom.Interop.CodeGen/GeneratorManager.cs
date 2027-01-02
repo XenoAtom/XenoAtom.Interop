@@ -112,6 +112,11 @@ public class GeneratorManager
                         newReadme.AppendLine($"The native binaries of `{libDescriptor.Name}` come from its [official release]({libDescriptor.Release!.PageUrl}).");
                         continue;
                     }
+                    if (libDescriptor.ApkDeps.Length > 0)
+                    {
+                        newReadme.AppendLine($"The native binaries of `{libDescriptor.Name}` are built from the source of its [official release]({libDescriptor.Release!.PageUrl}), with the version of the header files.");
+                        continue;
+                    }
                     newReadme.AppendLine($"The header files and the native binaries of `{libDescriptor.Name}` come from its [official release]({libDescriptor.Release!.PageUrl}). The binaries that the release doesn't have {libDescriptor.Release.OtherBinaries}.");
                 }
                 newReadme.AppendLine();
