@@ -1,0 +1,23 @@
+<Project>
+  <!--
+    With NativeAOT, HarfBuzz is linked into the executable, and its shared library is not published.
+    Set this property to false to publish the shared library instead, as without NativeAOT.
+  -->
+  <PropertyGroup>
+    <XenoAtomInteropHarfbuzzStaticLinking Condition="'$(XenoAtomInteropHarfbuzzStaticLinking)' == ''">true</XenoAtomInteropHarfbuzzStaticLinking>
+  </PropertyGroup>
+
+  <!-- There is nothing to link for a system without a static library, or into a static library (NativeLib=Static): both use a shared library. -->
+  <ItemGroup Condition="'$(PublishAot)' == 'true' and '$(XenoAtomInteropHarfbuzzStaticLinking)' == 'true' and '$(NativeLib)' != 'Static'">
+    <_XenoAtomInteropHarfbuzzStaticLibrary Include="$(MSBuildThisFileDirectory)..\runtimes\$(RuntimeIdentifier)\static\*" Condition="'$(RuntimeIdentifier)' != ''" />
+    <NativeLibrary Include="@(_XenoAtomInteropHarfbuzzStaticLibrary)" />
+    <!-- The name in the binding, not the one of the file. This item without the library would be an error of the linker. -->
+    <DirectPInvoke Include="@(_XenoAtomInteropHarfbuzzStaticLibrary->'harfbuzz')" />
+  </ItemGroup>
+
+  <Target Name="_XenoAtomInteropHarfbuzzRemoveSharedLibrary" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'@(_XenoAtomInteropHarfbuzzStaticLibrary)' != ''">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Filename)' == 'xenoatom_harfbuzz' or '%(Filename)' == 'libxenoatom_harfbuzz'" />
+    </ItemGroup>
+  </Target>
+</Project>

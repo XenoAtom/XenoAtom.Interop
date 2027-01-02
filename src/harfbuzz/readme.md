@@ -1,6 +1,6 @@
 # XenoAtom.Interop.harfbuzz [![Build Status](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_harfbuzz.yml/badge.svg)](https://github.com/XenoAtom/XenoAtom.Interop/actions/workflows/ci_build_harfbuzz.yml) [![NuGet](https://img.shields.io/nuget/v/XenoAtom.Interop.harfbuzz.svg)](https://www.nuget.org/packages/XenoAtom.Interop.harfbuzz/)
 
-This package provides a low-level and modern .NET P/Invoke wrapper around the HarfBuzz text shaping library.
+This package provides a low-level and modern .NET P/Invoke wrapper around the HarfBuzz text shaping library, with its native binaries.
 
 ## ♻️ XenoAtom.Interop
 
@@ -49,36 +49,53 @@ hb_blob_destroy(blob);
 - A callback is a function pointer to a static method with the attribute `[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]`: `hb_draw_funcs_set_move_to_func(funcs, new(&MoveTo), null, default)`.
 - `hb_tag_t`, `hb_color_t`, `hb_bool_t` and the handles are types of their own. Code points, glyph indices and positions are plain numbers (`uint` and `int`).
 
-## 📦 Compatible Native Binaries
+## 📦 Native Binaries
 
-This library does not provide C native binaries but only P/Invoke .NET bindings to `harfbuzz` `15.1.0-r0`.
+This package has HarfBuzz for all these systems: a shared library, and a static one for NativeAOT. Both are built by XenoAtom.Interop from the source of the [official release](https://github.com/harfbuzz/harfbuzz/releases/tag/15.1.0). The file [`native-files.txt`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/harfbuzz/XenoAtom.Interop.harfbuzz/native-files.txt) has their hashes, and how each one was built.
 
-If the native library is already installed on your system, check the version installed. If you are using this library on Alpine Linux, see the compatible version in the [Supported API](#supported-api) section below.
-Other OS might require a different setup.
+| System | Needs |
+| ------ | ----- |
+| `win-x64`, `win-x86`, `win-arm64` | |
+| `osx-x64` | macOS 10.15 |
+| `osx-arm64` | macOS 11.0 |
+| `linux-x64` | glibc 2.14 |
+| `linux-arm64` | glibc 2.17 |
+| `linux-musl-x64`, `linux-musl-arm64` | musl |
 
-For convenience, you can install an existing NuGet package (outside of XenoAtom.Interop project) that is providing native binaries.
-The following packages were tested and are compatible with **XenoAtom.Interop.harfbuzz**:
+- An application that is published for one runtime identifier only gets the shared library of this one, of 1.4 MB.
+- The files have all the functions of the [Supported API](#-supported-api) below, and no other library is needed: no C++ runtime, and no GLib, FreeType, ICU or Graphite.
+- It is the same compiler on all systems, Clang, which makes the fastest code for HarfBuzz. On Windows, a text takes 27% less time than with Visual C++.
+- The name of the library is `xenoatom_harfbuzz`. An application can also have the one of its system, as GTK does, or the one of HarfBuzzSharp: this binding always uses its own.
+- The license of HarfBuzz is in the folder `licenses` of the package. Its file `THIRD-PARTY-NOTICES.txt` has those of the work of others in HarfBuzz: an application has to ship them too.
 
-| NuGet Package with Native Binaries | Version |
-|------------------------------------|---------|
-| [HarfBuzzSharp.NativeAssets.Linux](https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Linux) | `15.0.0.100`
-| [HarfBuzzSharp.NativeAssets.macOS](https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.macOS) | `15.0.0.100`
-| [HarfBuzzSharp.NativeAssets.Win32](https://www.nuget.org/packages/HarfBuzzSharp.NativeAssets.Win32) | `15.0.0.100`
+### NativeAOT
 
-The oldest version of HarfBuzz that this package is tested with is `15.0.0`. A function that came later has its version in the [Supported API](#-supported-api) below: with an older library, calling it throws an `EntryPointNotFoundException`, and all the others work.
+When an application is published with `PublishAot`, HarfBuzz is linked into its executable. There is no file of HarfBuzz to ship, and only the functions that the application uses are added. This needs nothing in the project, also when the package comes through another one.
 
-The library is loaded by the first of these names that is found:
+To ship the shared library instead, turn this off in the project that is published:
 
-1. `libHarfBuzzSharp`, from the packages above, if the application references them.
+```xml
+<PropertyGroup>
+  <XenoAtomInteropHarfbuzzStaticLinking>false</XenoAtomInteropHarfbuzzStaticLinking>
+</PropertyGroup>
+```
+
+### Another library
+
+On a system that is not in the table, the library is loaded by the first of these names that is found:
+
+1. `libHarfBuzzSharp`, if the application references a package `HarfBuzzSharp.NativeAssets.*`.
 2. `libharfbuzz.so.0` on Linux, `libharfbuzz.0.dylib` on macOS, `harfbuzz.dll` or `libharfbuzz-0.dll` on Windows.
 3. `harfbuzz`, with the prefix and the extension of the platform.
 
-To load another library, set `harfbuzz.HarfbuzzDllImporterResolver` before the first call:
+To load another library on any system, set `harfbuzz.HarfbuzzDllImporterResolver` before the first call. With NativeAOT, also turn off the static linking: the function is not called for a library that is a part of the executable.
 
 ```csharp
 var library = NativeLibrary.Load("/opt/homebrew/lib/libharfbuzz.0.dylib");
 harfbuzz.HarfbuzzDllImporterResolver = (libraryName, assembly, searchPath) => library;
 ```
+
+The oldest version that this package is tested with is `15.0.0`. A function that came later has its version in the [Supported API](#-supported-api) below: with an older library, calling it throws an `EntryPointNotFoundException`, and all the others work.
 
 ## 📚 Supported API
 

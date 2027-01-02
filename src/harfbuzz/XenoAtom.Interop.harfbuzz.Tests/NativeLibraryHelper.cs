@@ -8,13 +8,13 @@ using System.Runtime.InteropServices;
 namespace XenoAtom.Interop.Tests;
 
 /// <summary>
-/// The library that the tests run with: the one of HarfBuzzSharp by default, the one of the system with the build property
-/// <c>UseSystemNativeLibraries=true</c>, or any other with its path in the environment variable <c>XENOATOM_HARFBUZZ_LIBRARY</c>.
+/// The library that the tests run with: the one of the package, or another one with its path or its name in the environment variable
+/// <c>XENOATOM_HARFBUZZ_LIBRARY</c>. The name <c>libHarfBuzzSharp</c> is the oldest version of the readme.
 /// </summary>
 [TestClass]
 public static class NativeLibraryHelper
 {
-    private static string? LibraryPath => Environment.GetEnvironmentVariable("XENOATOM_HARFBUZZ_LIBRARY");
+    public static string? LibraryPath => Environment.GetEnvironmentVariable("XENOATOM_HARFBUZZ_LIBRARY");
 
     /// <summary>
     /// Gets the library that the binding calls.
@@ -28,7 +28,7 @@ public static class NativeLibraryHelper
     {
         if (!string.IsNullOrEmpty(LibraryPath))
         {
-            var library = NativeLibrary.Load(LibraryPath);
+            var library = NativeLibrary.Load(LibraryPath, typeof(NativeLibraryHelper).Assembly, null);
             harfbuzz.HarfbuzzDllImporterResolver = (_, _, _) => library;
         }
 

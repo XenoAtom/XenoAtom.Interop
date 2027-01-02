@@ -26,15 +26,21 @@ public class NativeFunctionTests
     /// </summary>
     private static readonly string[] InlineFunctions = ["hb_color_get_alpha", "hb_color_get_blue", "hb_color_get_green", "hb_color_get_red", "hb_glyph_info_get_glyph_flags"];
 
-    [TestMethod]
-    public void AllFunctions_AreInTheLibrary()
-    {
+    /// <summary>
+    /// Gets the names of the native functions of the binding.
+    /// </summary>
+    internal static List<string> GetFunctions()
         // hb_version_string_ is the raw function of hb_version_string
-        var functions = typeof(harfbuzz).GetMethods(BindingFlags.Public | BindingFlags.Static)
+        => typeof(harfbuzz).GetMethods(BindingFlags.Public | BindingFlags.Static)
             .Select(x => x.Name.TrimEnd('_'))
             .Where(x => x.StartsWith("hb_", StringComparison.Ordinal))
             .Distinct()
             .ToList();
+
+    [TestMethod]
+    public void AllFunctions_AreInTheLibrary()
+    {
+        var functions = GetFunctions();
         Assert.IsTrue(functions.Count >= 524, $"{functions.Count}");
         CollectionAssert.IsSubsetOf(InlineFunctions, functions);
 

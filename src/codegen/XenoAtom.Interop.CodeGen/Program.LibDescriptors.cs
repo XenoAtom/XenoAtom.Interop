@@ -277,18 +277,17 @@ partial class Program
         new()
         {
             Name = "harfbuzz",
-            Summary = "This package provides a low-level and modern .NET P/Invoke wrapper around the HarfBuzz text shaping library.",
+            Summary = "This package provides a low-level and modern .NET P/Invoke wrapper around the HarfBuzz text shaping library, with its native binaries.",
             CppDescription = "HarfBuzz is a text shaping library: it selects and positions the glyphs of a font for a Unicode text.",
             Url = "https://harfbuzz.github.io/",
             UrlDocumentation = "https://harfbuzz.github.io/",
-            NativeNuGets =
-            [
-                new("HarfBuzzSharp.NativeAssets.Linux", "15.0.0.100"),
-                new("HarfBuzzSharp.NativeAssets.macOS", "15.0.0.100"),
-                new("HarfBuzzSharp.NativeAssets.Win32", "15.0.0.100")
-            ],
+            // The headers come from Alpine Linux, and the native binaries are built from the same version
+            Release = new("15.1.0",
+                new("https://github.com/harfbuzz/harfbuzz/releases/download/15.1.0/harfbuzz-15.1.0.tar.xz", "0fc7c565443a5f4be7da65ac5ee5bd737d9b158dc908708b7689a0a5796b0c8d"),
+                "https://github.com/harfbuzz/harfbuzz/releases/tag/15.1.0"),
             Generator = desc => new HarfbuzzGenerator(desc),
             ApkDeps = ["harfbuzz-dev"],
+            SupportedArchitectures = ["win-x64", "win-x86", "win-arm64", "osx-x64", "osx-arm64", "linux-x64", "linux-arm64", "linux-musl-x64", "linux-musl-arm64"],
             UsageInCSharp =
                 """
                 Example of using this library in C#:

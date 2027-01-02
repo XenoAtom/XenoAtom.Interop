@@ -6,6 +6,7 @@
 | `NotoSansArabic.ttf` | [Noto Sans Arabic](https://github.com/google/fonts/tree/main/ofl/notosansarabic) with the Arabic letters of the tests | [OFL 1.1](OFL.txt) |
 | `XenoAtomTest.ttf` | Shapes with round numbers: a weight axis, a ligature, kerning, palettes and all the kinds of paint | [BSD-2-Clause](../../../../license.txt) |
 | `XenoAtomTestCff.otf` | A cubic curve | [BSD-2-Clause](../../../../license.txt) |
+| `XenoAtomTestCursiveCycle.ttf` | Glyphs that are tied in a circle, where HarfBuzz 15.0 never ends | [BSD-2-Clause](../../../../license.txt) |
 
 [make_fonts.py](make_fonts.py) makes them all, and gives the same files for the same version of fontTools.
 

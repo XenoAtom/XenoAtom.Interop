@@ -171,9 +171,48 @@ def make_cff_font():
     save(fb.font, "XenoAtomTestCff.otf")
 
 
+def make_cursive_cycle_font():
+    """A font that ties A to B, B to C, and C to A again, because its two rules skip other glyphs. The mark D stands on C."""
+    glyphs = [".notdef", "A", "B", "C", "D"]
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder(glyphs)
+    fb.setupCharacterMap({ord(name): name for name in glyphs[1:]})
+    outlines = {}
+    for name in glyphs:
+        pen = TTGlyphPen(None)
+        rectangle(pen, 0, 0, 500, 500)
+        outlines[name] = pen.glyph()
+    fb.setupGlyf(outlines)
+    fb.setupHorizontalMetrics({name: (600, 0) for name in glyphs})
+    fb.setupHorizontalHeader(ascent=800, descent=-200)
+    fb.setupNameTable({"familyName": "XenoAtom Test Cursive Cycle", "styleName": "Regular"})
+    fb.setupOS2()
+    fb.setupPost()
+    addOpenTypeFeaturesFromString(fb.font, """
+        markClass D <anchor 100 50> @top;
+        table GDEF { GlyphClassDef [A C], , [B D], ; } GDEF;
+        feature mark {
+            lookup all {
+                lookupflag RightToLeft;
+                pos cursive [A B C] <anchor 100 50> <anchor 100 50>;
+            } all;
+            lookup bases {
+                lookupflag IgnoreMarks;
+                pos cursive [A C] <anchor 100 50> <anchor 100 50>;
+            } bases;
+            lookup marks {
+                lookupflag 0;
+                pos base C <anchor 100 50> mark @top;
+            } marks;
+        } mark;
+    """)
+    save(fb.font, "XenoAtomTestCursiveCycle.ttf")
+
+
 if __name__ == "__main__":
     folder = sys.argv[1]
     make_subset(os.path.join(folder, "NotoSans[wdth,wght].ttf"), "NotoSans-Latin.ttf", "AVoffice Tèst, World!", {"wdth": 100})
     make_subset(os.path.join(folder, "NotoSansArabic[wdth,wght].ttf"), "NotoSansArabic.ttf", "السلام عليكم، مُحَمَّد", {"wdth": 100, "wght": 400})
     make_test_font()
     make_cff_font()
+    make_cursive_cycle_font()

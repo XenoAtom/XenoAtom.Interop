@@ -2,7 +2,8 @@
 
   <Import Project="$(MSBuildThisFileDirectory)../../TestsShared.props"/>
 
-  <ItemGroup Condition="'$(UseSystemNativeLibraries)' != 'true'">
+  <!-- An application can have another HarfBuzz: the binding must not use it. -->
+  <ItemGroup>
     <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.macOS" />
     <PackageReference Include="HarfBuzzSharp.NativeAssets.Win32" />
@@ -15,5 +16,11 @@
   <ItemGroup>
     <None Include="Fonts\*.ttf;Fonts\*.otf" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <PropertyGroup>
+    <NativeFilesProject>..\XenoAtom.Interop.harfbuzz</NativeFilesProject>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)../../NativeFiles.props" />
 
 </Project>

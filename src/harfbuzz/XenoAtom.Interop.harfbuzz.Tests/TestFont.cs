@@ -18,6 +18,7 @@ internal sealed class TestFont : IDisposable
     public const string Arabic = "NotoSansArabic.ttf";
     public const string Test = "XenoAtomTest.ttf";
     public const string TestCff = "XenoAtomTestCff.otf";
+    public const string CursiveCycle = "XenoAtomTestCursiveCycle.ttf";
 
     public TestFont(string name)
     {

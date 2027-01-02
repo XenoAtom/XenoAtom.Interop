@@ -27,6 +27,9 @@
     <Content Include="accesskit\list-crates.sh;accesskit\sys_includes\**\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="harfbuzz\build.sh">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="sdl3\build-linux.sh;sdl3\sys_includes\**\*.*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

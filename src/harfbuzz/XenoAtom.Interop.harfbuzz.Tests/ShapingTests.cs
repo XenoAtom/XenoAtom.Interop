@@ -40,6 +40,29 @@ public class ShapingTests
         Assert.AreEqual(ArabicGlyphs, font.Shape(ArabicText));
     }
 
+    /// <summary>
+    /// HarfBuzz 15.0 follows the ties between the glyphs of this font for ever, to find the place of the mark.
+    /// </summary>
+    [TestMethod]
+    public void Shape_GlyphsTiedInACircle_ComesToAnEnd()
+    {
+        if (NativeLibraryHelper.Version < new Version(15, 1, 0))
+        {
+            Assert.Inconclusive($"HarfBuzz {NativeLibraryHelper.Version} never ends here.");
+        }
+
+        string? glyphs = null;
+        // Nothing can stop a thread in native code. In the background, it ends with the process.
+        var thread = new Thread(() =>
+        {
+            using var font = new TestFont(TestFont.CursiveCycle);
+            glyphs = font.Shape("ABCD");
+        }) { IsBackground = true };
+        thread.Start();
+        Assert.IsTrue(thread.Join(TimeSpan.FromSeconds(60)), "HarfBuzz does not end.");
+        Assert.AreEqual("[1=0+100|2=1@-100,0+0|3=2@-100,0+500|4=3@-600,0+0]", glyphs);
+    }
+
     [TestMethod]
     public void Shape_FeatureWithRange_AppliesToItsClusters()
     {

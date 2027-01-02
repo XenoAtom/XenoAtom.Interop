@@ -46,6 +46,8 @@ internal partial class HarfbuzzGenerator(LibDescriptor descriptor) : GeneratorBa
 
     protected override async Task<CSharpCompilation?> Generate()
     {
+        await UpdateNativeFiles();
+
         var package = Descriptor.ApkDeps[0];
         await Apk.ExtractFolders(package, "gir", "usr/share/gir-1.0/");
         var repository = Apk.GetPackages(ApkManager.DefaultArch)[package].Repository;
@@ -166,21 +168,52 @@ internal partial class HarfbuzzGenerator(LibDescriptor descriptor) : GeneratorBa
         => _gir.TryGetFunction(cppFunction.Name, out var function) && IsNewerThanOldestVersion(function.Version) ? $"since {function.Version}" : null;
 
     protected override string GetNativeVersionMarkdown() =>
-        $"""
-         The oldest version of HarfBuzz that this package is tested with is `{OldestNativeVersion}`. A function that came later has its version in the [Supported API](#-supported-api) below: with an older library, calling it throws an `EntryPointNotFoundException`, and all the others work.
+        $$"""
+         This package has HarfBuzz for all these systems: a shared library, and a static one for NativeAOT. Both are built by XenoAtom.Interop from the source of the [official release]({{Descriptor.Release!.PageUrl}}). The file [`native-files.txt`](https://github.com/XenoAtom/XenoAtom.Interop/blob/main/src/harfbuzz/XenoAtom.Interop.harfbuzz/native-files.txt) has their hashes, and how each one was built.
 
-         The library is loaded by the first of these names that is found:
+         | System | Needs |
+         | ------ | ----- |
+         | `win-x64`, `win-x86`, `win-arm64` | |
+         | `osx-x64` | macOS 10.15 |
+         | `osx-arm64` | macOS 11.0 |
+         | `linux-x64` | glibc 2.14 |
+         | `linux-arm64` | glibc 2.17 |
+         | `linux-musl-x64`, `linux-musl-arm64` | musl |
 
-         1. `libHarfBuzzSharp`, from the packages above, if the application references them.
+         - An application that is published for one runtime identifier only gets the shared library of this one, of 1.4 MB.
+         - The files have all the functions of the [Supported API](#-supported-api) below, and no other library is needed: no C++ runtime, and no GLib, FreeType, ICU or Graphite.
+         - It is the same compiler on all systems, Clang, which makes the fastest code for HarfBuzz. On Windows, a text takes 27% less time than with Visual C++.
+         - The name of the library is `{{NativeName}}`. An application can also have the one of its system, as GTK does, or the one of HarfBuzzSharp: this binding always uses its own.
+         - The license of HarfBuzz is in the folder `licenses` of the package. Its file `THIRD-PARTY-NOTICES.txt` has those of the work of others in HarfBuzz: an application has to ship them too.
+
+         ### NativeAOT
+
+         When an application is published with `PublishAot`, HarfBuzz is linked into its executable. There is no file of HarfBuzz to ship, and only the functions that the application uses are added. This needs nothing in the project, also when the package comes through another one.
+
+         To ship the shared library instead, turn this off in the project that is published:
+
+         ```xml
+         <PropertyGroup>
+           <XenoAtomInteropHarfbuzzStaticLinking>false</XenoAtomInteropHarfbuzzStaticLinking>
+         </PropertyGroup>
+         ```
+
+         ### Another library
+
+         On a system that is not in the table, the library is loaded by the first of these names that is found:
+
+         1. `libHarfBuzzSharp`, if the application references a package `HarfBuzzSharp.NativeAssets.*`.
          2. `libharfbuzz.so.0` on Linux, `libharfbuzz.0.dylib` on macOS, `harfbuzz.dll` or `libharfbuzz-0.dll` on Windows.
          3. `harfbuzz`, with the prefix and the extension of the platform.
 
-         To load another library, set `harfbuzz.HarfbuzzDllImporterResolver` before the first call:
+         To load another library on any system, set `harfbuzz.HarfbuzzDllImporterResolver` before the first call. With NativeAOT, also turn off the static linking: the function is not called for a library that is a part of the executable.
 
          ```csharp
          var library = NativeLibrary.Load("/opt/homebrew/lib/libharfbuzz.0.dylib");
          harfbuzz.HarfbuzzDllImporterResolver = (libraryName, assembly, searchPath) => library;
          ```
+
+         The oldest version that this package is tested with is `{{OldestNativeVersion}}`. A function that came later has its version in the [Supported API](#-supported-api) below: with an older library, calling it throws an `EntryPointNotFoundException`, and all the others work.
          """;
 
     private static bool IsNewerThanOldestVersion(string? version) => version != null && Version.Parse(version) > OldestNativeVersion;

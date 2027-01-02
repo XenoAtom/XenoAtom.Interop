@@ -17,10 +17,16 @@ public static unsafe partial class harfbuzz
 {
     private const DllImportSearchPath DefaultDllImportSearchPath = DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.ApplicationDirectory | DllImportSearchPath.UserDirectories | DllImportSearchPath.UseDllDirectoryForDependencies;
 
+    // The targets of the package have this name too, to link the static library with NativeAOT. Then the resolver is not called.
     private const string LibraryName = "harfbuzz";
 
     /// <summary>
-    /// The library of the packages HarfBuzzSharp.NativeAssets.*. It is only found if the application references one of them.
+    /// The library of this package. No other library has this name, so an application never gets another one in its place.
+    /// </summary>
+    private const string LibraryNamePackage = "xenoatom_harfbuzz";
+
+    /// <summary>
+    /// The library of the packages HarfBuzzSharp.NativeAssets.*, for a system that this package has no library for.
     /// </summary>
     private const string LibraryNameHarfBuzzSharp = "libHarfBuzzSharp";
 
@@ -35,11 +41,12 @@ public static unsafe partial class harfbuzz
     }
 
     /// <summary>
-    /// Gets or sets a function that loads the native library, to use another one than the library found by default.
+    /// Gets or sets a function that loads the native library, to use another one than the library of this package.
     /// </summary>
     /// <remarks>
     /// Set it before the first call to HarfBuzz: a function that was called once keeps its library.
-    /// The default library is used if this function returns <see cref="IntPtr.Zero"/>.
+    /// The library of this package is used if this function returns <see cref="IntPtr.Zero"/>. It is not called when NativeAOT links HarfBuzz into the
+    /// executable: the property <c>XenoAtomInteropHarfbuzzStaticLinking</c> of the project turns this off.
     /// </remarks>
     public static DllImportResolver? HarfbuzzDllImporterResolver { get; set; }
 
@@ -76,12 +83,12 @@ public static unsafe partial class harfbuzz
     {
         if (OperatingSystem.IsWindows())
         {
-            return [LibraryNameHarfBuzzSharp, LibraryName, "libharfbuzz-0"];
+            return [LibraryNamePackage, LibraryNameHarfBuzzSharp, LibraryName, "libharfbuzz-0"];
         }
 
         return OperatingSystem.IsMacOS()
-            ? [LibraryNameHarfBuzzSharp, "libharfbuzz.0.dylib", LibraryName]
-            : [LibraryNameHarfBuzzSharp, "libharfbuzz.so.0", LibraryName];
+            ? [LibraryNamePackage, LibraryNameHarfBuzzSharp, "libharfbuzz.0.dylib", LibraryName]
+            : [LibraryNamePackage, LibraryNameHarfBuzzSharp, "libharfbuzz.so.0", LibraryName];
     }
 
     /// <summary>

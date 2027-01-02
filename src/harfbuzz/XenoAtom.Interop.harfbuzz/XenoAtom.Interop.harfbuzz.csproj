@@ -3,9 +3,16 @@
   <Import Project="$(MSBuildThisFileDirectory)../../LibraryShared.props"/>
 
   <PropertyGroup>
-    <Description>This package provides a low-level and modern .NET P/Invoke wrapper around the HarfBuzz text shaping library.</Description>
-    <PackageTags>harfbuzz;text;shaping;font;opentype;pinvoke;interop</PackageTags>
+    <Description>This package provides a low-level and modern .NET P/Invoke wrapper around the HarfBuzz text shaping library, with its native binaries.</Description>
+    <PackageTags>harfbuzz;text;shaping;font;opentype;native;pinvoke;interop</PackageTags>
     <MinVerTagPrefix>harfbuzz/</MinVerTagPrefix>
+    <!-- The binding, and the native binaries of HarfBuzz, with the parts in THIRD-PARTY-NOTICES.txt -->
+    <PackageLicenseExpression>BSD-2-Clause AND MIT-Modern-Variant AND ISC AND MIT AND Unicode-3.0</PackageLicenseExpression>
   </PropertyGroup>
+
+  <!-- The static libraries for NativeAOT. An application that gets this package through another one uses buildTransitive. -->
+  <ItemGroup>
+    <None Include="buildTransitive\**" Pack="true" PackagePath="build;buildTransitive" />
+  </ItemGroup>
 
 </Project>
