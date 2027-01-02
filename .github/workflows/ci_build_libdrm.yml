@@ -5,7 +5,7 @@ on:
     branches:
     - '**'
     tags-ignore:
-    - '**' 
+    - '**'
     paths:
     - 'src/*.props'
     - 'src/libdrm/**'
