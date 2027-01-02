@@ -127,7 +127,7 @@ function Invoke-AlpineTests {
         New-Item -ItemType Directory -Force -Path $artifactsDir | Out-Null
         try {
             Write-Host "=== Building IL in native x64 Alpine container for arm64 execution (library=$Library) ===" -ForegroundColor Cyan
-            $buildCmd = "set -euo pipefail; dotnet build `"$target`" -c `"$Configuration`" -p:UseArtifactsOutput=true -p:ArtifactsPath=/artifacts -p:UseSystemNativeLibraries=true -p:XenoAtomNoMinVer=true"
+            $buildCmd = "set -euo pipefail; dotnet build `"$target`" -c `"$Configuration`" -p:UseArtifactsOutput=true -p:ArtifactsPath=/artifacts -p:NETCoreSdkPortableRuntimeIdentifier=linux-musl-arm64 -p:UseSystemNativeLibraries=true -p:XenoAtomNoMinVer=true"
             & docker run --rm --platform $x64Info.Platform `
                 -v "${RepoRoot}:/repo:ro" `
                 -v "${artifactsDir}:/artifacts" `

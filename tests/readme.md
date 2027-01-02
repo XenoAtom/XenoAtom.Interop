@@ -8,6 +8,7 @@ This directory provides a Docker-based test harness that executes all `XenoAtom.
 - [run-alpine-tests.ps1](run-alpine-tests.ps1): Cross-platform PowerShell runner (auto-detects/enables `vgem` on WSL2 for `/dev/dri` passthrough).
 - [run-alpine-tests.sh](run-alpine-tests.sh): POSIX/Bash runner used locally on Linux/macOS and in GitHub Actions ([ci_test_alpine.yml](../.github/workflows/ci_test_alpine.yml)).
 - [run-with-displays.sh](run-with-displays.sh): Runs a command with an X server (Xvfb) and a Wayland compositor (Weston) that need no screen. The tests of `sdl3` open their windows there. Without it, these tests are skipped.
+- [run-harfbuzz-package-tests.sh](run-harfbuzz-package-tests.sh): Makes the package of `harfbuzz`, and runs the application of [harfbuzz-package](harfbuzz-package) with it: built, self-contained, and with NativeAOT. The argument is the runtime identifier of this computer.
 
 ## Running locally
 
@@ -33,6 +34,9 @@ This directory provides a Docker-based test harness that executes all `XenoAtom.
 
 # Open the windows of the tests of sdl3 with X11 and with Wayland (it needs the packages xvfb and weston)
 ./tests/run-with-displays.sh dotnet test src/sdl3/XenoAtom.Interop.sdl3.Tests
+
+# Check an application that uses the package of harfbuzz. On Windows, it runs in Git Bash.
+./tests/run-harfbuzz-package-tests.sh linux-x64
 ```
 
 ## GitHub Actions

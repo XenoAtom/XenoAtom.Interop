@@ -100,7 +100,7 @@ run_for_arch() {
             -v "${artifacts_dir}:/artifacts" \
             -v "xenoatom-interop-nuget-cache:/root/.nuget/packages" \
             "xenoatom-interop-alpine-test:x64" \
-            bash -c "set -euo pipefail; dotnet build \"$target\" -c \"$CONFIGURATION\" -p:UseArtifactsOutput=true -p:ArtifactsPath=/artifacts -p:UseSystemNativeLibraries=true -p:XenoAtomNoMinVer=true"
+            bash -c "set -euo pipefail; dotnet build \"$target\" -c \"$CONFIGURATION\" -p:UseArtifactsOutput=true -p:ArtifactsPath=/artifacts -p:NETCoreSdkPortableRuntimeIdentifier=linux-musl-arm64 -p:UseSystemNativeLibraries=true -p:XenoAtomNoMinVer=true"
 
         local cfg_lower
         cfg_lower="$(echo "$CONFIGURATION" | tr '[:upper:]' '[:lower:]')"

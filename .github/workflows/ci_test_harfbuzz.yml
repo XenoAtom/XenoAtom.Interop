@@ -1,6 +1,7 @@
 name: ci_test_harfbuzz
 
-# The tests of harfbuzz with the native library of HarfBuzzSharp on the systems that ci_build_harfbuzz (Linux x64) doesn't cover.
+# The tests of harfbuzz with its native library on the systems that ci_build_harfbuzz (Linux x64) doesn't cover, and an application that gets HarfBuzz
+# from the package on all systems, also with NativeAOT. The tests for musl are in ci_test_alpine.
 
 on:
   push:
@@ -10,33 +11,48 @@ on:
       - 'src/*.props'
       - 'src/common/UTF8Marshaler.cs'
       - 'src/harfbuzz/**'
+      - 'tests/harfbuzz-package/**'
+      - 'tests/run-harfbuzz-package-tests.sh'
       - '.github/workflows/ci_test_harfbuzz.yml'
   pull_request:
     paths:
       - 'src/*.props'
       - 'src/common/UTF8Marshaler.cs'
       - 'src/harfbuzz/**'
+      - 'tests/harfbuzz-package/**'
+      - 'tests/run-harfbuzz-package-tests.sh'
       - '.github/workflows/ci_test_harfbuzz.yml'
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.runner }}
-    permissions:
-      contents: read
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: Windows x64
             runner: windows-latest
+            rid: win-x64
           - name: Windows ARM64
             runner: windows-11-arm
+            rid: win-arm64
+          - name: Linux x64
+            runner: ubuntu-24.04
+            rid: linux-x64
           - name: Linux ARM64
             runner: ubuntu-24.04-arm
+            rid: linux-arm64
+          - name: macOS x64
+            runner: macos-15-intel
+            rid: osx-x64
           - name: macOS ARM64
             runner: macos-latest
+            rid: osx-arm64
 
     steps:
       - name: Checkout repository
@@ -49,3 +65,34 @@ jobs:
 
       - name: Run the tests
         run: dotnet test src/harfbuzz/XenoAtom.Interop.harfbuzz.Tests/XenoAtom.Interop.harfbuzz.Tests.csproj -c Release --logger "console;verbosity=normal"
+
+      - name: Check the package
+        shell: bash
+        run: tests/run-harfbuzz-package-tests.sh ${{ matrix.rid }}
+
+      - name: Check the package for x86
+        if: matrix.rid == 'win-x64'
+        shell: bash
+        run: tests/run-harfbuzz-package-tests.sh win-x86
+
+  package-alpine:
+    name: Alpine ${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Check the package
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" alpine:3.25 sh -euc '
+            apk add -q --no-cache bash build-base clang dotnet10-sdk
+            /repo/tests/run-harfbuzz-package-tests.sh linux-musl-${{ matrix.arch }}'
