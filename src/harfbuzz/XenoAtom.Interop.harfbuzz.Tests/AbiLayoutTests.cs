@@ -8,6 +8,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace XenoAtom.Interop.Tests;
 
@@ -61,10 +62,10 @@ public class AbiLayoutTests
     public void StructsEnumsAndConstants_AreTheOnesOfTheHeaders()
     {
         string[] includeFolders = ["/usr/include/harfbuzz", "/opt/homebrew/include/harfbuzz", "/usr/local/include/harfbuzz"];
-        var includeFolder = Environment.GetEnvironmentVariable("XENOATOM_HARFBUZZ_INCLUDE") ?? includeFolders.FirstOrDefault(Directory.Exists);
+        var includeFolder = Environment.GetEnvironmentVariable("XENOATOM_HARFBUZZ_INCLUDE") ?? includeFolders.FirstOrDefault(HasHeaders);
         if (includeFolder is null || OperatingSystem.IsWindows())
         {
-            const string message = "The headers of HarfBuzz are not installed.";
+            const string message = "The headers of this version of HarfBuzz are not installed.";
             if (TestPlatform.IsAlpineTestEnvironment)
             {
                 Assert.Fail(message);
@@ -116,6 +117,17 @@ public class AbiLayoutTests
         Assert.AreEqual(metrics.Count, nativeValues.Length);
         var failures = metrics.Zip(nativeValues).Where(x => x.First.Value != x.Second).Select(x => $"{x.First.Name}: C={x.Second}, C#={x.First.Value}").ToList();
         Assert.AreEqual(0, failures.Count, string.Join('\n', failures));
+    }
+
+    /// <summary>
+    /// Older headers don't have all the types of the binding.
+    /// </summary>
+    private static bool HasHeaders(string folder)
+    {
+        var file = Path.Combine(folder, "hb-version.h");
+        return File.Exists(file)
+            && Regex.Match(File.ReadAllText(file), @"#define HB_VERSION_STRING ""([\d.]+)""") is { Success: true } match
+            && Version.Parse(match.Groups[1].Value) >= Version.Parse(HB_VERSION_STRING);
     }
 
     private static int SizeOf(Type type)
