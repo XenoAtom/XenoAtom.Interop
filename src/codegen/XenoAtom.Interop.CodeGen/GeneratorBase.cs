@@ -20,7 +20,7 @@ namespace XenoAtom.Interop.CodeGen;
 /// <summary>
 /// Base class for a code generator using the CppAst and CppAst.CodeGen library.
 /// </summary>
-public abstract class GeneratorBase
+public abstract partial class GeneratorBase
 {
     private ApkManager? _apkManager;
     private string? _packageDescriptionMarkdown;
@@ -156,13 +156,13 @@ public abstract class GeneratorBase
     }
 
     /// <summary>
-    /// CppAst.CodeGen writes a type that it cannot convert as `unsupported_type`, and a name as `unsupported_name`, without an error.
+    /// CppAst.CodeGen writes what it cannot convert as `unsupported_type`, `unsupported_name` or `unsupported_bitfield_type_...`, without an error.
     /// </summary>
     private void CheckGeneratedFiles()
     {
         var unsupported = Directory.EnumerateFiles(GeneratedFolder, "*.cs", SearchOption.AllDirectories)
             .SelectMany(file => File.ReadLines(file).Select((line, i) => (File: file, Line: i + 1, Text: line.Trim())))
-            .Where(x => x.Text.Contains("unsupported_type", StringComparison.Ordinal) || x.Text.Contains("unsupported_name", StringComparison.Ordinal))
+            .Where(x => UnsupportedRegex().IsMatch(x.Text))
             .Select(x => $"{Path.GetRelativePath(RepositoryRootFolder, x.File)}({x.Line}): {x.Text}")
             .ToList();
         if (unsupported.Count > 0)
@@ -170,6 +170,9 @@ public abstract class GeneratorBase
             throw new InvalidOperationException($"The generated files of {LibName} have types that cannot be converted: map or discard them in the generator{Environment.NewLine}{string.Join(Environment.NewLine, unsupported)}");
         }
     }
+
+    [GeneratedRegex(@"\bunsupported_(type|name|bitfield_type_)")]
+    private static partial Regex UnsupportedRegex();
 
     protected virtual string? GetUrlDocumentationForCppFunction(CppFunction cppFunction)
     {
@@ -237,7 +240,7 @@ public abstract class GeneratorBase
     {
         // A va_list has no equivalent in C#: a function with one has to be discarded. CppAst gives the typedefs of the system headers that
         // a function uses as if they were in the headers of the library, also when the function is discarded.
-        csOptions.MappingRules.Add(e => e.Map<CppTypedef>("va_list|__builtin_va_list|__isoc_va_list").Discard());
+        csOptions.MappingRules.Add(e => e.Map<CppTypedef>("(?:va_list|__builtin_va_list|__isoc_va_list)").Discard());
         csOptions.MappingRules.Add(e => e.Map<CppClass>("__va_list_tag").Discard());
 
         var csCompilation = CSharpConverter.Convert(files, csOptions)!;
